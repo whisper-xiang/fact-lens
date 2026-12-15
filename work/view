@@ -1,0 +1,23 @@
+async function essay(){show(await (await fetch('/essay')).json())}
+function cite(i){
+ let d=$('citation');d.innerHTML='<button class="push" onclick="this.parentNode.close()">关闭 ×</button>'+proof(cur.docs[i],cur.docs[i].text);d.showModal()
+}
+function report(){
+ let c=cur.chapters
+ if(!c.length)return '<div class="panel">缺少可引用的正文。请尝试导入资料或换用更短的关键词。</div>'
+ let refs=[...new Set(c.flatMap(([,ps])=>ps.flatMap(([,ids])=>ids)))];
+ return '<div class="reader"><nav><small>本篇目录</small>'+c.map(([t],i)=>'<a href="#ch'+i+'">'+(i+1)+'　'+esc(t)+'</a>').join('')+'<a href="#refs">参考资料</a><button onclick="markdown()">↓ 导出 Markdown</button></nav><article><small>'+esc(cur.edition)+'　·　'+c.length+' 节　·　'+refs.length+' 份引用资料</small>'+
+ (cur.edition==='资料摘编'?'<p class="hint">以下按章节选取原文，未生成综合论述。配置模型可启用中文写作。</p>':'')+
+ c.map(([t,ps],i)=>'<h2 id="ch'+i+'">'+esc(t)+'</h2>'+ps.map(([body,ids])=>'<p>'+esc(body)+ids.map(j=>'<button class="ref" onclick="cite('+j+')">['+(j+1)+']</button>').join('')+'</p>').join('')).join('')+
+ '<h2 id="refs">参考资料</h2>'+refs.map(i=>'<div>['+(i+1)+'] '+title(cur.docs[i])+'</div>').join('')+'</article></div>'
+}
+function markdown(){
+ let md='# '+cur.q+'\n\n'+cur.edition+'\n',seen=new Set()
+ for(let [t,ps] of cur.chapters){
+ md+='\n## '+t+'\n'
+ for(let [p,ids] of ps){md+='\n'+p+ids.map(i=>{seen.add(i);return '['+(i+1)+']'}).join('')+'\n'}
+ }
+ md+='\n## 参考资料\n'
+ for(let i of seen)md+='\n['+(i+1)+'] '+cur.docs[i].title+' '+cur.docs[i].url+'\n'
+ let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([md],{type:'text/markdown'}));a.download='FactLens.md';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+}

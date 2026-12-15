@@ -1,0 +1,116 @@
+<!DOCTYPE html><html lang="zh"><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>FactLens · 事实透镜</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#202435;background:#f7f8fb;font:14px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}button,input,textarea,select{font:inherit;color:inherit}button,select{border:0;background:none;cursor:pointer;padding:7px 12px;border-radius:9px}button:hover,select:hover{background:#eceef8}aside{position:fixed;inset:0 auto 0 0;width:226px;background:white;border-right:1px solid #e5e7ee;padding:26px 19px;display:flex;flex-direction:column;gap:12px}b.logo{font-size:23px;letter-spacing:-1px;display:flex;align-items:center;gap:9px;margin:0 7px 18px}svg{vertical-align:middle}.primary{background:#5046dd;color:white;font-weight:550}.primary:hover{background:#4036bd}aside button{text-align:left}aside .primary{text-align:center;padding:10px}small,.muted{color:#70778c;font-size:12px}#hist{overflow:auto;flex:1}#hist button{width:100%;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}main{margin-left:226px;padding:30px 5vw 80px}section{max-width:1040px;margin:auto}.flex{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.push{margin-left:auto}h1{font-size:30px;letter-spacing:-.8px;margin:32px 0 14px}form,.panel,details{background:white;border:1px solid #e1e3ef;border-radius:16px}form{box-shadow:0 4px 15px #292a6d08;padding:13px 16px}form:focus-within{border-color:#938def}input,textarea{border:0;outline:none;background:none;width:100%;padding:9px 5px;font-size:17px}textarea{font-size:14px;border-top:1px solid #eee}form .flex{margin-top:9px;font-size:13px}form .primary{padding:9px 20px}h2{margin:0;font-size:21px}.report{margin:35px 0 10px}.tabs{display:flex;overflow:auto;gap:16px;border-bottom:1px solid #dddfea;margin:14px 0 16px}.tabs button{padding:12px 2px;white-space:nowrap;border-radius:0;color:#676d81}.tabs .active{color:#5046dd;border-bottom:2px solid;font-weight:600}.tag{display:inline-block;padding:2px 9px;border-radius:6px;background:#ececff;color:#5246cf;font-size:12px;font-weight:550}.观点{background:#fff3dc;color:#9c630b}.实测{background:#dcf6ed;color:#13765e}.分歧,.修正{background:#ffe9e5;color:#b2382c}details{margin:10px 0;border-radius:12px;overflow:hidden}summary{list-style:none;cursor:pointer;padding:18px 22px}summary::-webkit-details-marker{display:none}summary:hover{background:#fcfcff}.claim{font-weight:500;font-size:16px;margin:9px 0;overflow-wrap:anywhere}.proof{padding:14px 22px;background:#fafbfe;border-top:1px solid #eee;overflow-wrap:anywhere}blockquote{border-left:3px solid #b5b1ef;margin:10px 0;padding-left:15px;white-space:pre-wrap}a{color:#5046dd}.panel{padding:24px;margin-top:18px}#status{color:#6057c7;margin-top:10px}.dot{color:#14a57c}#empty{margin:70px auto;text-align:center}#empty button{border:1px solid #dedff1;background:white;margin:6px}#empty h2{margin:15px}.hidden,[hidden]{display:none!important}
+@media(max-width:760px){aside{position:static;width:100%;padding:12px;flex-direction:row;align-items:center;flex-wrap:wrap}b.logo{margin:0 auto 0 0}aside small{display:none}#hist{flex:100%;display:flex}#hist button{width:auto;flex-shrink:0}main{margin:0;padding:12px}h1{font-size:23px;margin:12px 0}form{padding:10px}form .flex{gap:2px}form button,select{padding:6px}summary{padding:14px}.tabs{gap:12px}}
+
+.reader{display:grid;grid-template-columns:195px minmax(0,1fr);gap:20px;align-items:start}
+nav{position:sticky;top:24px;padding-top:16px}nav a{display:block;color:#50566a;text-decoration:none;padding:9px 0;font-size:13px}nav a:hover{color:#5146dd}nav button{margin-top:15px;color:#5146dd;border:1px solid #dad8fa}
+article{background:white;padding:34px clamp(22px,4vw,60px);border:1px solid #e3e5ef;border-radius:16px;overflow-wrap:anywhere}article p{font-size:17px;line-height:2;margin:16px 0}article h2{margin:34px 0 12px;scroll-margin:26px}article h2:first-of-type{margin-top:20px}article .hint{font-size:13px;color:#666981}article div{margin:10px 0}.ref{font:600 12px sans-serif;color:#5046dd;padding:4px;vertical-align:super}
+dialog{width:min(650px,92vw);border:none;border-radius:16px}dialog::backdrop{background:#17193766}
+@media(max-width:950px){.reader{display:block}nav{position:static;margin-bottom:14px}nav a{display:inline-block;margin-right:12px}}
+section:has(.reader){max-width:1380px}
+main:has(.reader){padding-inline:clamp(18px,2.5vw,44px)}
+.reader{grid-template-columns:165px minmax(0,1fr) clamp(224px,19vw,298px)}
+.reader article{padding-inline:clamp(22px,2.6vw,42px)}
+#refs{position:sticky;top:20px;max-height:calc(100vh - 40px);overflow:auto;background:white;border:1px solid #e0e4ef;border-radius:15px;scroll-margin-top:20px}
+#refs h3{position:sticky;top:0;margin:0;padding:16px;background:white;border-bottom:1px solid #eee;font-size:16px}
+.source{padding:15px;overflow-wrap:anywhere;border-bottom:1px solid #eee;font-size:13px;scroll-margin-top:66px}
+.source:last-child{border:0}
+.source.selected{background:#f0efff;box-shadow:inset 3px 0 #5146dd}
+.source a{color:#282d45;text-decoration:none;font-weight:550}
+.source a:hover{text-decoration:underline}
+.source button{color:#5046dd;padding:5px 0;margin-top:4px;font-size:12px}
+.source .ref{padding-left:0;vertical-align:baseline}
+@media(max-width:1220px){.reader{display:grid;grid-template-columns:minmax(0,1fr) 215px;gap:14px}.reader nav{grid-column:1/-1;position:static;padding:0;margin:0}.reader nav a{display:inline-block;margin-right:12px}.reader nav button{margin:0}}
+@media(max-width:920px){.reader{display:block}.reader nav{margin-bottom:14px}#refs{position:static;max-height:none;margin-top:16px}}
+</style><dialog id="citation"></dialog>
+<aside><b class="logo"><svg width="33" height="33" viewBox="0 0 36 36" fill="none" stroke="#5146de" stroke-width="4"><circle cx="15" cy="15" r="12"/><circle cx="15" cy="15" r="5" opacity=".55"/><path d="M24 24L33 33" stroke-linecap="round"/></svg> FactLens</b>
+<button class="primary" onclick="reset()">＋　新建研究</button><small style="margin:20px 12px 0">最近研究</small><div id="hist"></div><button onclick="essay()">▤　工农剪刀差</button><button onclick="help()">⚙　数据源与设置</button></aside>
+<main><section><div class="flex muted">工作台　 /　 主题检索 <span class="push" id="cfg"></span></div>
+<h1>你想了解什么？</h1>
+<form id="form"><input id="query" required maxlength="200" placeholder="输入主题，查找事实、观点与原始证据" autocomplete="off"><textarea id="paste" hidden rows="6" placeholder="粘贴原文，多份资料之间用单独一行 --- 分隔。导入模式只分析粘贴内容。"></textarea>
+<div class="flex"><select id="depth"><option>快速检索</option><option selected>深度研究 · 中英双搜</option></select><button id="imp" type="button" onclick="toggle()">＋ 导入原文</button><button class="primary push" id="go">生成报告　→</button></div></form>
+<div id="status" role="status"></div><div id="out"></div></section></main>
+<script>
+const $=id=>document.getElementById(id), esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+let historyList=JSON.parse(localStorage.fl||'[]'),cur,tab,config={},busy=false
+fetch('/config').then(r=>r.json()).then(c=>{config=c;$('cfg').textContent=c.ark?'豆包 Seed 2.1 · 联网内容插件':(c.web?'网页 + ':'')+'公开资料 · '+(c.ai?'AI 分析':'本地规则');label()})
+function label(){$('go').textContent=$('paste').hidden?'生成报告　→':config.ai?'发送至模型分析 →':'本地分析 →'}
+function toggle(){let a=$('paste');a.hidden=!a.hidden;$('depth').hidden=!a.hidden;$('imp').textContent=a.hidden?'＋ 导入原文':'切换网络检索';label()}
+function nav(){$('hist').innerHTML=historyList.map((x,i)=>'<button onclick="show(historyList['+i+'])">'+esc(x.q)+'</button>').join('')}
+function reset(){cur=null;$('query').value=$('paste').value=$('status').textContent='';if(!$('paste').hidden)toggle();$('out').innerHTML='<div id="empty"><svg width="118" height="84" viewBox="0 0 118 84" fill="none" stroke="#756bed" stroke-width="1.6"><ellipse cx="59" cy="42" rx="52" ry="23" transform="rotate(-28 59 42)"/><ellipse cx="59" cy="42" rx="52" ry="23" transform="rotate(28 59 42)"/><circle cx="59" cy="42" r="11" fill="#5146dd"/><circle cx="97" cy="20" r="4" fill="white"/></svg><h2>从一个主题开始</h2><p class="muted">合并重复陈述，保留每条证据。再次检索可对比新增内容。</p><button onclick="essay()">阅读《工农剪刀差》 ↗</button><button onclick="example()">试搜 AI coding →</button></div>'}
+function example(){$('query').value='AI coding';$('form').requestSubmit()}
+function help(){$('out').innerHTML='<div class="panel"><h2>数据源与设置</h2><p>'+(config.ark?'豆包 Seed 2.1 Pro · 方舟 Responses API。联网内容插件与公开渠道并行检索。快速模式一轮，深度模式并行检索 OpenAlex、Crossref 英文文献并补查证据。模型与联网工具按实际用量计费。导入资料时不联网搜索。':'OpenAlex · Hacker News · Wikipedia')+'</p><p>Tavily 网页检索 '+(config.web?'已开启':'未配置')+' · AI 分析 '+(config.ai?'已开启':'未配置')+'</p><p>在 FactLens/.env 填入密钥后重启。配置模型后，检索和导入资料会发送给模型。历史仅存此浏览器，最多 10 份。导入原文不保存。</p><button onclick="if(confirm(\'清除本机研究记录？\')){localStorage.removeItem(\'fl\');historyList=[];nav();reset()}">清除历史记录</button></div>'}
+function sample(){
+let texts=['团队公布月费为 20 美元。','团队公布月费为 20 美元。','我们在同一仓库实测了 8 个任务，其中 6 个通过。','作者认为，小团队会更愿意采用这类工具。','公告的价格表标注月费 25 美元。','更正：价格表把 20 美元误写为 25 美元。']
+show({q:'AI 编程工具的价格与实测',mode:'示例 · 虚构数据',docs:texts.map((text,i)=>({title:['产品公告','新闻转述','开发者实验记录','专栏评论','原始价格表','勘误公告'][i],text,kind:'模拟原文',source:'演示'})),rows:['事实','实测','观点','分歧','修正'].map((type,j)=>{let i=j?j+1:0;return {type,text:texts[i],e:[i,...(j===0?[1]:j===3?[0]:[])].map(k=>[k,texts[k]]),why:j===3?'价格表与公告不同，后续已发布勘误。':''}}),notes:['仅演示界面，不代表真实检索结果']})}
+async function essay(){
+ const res=await fetch('/trial')
+ show(await (res.headers.get('Content-Type').includes('json')?res:await fetch('/essay')).json())
+}
+function cite(i){
+ if(matchMedia('(max-width:920px)').matches)return evidence(i)
+ const el=$('source-'+i)
+ document.querySelectorAll('#refs .selected').forEach(x=>x.classList.remove('selected'))
+ el.classList.add('selected')
+ el.scrollIntoView({block:'nearest',behavior:'smooth'})
+}
+function evidence(i){
+ let excerpts=[...new Set(cur.rows.flatMap(r=>r.e.filter(e=>e[0]===i).map(e=>e[1])))]
+ let d=$('citation');d.innerHTML='<button class="push" onclick="this.parentNode.close()">关闭 ×</button>'+proof(cur.docs[i],excerpts.join('\n…\n')||cur.docs[i].text)+'<details><summary>展开收录材料</summary>'+proof(cur.docs[i],cur.docs[i].text)+'</details>';d.showModal()
+}
+function report(){
+ let c=cur.chapters
+ if(!c.length)return '<div class="panel">缺少可引用的正文。请尝试导入资料或换用更短的关键词。</div>'
+ let refs=[...new Set(c.flatMap(([,ps])=>ps.flatMap(([,ids])=>ids)))];
+ return '<div class="reader"><nav><small>本篇目录</small>'+c.map(([t],i)=>'<a href="#ch'+i+'">'+(i+1)+'　'+esc(t)+'</a>').join('')+'<a href="#refs">参考文献</a><button onclick="markdown()">↓ 导出 Markdown</button></nav><article><small>'+esc(cur.edition)+'　·　'+c.length+' 节　·　'+refs.length+' 份引用资料</small>'+
+ (cur.edition==='资料摘编'?'<p class="hint">以下按章节选取原文，未生成综合论述。配置模型可启用中文写作。</p>':'')+
+ c.map(([t,ps],i)=>'<h2 id="ch'+i+'">'+esc(t)+'</h2>'+ps.map(([body,ids])=>'<p>'+esc(body)+ids.map(j=>'<button class="ref" onclick="cite('+j+')">['+(j+1)+']</button>').join('')+'</p>').join('')).join('')+
+ '</article><div id="refs" role="complementary" aria-label="参考文献"><h3>参考文献　<small>'+refs.length+' 篇</small></h3>'+
+ refs.sort((a,b)=>a-b).map(i=>'<div class="source" id="source-'+i+'"><span class="ref">['+(i+1)+']</span>'+title(cur.docs[i])+'<br><small>'+esc(cur.docs[i].source)+' · '+esc(cur.docs[i].kind)+'</small><br><button onclick="evidence('+i+')">查看证据片段 →</button></div>').join('')+'</div></div>'
+
+}
+function markdown(){
+ let md='# '+cur.q+'\n\n'+cur.edition+'\n',seen=new Set()
+ for(let [t,ps] of cur.chapters){
+ md+='\n## '+t+'\n'
+ for(let [p,ids] of ps){md+='\n'+p+ids.map(i=>{seen.add(i);return '['+(i+1)+']'}).join('')+'\n'}
+ }
+ md+='\n## 参考资料\n'
+ for(let i of seen)md+='\n['+(i+1)+'] '+cur.docs[i].title+' '+cur.docs[i].url+'\n'
+ let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([md],{type:'text/markdown'}));a.download='FactLens.md';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+}
+function show(x){
+if(!x.chapters && /^工农(业)?(产品)?(价格)?剪刀差$/.test(x.q))return fetch('/essay').then(r=>r.json()).then(a=>show({...a,docs:a.docs.concat(x.docs),rows:a.rows.concat(x.rows.map(r=>({...r,e:r.e.map(([i,t])=>[i+a.docs.length,t])}))),notes:[...a.notes,'附历史检索资料']}))
+if(!x.chapters){x.edition='资料摘编';x.chapters=['事实','观点','实测','修正','分歧'].map(k=>[k,x.rows.filter(r=>r.type===k).slice(0,4).map(r=>[r.text,r.e.map(e=>e[0])])]).filter(a=>a[1].length)}
+cur=x;tab='研究报告';$('status').textContent='';$('query').value=x.q;if(!$('paste').hidden)toggle();draw()}
+function title(d){return /^https?:\/\//i.test(d.url)?'<a target="_blank" rel="noopener noreferrer" href="'+esc(d.url)+'">'+esc(d.title)+' ↗</a>':esc(d.title)}
+function proof(d,t){return '<div class="proof">'+title(d)+'<br><small>'+esc([d.source,d.venue,d.kind,d.date].filter(Boolean).join(' · '))+'</small><blockquote>'+esc(t)+'</blockquote></div>'}
+function draw(){
+let {q,docs,rows,mode,notes}=cur,groups={研究报告:cur.chapters,全部:rows}
+if(cur.compare)groups['新增']=rows.filter(r=>r.fresh)
+for(let k of ['事实','实测','观点','分歧','修正'])groups[k]=rows.filter(r=>r.type===k)
+groups['资料']=docs
+if(docs.some(d=>d.englishSearch))groups['英文文献']=docs.filter(d=>d.englishSearch)
+$('out').innerHTML='<div class="flex report"><h2>'+esc(q)+'</h2><span class="tag">'+esc(mode)+'</span><button class="push" onclick="save()">↓ 导出 JSON</button></div><div class="muted">'+docs.length+' 份资料　·　'+rows.length+' 条陈述　·　'+esc([...new Set(notes)].join(' / '))+'</div>'+(cur.queries?.length?'<details><summary>检索过程 · '+cur.queries.length+' 条检索记录</summary><div class="proof">'+cur.queries.map(esc).join('<br>')+'</div></details>':'')+'<div class="tabs">'+Object.entries(groups).map(([k,v])=>'<button class="'+(tab===k?'active':'')+'" onclick="tab=this.dataset.t;draw()" data-t="'+k+'">'+k+' '+v.length+'</button>').join('')+'</div>';if(tab==='研究报告'){$('out').insertAdjacentHTML('beforeend',report());return} $('out').insertAdjacentHTML('beforeend','<small>'+ (tab==='新增'?'与上次同题网络检索按陈述文字对比，措辞变化也可能计入。':mode==='本地规则'?'按句匹配和关键词初筛，仅合并相同文本。事实、实测和分歧均为候选，未独立核实。':'事实指可核查陈述，点击展开核对证据。')+'</small>'+
+(groups[tab].map((r,i)=>['资料','英文文献'].includes(tab)?'<details><summary>'+esc(r.title)+'</summary>'+proof(r,r.text)+'</details>':'<details><summary><div class="flex"><span class="tag '+r.type+'">'+r.type+'</span><small>'+esc(docs[r.e[0][0]].source)+' · '+esc(docs[r.e[0][0]].kind)+'</small><small class="push">'+r.e.length+' 处证据　⌄</small></div><div class="claim">'+esc(r.text)+'</div><small>'+esc(r.why||docs[r.e[0][0]].title)+'</small></summary>'+r.e.map(([j,t])=>proof(docs[j],t)).join('')+'</details>').join('')||'<div class="panel">暂无匹配条目。可查看资料、换用简短关键词或导入原文。</div>'))}
+function save(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(cur,null,2)],{type:'application/json'}));a.download='FactLens.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+$('form').onsubmit=async e=>{
+e.preventDefault();if(busy)return
+let q=$('query').value.trim(),paste=$('paste').hidden?'':$('paste').value.trim()
+if(!q||(!$('paste').hidden&&!paste))return $('status').textContent='请补充主题或原文'
+busy=true;$('go').disabled=true;
+let start=Date.now()
+const ticker=setInterval(()=>{$('status').textContent='正在处理 · 已等待 '+Math.floor((Date.now()-start)/1000)+' 秒　'+(paste?'研读导入材料':'检索与撰写期间请勿关闭页面')},1000)
+$('status').textContent=paste?'正在整理证据…':'正在检索与撰写，深度模式包含补查和引文检查，请稍候…'
+try{
+let res=await fetch('/search',{method:'POST',body:JSON.stringify({q,paste,deep:$('depth').selectedIndex})})
+if(!res.ok)throw Error()
+let x=await res.json();x.time=new Date().toISOString()
+let prev=historyList.find(h=>h.q===q)
+if(!paste&&prev){x.compare=true;let old=new Set(prev.rows.map(r=>r.text));x.rows.forEach(r=>r.fresh=!old.has(r.text))}
+if(!paste&&x.docs.length&&x.chapters?.length){historyList=[x,...historyList].slice(0,10);try{localStorage.fl=JSON.stringify(historyList)}catch{x.notes.push('浏览器存储不足，未保存')}nav()}
+show(x)
+}catch{$('status').textContent='处理失败，请检查本地服务或缩短输入。'}finally{clearInterval(ticker);busy=false;$('go').disabled=false}}
+nav();reset();if(['#essay','#trial'].includes(location.hash))essay()
+</script></html>
