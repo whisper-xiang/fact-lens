@@ -147,6 +147,11 @@ class Handler(BaseHTTPRequestHandler):
             item=library.read_passage(pid)
             if not item:return self.send_error(404)
             return self.reply(item)
+        if parsed.path.startswith('/api/v2/reports/'):
+            if self.headers.get('Host')!=f'127.0.0.1:{self.server.server_port}':return self.send_error(403)
+            uid=parsed.path.rsplit('/',1)[-1]
+            if not re.fullmatch(r'[a-f0-9]{32}',uid):return self.send_error(404)
+            return self.reply(jobs.report_view(uid))
         if parsed.path=='/app' or parsed.path.startswith('/app/'):return self.send_app(parsed.path)
         if parsed.path.startswith('/api/v2/runs/'):
             if self.headers.get('Host')!=f'127.0.0.1:{self.server.server_port}':return self.send_error(403)

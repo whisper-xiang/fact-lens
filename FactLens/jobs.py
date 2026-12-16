@@ -174,6 +174,83 @@ def progress(uid):
                 reviewOffer=row.get('reviewOffer'),resumeOffer=row.get('resumeOffer'),outcomes=row.get('outcomes'),budget=budget,
                 checkpoints=checkpoints,actions=actions,reportReady=bool(result))
 
+def _citations(row):
+    found=[]
+    for pair in row.get('e') or []:
+        if isinstance(pair,(list,tuple)) and len(pair)>=2 and type(pair[0]) is int:
+            found.append((pair[0],str(pair[1])[:500]))
+    return found
+
+def report_view(uid):
+    """Reading copy of a finished report. Cited quotes only; unused document text stays out."""
+    row=get(uid)
+    if row.get('state')=='missing':return row
+    result=row.get('result') if isinstance(row.get('result'),dict) else None
+    if not result:return dict(id=row.get('id') or uid,state=row.get('state'),ready=False)
+    docs=result.get('docs') if isinstance(result.get('docs'),list) else []
+    saved_rows=[item for item in (result.get('rows') or []) if isinstance(item,dict)]
+    by_text,cited,first_quote={},set(),{}
+    for item in saved_rows:
+        pairs=_citations(item)
+        text=str(item.get('body') or item.get('text') or '')
+        if text and text not in by_text:by_text[text]=pairs
+        for index,quote in pairs:
+            cited.add(index)
+            first_quote.setdefault(index,quote)
+    chapters=[]
+    raw=result.get('chapters') if isinstance(result.get('chapters'),list) else []
+    for block in raw:
+        if not isinstance(block,(list,tuple)) or len(block)<2:continue
+        paragraphs=[]
+        for para in block[1] if isinstance(block[1],list) else []:
+            if isinstance(para,(list,tuple)) and para:
+                text,cites=str(para[0] or ''),[i for i in (para[1] if len(para)>1 and isinstance(para[1],list) else []) if type(i) is int]
+            elif isinstance(para,str):
+                text,cites=para,[]
+            else:continue
+            known={index:quote for index,quote in by_text.get(text,[])}
+            if not cites:cites=[index for index,_quote in by_text.get(text,[])]
+            evidence=[dict(index=index,quote=known.get(index) or first_quote.get(index) or '') for index in cites if index>=0]
+            cited.update(item['index'] for item in evidence)
+            paragraphs.append(dict(text=text,evidence=evidence))
+        if paragraphs:chapters.append(dict(title=str(block[0])[:80],paragraphs=paragraphs))
+    if not chapters and saved_rows:
+        paragraphs=[]
+        for item in saved_rows:
+            text=str(item.get('body') or item.get('text') or '')
+            if not text:continue
+            pairs=_citations(item)
+            paragraphs.append(dict(text=text,evidence=[dict(index=index,quote=quote) for index,quote in pairs]))
+            cited.update(index for index,_quote in pairs)
+        if paragraphs:chapters.append(dict(title='正文',paragraphs=paragraphs))
+    sources=[]
+    for index in sorted(cited):
+        if index<0 or index>=len(docs) or not isinstance(docs[index],dict):continue
+        doc=docs[index]
+        url=str(doc.get('url') or '')
+        if not url.startswith(('http://','https://')):url=''
+        sources.append(dict(index=index,title=str(doc.get('title') or '未命名')[:200],url=url[:500],
+                            kind=str(doc.get('kind') or '')[:40],quote=first_quote.get(index,'')))
+    compare=None
+    parent=row.get('parent')
+    if parent:
+        previous=get(parent).get('result')
+        if isinstance(previous,dict):compare=report.revision_diff(previous,result)
+    review=result.get('readerCheck') if isinstance(result.get('readerCheck'),dict) else {}
+    gaps=[]
+    appendices=result.get('appendices') if isinstance(result.get('appendices'),dict) else {}
+    for gap in (appendices.get('gaps') or [])[:8]:
+        if isinstance(gap,dict):
+            cells=[str(cell) for cell in (gap.get('cells') or []) if isinstance(cell,str)]
+            if cells:gaps.append('　'.join(cells)[:160])
+        elif isinstance(gap,str):gaps.append(gap[:160])
+    return dict(id=row['id'],q=str(result.get('q') or row.get('q') or '')[:200],created=row.get('created') or '',
+                state=row['state'],ready=bool(chapters),edition=str(result.get('edition') or '')[:80],
+                chapters=chapters,sources=sources,gaps=gaps,compare=compare,parent=parent,
+                review=dict(completed=bool(review.get('completed')),
+                            issues=[str(item)[:160] for item in (review.get('issues') or []) if isinstance(item,str)][:6]),
+                outcomes=row.get('outcomes'))
+
 def events_after(uid,after):
     try:seq=int(after)
     except (TypeError,ValueError):seq=0

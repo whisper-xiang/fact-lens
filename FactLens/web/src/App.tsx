@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { jobs, progress, rereview, resumeRun, type Progress } from './api'
 import { PHASES, elapsed, phaseOf } from './phases'
+import { ReportView } from './Reader'
 
 const LABELS: Record<string, string> = {
   running: '进行中', done: '已完成', partial: '待复审', interrupted: '已中断', error: '已中断', queued: '排队',
@@ -12,14 +13,16 @@ const STATUS: Record<string, string> = {
 }
 const FAILURES = ['未检出', '未读到', '模型失败', '校验丢弃', '审稿排除']
 
-function useHash() {
+function useRoute() {
   const [hash, setHash] = useState(location.hash)
   useEffect(() => {
     const onHash = () => setHash(location.hash)
     window.addEventListener('hashchange', onHash)
     return () => window.removeEventListener('hashchange', onHash)
   }, [])
-  return hash.match(/^#run-([a-f0-9]{32})$/)?.[1] || ''
+  const report = hash.match(/^#report-([a-f0-9]{32})$/)?.[1] || ''
+  const run = hash.match(/^#run-([a-f0-9]{32})$/)?.[1] || ''
+  return { report, run, id: report || run }
 }
 
 function when(created: string) {
@@ -27,7 +30,8 @@ function when(created: string) {
 }
 
 export function App() {
-  const id = useHash()
+  const route = useRoute()
+  const id = route.id
   const client = useQueryClient()
   const list = useQuery({
     queryKey: ['jobs'],
@@ -51,8 +55,8 @@ export function App() {
         <a className="quiet" href="/sample">八章样稿</a>
       </aside>
       <main>
-        <div className="sheet">
-          {list.isError ? <p>进度暂时读不到。请从本机服务打开这一页。</p> : id ? <Run id={id} onReview={next => { location.hash = '#run-' + next; void client.invalidateQueries({ queryKey: ['jobs'] }) }} /> : <Empty />}
+        <div className={route.report ? 'sheet reading' : 'sheet'}>
+          {list.isError ? <p>进度暂时读不到。请从本机服务打开这一页。</p> : route.report ? <ReportView id={route.report} /> : route.run ? <Run id={route.run} onReview={next => { location.hash = '#run-' + next; void client.invalidateQueries({ queryKey: ['jobs'] }) }} /> : <Empty />}
         </div>
       </main>
     </>
@@ -63,7 +67,7 @@ function Empty() {
   return (
     <>
       <h1>任务进度</h1>
-      <p className="muted">从左侧选择一次研究。新研究仍在原工作台提交，完成后回到原报告阅读。</p>
+      <p className="muted">从左侧选择一次研究。完成后可以在这里阅读报告，原报告仍留在工作台。</p>
     </>
   )
 }
@@ -145,7 +149,7 @@ function Detail({ job, busy, notice, onReview, onResume }: { job: Progress; busy
           {notice ? <p className="muted">{notice}</p> : null}
         </div>
       ) : null}
-      {job.reportReady && job.id ? <p><a className="back" href={'/#run-' + job.id}>打开原报告</a></p> : null}
+      {job.reportReady && job.id ? <p className="jumps"><a className="back" href={'#report-' + job.id}>阅读报告</a><a className="back" href={'/#run-' + job.id}>打开原报告</a></p> : null}
     </>
   )
 }

@@ -42,8 +42,27 @@ async function read<T>(path: string): Promise<T> {
   return res.json() as Promise<T>
 }
 
+export type Evidence = { index: number; quote: string }
+export type ReportChapter = { title: string; paragraphs: { text: string; evidence: Evidence[] }[] }
+export type Source = { index: number; title: string; url: string; kind: string; quote: string }
+export type Report = {
+  id?: string
+  q?: string
+  state: string
+  ready?: boolean
+  edition?: string
+  chapters?: ReportChapter[]
+  sources?: Source[]
+  gaps?: string[]
+  parent?: string | null
+  compare?: { kept: number; added: string[]; removed: string[]; citations: { added: string[]; removed: string[] } } | null
+  review?: { completed: boolean; issues: string[] }
+  outcomes?: Record<string, number> | null
+}
+
 export const jobs = () => read<Job[]>('/jobs')
 export const progress = (id: string) => read<Progress>('/api/v2/runs/' + id)
+export const report = (id: string) => read<Report>('/api/v2/reports/' + id)
 
 export async function resumeRun(target: string) {
   const name = 'fl-resume-' + target

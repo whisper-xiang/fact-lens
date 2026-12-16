@@ -78,3 +78,33 @@ class ProgressTest(unittest.TestCase):
         self.assertEqual(self.get('/app/../.env')[0],404)
         missing=self.get('/app/%2e%2e/%2e%2e/.env')
         self.assertNotIn(b'ARK_API_KEY',missing[2])
+    def test_report_returns_cited_quote_only(self):
+        parent,child='a'*32,'b'*32
+        unused='这句未被引用，不该出现在阅读接口。'
+        quote='可见的引文。'
+        old=dict(q='阅读主题',docs=[dict(title='论文',url='https://example.com/p',text=unused+quote,kind='正文')],
+                 rows=[dict(body='旧句子。',text='旧句子。',e=[])],chapters=[['旧章',[['旧句子。',[]]]]],notes=[])
+        saved=dict(q='阅读主题',docs=[dict(title='论文',url='javascript:alert(1)',text=unused+quote,kind='正文')],
+                   rows=[dict(body='可见陈述',text='可见陈述',e=[[0,quote]])],
+                   chapters=[['阅读',[['可见陈述',[0]]]]],notes=[],
+                   readerCheck=dict(completed=True,issues=['口径仍需分开看']),
+                   appendices=dict(gaps=[dict(cells=['阅读','缺同年对照'])]))
+        for uid,data,state_parent in ((parent,old,None),(child,saved,parent)):
+            jobs.query("INSERT INTO research(id,q,created,state,stage,result,parent) VALUES (?,?,?,?,?,?,?)",
+                       (uid,'阅读主题','2026-12-16T15:00:00+08:00','done','研究完成',json.dumps(data,ensure_ascii=False),state_parent))
+        status,headers,body=self.get('/api/v2/reports/'+child,{'Host':'127.0.0.1:%d'%self.port})
+        self.assertEqual(status,200)
+        text=body.decode()
+        self.assertNotIn(unused,text)
+        self.assertNotIn('javascript:',text)
+        data=json.loads(text)
+        self.assertEqual(data['chapters'][0]['paragraphs'][0]['text'],'可见陈述')
+        self.assertEqual(data['chapters'][0]['paragraphs'][0]['evidence'][0]['quote'],quote)
+        self.assertEqual(data['sources'][0]['url'],'')
+        self.assertEqual(data['gaps'],['阅读　缺同年对照'])
+        self.assertEqual(data['compare']['kept'],0)
+        self.assertIn('旧句子。',data['compare']['removed'])
+        self.assertEqual(self.get('/api/v2/reports/'+child,{'Host':'evil.example'})[0],403)
+        self.assertEqual(self.get('/api/v2/reports/not-an-id')[0],404)
+        missing=json.loads(self.get('/api/v2/reports/'+'c'*32,{'Host':'127.0.0.1:%d'%self.port})[2])
+        self.assertEqual(missing['state'],'missing')
