@@ -1,7 +1,7 @@
 import os,re,json,html,urllib.request as u,urllib.parse as p,concurrent.futures as cf
 from pathlib import Path
 from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
-import reader,ark
+import reader,ark,jobs,research
 ROOT=Path(__file__).resolve().parent
 for line in (ROOT/'.env').read_text().splitlines() if (ROOT/'.env').exists() else []:
     if '=' in line and not line.startswith('#'):
@@ -21,7 +21,11 @@ def papers(data):
     for x in data['results']:
         a=x.get('abstract_inverted_index') or {}
         b=' '.join(w for i,w in sorted((i,w) for w,idx in a.items() for i in idx))
-        if x['title']:out.append(doc(x['title'],x['doi'] or x['id'],b,x['publication_date']))
+        if x['title']:
+            record=doc(x['title'],x['doi'] or x['id'],b,x['publication_date'])
+            loc=x.get('best_oa_location') or {}
+            record['openLinks']=[loc[k] for k in ('pdf_url','landing_page_url') if loc.get(k) and loc.get('is_oa')]
+            out.append(record)
     return out
 def hn(data):
     return [doc(x['title'],'https://news.ycombinator.com/item?id='+x['objectID'],html.unescape(re.sub('<[^>]+>',' ',x.get('story_text') or '')),x['created_at'][:10],'帖子') for x in data['hits'] if x.get('title')]
@@ -29,7 +33,7 @@ def search(q,n):
     s=p.quote(q,safe='')
     lang='zh' if re.search('[一-鿿]',q) else 'en'
     jobs={
-    'OpenAlex':lambda:papers(request(f'https://api.openalex.org/works?search={s}&per_page={n}&select=title,doi,id,abstract_inverted_index,publication_date')),
+    'OpenAlex':lambda:papers(request(f'https://api.openalex.org/works?search={s}&per_page={n}&select=title,doi,id,abstract_inverted_index,publication_date,best_oa_location')),
     'Hacker News':lambda:hn(request(f'https://hn.algolia.com/api/v1/search?query={s}&tags=story&hitsPerPage={n}')),
     'Wikipedia':lambda:[doc(x['title'],f'https://{lang}.wikipedia.org/?curid='+str(x['pageid']),x.get('extract')) for x in request(f'https://{lang}.wikipedia.org/w/api.php?action=query&generator=search&gsrsearch={s}&gsrlimit={n}&prop=extracts&exintro=1&explaintext=1&exlimit=max&format=json').get('query',{}).get('pages',{}).values()]}
     if tv:jobs['Tavily']=lambda:[doc(x['title'],x['url'],x.get('raw_content') or x.get('content'),kind='正文' if x.get('raw_content') else '摘要') for x in request('https://api.tavily.com/search',dict(api_key=tv,query=q,max_results=n,include_raw_content=True))['results']]
@@ -89,6 +93,8 @@ def run(b):
     if b.get('paste','').strip():
         for i,t in enumerate(re.split(r'\n---\s*\n',b['paste'].strip())):
             if t.strip():docs.append(dict(doc('材料 '+str(i+1),'',t.strip(),kind='原文'),source='手动导入'))
+    elif ark.configured() and b.get('deep'):
+        return research.review(research.compose(research.gather(q,search)))
     elif ark.configured():
         docs,notes,queries=ark.collect(q,bool(b.get('deep')),search)
     else:docs,notes=search(q,10 if b.get('deep') else 5)
@@ -127,6 +133,14 @@ class Handler(BaseHTTPRequestHandler):
         self.send_response(200);self.send_header('Content-Type',ct+'; charset=utf-8');self.end_headers()
         self.wfile.write(data if isinstance(data,bytes) else json.dumps(data).encode())
     def do_GET(self):
+        if self.path.startswith('/jobs'):
+            if self.headers.get('Host')!=f'127.0.0.1:{self.server.server_port}':return self.send_error(403)
+            self.send_response(200)
+            self.send_header('Content-Type','application/json; charset=utf-8')
+            self.send_header('Cache-Control','no-store')
+            self.end_headers()
+            data=jobs.listing() if self.path=='/jobs' else jobs.get(self.path.split('/')[-1])
+            return self.wfile.write(json.dumps(data,ensure_ascii=False).encode())
         if self.path=='/trial' and (ROOT/'.trial.json').exists():
             return self.reply((ROOT/'.trial.json').read_bytes())
         if self.path=='/essay':
@@ -136,7 +150,18 @@ class Handler(BaseHTTPRequestHandler):
         self.reply((ROOT/'index.html').read_bytes(),'text/html')
     def do_POST(self):
         if self.headers.get('Content-Type','').startswith('application/x-www-form-urlencoded'):return self.send_error(403)
-        if self.headers.get('Origin')!=f'http://127.0.0.1:{self.server.server_port}' or self.path!='/search':return self.send_error(403)
-        try:self.reply(run(json.loads(self.rfile.read(min(1500000,int(self.headers['Content-Length']))))))
+        if self.headers.get('Origin')!=f'http://127.0.0.1:{self.server.server_port}':return self.send_error(403)
+        try:
+            data=json.loads(self.rfile.read(min(1500000,int(self.headers['Content-Length']))))
+            if self.path=='/remove':return self.reply(jobs.remove(data['id']))
+            if self.path=='/jobs':
+                q=data['q'].strip()[:200]
+                if not q or not ark.configured() or data.get('paste'):return self.send_error(400)
+                return self.reply(jobs.submit(q,search))
+            if self.path=='/search':return self.reply(run(data))
+            self.send_error(404)
         except Exception:self.send_error(400)
-if __name__=='__main__':ThreadingHTTPServer(('127.0.0.1',8765),Handler).serve_forever()
+if __name__=='__main__':
+    server=ThreadingHTTPServer(('127.0.0.1',8765),Handler)
+    jobs.init()
+    server.serve_forever()

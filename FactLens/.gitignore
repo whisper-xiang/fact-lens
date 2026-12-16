@@ -1,3 +1,4 @@
 .env
 __pycache__/
 .trial.json
+research.sqlite3*

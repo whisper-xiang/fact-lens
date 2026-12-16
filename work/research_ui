@@ -1,0 +1,72 @@
+let saved=[],watch=0,latestStage=''
+async function refresh(){
+ try{
+   const res=await fetch('/jobs')
+   saved=await res.json();nav()
+ }catch{}
+}
+async function removeRun(id){
+ if(!confirm('删除这次本地研究及其证据快照？'))return
+ await fetch('/remove',{method:'POST',body:JSON.stringify({id})})
+ reset();await refresh()
+}
+async function openRun(id){
+ const ticket=++watch
+ try{
+   const res=await fetch('/jobs/'+id)
+   if(!res.ok)throw Error()
+   const job=await res.json()
+   if(ticket!==watch)return
+   if(job.state==='running'){
+     $('query').value=job.q
+     $('status').textContent=job.stage+' · 可以离开页面，稍后从最近研究查看。'
+     $('out').innerHTML='<div class="panel"><small>深度研究进行中</small><h2>'+esc(job.q)+'</h2><p>进度来自本机研究服务。保持服务运行即可，刷新不会重复提交。</p></div>'
+     return setTimeout(()=>openRun(id),2500)
+   }
+   if(job.result){
+     const x=job.result
+     const prev=saved.find(a=>a.q===x.q&&a.created<job.created&&a.state==='done')
+     if(prev){
+       const prior=await (await fetch('/jobs/'+prev.id)).json()
+       if(ticket!==watch)return
+       if(prior.result){const old=new Set(prior.result.rows.map(r=>r.text));x.compare=true;x.rows.forEach(r=>r.fresh=!old.has(r.text))}
+     }
+     show(x)
+   }else{
+     $('status').textContent=job.stage||'研究记录不存在'
+     $('out').innerHTML=''
+   }
+   refresh()
+ }catch{$('status').textContent='无法连接本地任务，请稍后重新打开。'}
+}
+function studyView(){
+ const x=cur, stats=x.stats
+ const counts=Object.entries(stats.decisions).map(([k,v])=>esc(k)+' '+v).join(' · ')
+ const overview='<div class="overview"><div><b>'+stats.used+'</b> 份引用，其中正文或 PDF 节选 '+stats.bodyUsed+' 份</div><div>英文库选读 '+stats.englishRead+' 份，引用 '+stats.englishUsed+' 份</div><div>模型复核 · '+counts+'</div></div>'
+ if(tab==='研究问题')return overview+x.questions.map((q,i)=>{
+    let evidence=x.rows.filter(r=>r.question===i)
+    let gap=x.rounds[0]?.gaps?.[i]
+    return '<div class="panel study"><small>问题 '+(i+1)+'　·　选读 '+q.read+' 份　·　保留 '+evidence.length+' 段</small><h2>'+esc(q.question)+'</h2>'+
+    (q.alternatives.length?'<b>待检验的解释</b><ol>'+q.alternatives.map(a=>'<li>'+esc(a)+'</li>').join('')+'</ol>':'')+
+    '<b>所需证据</b><p>'+esc(q.need)+'</p>'+(gap?'<b>初检缺口</b><p>'+esc(gap)+'</p>':'')+
+    (q.missing?'<b>仍待查明</b><p>'+esc(q.missing)+'</p>':'')+
+    q.issues.map(esc).join(' / ')+(q.chapter!==null?'<button onclick="jump('+q.chapter+')">阅读对应章节 →</button>':'<small>未形成可引用章节</small>')+'</div>'
+ }).join('')
+ if(tab==='审稿记录')return overview+'<p class="muted">同一模型以独立上下文复核。数字检查仅核对字面出现情况。被排除及待核对的主张不计入正文。</p>'+
+ (x.review.map(a=>'<details><summary><span class="tag">'+esc(a.decision)+'</span>　问题 '+(a.question+1)+'<div class="claim">'+esc(a.original)+'</div>'+esc(a.reason)+'</summary>'+
+ (a.decision==='收窄'&&a.row!==null?'<div class="proof">修订后　'+esc(x.rows[a.row].body)+'</div>':'')+a.e.map(([j,t])=>proof(x.docs[j],t)).join('')+'</details>').join('')||'没有可复核的段落。')
+ return overview+'<p class="muted">按研究问题对照判断与证据。支持、限定及反例是模型对本段证据作用的分类。</p>'+
+ x.questions.map((q,j)=>'<h3>'+esc(q.question)+'</h3>'+x.rows.filter(r=>r.question===j).map(r=>'<details><summary><span class="tag">'+esc(r.role)+'</span>　'+esc(r.text)+'<br><small>'+esc(r.verdict)+' · '+r.e.length+' 个原文片段</small></summary>'+r.e.map(([i,t])=>proof(x.docs[i],t)).join('')+'</details>').join('')).join('')
+}
+function jump(i){tab='研究报告';draw();$('ch'+i)?.scrollIntoView()}
+function locate(n,i){
+ const r=cur.rows[n],d=cur.docs[i],snips=r.e.map(([j,t],k)=>j===i?'<small>'+(r.pages[k]?'第 '+r.pages[k]+' 页 · ':'')+'原文字符位置 '+Number(r.locations[k].split('.')[1])+'</small><blockquote>'+esc(t)+'</blockquote>':'').join('')
+ if(matchMedia('(max-width:920px)').matches){
+   $('citation').innerHTML='<button onclick="this.parentNode.close()">关闭 ×</button><div class="proof">'+title(d)+'<br>'+snips+'</div>'
+   $('citation').showModal()
+ }else{
+   document.querySelectorAll('.selected .excerpt').forEach(e=>e.remove())
+   $('source-'+i).insertAdjacentHTML('beforeend','<div class="excerpt">'+snips+'</div>')
+   cite(i)
+ }
+}

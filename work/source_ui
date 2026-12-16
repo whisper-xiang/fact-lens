@@ -1,0 +1,31 @@
+function directLink(d,page){
+ if(!/^https:\/\//i.test(d.readUrl||''))return ''
+ const pdf=d.kind==='PDF 文本节选'
+ const link=page&&pdf?d.readUrl.split('#')[0]+'#page='+page:d.readUrl
+ return '<a class="origin" href="'+esc(link)+'" rel="noopener noreferrer" target="_blank">'+(pdf?'打开 PDF'+(page?' 第 '+page+' 页':''):'打开来源网页')+' ↗</a>'
+}
+function readingLedger(){
+ const used=new Set(cur.rows.flatMap(r=>r.e.map(([i])=>i)))
+ const all=cur.docs.map((d,i)=>({d,i}))
+ const full=all.filter(({d})=>d.readUrl)
+ const counts=new Map()
+ for(const {d} of all)if(!d.readUrl)counts.set(d.access||'未记录原因',(counts.get(d.access||'未记录原因')||0)+1)
+ const bodyUsed=full.filter(({i})=>used.has(i)).length
+ return '<div class="overview">可读正文节选 '+full.length+' 份 · 正文引用 '+bodyUsed+' 份 · 其余引用 '+(used.size-bodyUsed)+' 份</div>'+
+ '<p class="muted">按链接和 DOI 归并。正文节选表示程序直接读取了部分页面或 PDF，不能证明全文已经审阅。</p>'+
+ '<div class="read-filters">'+[['all','全部'],['direct','已读正文'],['other','仅摘要或标题'],['cited','已引用']].map(([key,label])=>'<button onclick="filterReading(this)" data-filter="'+key+'" aria-pressed="'+(key==='all')+'">'+label+'</button>').join('')+'</div>'+
+ '<div class="muted">'+[...counts].map(([k,v])=>esc(k)+' '+v).join('　')+'</div>'+
+ all.sort((a,b)=>Number(!!b.d.readUrl)-Number(!!a.d.readUrl)||Number(used.has(b.i))-Number(used.has(a.i))).map(({d,i})=>
+ '<details class="record" data-mode="'+(d.readUrl?'direct':'other')+'" data-cited="'+used.has(i)+'"><summary><div class="flex"><span class="tag">'+esc(d.kind)+'</span><small>'+esc(d.source)+' · '+esc(d.access||'未记录')+'</small><small class="push">'+(used.has(i)?'正文已引用':'未引用')+'</small></div><div class="claim">['+(i+1)+'] '+esc(d.title)+'</div></summary>'+
+ proof(d,d.text)+(d.originalText?'<details><summary>查看检索时的'+esc(d.originalKind)+'</summary><div class="proof">'+esc(d.originalText)+'</div></details>':'')+'</details>').join('')+'<p class="muted" id="read-count"></p>'
+}
+function filterReading(button){
+ const mode=button.dataset.filter
+ document.querySelectorAll('.read-filters button').forEach(btn=>btn.setAttribute('aria-pressed',String(btn===button)))
+ let count=0
+ document.querySelectorAll('.record').forEach(row=>{
+   row.hidden=!(mode==='all'||row.dataset.mode===mode||mode==='cited'&&row.dataset.cited==='true')
+   if(!row.hidden)count++
+ })
+ $('read-count').textContent=count?'显示 '+count+' 份资料':'此筛选条件下没有资料'
+}
