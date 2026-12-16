@@ -10,8 +10,8 @@ from collections import Counter
 import ark
 import international
 
-PLAN = """围绕用户实际关心的难题，设计四个递进、互不重复、可证伪的研究问题，作为报告四节。避开泛泛背景。
-第一节界定关键对象与衡量标准，第二节解释机制，第三节核对数据和相反研究的口径，第四节检验替代解释与适用边界。按主题调整。
+PLAN = """围绕用户实际关心的难题，设计四个递进、互不重复、可证伪的研究问题，仅供检索探索，稍后另外设计面向普通读者的章节。避开泛泛背景。
+依次探索关键对象、机制与背景、数据与相反研究、替代解释与适用边界。按主题调整。
 为每个问题提出两个待检验的解释或条件，不预设成立。规划高辨识度原始论文或政策检索式，中英文各两条。
 {"questions":[{"question":"完整问句","alternatives":["解释一","解释二"],"need":"验证需要的具体证据","terms":["关键词","专业术语"]}],"queries":["",""],"english":["",""]}"""
 GAP = """检查提供的原文片段能否回答各研究问题。区分摘要与正文。逐题指出缺失的原始数据、分母、测算方法、对照组、可能反例。不要按标题猜测。只能根据提供的片段决定是否继续。
@@ -78,22 +78,46 @@ def pick(docs,question,budget=14000):
             if fp in fingerprints:continue
             fingerprints.add(fp)
             overlap=len(target & tokens(s))
+            # Keep material retrieved by other chapters when the passage itself is relevant.
+            targeted=i in question.get('hits',())
+            english=bool(d.get('englishSearch'))
+            if 'hits' in question and not overlap and not targeted and not english:continue
             direct=sum(1 for t in question['terms'] if t.lower() in s.lower())
             bonus=2*bool(re.search(r'估算|基期|口径|表\d|测算|对照|样本|然而|局限|method|however|results',s,re.I))
             score=overlap+direct*4+bonus+int(bool(re.search(r'\d+(?:%|亿|年)',s)))
             if d['kind'] in fulltext.KINDS:score+=5
+            if targeted:score+=5
+            if question.get('compare') and len(re.findall(r'\d+(?:[·.]\d+)?(?:万|亿|%|％|倍)',s))>=2:
+                score+=8
             candidates.append((score,i,offset,s,page))
     candidates.sort(key=lambda a:-a[0])
     limit=budget
     selected={};counts=Counter()
-    for english,cap in [(True,1),(False,2),(False,7)]:
-        for score,i,start,s,page in candidates:
-            if english and not docs[i].get('englishSearch'):continue
+    # A quota for passages that actually contain estimates keeps a methods
+    # discussion from crowding out a table and its assumptions in the same paper.
+    def quantified(candidate):
+        score,i,offset,text,page=candidate
+        if docs[i]['kind'] not in fulltext.KINDS:return 0
+        units=Counter(u for _,u in depth.QUANTITY.findall(depth.normalized(text)))
+        count=max(units.values(),default=0)
+        if count<2:return 0
+        related=len(target & tokens(docs[i]['title']+' '+text))
+        if related<2:return 0
+        return min(count,5)+min(related,8)+4*bool(re.search('折算|返销|扣除|基期|对照|comparison|estimated',text,re.I))
+    passes=[]
+    if question.get('compare'):
+        quant=[(value,item) for item in candidates if (value:=quantified(item))]
+        passes.append(([c for _,c in sorted(quant,key=lambda a:-a[0])],7,.27))
+    passes.extend([([c for c in candidates if docs[c[1]].get('englishSearch')],2 if question.get('global') else 1,.30 if question.get('global') else .15),
+                   (candidates,3,1),(candidates,8,1)])
+    for pool,cap,share in passes:
+        start_limit=limit
+        for score,i,start,s,page in pool:
             pid=f'{i+1}.{start}'
             if pid in selected or counts[i]>=cap or len(s)>limit:continue
             selected[pid]=(i,s,page)
             limit-=len(s);counts[i]+=1
-            if english and budget-limit>=budget*.17:break
+            if start_limit-limit>=budget*share:break
             if limit<30:return selected
     return selected
 
@@ -119,7 +143,7 @@ def parse_plan(plan):
         plan[key]=list(dict.fromkeys(values))
     return qs
 
-def gather(q,search,notify=print):
+def gather(q,search,notify=print,checkpoint=lambda x:None):
     notes=[];docs=[];log=[];queries=[]
     notify('规划研究问题与替代解释')
     try:
@@ -132,6 +156,9 @@ def gather(q,search,notify=print):
     cn=list(dict.fromkeys([q]+strings(plan.get('queries'),2)))
     en=international.terms(plan)
     if not en:notes.append('初检未生成可用英文词')
+    def snap():
+        checkpoint(dict(q=q,docs=docs,notes=list(notes),queries=list(queries),questions=questions,rounds=list(log),traces=[]))
+    snap()
     for n in range(2):
         notify(f'第 {n+1} 轮检索 · '+('中英文原始研究' if n==0 else '反例与证据缺口'))
         before=len(docs);actual=[]
@@ -158,7 +185,8 @@ def gather(q,search,notify=print):
         queries.extend(cn+en+['豆包实际查询 · '+s for s in actual])
         info=dict(queries=cn+en,actual=actual,added=len(docs)-before)
         log.append(info)
-        if n:break
+        if n:
+            snap();break
         notify('对照材料原文，检查缺失的测量口径与反证')
         sample={}
         for x in questions:sample.update(pick(docs,x,3500))
@@ -170,6 +198,7 @@ def gather(q,search,notify=print):
         except Exception as e:
             notes.append('缺口分析失败，按反例方向补查 '+type(e).__name__)
             cn=[q+' 反例 争议 原始研究'];en=[]
+        snap()
         if not cn and not en:break
     context=dict(q=q,docs=docs,queries=queries)
     depth.trace(context,merge,identity,notify)
@@ -195,7 +224,7 @@ REVIEW = """你是批判性审稿人。独立对照每项正文与所引片段�
 仅返回JSON {"checks":[{"id":0,"decision":"保留","reason":"一句具体依据"}]}。每个编号必须单独给结果。若仅部分支持，decision用收窄，另提供body和claim两个字段，重写成证据能够直接支持的完整段落及其一句主张。若无支持则decision用排除。不要更换来源或增加原文没有的数字。正文或核心陈述有数字未逐字出现在引文时，必须收窄并去除该数字，保留被支持的内容。解释尽量简短。"""
 def numeric_flags(text,quotes):
     def values(t):
-        return set(re.findall(r'\d+(?:\.\d+)?%?',t.replace(',','').replace('％','%')))
+        return set(re.findall(r'\d+(?:\.\d+)?%?',depth.normalized(t)))
     return sorted(values(text)-values(' '.join(quotes)))
 
 def comparison_warning(body):
@@ -205,9 +234,9 @@ def comparison_warning(body):
         return '金额与比例混合比较，需核对量纲、时间和测算对象'
     return ''
 
-def draft(x,index):
+def draft(x,index,prompt=WRITE):
     docs=x['docs'];question=x['questions'][index]
-    selected=pick(docs,question)
+    selected=pick(docs,question,18500 if x.get("formatVersion") else 14000)
     section=dict(index=index,question=question['question'],title=question['question'],
                  read=sorted({i for i,s,page in selected.values()}),paragraphs=[],issues=[],missing='')
     if not selected:
@@ -218,10 +247,18 @@ def draft(x,index):
         section['facts']=depth.extract(question,evidence,numeric_flags)
     except Exception:
         section['issues'].append('原子事实提取失败，使用原文撰写')
-    data=ark.model(WRITE,dict(topic=x['q'],focus=question,outline=[t['question'] for t in x['questions']],
-                            facts=section.get('facts',[]),evidence=evidence),4300)
+    longform=bool(x.get('formatVersion'))
+    payload=dict(topic=x['q'],focus=question,outline=[t.get('title') or t['question'] for t in x['questions']],
+                 facts=section.get('facts',[]),evidence=evidence)
+    if longform:
+        goal=1800 if question.get('compare') or question.get('global') else 1300
+        if index in (0,len(x['questions'])-1):goal=1050
+        payload.update(thread=x.get('thread',''),chapter=index+1,targetChars=goal)
+    data=ark.model(prompt,payload,6100 if longform else 4300)
     section.update(title=str(data.get('title') or question['question']),missing=str(data.get('missing') or ''))
-    for p in data['paragraphs'][:6]:
+    section['title']=question.get('title') or section['title']
+    for p in data['paragraphs'][:10 if longform else 6]:
+        if not isinstance(p,dict):continue
         keys=p.get('ids')
         if not isinstance(keys,list) or not keys or not all(isinstance(k,str) and k in selected for k in keys):
             section['issues'].append('引用编号不存在，排除此段')
@@ -258,11 +295,53 @@ def compose(x,notify=print):
     depth.edit(x,x['drafts'],notify)
     return x
 
-def review(x,notify=print):
+def audit_text(text,evidence,docs):
+    quotes=[s for i,s in evidence]
+    # Bibliographic dates are only exempt inside the exact cited title.
+    for i,_ in evidence:
+        title=docs[i]['title']
+        text=text.replace('《'+title+'》','')
+    flags=numeric_flags(text,quotes)
+    warning=comparison_warning(text)
+    checks=depth.validate(text,quotes)
+    reasons=[c['detail'] for c in checks if not c['ok']]
+    if flags:reasons.append('引文缺少数字 '+'、'.join(flags))
+    if warning:reasons.append(warning)
+    return reasons,checks
+
+
+def repair(para,docs,decision,why):
+    body=para['body']
+    errors,checks=audit_text(body,para['e'],docs)
+    removed=[]
+    if decision in ('排除','移入附录'):return decision,why,checks,removed
+    if errors:
+        # Never move a number across sources. Keep only self-contained checked sentences.
+        parts=re.split(r'(?<=[。！？])',body)
+        good=[]
+        for part in parts:
+            if not part:continue
+            if audit_text(part,para['e'],docs)[0] or (removed and re.match('因此|所以|这|由此|上述|因而|据此|其|可见|相当于',part.strip())):
+                removed.append(part)
+            else:good.append(part)
+        short=''.join(good).strip()
+        why=' / '.join(errors)
+        if not removed or len(short)<12 or decision=='未复核' or audit_text(short,para['e'],docs)[0]:
+            return '待核对',why,checks,[]
+        para.update(body=short,text=short)
+        return '收窄','仅移除未通过检查的句子 · '+why,checks,removed
+    if para['text'] not in body and audit_text(para['text'],para['e'],docs)[0]:
+        para['text']=body
+        why+=' · 以正文替换含未核实数字的摘要'
+    return decision,why,checks,removed
+
+
+def review(x,notify=print,prechecked=None):
     docs=x['docs'];sections=x.pop('drafts')
     drafts=[p for s in sections for p in s['paragraphs']]
-    checks={};notes=x['notes']
-    if drafts:
+    checks=prechecked or {};notes=x['notes']
+    longform=bool(x.get('formatVersion'))
+    if drafts and prechecked is None:
         notify(f'独立审稿 · 核查 {len(drafts)} 个段落的引文与数据')
         inputs=[dict(id=n,body=p['body'],claim=p['text'],sources=[[docs[i]['title'],docs[i]['kind'],s] for i,s in p['e']]) for n,p in enumerate(drafts)]
         try:
@@ -280,36 +359,27 @@ def review(x,notify=print):
         for para in s['paragraphs']:
             check=checks.get(idx,{});idx+=1
             decision=check.get('decision')
-            if decision not in ('保留','收窄','排除'):decision='未复核'
+            if decision not in ('保留','收窄','排除','移入附录'):decision='未复核'
             why=str(check.get('reason') or '未取得有效的模型复核结果')
             original=para['text']
+            candidate=para['body']
+            if decision=='移入附录':
+                s['missing']=' '.join(filter(None,[s['missing'],candidate]))
             if decision=='收窄':
                 if all(isinstance(check.get(k),str) and check[k].strip() for k in ('body','claim')):
                     para.update(body=check['body'],text=check['claim'])
                 else:decision='排除'
-            flags=numeric_flags(para['body']+' '+para['text'],[text for i,text in para['e']])
-            if flags and decision!='排除':
-                decision='待核对'
-                why='原文片段没有逐字出现这些数字：'+'、'.join(flags)
-            warning=comparison_warning(para['body'])
-            if warning and decision!='排除':decision='待核对';why=warning
-            calculations=depth.validate(para['body'],[text for i,text in para['e']])
-            if para['text'] not in para['body']:
-                calculations.extend(depth.validate(para['text'],[text for i,text in para['e']]))
-            failures=[c['detail'] for c in calculations if not c['ok']]
-            if failures and decision!='排除':
-                decision='待核对'
-                why='复算或单位校验未通过 · '+' / '.join(failures)
-            keep=decision not in ('排除','待核对')
-            audit.append(dict(calculations=calculations,beforeEdit=para.get('beforeEdit'),candidate=para['body'],decision=decision,reason=why,original=original,question=s['index'],e=para['e'],
+            decision,why,calculations,removed=repair(para,docs,decision,why)
+            keep=decision not in ('排除','待核对','移入附录')
+            audit.append(dict(calculations=calculations,removed=removed,beforeEdit=para.get('beforeEdit'),candidate=candidate,decision=decision,reason=why,original=original,question=s['index'],e=para['e'],
                               row=len(rows) if keep else None))
             if not keep:continue
             para.update(verdict=decision,reason=why)
             rows.append(para)
             paragraphs.append([para['body'],sorted(set(i for i,t in para['e']))])
         question.update(missing=s['missing'],issues=s['issues'],read=len(s['read']),chapter=len(chapters) if paragraphs else None)
-        if paragraphs:chapters.append([question['question'],paragraphs])
-    if len(chapters)>1 and not all(any(p.get('part')==name for p in rows) for name in ('intro','ending')):
+        if paragraphs:chapters.append([question.get('title') or question['question'],paragraphs])
+    if not longform and len(chapters)>1 and not all(any(p.get('part')==name for p in rows) for name in ('intro','ending')):
         notes.append('未取得完整的综合摘要与结论，请查看分章正文及审稿记录')
     used={i for row in rows for i,t in row['e']}
     def english(ids):return sum(bool(docs[i].get('englishSearch')) for i in ids)
@@ -319,5 +389,11 @@ def review(x,notify=print):
     edition='豆包 · 问题驱动研究'
     if not chapters:edition='证据不足 · 未形成报告'
     elif len(chapters)<len(sections) or '未复核' in stats['decisions']:edition='部分报告 · 请检查研究问题与审稿'
+    if longform and chapters:
+        intro=any(r.get('part')=='intro' for r in rows)
+        if not intro:notes.append('摘要未通过检查或未能生成')
+        if intro and len(chapters)==len(sections) and '未复核' not in stats['decisions']:
+            edition='豆包 · 专题研究'
+        else:edition='部分报告 · 请核对缺失章节或审稿记录'
     x.update(chapters=chapters,rows=rows,review=audit,stats=stats,mode='深度研究',edition=edition)
     return x

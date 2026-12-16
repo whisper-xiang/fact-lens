@@ -1,0 +1,248 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>工农剪刀差 · FactLens 研究样稿</title>
+<style>
+*{box-sizing:border-box}html{scroll-padding-top:78px}body{margin:0;background:#fcfbf7;color:#222b2b;font-family:-apple-system,"PingFang SC",sans-serif}
+header{background:#fcfbf7;position:sticky;top:0;z-index:10;border-bottom:1px solid #d8dad4}
+.top,main{max-width:1480px;margin:auto;padding:0 4vw}.top{display:flex;align-items:center;gap:22px;height:62px}
+.top b{font: bold 23px Georgia;color:#115648;letter-spacing:-1px}.top span{color:#747873;font-size:13px}
+button{cursor:pointer;font:inherit;color:#115648;border:0;background:none;font-size:13px;margin-left:auto}a{color:inherit;text-decoration:none}
+main{display:grid;grid-template-columns:190px minmax(0,720px) minmax(208px,260px);gap:4.2vw;justify-content:center;padding-top:46px;padding-bottom:100px}
+aside,nav{position:sticky;align-self:start;top:95px;max-height:calc(100vh - 110px);overflow:auto;scrollbar-width:thin}
+nav a{display:block;font-size:13px;line-height:1.65;color:#5e6664;padding:8px 6px 8px 12px;border-left:2px solid #e1e4de}
+nav a.on,nav a:hover{color:#115648;background:#eef2ea;border-color:#227766}
+h4,.kicker{margin:0 0 18px;color:#35645c;letter-spacing:2px;font-size:13px}
+h1,h2,h3,.sub{font-family:"Songti SC",STSong,serif;text-wrap:balance}h1{font-size:clamp(36px,4vw,56px);margin:0;letter-spacing:2px}
+.sub{font-size:clamp(18px,1.7vw,26px);margin-top:6px;line-height:1.6;color:#576059}
+h2{font-size:clamp(21px,1.85vw,27px);line-height:1.5;border-top:1px solid #ccd2c9;margin:52px 0 16px;padding-top:28px}
+h2:first-of-type{margin-top:28px}h3{font-size:20px;margin:32px 0 12px;color:#245548}
+p,li{line-height:1.98;font-size:17px;margin:14px 0;text-align:justify}ol{padding-left:1.35em}strong{color:#144d43}
+.cite{font:600 12px system-ui;color:#12695c;vertical-align:super;padding:1px 4px;background:#e8f0e9;border-radius:4px}
+.cite:hover{background:#165e52;color:white}.src{display:block;border-top:1px solid #dedfd8;padding:14px 8px 15px;color:#555c5b;font-size:13px;line-height:1.65;overflow-wrap:anywhere}
+.src span{color:#145846;display:block;margin-bottom:4px;font-weight:600}
+.src:hover,.src.current,.src:target{background:#e6eee6;box-shadow:inset 2px 0 #217360}
+table{border-collapse:collapse;min-width:500px;width:100%;line-height:1.65;font-size:14px}
+.grid{overflow-x:auto;margin:20px 0}td,th{padding:12px 9px;border-bottom:1px solid #d9ded7}th{text-align:left;background:#eef2eb;color:#145846}
+figure{margin:26px 0;background:#eff3ea;padding:22px 24px;font-size:14px;color:#1e473d}figcaption{font-weight:600;font-size:17px}.mini{color:#53645e;font-size:13px;margin:8px 0 18px}
+input{width:100%;margin:12px 0;accent-color:#156656}
+.bars{display:grid;grid-template-columns:40px 1fr 68px;align-items:center;text-align:right;gap:10px;line-height:2.1}
+.bars i{display:block;background:#24775e;height:12px}#diff{font-weight:bold;margin-top:10px;text-align:right}
+#back{display:none}
+@media(max-width:1150px){main{grid-template-columns:minmax(0,700px) 220px}nav{display:none}}
+@media(max-width:840px){main{display:block;max-width:715px;padding:32px 6vw}aside{position:static;max-height:none;margin-top:42px}p,li{font-size:16px}.top{gap:12px}#back{display:block;margin:0 0 12px;font-size:14px;padding:9px;background:#e5ede4}figure{padding:16px}}
+@media print{nav,header,#back,input{display:none}main{display:block;padding:0}aside{position:static;max-height:none;overflow:visible}table{min-width:0}.src:after{content:attr(href);display:block}figure,table,.src{break-inside:avoid}h2,h3{break-after:avoid}p,li{font-size:11pt}.grid{overflow:visible}}
+</style>
+<header><div class="top"><b>FactLens</b><span>研究样稿　/　经济史</span><button onclick="window.print()">打印 / 保存 PDF</button></div></header><main><nav><h4>目录</h4><a href="#摘要与核心发现">摘要与核心发现</a><a href="#一问题的提出与概念界定">一、问题的提出与概念界定</a><a href="#二工业化初期的制度背景">二、工业化初期的制度背景</a><a href="#三农业剩余转移的具体机制">三、农业剩余转移的具体机制</a><a href="#四历次测算结果及方法比较">四、历次测算结果及方法比较</a><a href="#五不同历史阶段的变化">五、不同历史阶段的变化</a><a href="#六国内外学术研究的主要分歧">六、国内外学术研究的主要分歧</a><a href="#七竞争性解释与反事实分析">七、竞争性解释与反事实分析</a><a href="#八研究结论及其适用边界">八、研究结论及其适用边界</a><a href="#附录-a关键数据及复算过程">附录 A：关键数据及复算过程</a><a href="#附录-b研究方法对照表">附录 B：研究方法对照表</a><a href="#附录-c尚未解决的证据缺口">附录 C：尚未解决的证据缺口</a></nav><article><div class="kicker">中国经济史　 /　专题研究样稿</div><h1>工农剪刀差</h1><div class="sub">农业剩余转移的历史机制、规模争议与制度演变</div>
+<h2 id="摘要与核心发现">摘要与核心发现</h2>
+<p>1979 年夏粮上市时，国家把粮食统购价提高了 20%，同时要求粮食销价保持不变。卖粮的人多拿了钱，买粮的人没有多付，<strong>差额由谁承担？</strong> 财政部的回顾给出了答案，收购提价后，财政提供了补贴。<a class="cite" href="#r1" title="《关于加快农业发展若干问题的决定》第八条" aria-label="资料 1 《关于加快农业发展若干问题的决定》第八条">1</a> <a class="cite" href="#r2" title="财政部的政策回顾" aria-label="资料 2 财政部的政策回顾">2</a></p>
+<p>工农剪刀差，最直观的意思是农民卖同样多的粮，能换到的布、农具等工业品越来越少。研究中国工业化时，人们还用这个词追问，政府定价怎样影响了农民和工业部门之间的收入分配？</p>
+<p>把这笔账倒过来想。假如收购价长期偏低，城市居民可以少花钱买口粮，工厂也可能用较低的工资维持工人的生活。农民为工业化承担的部分成本，就藏在每天的交易价格里。研究者用“工农剪刀差”讨论这种负担时，最难回答的是，<strong>农产品原本能卖多少钱？</strong></p>
+<p>“约 2800 亿元”究竟是什么钱？经济史学者武力估计，这是 1953—1978 年间，按特定方法计算的农产品收购牌价与集市价之间的累计差额。把它写成“财政收到 2800 亿元”或“工厂多了 2800 亿元投资”，都超出了这项计算能说明的范围。<a class="cite" href="#r3" title="武力的估算与解释" aria-label="资料 3 武力的估算与解释">3</a></p>
+<p>要把这段历史讲清楚，需要依次看三笔账。第一笔记农民卖粮能换回多少工业品，第二笔记在另一种定价方式下农民可能多得多少，第三笔才追问这些收益最终落在了谁手里。</p>
+<h2 id="一问题的提出与概念界定">一、问题的提出与概念界定</h2>
+<p>一个农户卖粮、买布。他关心的事情很具体，卖掉同样多的粮食，今年能买几米布？</p>
+<p>假设去年卖 100 斤粮得 100 元，布每米 10 元，能买 10 米。今年粮食收入涨到 110 元，布价却涨到每米 12.5 元，只能买 8.8 米。农户拿到的现金多了，能买的布反而少了 12%。这里的粮价和布价只用来说明算法。</p>
+<p>把去年的两种价格都记作 100，今年粮价是 110，布价是 125。在同一张图上，两条线从同一点向右分开，像一把张开的剪刀。研究者把这种相对价格的变化称为<strong>比价剪刀差</strong>。<a class="cite" href="#r3" title="武力对概念沿革的梳理" aria-label="资料 3 武力对概念沿革的梳理">3</a></p>
+<figure>
+<figcaption>试一试　卖掉 100 斤粮，还能买几米布？</figcaption>
+<div class="mini">假设粮食卖得 110 元，拖动滑块调整今年的布价。</div>
+<label for="price">布价 <b id="num">12.5</b> 元 / 米</label>
+<input type="range" min="8" max="16" value="12.5" step=".1" id="price">
+<div class="bars">去年 <div><i style="width:71.43%;background:#97a39c"></i></div><span>10 米</span></div>
+<div class="bars">今年 <div><i id="bar" style="width:62.86%"></i></div><span id="metres">8.8 米</span></div>
+<div aria-live="polite" id="diff">今年少买 12% 的布</div></figure><p>接下来换个问题。假如去年农民本来能把这批粮卖到 120 元，却只拿到 100 元，即使今年的价格有所改善，仍可能低于另一种交易条件下的价格。<strong>比去年划算，和今天卖得偏低，可以同时成立。</strong> 前者只需比较两期价格，后者还要说明为什么用 120 元作参照。测算争议大多从这里开始。</p>
+<h2 id="二工业化初期的制度背景">二、工业化初期的制度背景</h2>
+<p>城市扩建工厂，就要让越来越多离开农业的人能稳定买到口粮。对政府来说，粮食供应量决定城市能供养多少人，粮价又影响工人靠工资能买到什么。1953 年，在粮食供求紧张的背景下，中国开始实行粮食统购统销。国家在农村按计划收购，在城市按计划供应。<a class="cite" href="#r4" title="农业农村部的历史回顾" aria-label="资料 4 农业农村部的历史回顾">4</a></p>
+<p>关键变化发生在农民手里的同一袋粮食上。根据当年的《粮食市场管理暂行办法》，农户交纳公粮、完成计划交售后，剩余粮食可以按规定留用或交易。这里已经出现三类不同的粮食。公粮是缴纳的，计划收购粮是卖给国家的，余粮另有处置空间。<a class="cite" href="#r5" title="1953 年《粮食市场管理暂行办法》第八条" aria-label="资料 5 1953 年《粮食市场管理暂行办法》第八条">5</a></p>
+<p>这里还要解释“农业剩余”。农民生产的东西，一部分用来维持家庭生活、留种、补偿生产消耗，余下可用于积累或供给其他部门的部分，可以粗略理解为农业剩余。农民卖粮还要支付生产和生活开销，所以全部卖粮收入也不能算作剩余。</p>
+<p>假如一项研究直接用全年粮食总产量乘以收购价差，连农户自家吃掉的粮食也会被算进去。研究价格造成的收入转移，第一步得找到实际按相关价格成交的数量。</p>
+<h2 id="三农业剩余转移的具体机制">三、农业剩余转移的具体机制</h2>
+<p>沿着粮食从乡村到城市的路径，可以看清收益可能停在哪一环。</p>
+<p><strong>农户交售。</strong> 假设一批粮在可比市场能卖 120 元，按规定交售只得 100 元。维持数量不变，这批粮的生产者相对少收了 20 元。这里说的“转移”是相对另一种交易安排少得到的收入，农户账本上不会单列一笔 20 元支出。</p>
+<p><strong>城市供应。</strong> 假设暂时忽略运输和仓储，粮食部门以 100 元买进，再以 100 元卖给居民。它在这笔交易上的买卖差价为零，居民却比花 120 元买粮的情形少付了 20 元。同一笔 20 元，已经在农户和居民两端各出现一次，不能相加成 40 元。</p>
+<p><strong>工业积累。</strong> 口粮便宜，工人用较低的工资也能买到同样多的食物。如果企业因而减少工资支出，部分收益就可能留在企业。若工资维持不变，工人家庭也可能把省下的钱用于其他消费。棉花等工业原料还有更短的路径，采购价直接影响工厂成本。<a class="cite" href="#r3" title="武力对工业利润形成的解释" aria-label="资料 3 武力对工业利润形成的解释">3</a> <a class="cite" href="#r7" title="Nakagane 对工业筹资来源的讨论，第 168 页" aria-label="资料 7 Nakagane 对工业筹资来源的讨论，第 168 页">7</a></p>
+<p>这也解释了开头的 1979 年调价。政府可以把收购价和销售价分开调整，让财政承担一部分成本。沿着这条路径，<strong>农户少收多少、居民少付多少、企业多赚多少、财政收支改变多少</strong>，每一项都要单独计算。</p>
+<h2 id="四历次测算结果及方法比较">四、历次测算结果及方法比较</h2>
+<h3 id="同一个-1977-年为什么相差-2441-亿元">同一个 1977 年，为什么相差 244.1 亿元？</h3>
+<p>有一类研究尝试先算出农产品和工业品各值多少，再和实际成交价格比较。困难在于，把一个农业劳动者和一个工业劳动者的劳动放在一起时，该怎么换算？</p>
+<p>武力在文中引述了李炳坤著作讨论的两种算法。第一种参照工农业劳动报酬，第二种认为工资差距本身就可能受到价格制度影响，改用另一组劳动折算比例。下面是这两种方法的单年估算。<a class="cite" href="#r3" title="武力所引李炳坤著作，见注 12、13" aria-label="资料 3 武力所引李炳坤著作，见注 12、13">3</a></p>
+<div class="grid"><table>
+<thead>
+<tr>
+<th>折算假定</th>
+<th style="text-align: right;">1952 年</th>
+<th style="text-align: right;">1957 年</th>
+<th style="text-align: right;">1977 年</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3 个农业劳动力折合 1 个工业劳动力</td>
+<td style="text-align: right;">102.3 亿元</td>
+<td style="text-align: right;">271.6 亿元</td>
+<td style="text-align: right;">690.7 亿元</td>
+</tr>
+<tr>
+<td>2 个农业劳动力折合 1 个工业劳动力</td>
+<td style="text-align: right;">141.2 亿元</td>
+<td style="text-align: right;">339.9 亿元</td>
+<td style="text-align: right;">934.8 亿元</td>
+</tr>
+</tbody>
+</table></div>
+<p>对 1977 年，第二种结果比第一种高约 35%。它们来自同一著作里讨论的两套办法，不能当作两次独立调查。要判断哪一个更接近实际，还得问工资能否代表劳动贡献，以及农业劳动中季节性闲置的时间怎样处理。</p>
+<h3 id="约-2800-亿元又是怎样算出来的">约 2800 亿元又是怎样算出来的？</h3>
+<p>武力换了一个起点。他用当时能观察到的集市价格作参照，估计农产品按国家牌价交售产生的价差。他还扣除了部分收购后又卖回农村的农产品，并把早期方向相反的差额计入。这样得到的 1953—1978 年累计结果约为 <strong>2800 亿元</strong>。文中在这一计算里暂设工业品一侧没有价差。<a class="cite" href="#r3" title="武力原文，第四节表后说明" aria-label="资料 3 武力原文，第四节表后说明">3</a></p>
+<p>这里有个容易忽略的困难。实行统购后，能拿到集市上出售的粮食可能很少。少量粮食在紧缺时卖到的高价，未必是所有粮食都能自由交易时的价格。拿这个高价作参照，可能高估农民少收的钱。</p>
+<p>因此，不能把上表的单年数同 2800 亿元相加，也不能用两者的大小给研究排可信度。上表从劳动折算推算价值偏离，后者从特定交易的价格差异估计收入转移。附录 A 展示后一种算法如何接受复核。</p>
+<h2 id="五不同历史阶段的变化">五、不同历史阶段的变化</h2>
+<p>把调价、取消统购任务和放开市场放在同一条时间线上，才看得出农户在每个阶段多了哪些选择。</p>
+<div class="grid"><table>
+<thead>
+<tr>
+<th>时间</th>
+<th>制度发生的变化</th>
+<th>对一户卖粮人意味着什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1953 年</td>
+<td>实行粮食统购统销。<a class="cite" href="#r5" title="当年办法" aria-label="资料 5 当年办法">5</a></td>
+<td>要区分计划交售部分和可以另行处置的余粮。</td>
+</tr>
+<tr>
+<td>1979 年</td>
+<td>粮食统购价提高 20%，超购部分按新统购价再加价 50%。<a class="cite" href="#r1" title="当年决定" aria-label="资料 1 当年决定">1</a></td>
+<td>交售任务内和超出任务的粮食，每斤所得不同。</td>
+</tr>
+<tr>
+<td>1985 年</td>
+<td>粮食改为合同定购，合同外的粮食可以上市。<a class="cite" href="#r6" title="中央一号文件第一项" aria-label="资料 6 中央一号文件第一项">6</a></td>
+<td>卖给谁、按什么价格卖，开始更多地取决于合同内外的区别。</td>
+</tr>
+<tr>
+<td>1993 年、2004 年</td>
+<td>先放开粮食统销，后全面放开粮食购销市场和价格。<a class="cite" href="#r4" title="农业农村部回顾" aria-label="资料 4 农业农村部回顾">4</a></td>
+<td>城市购粮和农村售粮分阶段改变，分析收入时还要看市场价格与成本。</td>
+</tr>
+</tbody>
+</table></div>
+<p>因此，研究改革后的农户处境，只看粮价涨跌会漏掉一件事。哪怕每种价格都不动，只要农户能按较高价格出售的份额增加，平均每斤粮食的收入就可能提高。用一条统购价曲线很难看出这个变化。</p>
+<h2 id="六国内外学术研究的主要分歧">六、国内外学术研究的主要分歧</h2>
+<p><strong>第一处分歧在于工业化资金主要从哪里来。</strong> 武力尝试量化农产品收购中的价差，也强调工业自身积累的作用。Katsuji Nakagane 把农业与非农业之间的贸易、储蓄和投资放在一起考察。他发现，改变农业部门的划分或考察时段，会改变对资金流向的判断。他尤其重视城市工业部门低工资对积累的贡献。<a class="cite" href="#r3" title="武力，第五节" aria-label="资料 3 武力，第五节">3</a> <a class="cite" href="#r7" title="Nakagane，1989，第 168 页" aria-label="资料 7 Nakagane，1989，第 168 页">7</a></p>
+<p>两者有一个可以同时成立的解释。廉价粮食可能让较低工资维持下去，较低工资又让企业有更多资金可用于投资。这时，农民和工人都可能承担了部分成本。要给两者分摊比例，需要知道粮价更高时工资会如何变动。把两种估算简单相加，容易把同一笔收益计算两遍。</p>
+<p><strong>第二处分歧在于改革后剪刀口是否一直在扩大。</strong> Colin A. Carter 和 Jing Zhu 使用 1978—2005 年的数据，考察农产品相对工业品的价格。按他们采用的指标，样本期内没有出现农产品交换条件持续恶化的趋势。<a class="cite" href="#r8" title="Carter 与 Zhu，论文摘要及研究设计" aria-label="资料 8 Carter 与 Zhu，论文摘要及研究设计">8</a></p>
+<p>另一项由 Jikun Huang、Scott Rozelle 和 Honglin Wang 合著的研究，把财政收支、银行资金流动、粮食交售造成的隐性负担分开核算，并区分农业与非农业、农村与城市。农村企业可以从事工业生产，因此“农业流出”和“农村流出”本来就可能不同。<a class="cite" href="#r9" title="Huang、Rozelle 与 Wang，2006，表 V、VI" aria-label="资料 9 Huang、Rozelle 与 Wang，2006，表 V、VI">9</a></p>
+<p>把三篇英文研究放回来，问题就具体了。一个研究发现农产品相对价格没有持续走低，另一个研究仍可以追问农村存款流到了哪里。前者的结果不能替后者作答。</p>
+<h2 id="七竞争性解释与反事实分析">七、竞争性解释与反事实分析</h2>
+<p>检验价格机制，可以先设想两户条件相近的农户。一户有较多余粮出售，另一户收成只够自家吃。假设其他条件不变，国家提高收购价，第一户的现金收入会直接增加，第二户几乎没有这项收益。一个需要额外买粮的家庭，如果零售价也跟着涨，反而可能多花钱。</p>
+<p>这个推演给出了一种检查历史资料的办法。找出调价前交售量不同、主要作物相近的地区，比较调价前后每户卖粮收入的变化。如果交售量高的地区增收更多，就值得进一步检查价格渠道。若两类地区增收相近，则应查看是否同时出现了普遍增产、生产成本下降或非农就业增加。</p>
+<p>还有一个更难的反事实。假如当时所有粮食都能到集市出售，粮价会是多少？供应增加可能把价格压下来。按原来的集市价计算，每批粮可能少收 20 元。若市场放开后只能卖到 105 元，与 100 元收购价相比就只差 5 元。<strong>同样的真实成交记录，换一个对照情形，估计的负担就会改变。</strong></p>
+<p>以上是两种可检验的推演。它们给出了查找数据的方向，尚未用历史农户样本验证。</p>
+<h2 id="八研究结论及其适用边界">八、研究结论及其适用边界</h2>
+<p>回到 1979 年的那笔账。收购提价、销价保持稳定、财政提供补贴，这三件事放在一起，说明同一批粮食的成本可以在农户、消费者和公共财政之间重新分配。工业化时期的粮食制度也要沿着这些关系来理解。</p>
+<p>对计划收购时期，已有研究给出了有条件的数量估计。引用约 2800 亿元时，至少要同时说出它的年份、比较的两种价格、扣除的返销部分。它回答的是农产品交售环节的价差问题。至于有多少最终成为工业投资，仍需要企业利润、财政拨款和实际投资的去向记录。</p>
+<p>对市场化以后的城乡收入差距，最有用的起点是把一户人的收入拆开。卖了多少农产品，每单位赚多少，家庭成员还有多少工资收入？只有第二项的一部分直接由农产品和工业品之间的比价决定。用一把“剪刀”解释整户收入，会把其他两项的变化遮住。</p>
+<h2 id="附录-a关键数据及复算过程">附录 A：关键数据及复算过程</h2>
+<p><strong>A1　粮食换布。</strong> 假设数。第一年能买 100 ÷ 10 ＝ 10 米，第二年能买 110 ÷ 12.5 ＝ 8.8 米。可换布量变化为 8.8 ÷ 10 − 1 ＝ −12%。</p>
+<p><strong>A2　同年估算差异。</strong> 以较低估算为分母，1977 年两种结果相差 934.8 − 690.7 ＝ 244.1 亿元，差幅约为 244.1 ÷ 690.7 ＝ 35.34%。只复算了结果差异，未重建原始劳动折算表。<a class="cite" href="#r3" title="数据出处" aria-label="资料 3 数据出处">3</a></p>
+<p><strong>A3　武力估算的最后两步。</strong> 原文中数值间的中点按小数点转写。下表以亿元为单位，按原文给出的汇总数计算。<a class="cite" href="#r3" title="原始汇总表及说明" aria-label="资料 3 原始汇总表及说明">3</a></p>
+<div class="grid"><table>
+<thead>
+<tr>
+<th>步骤</th>
+<th>算式</th>
+<th style="text-align: right;">结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1960—1978 年农产品牌价与市价差额</td>
+<td>采用原文汇总</td>
+<td style="text-align: right;">3405.7</td>
+</tr>
+<tr>
+<td>按 15% 返销比例扣除</td>
+<td>3405.7 × 0.85</td>
+<td style="text-align: right;">2894.845</td>
+</tr>
+<tr>
+<td>计入 1953—1959 年反向差额</td>
+<td>2894.845 − 94.9</td>
+<td style="text-align: right;">2799.945</td>
+</tr>
+<tr>
+<td>按亿元取整</td>
+<td>四舍五入</td>
+<td style="text-align: right;">约 2800</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>A4　一个假设有多大影响？</strong> 其余输入不变，若返销比例取 10%，结果约为 2970.2 亿元。取 20%，结果约为 2629.7 亿元。两个比例都只用于试算，不能把这个范围当作历史数据的置信区间。</p>
+<h2 id="附录-b研究方法对照表">附录 B：研究方法对照表</h2>
+<div class="grid"><table>
+<thead>
+<tr>
+<th>想回答的问题</th>
+<th>需要的资料</th>
+<th>最值得追问的假设</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>同样的农产品能多换多少工业品</td>
+<td>两类商品价格指数</td>
+<td>基期和商品组合有无变化</td>
+</tr>
+<tr>
+<td>农户按规定交售少得多少</td>
+<td>收购价、可比市价、交售与返销数量</td>
+<td>小规模集市价格能否代表全面交易时的价格</td>
+</tr>
+<tr>
+<td>产品价格偏离劳动价值多少</td>
+<td>劳动时间、劳动效率和折算规则</td>
+<td>用工资推算劳动贡献是否会把结果当成前提</td>
+</tr>
+<tr>
+<td>农业向其他部门净转移了多少资源</td>
+<td>产品交易、财政收支、储蓄与投资</td>
+<td>哪些企业算在农业内，哪些项目重复计入</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="附录-c尚未解决的证据缺口">附录 C：尚未解决的证据缺口</h2>
+<ol type="1">
+<li><strong>校准参照价格。</strong> 需要同一地区、同期、同等级粮食的收购价、集市价和成交量。成交量很小时，少数高价交易可能显著抬高估算。</li>
+<li><strong>核验返销比例。</strong> 需要各年各地返销数量和实际售价，检验统一按 15% 扣除会怎样影响不同阶段的结果。</li>
+<li><strong>追踪收益去向。</strong> 需要把粮食部门购销成本、财政补贴、企业工资和利润资料连起来，才能把价格造成的收益和工业投资对应起来。</li>
+<li><strong>核对原作。</strong> 第四章的劳动折算数据据武力注 12、13 转引，尚未核读李炳坤《工农业产品剪刀差问题》原书第 44—48 页。应先核对原表、计价基础与适用范围，再引用为独立研究结果。</li>
+</ol>
+</article><aside><h4>参考文献　09</h4><a class="src" id="r1" href="https://czj.xuancheng.gov.cn/Content/show/158365.html" target="_blank" rel="noopener"><span>01　1979 年的价格调整 ↗</span>中共中央《关于加快农业发展若干问题的决定》，1979 年，第八条</a><a class="src" id="r2" href="https://www.mof.gov.cn/zhuantihuigu/czgg0000_1/czggcz/200811/t20081106_88371.htm" target="_blank" rel="noopener"><span>02　财政补贴的去向 ↗</span>财政部《改革开放三十年财政政策概要》，2008 年</a><a class="src" id="r3" href="https://agri-history.ihns.ac.cn/scholars/wuli/wuli1.htm" target="_blank" rel="noopener"><span>03　估算与原文数据 ↗</span>武力《1949—1978 年中国“剪刀差”差额辨正》，重点见第四、五节及注 12、13</a><a class="src" id="r4" href="https://www.moa.gov.cn/xw/zwdt/202110/t20211014_6379436.htm" target="_blank" rel="noopener"><span>04　制度沿革 ↗</span>农业农村部《党领导新中国“三农”工作的历史经验与启示》，2021 年</a><a class="src" id="r5" href="https://policy.mofcom.gov.cn/claw/clawContent.shtml?id=2804" target="_blank" rel="noopener"><span>05　计划交售与余粮 ↗</span>政务院《粮食市场管理暂行办法》，1953 年，第八条</a><a class="src" id="r6" href="https://www.hubei.gov.cn/gbhis/1985/1985-2.pdf#page=3" target="_blank" rel="noopener"><span>06　粮食合同定购 ↗</span>中共中央、国务院《关于进一步活跃农村经济的十项政策》，1985 年，第一项</a><a class="src" id="r7" href="https://www.ide.go.jp/library/English/Publish/Periodicals/De/pdf/89_02_02.pdf#page=23" target="_blank" rel="noopener"><span>07　储蓄与工业积累 ↗</span>Katsuji Nakagane, Intersectoral Resource Flows in China Revisited: Who Provided Industrialization Funds? 1989, pp. 146–173</a><a class="src" id="r8" href="https://ageconsearch.umn.edu/record/51636/files/paper%20746.pdf#page=2" target="_blank" rel="noopener"><span>08　改革后的相对价格 ↗</span>Colin A. Carter &amp; Jing Zhu, Trade Liberalization and Agricultural Terms of Trade in China: Price Scissors Revisited</a><a class="src" id="r9" href="https://www.gov.pku.edu.cn/docs/2018-04/20180406195011311093.pdf#page=16" target="_blank" rel="noopener"><span>09　农业与农村资金流向 ↗</span>Jikun Huang, Scott Rozelle &amp; Honglin Wang, Fostering or Stripping Rural China: Modernizing Agriculture and Rural to Urban Capital Flows, 2006, pp. 1–26</a><button id="back">↑ 返回正文</button></aside></main><script>
+const get=id=>document.getElementById(id)
+get('price').oninput=e=>{
+const p=+e.target.value,v=110/p,d=(v-10)*10
+get('num').textContent=p.toFixed(1)
+get('bar').style.width=v/14*100+'%'
+get('metres').textContent=+v.toFixed(2)+' 米'
+get('diff').textContent=d===0?'能买到的布一样多':'今年'+(d>0?'多':'少')+'买 '+(+Math.abs(d).toFixed(1))+'% 的布'
+}
+const nav=[...document.querySelectorAll('nav a')],sections=[...document.querySelectorAll('h2')]
+function position(){
+const i=Math.max(0,sections.filter(h=>h.getBoundingClientRect().top<160).length-1)
+nav.forEach((a,j)=>a.classList.toggle('on',i===j))
+}
+position();addEventListener('scroll',position,{passive:true})
+const rail=document.querySelector('aside')
+document.querySelectorAll('.cite').forEach(a=>a.onclick=e=>{
+e.preventDefault()
+document.querySelectorAll('.src').forEach(s=>s.classList.remove('current'))
+const target=get(a.hash.substring(1))
+target.classList.add('current')
+if(matchMedia('(max-width:840px)').matches){
+get('back').onclick=()=>{a.scrollIntoView({block:'center'});a.focus({preventScroll:true})}
+target.after(get('back'));target.scrollIntoView({block:'center'})
+}else{rail.scrollTop+=target.getBoundingClientRect().top-rail.getBoundingClientRect().top-24}
+target.focus({preventScroll:true})
+})
+</script></html>

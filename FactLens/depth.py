@@ -1,6 +1,7 @@
 """Evidence processing for the online deep research path."""
 from decimal import Decimal, DecimalException
 import re
+import unicodedata
 import ark
 import fulltext
 import international
@@ -13,6 +14,9 @@ OP = {'+': lambda a,b:a+b, '-': lambda a,b:a-b,
 
 
 def normalized(text):
+    text=unicodedata.normalize('NFKC',text)
+    text=re.sub(r'(?<=\d)[·‧∙](?=\d)', '.', text)
+    text=re.sub(r'(?<=\d)[ \t]+(?=万|亿|元|吨|人|%|个|件)', '', text)
     return re.sub(r'(?<=\d)[,，](?=\d{3}(?!\d))','',text.replace('人民币','元').translate(str.maketrans('％＋－×÷＝','%+-*/=')))
 
 
@@ -95,6 +99,9 @@ def trace(x, merge, identity, notify):
     docs=x['docs']
     frontier=sorted(range(len(docs)),key=lambda i:docs[i]['kind'] not in fulltext.KINDS)
     seen=set()
+    def keywords(t):
+        return set(re.findall(r'(?=([一-鿿]{2}))',t)+re.findall('[a-z]{4,}',t.lower()))
+    topic=keywords(x['q'])
     x['traces']=[]
     for level in (1,2):
         paths=[]
@@ -105,10 +112,17 @@ def trace(x, merge, identity, notify):
                 label=m[0].strip('《》（）().')
                 if label in seen or label in d['title'] or label.lower() in d['url'].lower():continue
                 score=3 if label.startswith('10.') else 2 if m[0].startswith('《') else 1
-                paths.append((score,i,label,m.start()))
+                window=d['text'][max(0,m.start()-110):m.end()+110]
+                direct=len(topic & keywords(label))
+                nearby=len(topic & keywords(window))
+                # An unrelated title on a contributor's profile is not a citation.
+                if len(topic)>=2 and not (direct or nearby or
+                        (d.get('englishSearch') and score!=2)):continue
+                priority=score+direct*5+nearby+int(d['kind'] in fulltext.KINDS)
+                paths.append((priority,score,i,label,m.start()))
         frontier=[]
         count=0
-        for score,i,label,pos in sorted(paths,key=lambda item:-item[0]):
+        for _,score,i,label,pos in sorted(paths,key=lambda item:-item[0]):
             if label in seen:continue
             if count>=2:break
             seen.add(label)

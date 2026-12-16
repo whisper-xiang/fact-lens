@@ -1,0 +1,70 @@
+const {chromium}=require('/Users/yun/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright')
+const assert=require('node:assert/strict')
+const id=process.argv[2]
+;(async()=>{
+ const b=await chromium.launch({channel:'chrome',headless:true})
+ try{
+ const page=await b.newPage({viewport:{width:1440,height:900}});page.setDefaultTimeout(5500)
+ const errors=[];page.on('pageerror',e=>errors.push(e.message))
+ const origin='http://127.0.0.1:8765'
+ await page.goto(origin+'/?v=10')
+ const counts=async()=>await page.locator('#outline input').count()
+ if(!id){
+   await page.route('**/outline',r=>r.fulfill({json:{questions:Array.from({length:8},(_,i)=>({title:'问题 '+i}))}}))
+   let sent=null
+   await page.route('**/jobs',r=>{
+    if(r.request().method()==='POST'){sent=JSON.parse(r.request().postData());return r.fulfill({json:{state:'busy'}})}
+    return r.continue()
+   })
+   await page.fill('#query','测试目录')
+   await page.click('#plan')
+   await page.waitForSelector('#outline input')
+   assert.equal(await counts(),8)
+   await page.getByRole('button',{name:'下移'}).first().click()
+   assert.equal(await page.locator('#outline input').first().inputValue(),'问题 1')
+   await page.getByRole('button',{name:'删除章节'}).first().click()
+   await page.click('#add')
+   await page.locator('#outline input').last().fill('增加案例')
+   assert.equal(await counts(),8)
+   await page.click('#go')
+   await page.waitForSelector('#go:enabled')
+   assert.equal(sent.outline.at(-1),'增加案例')
+   assert.equal(sent.outline[0],'问题 0')
+   await page.fill('#query','其他主题')
+   assert(!await page.locator('#outline').isVisible())
+   console.log('outline changes and mock submit passed')
+   await page.goto(origin+'/?v=10a#run-f5393a13f2954d1a8b0a121c84161eb6')
+ }else{
+   await page.goto(origin+'/?v=10a#run-'+id)
+ }
+ await page.waitForSelector('.reader article')
+ const widths=async()=>await page.evaluate(()=>[innerWidth,document.documentElement.scrollWidth])
+ const links=await page.evaluate(()=>Array.from(document.querySelectorAll('.reader nav a'),a=>[a.textContent,!!document.querySelector(a.hash)]))
+ console.log(links,await widths())
+ assert(links.every(l=>l[1]))
+ const click=async t=>page.locator('.tabs button').filter({hasText:t}).first().click()
+ if(id){
+   await page.locator('article .appendix .ref').first().click()
+   assert(await page.locator('#refs .selected .excerpt').count())
+   await page.locator('article .appendix .context summary').count()
+   await click('读者审稿')
+   await page.getByText('全文读者审稿',{exact:true}).waitFor()
+   await click('研究问题')
+   assert.equal(await page.locator('.study').count(),8)
+   await click('研究报告')
+   const [dl]=await Promise.all([page.waitForEvent('download'),page.locator('.reader nav button').click()])
+   await dl.saveAs('work/FactLens-八章实测.md')
+ }
+ await page.locator('article p .ref').first().click()
+ await page.locator('.selected .excerpt .context summary').first().click()
+ assert(await page.locator('.selected .context mark').first().isVisible())
+ await page.setViewportSize({width:390,height:844})
+ await page.locator('article p .ref').first().click()
+ assert(await page.locator('#citation').isVisible())
+ await page.locator('#citation button').first().click()
+ console.log('mobile',await widths(),errors)
+ const [w,doc]=await widths()
+ assert(w===doc)
+ assert(!errors.length)
+ }finally{await b.close()}
+})().catch(e=>{console.error(e);process.exit(1)})

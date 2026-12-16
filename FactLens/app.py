@@ -1,7 +1,7 @@
 import os,re,json,html,urllib.request as u,urllib.parse as p,concurrent.futures as cf
 from pathlib import Path
 from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
-import reader,ark,jobs,research
+import reader,ark,jobs,report
 ROOT=Path(__file__).resolve().parent
 for line in (ROOT/'.env').read_text().splitlines() if (ROOT/'.env').exists() else []:
     if '=' in line and not line.startswith('#'):
@@ -94,7 +94,7 @@ def run(b):
         for i,t in enumerate(re.split(r'\n---\s*\n',b['paste'].strip())):
             if t.strip():docs.append(dict(doc('材料 '+str(i+1),'',t.strip(),kind='原文'),source='手动导入'))
     elif ark.configured() and b.get('deep'):
-        return research.review(research.compose(research.gather(q,search)))
+        return report.run(q,search,fixed=b.get('outline'))
     elif ark.configured():
         docs,notes,queries=ark.collect(q,bool(b.get('deep')),search)
     else:docs,notes=search(q,10 if b.get('deep') else 5)
@@ -141,6 +141,8 @@ class Handler(BaseHTTPRequestHandler):
             self.end_headers()
             data=jobs.listing() if self.path=='/jobs' else jobs.get(self.path.split('/')[-1])
             return self.wfile.write(json.dumps(data,ensure_ascii=False).encode())
+        if self.path=='/sample':
+            return self.reply((ROOT/'docs'/'样稿'/'工农剪刀差.html').read_bytes(),'text/html')
         if self.path=='/trial' and (ROOT/'.trial.json').exists():
             return self.reply((ROOT/'.trial.json').read_bytes())
         if self.path=='/essay':
@@ -154,10 +156,12 @@ class Handler(BaseHTTPRequestHandler):
         try:
             data=json.loads(self.rfile.read(min(1500000,int(self.headers['Content-Length']))))
             if self.path=='/remove':return self.reply(jobs.remove(data['id']))
-            if self.path=='/jobs':
+            if self.path in ('/jobs','/outline'):
                 q=data['q'].strip()[:200]
                 if not q or not ark.configured() or data.get('paste'):return self.send_error(400)
-                return self.reply(jobs.submit(q,search))
+                if self.path=='/outline':
+                    return self.reply(report.outline(q))
+                return self.reply(jobs.submit(q,search,data.get('outline')))
             if self.path=='/search':return self.reply(run(data))
             self.send_error(404)
         except Exception:self.send_error(400)
