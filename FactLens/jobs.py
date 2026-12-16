@@ -117,8 +117,12 @@ def get(uid):
             if parents:
                 saved=load_saved(parents[0])
                 target=row['parent']
-        offer=report.review_budget(saved) if isinstance(saved,dict) else None
-        if offer:
+        resume=report.resume_offer(saved) if isinstance(saved,dict) and row['state'] in ('interrupted','error','partial') and not row.get('result') else None
+        offer=None if resume else report.review_budget(saved) if isinstance(saved,dict) else None
+        if resume:
+            resume['target']=uid
+            row['resumeOffer']=resume
+        elif offer:
             offer['target']=target
             linked=query('SELECT budget_limit,budget_used,status FROM runs WHERE legacy_id=?',(uid,))
             if linked and target==uid:
@@ -162,11 +166,12 @@ def progress(uid):
         if isinstance(step,dict) and isinstance(step.get('text'),str):
             steps.append(dict(at=str(step.get('at') or '')[:40],text=step['text'][:200]))
     actions=[]
-    if row.get('reviewOffer'):actions.append('rereview')
+    if row.get('resumeOffer'):actions.append('resume')
+    elif row.get('reviewOffer'):actions.append('rereview')
     if result:actions.append('openReport')
     return dict(id=row['id'],q=row.get('q') or '',created=row.get('created') or '',state=row['state'],
                 stage=row.get('stage') or '',parent=row.get('parent'),steps=steps,brief=row.get('brief'),
-                reviewOffer=row.get('reviewOffer'),outcomes=row.get('outcomes'),budget=budget,
+                reviewOffer=row.get('reviewOffer'),resumeOffer=row.get('resumeOffer'),outcomes=row.get('outcomes'),budget=budget,
                 checkpoints=checkpoints,actions=actions,reportReady=bool(result))
 
 def events_after(uid,after):
@@ -210,6 +215,46 @@ def execute(uid,q,search,fixed=None):
     except Cancelled:pass
     except Exception:
         query("UPDATE research SET state='error',stage='研究中断，未自动重试' WHERE id=? AND state='running'",(uid,))
+
+def _resume(uid,search):
+    rows=query('SELECT snapshot FROM research WHERE id=? AND state=?',(uid,'running'))
+    if not rows:return
+    try:saved=json.loads(rows[0]['snapshot'] or '{}')
+    except Exception:saved={}
+    def notify(stage):mark(uid,stage)
+    try:
+        x=report.continue_research(saved,search,notify,lambda item:remember(uid,item))
+        x['time']=datetime.now().astimezone().isoformat()
+        save(uid,x)
+    except Cancelled:pass
+    except Exception:
+        query("UPDATE research SET state='error',stage='继续研究未完成，未自动重试' WHERE id=? AND state='running'",(uid,))
+
+def resume(uid,key,search):
+    """Continue the same research. A restart never calls this by itself."""
+    key=(key or '').strip()
+    if not key or len(key)>80:raise ValueError('缺少 Idempotency-Key')
+    def tx(db):
+        found=db.execute('SELECT run_id FROM idempotency WHERE key=?',(key,)).fetchone()
+        if found:
+            row=db.execute('SELECT id,state FROM research WHERE id=?',(found['run_id'],)).fetchone()
+            if row:return dict(id=row['id'],state=row['state'],duplicate=True)
+        row=db.execute('SELECT id,state,snapshot,result FROM research WHERE id=?',(uid,)).fetchone()
+        if not row:return {'state':'missing'}
+        if row['state']=='running' or row['result']:return {'state':'busy' if row['state']=='running' else 'unavailable'}
+        if db.execute("SELECT id FROM research WHERE state='running'").fetchone():return {'state':'busy'}
+        try:saved=json.loads(row['snapshot'] or '')
+        except Exception:saved=None
+        if not report.resume_offer(saved):return {'state':'unavailable'}
+        changed=db.execute("""UPDATE research SET state='running',stage='从断点继续'
+            WHERE id=? AND state IN ('interrupted','error','partial') RETURNING id""",(uid,)).fetchone()
+        if not changed:return {'state':'busy'}
+        db.execute('INSERT INTO idempotency(key,run_id,created) VALUES (?,?,?)',(key,uid,now()))
+        return dict(id=uid,state='running',duplicate=False)
+    result=transaction(tx)
+    if result.get('state')=='running' and not result.get('duplicate'):
+        threading.Thread(target=_resume,args=(uid,search),daemon=True).start()
+    return result
 
 def submit(q,search,fixed=None):
     fixed=report.validate_outline(fixed)

@@ -28,6 +28,7 @@ export type Progress = {
     queries?: string[]
   } | null
   reviewOffer?: Offer | null
+  resumeOffer?: { target: string; chapters: number; searched: number; drafted: number; repeatGather: boolean } | null
   outcomes?: Record<string, number> | null
   budget?: { limit: number | null; spent: number | null; remaining: number | null; basis?: string } | null
   checkpoints?: { stage: string; status: string }[]
@@ -43,6 +44,23 @@ async function read<T>(path: string): Promise<T> {
 
 export const jobs = () => read<Job[]>('/jobs')
 export const progress = (id: string) => read<Progress>('/api/v2/runs/' + id)
+
+export async function resumeRun(target: string) {
+  const name = 'fl-resume-' + target
+  let key = sessionStorage.getItem(name)
+  if (!key) {
+    key = crypto.randomUUID()
+    sessionStorage.setItem(name, key)
+  }
+  const res = await fetch('/api/v2/runs/' + target + '/resume', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'Idempotency-Key': key },
+    body: '{}',
+  })
+  if (!res.ok) throw new Error(String(res.status))
+  sessionStorage.removeItem(name)
+  return res.json() as Promise<{ id?: string; state?: string }>
+}
 
 export async function rereview(target: string) {
   const name = 'fl-review-' + target

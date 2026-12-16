@@ -108,34 +108,43 @@ def lookup(task):
 
 
 def investigate(x,fixed,notify,checkpoint):
-    docs=x['docs']
-    notify('设计专题目录 · 分离研究问题与阅读顺序')
-    leads=[d['title'][:120] for d in docs if not d.get('offTopic') and d['kind'] in fulltext.KINDS][:16]
-    x['exploration']=x['questions']
-    plan=outline(x['q'],fixed,leads)
-    warning=plan.pop('warning')
-    if warning:x['notes'].append(warning)
-    x.update(plan,formatVersion=2)
+    if x.get('searchDone'):return
+    docs=x.setdefault('docs',[])
+    x.setdefault('notes',[])
+    x.setdefault('queries',[])
+    if not x.get('outlineDone'):
+        notify('设计专题目录 · 分离研究问题与阅读顺序')
+        leads=[d['title'][:120] for d in docs if not d.get('offTopic') and d['kind'] in fulltext.KINDS][:16]
+        x['exploration']=x.get('questions') or []
+        plan=outline(x['q'],fixed,leads)
+        warning=plan.pop('warning')
+        if warning:x['notes'].append(warning)
+        x.update(plan,formatVersion=2)
+        x['outlineDone']=True
+        checkpoint(x)
     tasks=x['questions']
-    checkpoint(x)
-    notify(f'逐章检索 · {len(tasks)} 个独立任务')
-    with futures.ThreadPoolExecutor(3) as pool:
-        pending={pool.submit(lookup,t):i for i,t in enumerate(tasks)}
-        for n,future in enumerate(futures.as_completed(pending),1):
-            i=pending[future]
-            t=tasks[i]
-            results,actual,errors=future.result()
-            old=len(docs)
-            research.merge(docs,results)
-            found={research.identity(d) for d in results if d.get('title') and d.get('url')}
-            hits=[j for j,d in enumerate(docs) if research.identity(d) in found]
-            t.update(hits=hits,added=len(docs)-old,actual=actual,errors=errors)
-            x['queries'].extend([f"第{i+1}章 · "+q for q in [t['query'],t['english'],*actual] if q])
-            notify(f"逐章检索 {n}/{len(tasks)} · {t['title']} · 命中 {len(hits)} 份")
+    pending=[(i,t) for i,t in enumerate(tasks) if isinstance(t,dict) and not t.get('searched')]
+    if pending:
+        notify(f'逐章检索 · {len(pending)} 个未完成章节')
+        with futures.ThreadPoolExecutor(3) as pool:
+            jobs={pool.submit(lookup,t):i for i,t in pending}
+            done=len(tasks)-len(pending)
+            for n,future in enumerate(futures.as_completed(jobs),1):
+                i=jobs[future]
+                t=tasks[i]
+                results,actual,errors=future.result()
+                old=len(docs)
+                research.merge(docs,results)
+                found={research.identity(d) for d in results if d.get('title') and d.get('url')}
+                hits=[j for j,d in enumerate(docs) if research.identity(d) in found]
+                t.update(hits=hits,added=len(docs)-old,actual=actual,errors=errors,searched=True)
+                x['queries'].extend([f"第{i+1}章 · "+q for q in [t['query'],t['english'],*actual] if q])
+                notify(f"逐章检索 {done+n}/{len(tasks)} · {t['title']} · 命中 {len(hits)} 份")
+                checkpoint(x)
     selected=[]
     for t in tasks:
-        terms=research.tokens(t['query']+' '+x['q'])
-        choices=[j for j in t['hits'] if j not in selected and not docs[j].get('attempted') and fulltext.links(docs[j])]
+        terms=research.tokens((t.get('query') or '')+' '+(x.get('q') or ''))
+        choices=[j for j in (t.get('hits') or []) if j not in selected and j<len(docs) and not docs[j].get('attempted') and fulltext.links(docs[j])]
         choices.sort(key=lambda j:len(terms & research.tokens(docs[j]['title']))+4*bool(docs[j].get('openLinks')),reverse=True)
         selected.extend(choices[:3])
     if selected:
@@ -150,9 +159,10 @@ def investigate(x,fixed,notify,checkpoint):
         # An official document may use the policy name instead of the popular topic name.
         sample=d['title']+' '+d['text']
         if not re.search('[一-鿿]',sample):continue
-        relevant=any(j in t['hits'] and any(len(w)>=3 and w in sample for w in t['terms']) for t in tasks)
+        relevant=any(j in t.get('hits',()) and any(len(w)>=3 and w in sample for w in t.get('terms',())) for t in tasks)
         d['offTopic']=not (relevant or anchor & research.tokens(sample))
     x['notes']=[v for v in x['notes'] if not v.startswith(('公开正文节选','英文库收录'))]
+    x['searchDone']=all(isinstance(t,dict) and t.get('searched') for t in tasks)
     checkpoint(x)
 
 
@@ -167,9 +177,17 @@ WRITE="""你是擅长解释复杂问题的中文非虚构作者。给第一次�
 def write(x,notify,checkpoint):
     tasks=x['questions']
     sections={}
+    for s in x.get('drafts') or []:
+        if isinstance(s,dict) and type(s.get('index')) is int and s.get('drafted'):
+            sections[s['index']]=s
+    todo=[i for i in range(len(tasks)) if i not in sections]
+    if not todo:
+        x['drafts']=[sections[i] for i in range(len(tasks))]
+        x['facts']=depth.combine(f for s in x['drafts'] for f in s.get('facts',[]))
+        return
     notify('分章撰写 · 提取原子事实，沿同一问题展开')
     with futures.ThreadPoolExecutor(3) as pool:
-        pending={pool.submit(research.draft,x,i,WRITE):i for i in range(len(tasks))}
+        pending={pool.submit(research.draft,x,i,WRITE):i for i in todo}
         for job in futures.as_completed(pending):
             i=pending[job]
             t=tasks[i]
@@ -177,7 +195,10 @@ def write(x,notify,checkpoint):
                 s=job.result()
             except Exception as e:
                 s=dict(index=i,title=t['title'],read=[],paragraphs=[],issues=['撰写中断'],missing=str(e) if isinstance(e,ark.Failure) else '本章结构异常')
+            s['drafted']=True
             sections[i]=s
+            x['drafts']=[sections[k] for k in sorted(sections)]
+            checkpoint(x)
             notify(f"分章撰写 {len(sections)}/{len(tasks)} · {t['title']} · {len(s['paragraphs'])} 段")
     x['drafts']=[sections[i] for i in range(len(tasks))]
     x['facts']=depth.combine(f for s in x['drafts'] for f in s.get('facts',[]))
@@ -390,6 +411,9 @@ def evaluate(x):
 def run(q,search,notify=print,checkpoint=lambda x:None,fixed=None):
     fixed=validate_outline(fixed)
     x=research.gather(q,search,notify,checkpoint)
+    x['gatherDone']=True
+    if fixed:x['fixedOutline']=fixed
+    checkpoint(x)
     investigate(x,fixed,notify,checkpoint)
     write(x,notify,checkpoint)
     read_through(x,notify)
@@ -397,6 +421,39 @@ def run(q,search,notify=print,checkpoint=lambda x:None,fixed=None):
     verify(x,notify)
     appendices(x,notify)
     return x
+
+
+def continue_research(saved,search,notify=print,checkpoint=lambda x:None):
+    """Finish an interrupted run. Finished chapter searches and drafts are kept."""
+    if not isinstance(saved,dict) or not resume_offer(saved):raise ValueError('没有可继续的进度')
+    x=copy.deepcopy(saved)
+    fixed=x.get('fixedOutline')
+    if not x.get('gatherDone'):
+        fresh=research.gather(x.get('q') or '',search,notify,checkpoint)
+        fresh['gatherDone']=True
+        if fixed:fresh['fixedOutline']=fixed
+        x=fresh
+        checkpoint(x)
+    investigate(x,fixed,notify,checkpoint)
+    write(x,notify,checkpoint)
+    if not x.get('rows'):
+        if not (x.get('readerCheck') or {}).get('completed'):
+            read_through(x,notify)
+            checkpoint(x)
+        verify(x,notify)
+    if not x.get('appendices'):appendices(x,notify)
+    return x
+
+
+def resume_offer(saved):
+    if not isinstance(saved,dict) or saved.get('chapters'):return None
+    questions=[q for q in (saved.get('questions') or []) if isinstance(q,dict)]
+    drafted={s.get('index') for s in (saved.get('drafts') or []) if isinstance(s,dict) and s.get('drafted') and type(s.get('index')) is int}
+    searched=sum(1 for q in questions if q.get('searched'))
+    if questions and drafted>=set(range(len(questions))):return None
+    if not saved.get('gatherDone') and not searched and not drafted:return None
+    return dict(gatherDone=bool(saved.get('gatherDone')),outlineDone=bool(saved.get('outlineDone')),
+                chapters=len(questions),searched=searched,drafted=len(drafted),repeatGather=not saved.get('gatherDone'))
 
 
 def finalize(x):

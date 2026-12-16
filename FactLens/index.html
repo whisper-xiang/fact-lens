@@ -317,6 +317,10 @@ function renderThink(job){
  const html=reviewOfferHtml(job.reviewOffer)
  if(offer)offer.outerHTML=html
  else if(html)$('think-foot').insertAdjacentHTML('afterend',html)
+ const resume=$('resume-offer')
+ const resumeHtml=resumeOfferHtml(job.resumeOffer)
+ if(resume)resume.outerHTML=resumeHtml
+ else if(resumeHtml)$('think-foot').insertAdjacentHTML('afterend',resumeHtml)
  $('status').textContent=''
  const known=saved.find(j=>j.id===job.id)
  if(!known||known.stage!==job.stage||known.state!==job.state)refresh()
@@ -550,6 +554,12 @@ function outcomeLine(counts){
  return '<div class="muted" id="outcomes">'+parts.map(p=>'<span>'+esc(p)+'</span>').join('<span>　·　</span>')+'</div>'
 }
 const reviewKeys=new Map()
+const resumeKeys=new Map()
+function resumeOfferHtml(offer){
+ if(!offer||!offer.target)return ''
+ const again=offer.repeatGather?'初检未完成，继续会重新检索。':'不重复已完成的章节检索，不重写已完成的章节。未完成的章节会重新请求。'
+ return '<div class="brief" id="resume-offer"><b>从断点继续</b><p>已检索 '+offer.searched+'/'+offer.chapters+' 章，已写完 '+offer.drafted+' 章。'+esc(again)+'</p><button type="button" class="primary" onclick="startResume(\''+offer.target+'\')">从断点继续</button></div>'
+}
 function reviewOfferHtml(offer){
  if(!offer||!offer.target)return ''
  const est=offer.estimate||{}
@@ -565,6 +575,21 @@ function diffHtml(d){
  return '<div class="panel"><h2>与原稿对照</h2><p>措辞相同的段落 '+d.kept+' 段。新增 '+d.added.length+' 段，删去 '+d.removed.length+' 段。引用新增 '+cite.added.length+'，移除 '+cite.removed.length+'。</p>'+
   d.added.map(t=>'<div class="proof">新增　'+esc(t)+'</div>').join('')+
   d.removed.map(t=>'<div class="proof">删去　'+esc(t)+'</div>').join('')+'</div>'
+}
+async function startResume(id){
+ if(busy)return
+ busy=true
+ let key=resumeKeys.get(id)
+ if(!key){key=(crypto.randomUUID?crypto.randomUUID():String(Date.now()));resumeKeys.set(id,key)}
+ try{
+  const res=await fetch('/api/v2/runs/'+id+'/resume',{method:'POST',headers:{'Idempotency-Key':key,'Content-Type':'application/json'},body:'{}'})
+  const job=await res.json()
+  if(job.state==='busy'){$('status').textContent='已有研究正在运行，点击侧栏查看。';return}
+  if(job.state!=='running'||!job.id){$('status').textContent='这份记录不能从断点继续。';return}
+  resumeKeys.delete(id)
+  openRun(job.id)
+ }catch{$('status').textContent='继续没有提交。'}
+ finally{busy=false}
 }
 async function startReview(id){
  if(busy)return

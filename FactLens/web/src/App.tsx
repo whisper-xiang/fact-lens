@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { jobs, progress, rereview, type Progress } from './api'
+import { jobs, progress, rereview, resumeRun, type Progress } from './api'
 import { PHASES, elapsed, phaseOf } from './phases'
 
 const LABELS: Record<string, string> = {
@@ -69,6 +69,7 @@ function Empty() {
 }
 
 function Run({ id, onReview }: { id: string; onReview: (id: string) => void }) {
+  const client = useQueryClient()
   const view = useQuery({
     queryKey: ['run', id],
     queryFn: () => progress(id),
@@ -78,17 +79,29 @@ function Run({ id, onReview }: { id: string; onReview: (id: string) => void }) {
     mutationFn: (target: string) => rereview(target),
     onSuccess: job => { if (job.state === 'busy') return; if (job.id) onReview(job.id) },
   })
+  const resume = useMutation({
+    mutationFn: (target: string) => resumeRun(target),
+    onSuccess: job => {
+      if (job.state === 'busy') return
+      if (job.id) {
+        void client.invalidateQueries({ queryKey: ['run', job.id] })
+        onReview(job.id)
+      }
+    },
+  })
   if (view.isError) return <p>没有读到这次研究。</p>
   if (!view.data) return <p className="muted">正在读取进度…</p>
-  return <Detail job={view.data} busy={review.isPending} notice={review.data?.state === 'busy' ? '已有研究正在运行。' : review.isError ? '复审没有提交。' : ''} onReview={target => review.mutate(target)} />
+  const notice = review.data?.state === 'busy' || resume.data?.state === 'busy' ? '已有研究正在运行。' : review.isError ? '复审没有提交。' : resume.isError ? '继续没有提交。' : ''
+  return <Detail job={view.data} busy={review.isPending || resume.isPending} notice={notice} onReview={target => review.mutate(target)} onResume={target => resume.mutate(target)} />
 }
 
-function Detail({ job, busy, notice, onReview }: { job: Progress; busy: boolean; notice: string; onReview: (id: string) => void }) {
+function Detail({ job, busy, notice, onReview, onResume }: { job: Progress; busy: boolean; notice: string; onReview: (id: string) => void; onResume: (id: string) => void }) {
   const steps = job.steps || []
   const live = job.state === 'running'
   useClock(live)
   const phase = steps.length ? phaseOf(steps[steps.length - 1].text) : -1
   const offer = job.reviewOffer
+  const resume = job.resumeOffer
   const counts = FAILURES.filter(name => job.outcomes?.[name])
   return (
     <>
@@ -115,6 +128,14 @@ function Detail({ job, busy, notice, onReview }: { job: Progress; busy: boolean;
       <Brief job={job} />
       {counts.length ? <p className="muted outcomes">{counts.map((name, index) => <span key={name}>{(index ? '　·　' : '') + name + ' ' + job.outcomes?.[name]}</span>)}</p> : null}
       <p className="muted">{live ? '可以离开页面，从左侧回到这里。刷新不会重新提交。' : (job.stage || '')}</p>
+      {resume?.target ? (
+        <div className="panel">
+          <b>从断点继续</b>
+          <p>{'已检索 ' + resume.searched + '/' + resume.chapters + ' 章，已写完 ' + resume.drafted + ' 章。' + (resume.repeatGather ? '初检未完成，继续会重新检索。' : '不重复已完成的章节检索，不重写已完成的章节。未完成的章节会重新请求。')}</p>
+          <button className="primary" type="button" disabled={busy} onClick={() => onResume(resume.target)}>从断点继续</button>
+          {notice ? <p className="muted">{notice}</p> : null}
+        </div>
+      ) : null}
       {offer?.target ? (
         <div className="panel">
           <b>仅重做审稿</b>

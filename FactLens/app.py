@@ -197,6 +197,11 @@ class Handler(BaseHTTPRequestHandler):
         try:
             data=json.loads(self.rfile.read(min(1500000,int(self.headers['Content-Length']))))
             if self.path=='/remove':return self.reply(jobs.remove(data['id']))
+            if self.path.startswith('/api/v2/runs/') and self.path.endswith('/resume'):
+                uid=self.path.split('/')[4]
+                if not re.fullmatch(r'[a-f0-9]{32}',uid):return self.send_error(404)
+                result=jobs.resume(uid,self.headers.get('Idempotency-Key',''),search)
+                return self.reply(result,status=202 if result.get('state')=='running' else 200)
             if self.path.startswith('/api/v2/runs/') and self.path.endswith('/revisions'):
                 uid=self.path.split('/')[4]
                 if not re.fullmatch(r'[a-f0-9]{32}',uid):return self.send_error(404)
