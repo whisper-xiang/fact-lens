@@ -64,6 +64,16 @@ export const jobs = () => read<Job[]>('/jobs')
 export const progress = (id: string) => read<Progress>('/api/v2/runs/' + id)
 export const report = (id: string) => read<Report>('/api/v2/reports/' + id)
 
+export async function cancelRun(target: string) {
+  const res = await fetch('/api/v2/runs/' + target + '/cancel', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: '{}',
+  })
+  if (!res.ok && res.status !== 202) throw new Error(String(res.status))
+  return res.json() as Promise<{ id?: string; state?: string }>
+}
+
 export async function resumeRun(target: string) {
   const name = 'fl-resume-' + target
   let key = sessionStorage.getItem(name)

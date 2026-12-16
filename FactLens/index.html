@@ -298,7 +298,7 @@ function renderThink(job){
  const live=job.state==='running'
  if(!$('out').querySelector('.think[data-id="'+job.id+'"]')){
   stopThink()
-  $('out').innerHTML='<div class="think panel" data-id="'+job.id+'"><div class="flex"><small>'+(live?'深度研究进行中':'研究未完成')+'</small><small class="push" id="think-elapsed"></small></div><h2>'+esc(job.q)+'</h2><div class="phases" id="think-phases"></div><ol class="steps" id="think-steps" aria-live="polite"></ol><div id="think-brief"></div><p class="muted" id="think-foot"></p></div>'
+  $('out').innerHTML='<div class="think panel" data-id="'+job.id+'"><div class="flex"><small id="think-state">'+(live?'深度研究进行中':'研究未完成')+'</small><small class="push" id="think-elapsed"></small></div><h2>'+esc(job.q)+'</h2><div class="phases" id="think-phases"></div><ol class="steps" id="think-steps" aria-live="polite"></ol><div id="think-brief"></div><p class="muted" id="think-foot"></p></div>'
   if(live){const tick=()=>{const el=$('think-elapsed');if(el)el.textContent='已进行 '+elapsed(job.created)};tick();thinkClock=setInterval(tick,1000)}
  }
  const steps=localSteps(job)
@@ -312,6 +312,9 @@ function renderThink(job){
  }
  const holder=$('think-brief'),bsig=JSON.stringify(job.brief||null)
  if(holder.dataset.sig!==bsig){holder.dataset.sig=bsig;holder.innerHTML=briefHtml(job.brief)}
+ const label=$('think-state')
+ if(label)label.textContent=live?'深度研究进行中':'研究未完成'
+ if(!live){stopThink();const elapsedEl=$('think-elapsed');if(elapsedEl)elapsedEl.textContent=''}
  $('think-foot').textContent=live?'可以离开页面，从侧栏回到这里。刷新不会重新提交。':(job.stage||'')
  const offer=$('review-offer')
  const html=reviewOfferHtml(job.reviewOffer)
@@ -321,6 +324,10 @@ function renderThink(job){
  const resumeHtml=resumeOfferHtml(job.resumeOffer)
  if(resume)resume.outerHTML=resumeHtml
  else if(resumeHtml)$('think-foot').insertAdjacentHTML('afterend',resumeHtml)
+ const cancel=$('cancel-offer')
+ const cancelHtml=job.state==='running'?'<div class="brief" id="cancel-offer"><b>取消研究</b><p>停止还没开始的检索和写作。已经完成的章节会保留。</p><button type="button" onclick="cancelRun(\''+job.id+'\')">取消研究</button></div>':''
+ if(cancel)cancel.outerHTML=cancelHtml
+ else if(cancelHtml)$('think-foot').insertAdjacentHTML('afterend',cancelHtml)
  $('status').textContent=''
  const known=saved.find(j=>j.id===job.id)
  if(!known||known.stage!==job.stage||known.state!==job.state)refresh()
@@ -344,7 +351,7 @@ async function openRun(id){
    if(!res.ok)throw Error()
    const job=await res.json()
    if(ticket!==watch)return
-   if(job.state==='running'||((job.state==='error'||job.state==='interrupted'||job.state==='partial')&&!job.result)){
+   if(job.state==='running'||((job.state==='error'||job.state==='interrupted'||job.state==='partial'||job.state==='cancelled')&&!job.result)){
      if(location.hash!=='#run-'+id)history.replaceState(null,'','#run-'+id)
      $('query').value=job.q
      renderThink(job)
@@ -478,7 +485,7 @@ function locate(n,i){
    cite(i)
  }
 }
-function nav(){$('hist').innerHTML=saved.map((j,i)=>'<div class="saved"><button onclick="openRun(saved['+i+'].id)">'+esc(j.q)+'<small>'+esc(j.created.slice(5,16).replace('T',' '))+' · '+(j.state==='done'?'深度研究':j.state==='running'?esc(j.stage||'研究中'):j.state==='partial'?'待复审':'已中断')+'</small></button>'+(j.state==='running'?'':'<button aria-label="删除研究" onclick="removeRun(saved['+i+'].id)">×</button>')+'</div>').join('')+historyList.map((x,i)=>'<button onclick="show(historyList['+i+'])">'+esc(x.q)+'</button>').join('')}
+function nav(){$('hist').innerHTML=saved.map((j,i)=>'<div class="saved"><button onclick="openRun(saved['+i+'].id)">'+esc(j.q)+'<small>'+esc(j.created.slice(5,16).replace('T',' '))+' · '+(j.state==='done'?'深度研究':j.state==='running'?esc(j.stage||'研究中'):j.state==='partial'?'待复审':j.state==='cancelled'?'已取消':'已中断')+'</small></button>'+(j.state==='running'?'':'<button aria-label="删除研究" onclick="removeRun(saved['+i+'].id)">×</button>')+'</div>').join('')+historyList.map((x,i)=>'<button onclick="show(historyList['+i+'])">'+esc(x.q)+'</button>').join('')}
 function reset(){discardPlan();watch++;stopThink();cur=null;$('query').value=$('paste').value=$('status').textContent='';if(!$('paste').hidden)toggle();$('out').innerHTML='<div id="empty"><svg width="118" height="84" viewBox="0 0 118 84" fill="none" stroke="#4F5F6C" stroke-width="1.6"><ellipse cx="59" cy="42" rx="52" ry="23" transform="rotate(-28 59 42)"/><ellipse cx="59" cy="42" rx="52" ry="23" transform="rotate(28 59 42)"/><circle cx="59" cy="42" r="11" fill="#7B6251"/><circle cx="97" cy="20" r="4" fill="#EEE6D9"/></svg><h2>从一个主题开始</h2><p class="muted">合并重复陈述，保留每条证据。再次检索可对比新增内容。</p><button onclick="essay()">阅读《工农剪刀差》样稿 ↗</button><button onclick="example()">试搜 AI coding →</button></div>'}
 function example(){$('query').value='AI coding';$('form').requestSubmit()}
 function help(){discardPlan();watch++;$('out').innerHTML='<div class="panel"><h2>数据源与设置</h2><p>'+(config.ark?'豆包 Seed 2.1 Pro · 方舟 Responses API。联网内容插件与公开渠道并行检索。快速模式一轮，深度模式并行检索 OpenAlex、Crossref 英文文献并补查证据。模型与联网工具按实际用量计费。导入资料时不联网搜索。':'OpenAlex · Hacker News · Wikipedia')+'</p><p>Tavily 网页检索 '+(config.web?'已开启':'未配置')+' · AI 分析 '+(config.ai?'已开启':'未配置')+'</p><p>在 FactLens/.env 填入密钥后重启。配置模型后，检索和导入资料会发送给模型。深度报告和证据存于本机 SQLite，可从侧栏逐条删除。快速检索记录仅存此浏览器，最多 10 份。导入原文不保存。</p><button onclick="if(confirm(\'清除浏览器历史？\')){localStorage.removeItem(\'fl\');historyList=[];nav();reset()}">清除浏览器历史</button></div>'}
@@ -575,6 +582,17 @@ function diffHtml(d){
  return '<div class="panel"><h2>与原稿对照</h2><p>措辞相同的段落 '+d.kept+' 段。新增 '+d.added.length+' 段，删去 '+d.removed.length+' 段。引用新增 '+cite.added.length+'，移除 '+cite.removed.length+'。</p>'+
   d.added.map(t=>'<div class="proof">新增　'+esc(t)+'</div>').join('')+
   d.removed.map(t=>'<div class="proof">删去　'+esc(t)+'</div>').join('')+'</div>'
+}
+async function cancelRun(id){
+ if(busy)return
+ busy=true
+ try{
+  const res=await fetch('/api/v2/runs/'+id+'/cancel',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'})
+  const job=await res.json()
+  if(job.state!=='cancelled'){$('status').textContent='这次研究不能取消。';return}
+  openRun(id)
+ }catch{$('status').textContent='取消没有提交。'}
+ finally{busy=false}
 }
 async function startResume(id){
  if(busy)return

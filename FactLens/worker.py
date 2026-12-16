@@ -112,7 +112,7 @@ def invoke(claimed,work,state,replay):
     return 'ok'
 
 def halt(run,stage):
-    jobs.query("UPDATE runs SET status='partial' WHERE run_id=? AND status!='succeeded'",(run['run_id'],))
+    jobs.query("UPDATE runs SET status='partial' WHERE run_id=? AND status NOT IN ('succeeded','cancelled')",(run['run_id'],))
     jobs.query("UPDATE research SET state='partial',stage=? WHERE id=? AND state='running'",(stage,run['legacy_id']))
     event(run['run_id'],'partial',stage)
 
@@ -128,9 +128,16 @@ def execute_run(run_id,owner='worker'):
     parent=jobs.query('SELECT result,snapshot FROM research WHERE id=?',(run['parent_run_id'],))
     saved=jobs.load_saved(parent[0]) if parent else None
     if not saved:return 'unavailable'
-    jobs.query("UPDATE runs SET status='running' WHERE run_id=?",(run_id,))
+    def running():
+        fresh=jobs.query('SELECT state FROM research WHERE id=?',(run['legacy_id'],))
+        return bool(fresh) and fresh[0]['state']=='running'
+    if not running():return 'cancelled'
+    jobs.query("UPDATE runs SET status='running' WHERE run_id=? AND status NOT IN ('cancelled','succeeded')",(run_id,))
     state=None
     for stage in ('reader','verify','appendix'):
+        if not running():
+            jobs.query("UPDATE steps SET status='skipped' WHERE run_id=? AND status='queued'",(run_id,))
+            return 'cancelled'
         step=ensure_step(run_id,stage)
         if step['status']=='succeeded' and step.get('checkpoint'):
             state=json.loads(step['checkpoint'])
@@ -156,6 +163,7 @@ def execute_run(run_id,owner='worker'):
             elif stage=='verify':report.verify(state,notify)
             else:report.appendices(state,notify)
         status=invoke(claimed,work,state,None if not isinstance(replay,dict) else replay)
+        if not running():return 'cancelled'
         if status=='unknown':
             halt(run,'结果未知，未自动重发审稿请求')
             return 'unknown'

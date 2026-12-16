@@ -177,6 +177,7 @@ def gather(q,search,notify=print,checkpoint=lambda x:None):
                     if name=='豆包联网':items,actual=items
                     merge(docs,items)
                 except Exception as e:notes.append(name+' 未成功 '+str(getattr(e,'code','')))
+            snap()
             notify(f'第 {n+1} 轮收录 {len(docs)-before} 份新资料，查找公开正文')
             targets=[d for d in docs if not d.get('readUrl') and not d.get('attempted') and fulltext.links(d)]
             targets.sort(key=lambda d:(not bool(d.get('openLinks')),not ark.academic(d)))

@@ -126,21 +126,30 @@ def investigate(x,fixed,notify,checkpoint):
     pending=[(i,t) for i,t in enumerate(tasks) if isinstance(t,dict) and not t.get('searched')]
     if pending:
         notify(f'逐章检索 · {len(pending)} 个未完成章节')
-        with futures.ThreadPoolExecutor(3) as pool:
-            jobs={pool.submit(lookup,t):i for i,t in pending}
-            done=len(tasks)-len(pending)
-            for n,future in enumerate(futures.as_completed(jobs),1):
-                i=jobs[future]
-                t=tasks[i]
-                results,actual,errors=future.result()
-                old=len(docs)
-                research.merge(docs,results)
-                found={research.identity(d) for d in results if d.get('title') and d.get('url')}
-                hits=[j for j,d in enumerate(docs) if research.identity(d) in found]
-                t.update(hits=hits,added=len(docs)-old,actual=actual,errors=errors,searched=True)
-                x['queries'].extend([f"第{i+1}章 · "+q for q in [t['query'],t['english'],*actual] if q])
-                notify(f"逐章检索 {done+n}/{len(tasks)} · {t['title']} · 命中 {len(hits)} 份")
-                checkpoint(x)
+        import jobs as jobdb
+        rest=pending
+        finished=len(tasks)-len(pending)
+        while rest:
+            wave,rest=rest[:3],rest[3:]
+            with futures.ThreadPoolExecutor(3) as pool:
+                jobs={pool.submit(lookup,t):i for i,t in wave}
+                stopped=None
+                for n,future in enumerate(futures.as_completed(jobs),1):
+                    i=jobs[future]
+                    t=tasks[i]
+                    results,actual,errors=future.result()
+                    old=len(docs)
+                    research.merge(docs,results)
+                    found={research.identity(d) for d in results if d.get('title') and d.get('url')}
+                    hits=[j for j,d in enumerate(docs) if research.identity(d) in found]
+                    t.update(hits=hits,added=len(docs)-old,actual=actual,errors=errors,searched=True)
+                    x['queries'].extend([f"第{i+1}章 · "+q for q in [t['query'],t['english'],*actual] if q])
+                    finished+=1
+                    checkpoint(x)
+                    if stopped:continue
+                    try:notify(f"逐章检索 {finished}/{len(tasks)} · {t['title']} · 命中 {len(hits)} 份")
+                    except jobdb.Cancelled as exc:stopped=exc
+                if stopped:raise stopped
     selected=[]
     for t in tasks:
         terms=research.tokens((t.get('query') or '')+' '+(x.get('q') or ''))
@@ -186,20 +195,28 @@ def write(x,notify,checkpoint):
         x['facts']=depth.combine(f for s in x['drafts'] for f in s.get('facts',[]))
         return
     notify('分章撰写 · 提取原子事实，沿同一问题展开')
-    with futures.ThreadPoolExecutor(3) as pool:
-        pending={pool.submit(research.draft,x,i,WRITE):i for i in todo}
-        for job in futures.as_completed(pending):
-            i=pending[job]
-            t=tasks[i]
-            try:
-                s=job.result()
-            except Exception as e:
-                s=dict(index=i,title=t['title'],read=[],paragraphs=[],issues=['撰写中断'],missing=str(e) if isinstance(e,ark.Failure) else '本章结构异常')
-            s['drafted']=True
-            sections[i]=s
-            x['drafts']=[sections[k] for k in sorted(sections)]
-            checkpoint(x)
-            notify(f"分章撰写 {len(sections)}/{len(tasks)} · {t['title']} · {len(s['paragraphs'])} 段")
+    import jobs as jobdb
+    rest=todo
+    while rest:
+        wave,rest=rest[:3],rest[3:]
+        with futures.ThreadPoolExecutor(3) as pool:
+            pending={pool.submit(research.draft,x,i,WRITE):i for i in wave}
+            stopped=None
+            for job in futures.as_completed(pending):
+                i=pending[job]
+                t=tasks[i]
+                try:
+                    s=job.result()
+                except Exception as e:
+                    s=dict(index=i,title=t['title'],read=[],paragraphs=[],issues=['撰写中断'],missing=str(e) if isinstance(e,ark.Failure) else '本章结构异常')
+                s['drafted']=True
+                sections[i]=s
+                x['drafts']=[sections[k] for k in sorted(sections)]
+                checkpoint(x)
+                if stopped:continue
+                try:notify(f"分章撰写 {len(sections)}/{len(tasks)} · {t['title']} · {len(s['paragraphs'])} 段")
+                except jobdb.Cancelled as exc:stopped=exc
+            if stopped:raise stopped
     x['drafts']=[sections[i] for i in range(len(tasks))]
     x['facts']=depth.combine(f for s in x['drafts'] for f in s.get('facts',[]))
     checkpoint(x)

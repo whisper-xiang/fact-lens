@@ -99,7 +99,7 @@ def get(uid):
     row['result']=json.loads(raw_result) if raw_result else None
     raw_trace=row.pop('trace',None)
     raw_snap=row.pop('snapshot',None)
-    if row['state'] in ('running','error','interrupted','partial'):
+    if row['state'] in ('running','error','interrupted','partial','cancelled'):
         try:row['trace']=json.loads(raw_trace or '[]')
         except Exception:row['trace']=[]
         if not isinstance(row['trace'],list):row['trace']=[]
@@ -117,7 +117,7 @@ def get(uid):
             if parents:
                 saved=load_saved(parents[0])
                 target=row['parent']
-        resume=report.resume_offer(saved) if isinstance(saved,dict) and row['state'] in ('interrupted','error','partial') and not row.get('result') else None
+        resume=report.resume_offer(saved) if isinstance(saved,dict) and row['state'] in ('interrupted','error','partial','cancelled') and not row.get('result') else None
         offer=None if resume else report.review_budget(saved) if isinstance(saved,dict) else None
         if resume:
             resume['target']=uid
@@ -166,6 +166,7 @@ def progress(uid):
         if isinstance(step,dict) and isinstance(step.get('text'),str):
             steps.append(dict(at=str(step.get('at') or '')[:40],text=step['text'][:200]))
     actions=[]
+    if row['state']=='running':actions.append('cancel')
     if row.get('resumeOffer'):actions.append('resume')
     elif row.get('reviewOffer'):actions.append('rereview')
     if result:actions.append('openReport')
@@ -281,7 +282,33 @@ def mark(uid,stage):
         raise Cancelled()
 
 def remember(uid,x):
-    query("UPDATE research SET snapshot=? WHERE id=? AND state='running'",(json.dumps(x,ensure_ascii=False),uid))
+    """Keep the latest chapter even when the user has just cancelled."""
+    query("UPDATE research SET snapshot=? WHERE id=? AND state IN ('running','cancelled')",(json.dumps(x,ensure_ascii=False),uid))
+
+def cancel(uid):
+    """Stop work that has not started. A request already in flight may still write back."""
+    def tx(db):
+        row=db.execute('SELECT id,state,trace FROM research WHERE id=?',(uid,)).fetchone()
+        if not row:return {'state':'missing'}
+        if row['state']=='cancelled':return dict(id=uid,state='cancelled',duplicate=True)
+        if row['state']!='running':return {'state':'unavailable'}
+        try:trace=json.loads(row['trace'] or '[]')
+        except Exception:trace=[]
+        if not isinstance(trace,list):trace=[]
+        trace.append(dict(at=now(),text='已取消'))
+        trace=trace[-40:]
+        db.execute("""UPDATE research SET state='cancelled',stage='已取消，未继续后续步骤',trace=?
+                      WHERE id=? AND state='running'""",(json.dumps(trace,ensure_ascii=False),uid))
+        db.execute("""UPDATE steps SET status='skipped' WHERE status='queued' AND run_id IN (
+                        SELECT run_id FROM runs WHERE legacy_id=?)""",(uid,))
+        runs=db.execute("SELECT run_id FROM runs WHERE legacy_id=? AND status NOT IN ('succeeded','cancelled')",(uid,)).fetchall()
+        db.execute("""UPDATE runs SET status='cancelled' WHERE legacy_id=? AND status NOT IN ('succeeded','cancelled')""",(uid,))
+        for run in runs:
+            seq=db.execute('SELECT COALESCE(MAX(seq),0)+1 AS n FROM events WHERE run_id=?',(run['run_id'],)).fetchone()['n']
+            db.execute('INSERT INTO events(run_id,seq,kind,detail,created) VALUES (?,?,?,?,?)',
+                       (run['run_id'],seq,'cancelled','已取消，未继续后续步骤',now()))
+        return dict(id=uid,state='cancelled',duplicate=False)
+    return transaction(tx)
 
 def execute(uid,q,search,fixed=None):
     def notify(stage):mark(uid,stage)
@@ -324,7 +351,7 @@ def resume(uid,key,search):
         except Exception:saved=None
         if not report.resume_offer(saved):return {'state':'unavailable'}
         changed=db.execute("""UPDATE research SET state='running',stage='从断点继续'
-            WHERE id=? AND state IN ('interrupted','error','partial') RETURNING id""",(uid,)).fetchone()
+            WHERE id=? AND state IN ('interrupted','error','partial','cancelled') RETURNING id""",(uid,)).fetchone()
         if not changed:return {'state':'busy'}
         db.execute('INSERT INTO idempotency(key,run_id,created) VALUES (?,?,?)',(key,uid,now()))
         return dict(id=uid,state='running',duplicate=False)
