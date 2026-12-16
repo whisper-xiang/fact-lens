@@ -69,6 +69,23 @@ class Checks(unittest.TestCase):
         self.assertFalse(x['appendices']['calculations'])
         self.assertFalse(x['appendices']['methods'])
 
+    def test_unsourced_character(self):
+        row=candidate('李大爷家的田今年又少了。原文讨论了多个省份不同农产品的实际收购价格。')
+        x=dict(drafts=[dict(index=0,paragraphs=[row])])
+        report.screen_stories(x)
+        self.assertNotIn('李大爷',row['body'])
+        self.assertTrue(x['screened'])
+
+    def test_period_mismatch(self):
+        x=dict(q='年度',stats={},questions=[],rows=[
+            dict(why='价格',verdict='保留',body='2010年价格涨10%，2018年价格涨30%。',e=[[0,'10%和30%']])])
+        with patch.object(ark,'model',return_value=dict(values=[
+            dict(id=0,label='2010年价格',value='10',unit='%'),
+            dict(id=0,label='2018年价格',value='30',unit='%')])):
+            report.appendices(x,lambda _:None)
+        self.assertEqual(2,len(x['appendices']['data']))
+        self.assertFalse(x['appendices']['calculations'])
+
     def test_eight_chapters(self):
         lookup=[]
         def model(prompt,inputs,*args):
@@ -79,21 +96,21 @@ class Checks(unittest.TestCase):
                 return dict(chapters=[dict(title=t,question='金额是多少？',query='搜索'+t,terms=['金额']) for t in report.HISTORY])
             if prompt==depth.ATOMS:return dict(facts=[])
             if prompt==report.WRITE:
-                return dict(paragraphs=[paragraph(body=inputs['focus']['title']+'的金额分别为690.7亿元和934.8亿元。',claim='两种测算不同')],missing='期初记录')
+                return dict(paragraphs=[paragraph(body=inputs['focus']['title']+'1977年的金额分别为690.7亿元和934.8亿元。',claim='两种测算不同')],missing='期初记录')
             if prompt==report.READER:
                 return dict(takeaway='两种测算不同',intro=dict(body='总额受假设影响。',ids=[0,3]),
                             changes=[dict(id=0,reason='术语难懂',body='通俗的例子说明两种测算不同。',claim='两种测算不同')])
             if prompt==report.VERIFY:
                 return dict(checks=[dict(id=v['id'],decision='保留') for v in inputs['paragraphs']])
             if prompt==report.TABLES:
-                return dict(values=[dict(id=4,label='估算一',value='690.7',unit='亿元'),
-                                    dict(id=4,label='估算二',value='934.8',unit='亿元')],
+                return dict(values=[dict(id=4,label='1977年剪刀差差额方法甲',value='690.7',unit='亿元'),
+                                    dict(id=4,label='1977年剪刀差差额方法乙',value='934.8',unit='亿元')],
                             comparisons=[dict(left=0,right=1)],methods=[dict(id=4,name='折算',measure='工农价格',limit='比例')])
             raise AssertionError()
         def plugin(q,deep):
             lookup.extend(q)
             return [],[]
-        source=doc('工农剪刀差两种方法的金额分别为690·7亿元和934·8亿元。')
+        source=doc('工农剪刀差两种方法1977年的金额分别为690·7亿元和934·8亿元。')
         with patch.object(ark,'model',side_effect=model),patch.object(ark,'plugin',side_effect=plugin),patch.object(ark,'sogou',return_value=[]),patch.object(ark,'crossref',return_value=[]):
             x=report.run('工农剪刀差',lambda q,n:([source],[]),lambda _:None)
         self.assertEqual([t for t,ps in x['chapters']],report.HISTORY)

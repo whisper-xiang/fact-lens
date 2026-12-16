@@ -504,6 +504,12 @@ function chapterHeading(i,t){
  const task=cur.questions.findIndex(q=>q.chapter===i)
  return chapterNo[task<0?i:task]+'、'+t
 }
+function exampleBox(md=false){
+ const a=cur.example
+ if(!a)return ''
+ if(md)return '\n### '+a.title+'\n\n'+a.note+'\n\n'+[a.head,a.head.map(()=>'---'),...a.lines].map(r=>'| '+r.join(' | ')+' |').join('\n')+'\n\n'+a.body+'\n'
+ return '<h3>'+esc(a.title)+'</h3><small>'+esc(a.note)+'</small><div class="appendix"><table>'+[a.head,...a.lines].map(r=>'<tr>'+r.map(c=>'<td>'+esc(c)+'</td>').join('')+'</tr>').join('')+'</table></div><p>'+esc(a.body)+'</p>'
+}
 function paperTables(md=false){
  const a=cur.appendices
  if(!a)return ''
@@ -551,7 +557,7 @@ function report(){
  const caution=cur.stats?flagsFor(cur.rows[ri]):[]
  const part=cur.stats&&cur.rows[ri].part
  const heading=k===0||cur.rows[ri-1]?.part==='intro'?'<h2 id="ch'+i+'">'+esc(chapterHeading(i,t))+'</h2>':''
- return (part==='intro'?'<h2 id="intro">'+(cur.formatVersion?'摘要与核心发现':'核心发现')+'</h2>':part==='ending'?'<h2>综合结论</h2>':heading)+(part==='intro'?'<p class="lead">':'<p>')+((cur.stats&&cur.rows[ri].verdict==='未复核')?'<span class="tag 观点">未复核</span> ':'')+esc(body)+ids.map(j=>'<button class="ref" onclick="'+(cur.stats?'locate('+ri+','+j+')':'cite('+j+')')+'">['+(j+1)+']</button>').join('')+(caution.length?'<small class="care">'+esc(caution.join(' · '))+'</small>':'')+'</p>'
+ return (heading&&i===0&&part!=='intro'?heading+exampleBox():part==='intro'?'<h2 id="intro">'+(cur.formatVersion?'摘要与核心发现':'核心发现')+'</h2>':part==='ending'?'<h2>综合结论</h2>':heading)+(part==='intro'?'<p class="lead">':'<p>')+((cur.stats&&cur.rows[ri].verdict==='未复核')?'<span class="tag 观点">未复核</span> ':'')+esc(body)+ids.map(j=>'<button class="ref" onclick="'+(cur.stats?'locate('+ri+','+j+')':'cite('+j+')')+'">['+(j+1)+']</button>').join('')+(caution.length?'<small class="care">'+esc(caution.join(' · '))+'</small>':'')+'</p>'
  }).join('')).join('')+
  paperTables()+'</article><div id="refs" role="complementary" aria-label="参考文献"><h3>参考文献　<small>'+refs.length+' 篇</small></h3>'+
  refs.sort((a,b)=>a-b).map(i=>'<div class="source" id="source-'+i+'"><span class="ref">['+(i+1)+']</span>'+title(cur.docs[i])+'<br><small>'+esc(cur.docs[i].source)+' · '+esc(cur.docs[i].kind)+' '+esc(sourceCaution(cur.docs[i]))+'</small><br><button onclick="evidence('+i+')">查看证据片段 →</button></div>').join('')+'</div></div>'
@@ -564,7 +570,7 @@ function markdownText(){
  for(let [p,ids] of ps){
  const part=cur.stats&&cur.rows[rowIndex].part
  if(part)md+=part==='intro'?(cur.formatVersion?'\n## 摘要与核心发现\n':'\n## 核心发现\n'):'\n## 综合结论\n'
- else if(heading){md+='\n## '+chapterHeading(ci,t)+'\n';heading=false}
+ else if(heading){md+='\n## '+chapterHeading(ci,t)+'\n';if(!ci)md+=exampleBox(true);heading=false}
  md+='\n'+p+ids.map(i=>{seen.add(i);return '['+(i+1)+']'}).join('')+'\n'
  if(cur.stats){const row=cur.rows[rowIndex++],flags=flagsFor(row);if(row.verdict==='未复核')flags.unshift('尚未完成事实审稿');if(flags.length)md+='\n> 需复核　'+flags.join(' · ')+'\n'}
  }
@@ -654,6 +660,7 @@ if(!paste&&prev){x.compare=true;let old=new Set(prev.rows.map(r=>r.text));x.rows
 if(!paste&&x.docs.length&&x.chapters?.length){historyList=[x,...historyList].slice(0,10);try{localStorage.fl=JSON.stringify(historyList)}catch{x.notes.push('浏览器存储不足，未保存')}nav()}
 show(x)
 }catch{$('status').textContent='处理失败，请检查本地服务或缩短输入。'}finally{clearInterval(ticker);busy=false;$('go').disabled=false;$('plan').disabled=false}}
+window.addEventListener('hashchange',()=>{if(/^#run-[a-f0-9]{32}$/.test(location.hash))openRun(location.hash.slice(5))})
 nav();reset();const ready=refresh()
 if(['#essay','#trial'].includes(location.hash))oldEssay()
 if(/^#run-[a-f0-9]{32}$/.test(location.hash))ready.then(()=>openRun(location.hash.slice(5)))
