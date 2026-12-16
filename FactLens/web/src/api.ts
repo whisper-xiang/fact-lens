@@ -1,0 +1,61 @@
+export type Job = { id: string; q: string; created: string; state: string; stage: string }
+
+export type Step = { at: string; text: string }
+
+export type Offer = {
+  target: string
+  basis: string
+  failedStep?: string
+  retained: { chapters: number; paragraphs: number; citations: number }
+  estimate: { total: number; reader: number; verifyBatches: number; appendix: number }
+  remaining: number | null
+  note: string
+}
+
+export type Progress = {
+  id?: string
+  q?: string
+  created?: string
+  state: string
+  stage?: string
+  parent?: string | null
+  steps?: Step[]
+  brief?: {
+    docs?: number
+    read?: number
+    questions?: { question: string; alternatives?: string[] }[]
+    gaps?: string[]
+    queries?: string[]
+  } | null
+  reviewOffer?: Offer | null
+  outcomes?: Record<string, number> | null
+  budget?: { limit: number | null; spent: number | null; remaining: number | null; basis?: string } | null
+  checkpoints?: { stage: string; status: string }[]
+  actions?: string[]
+  reportReady?: boolean
+}
+
+async function read<T>(path: string): Promise<T> {
+  const res = await fetch(path)
+  if (!res.ok) throw new Error(String(res.status))
+  return res.json() as Promise<T>
+}
+
+export const jobs = () => read<Job[]>('/jobs')
+export const progress = (id: string) => read<Progress>('/api/v2/runs/' + id)
+
+export async function rereview(target: string) {
+  const name = 'fl-review-' + target
+  let key = sessionStorage.getItem(name)
+  if (!key) {
+    key = crypto.randomUUID()
+    sessionStorage.setItem(name, key)
+  }
+  const res = await fetch('/api/v2/runs/' + target + '/revisions', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'Idempotency-Key': key },
+    body: '{}',
+  })
+  if (!res.ok) throw new Error(String(res.status))
+  return res.json() as Promise<{ id?: string; state?: string }>
+}

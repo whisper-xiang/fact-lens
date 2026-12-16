@@ -2,3 +2,4 @@
 __pycache__/
 .trial.json
 research.sqlite3*
+web/node_modules/

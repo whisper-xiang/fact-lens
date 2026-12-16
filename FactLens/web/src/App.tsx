@@ -1,0 +1,152 @@
+import { useEffect, useState } from 'react'
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { jobs, progress, rereview, type Progress } from './api'
+import { PHASES, elapsed, phaseOf } from './phases'
+
+const LABELS: Record<string, string> = {
+  running: '进行中', done: '已完成', partial: '待复审', interrupted: '已中断', error: '已中断', queued: '排队',
+}
+const STAGES: Record<string, string> = { reader: '全文审读', verify: '事实审稿', appendix: '研究附录' }
+const STATUS: Record<string, string> = {
+  queued: '排队', running: '进行中', succeeded: '完成', failed: '失败', unknown: '结果未知', skipped: '已跳过',
+}
+const FAILURES = ['未检出', '未读到', '模型失败', '校验丢弃', '审稿排除']
+
+function useHash() {
+  const [hash, setHash] = useState(location.hash)
+  useEffect(() => {
+    const onHash = () => setHash(location.hash)
+    window.addEventListener('hashchange', onHash)
+    return () => window.removeEventListener('hashchange', onHash)
+  }, [])
+  return hash.match(/^#run-([a-f0-9]{32})$/)?.[1] || ''
+}
+
+function when(created: string) {
+  return created ? created.slice(5, 16).replace('T', ' ') : ''
+}
+
+export function App() {
+  const id = useHash()
+  const client = useQueryClient()
+  const list = useQuery({
+    queryKey: ['jobs'],
+    queryFn: jobs,
+    refetchInterval: query => (query.state.data || []).some(job => job.state === 'running') ? 2500 : false,
+  })
+  return (
+    <>
+      <aside>
+        <a className="logo" href="/">FactLens</a>
+        <a className="primary" href="/">返回工作台</a>
+        <small>最近研究</small>
+        <div className="list">
+          {(list.data || []).map(job => (
+            <button key={job.id} className={job.id === id ? 'current' : ''} onClick={() => { location.hash = '#run-' + job.id }}>
+              {job.q}
+              <small>{when(job.created)} · {LABELS[job.state] || job.stage || '研究'}</small>
+            </button>
+          ))}
+        </div>
+        <a className="quiet" href="/sample">八章样稿</a>
+      </aside>
+      <main>
+        <div className="sheet">
+          {list.isError ? <p>进度暂时读不到。请从本机服务打开这一页。</p> : id ? <Run id={id} onReview={next => { location.hash = '#run-' + next; void client.invalidateQueries({ queryKey: ['jobs'] }) }} /> : <Empty />}
+        </div>
+      </main>
+    </>
+  )
+}
+
+function Empty() {
+  return (
+    <>
+      <h1>任务进度</h1>
+      <p className="muted">从左侧选择一次研究。新研究仍在原工作台提交，完成后回到原报告阅读。</p>
+    </>
+  )
+}
+
+function Run({ id, onReview }: { id: string; onReview: (id: string) => void }) {
+  const view = useQuery({
+    queryKey: ['run', id],
+    queryFn: () => progress(id),
+    refetchInterval: query => query.state.data?.state === 'running' ? 2500 : false,
+  })
+  const review = useMutation({
+    mutationFn: (target: string) => rereview(target),
+    onSuccess: job => { if (job.state === 'busy') return; if (job.id) onReview(job.id) },
+  })
+  if (view.isError) return <p>没有读到这次研究。</p>
+  if (!view.data) return <p className="muted">正在读取进度…</p>
+  return <Detail job={view.data} busy={review.isPending} notice={review.data?.state === 'busy' ? '已有研究正在运行。' : review.isError ? '复审没有提交。' : ''} onReview={target => review.mutate(target)} />
+}
+
+function Detail({ job, busy, notice, onReview }: { job: Progress; busy: boolean; notice: string; onReview: (id: string) => void }) {
+  const steps = job.steps || []
+  const live = job.state === 'running'
+  useClock(live)
+  const phase = steps.length ? phaseOf(steps[steps.length - 1].text) : -1
+  const offer = job.reviewOffer
+  const counts = FAILURES.filter(name => job.outcomes?.[name])
+  return (
+    <>
+      <div className="row">
+        <small>{live ? '深度研究进行中' : LABELS[job.state || ''] || '研究未完成'}</small>
+        {live && job.created ? <small className="push">已进行 {elapsed(job.created)}</small> : null}
+      </div>
+      <h1>{job.q || '未命名研究'}</h1>
+      <div className="phases">
+        {PHASES.map((name, index) => <span key={name} className={index === phase ? 'now' : index < phase ? 'done' : ''}>{name}</span>)}
+      </div>
+      {job.checkpoints?.length ? <p className="muted">{job.checkpoints.map(step => (STAGES[step.stage] || step.stage) + ' ' + (STATUS[step.status] || step.status)).join('　·　')}</p> : null}
+      <ol className="steps" aria-live="polite">
+        {steps.map((step, index) => {
+          const last = index === steps.length - 1
+          return (
+            <li key={step.at + step.text} className={last ? (live ? 'now' : 'stop') : 'done'}>
+              <span>{step.text}{last && live ? <i /> : null}</span>
+              {step.at ? <time>{step.at.slice(11, 19)}</time> : null}
+            </li>
+          )
+        })}
+      </ol>
+      <Brief job={job} />
+      {counts.length ? <p className="muted outcomes">{counts.map((name, index) => <span key={name}>{(index ? '　·　' : '') + name + ' ' + job.outcomes?.[name]}</span>)}</p> : null}
+      <p className="muted">{live ? '可以离开页面，从左侧回到这里。刷新不会重新提交。' : (job.stage || '')}</p>
+      {offer?.target ? (
+        <div className="panel">
+          <b>仅重做审稿</b>
+          <p>{(offer.failedStep ? '失败步骤　' + offer.failedStep + '。' : '') + '已保留 ' + offer.retained.chapters + ' 章、' + offer.retained.paragraphs + ' 段、' + offer.retained.citations + ' 份引用。' + (offer.basis === '成稿' ? '基于成稿复审，未恢复原草稿。' : '引用已保存的分章草稿与证据。')}</p>
+          <p>{'预计最多 ' + offer.estimate.total + ' 次模型请求。' + (offer.remaining == null ? '剩余预算未知。' : '剩余 ' + offer.remaining + ' 次。') + '不重新检索，不改写未变章节。'}</p>
+          <button className="primary" type="button" disabled={busy} onClick={() => onReview(offer.target)}>仅重做审稿</button>
+          {notice ? <p className="muted">{notice}</p> : null}
+        </div>
+      ) : null}
+      {job.reportReady && job.id ? <p><a className="back" href={'/#run-' + job.id}>打开原报告</a></p> : null}
+    </>
+  )
+}
+
+function useClock(live: boolean) {
+  const [, setTick] = useState(0)
+  useEffect(() => {
+    if (!live) return
+    const timer = window.setInterval(() => setTick(value => value + 1), 1000)
+    return () => window.clearInterval(timer)
+  }, [live])
+}
+
+function Brief({ job }: { job: Progress }) {
+  const brief = job.brief
+  if (!brief) return null
+  return (
+    <div>
+      {brief.docs ? <p className="muted">已收录 {brief.docs} 份{brief.read ? ' · 直接读到正文 ' + brief.read + ' 份' : ''}</p> : null}
+      {brief.questions?.length ? <div><b>已形成的研究问题</b><ol>{brief.questions.map(item => <li key={item.question}>{item.question}{item.alternatives?.length ? <small className="muted">待检验：{item.alternatives.join('；')}</small> : null}</li>)}</ol></div> : null}
+      {brief.gaps?.length ? <div><b>仍缺的证据</b><ol>{brief.gaps.map(gap => <li key={gap}>{gap}</li>)}</ol></div> : null}
+      {brief.queries?.length ? <p className="muted">检索词　{brief.queries.join('　·　')}</p> : null}
+    </div>
+  )
+}

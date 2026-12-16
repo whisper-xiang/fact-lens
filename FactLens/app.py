@@ -3,6 +3,8 @@ from pathlib import Path
 from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
 import reader,ark,jobs,report,worker,library
 ROOT=Path(__file__).resolve().parent
+DIST=ROOT/'web'/'dist'
+MEDIA={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.svg':'image/svg+xml'}
 for line in (ROOT/'.env').read_text().splitlines() if (ROOT/'.env').exists() else []:
     if '=' in line and not line.startswith('#'):
         k,v=line.split('=',1);os.environ.setdefault(k.strip(),v.strip())
@@ -145,12 +147,18 @@ class Handler(BaseHTTPRequestHandler):
             item=library.read_passage(pid)
             if not item:return self.send_error(404)
             return self.reply(item)
-        if self.path.startswith('/api/v2/runs/'):
+        if parsed.path=='/app' or parsed.path.startswith('/app/'):return self.send_app(parsed.path)
+        if parsed.path.startswith('/api/v2/runs/'):
             if self.headers.get('Host')!=f'127.0.0.1:{self.server.server_port}':return self.send_error(403)
-            parts=self.path.split('/')
-            uid=parts[4] if len(parts)>4 else ''
-            if not re.fullmatch(r'[a-f0-9]{32}',uid) or self.path.endswith('/revisions'):return self.send_error(404)
-            return self.reply(jobs.get(uid))
+            bits=[part for part in parsed.path.split('/') if part]
+            uid=bits[3] if len(bits)>3 else ''
+            if not re.fullmatch(r'[a-f0-9]{32}',uid) or len(bits) not in (4,5):return self.send_error(404)
+            if len(bits)==5:
+                if bits[4]!='events':return self.send_error(404)
+                rows=jobs.events_after(uid,self.headers.get('Last-Event-ID') or '0')
+                if rows is None:return self.send_error(404)
+                return self.reply(rows)
+            return self.reply(jobs.progress(uid))
         if self.path.startswith('/jobs'):
             if self.headers.get('Host')!=f'127.0.0.1:{self.server.server_port}':return self.send_error(403)
             self.send_response(200)
@@ -168,6 +176,21 @@ class Handler(BaseHTTPRequestHandler):
             return self.reply(dict(q='工农剪刀差',docs=docs,rows=rules(docs),mode='本地规则',notes=['预选文献，可重新检索'],chapters=chapters,edition='预编专题 · 依据四份选读资料'))
         if self.path=='/config':return self.reply(dict(ai=bool(key) or ark.configured(),ark=ark.configured(),plugin=ark.configured(),web=bool(tv)))
         self.reply((ROOT/'index.html').read_bytes(),'text/html')
+    def send_app(self,path):
+        if path=='/app':
+            self.send_response(302);self.send_header('Location','/app/');self.end_headers();return
+        rel=path[len('/app/'):] or 'index.html'
+        root=DIST.resolve()
+        target=(root/rel).resolve()
+        kind=MEDIA.get(target.suffix)
+        if not target.is_relative_to(root) or not target.is_file() or not kind:return self.send_error(404)
+        data=target.read_bytes()
+        self.send_response(200)
+        self.send_header('Content-Type',kind)
+        self.send_header('Cache-Control','no-store' if target.suffix=='.html' else 'public, max-age=86400')
+        self.send_header('Content-Length',str(len(data)))
+        self.end_headers()
+        self.wfile.write(data)
     def do_POST(self):
         if self.headers.get('Content-Type','').startswith('application/x-www-form-urlencoded'):return self.send_error(403)
         if self.headers.get('Origin')!=f'http://127.0.0.1:{self.server.server_port}':return self.send_error(403)

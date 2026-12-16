@@ -137,6 +137,47 @@ def get(uid):
         if any(counts.values()):row['outcomes']=counts
     return row
 
+def progress(uid):
+    """Status for the progress page. The saved manuscript stays on the classic report route."""
+    row=get(uid)
+    if row.get('state')=='missing':return row
+    result=row.get('result') if isinstance(row.get('result'),dict) else None
+    linked=query('SELECT run_id,status,budget_limit,budget_used,basis FROM runs WHERE legacy_id=?',(uid,))
+    budget=None
+    checkpoints=[]
+    if linked:
+        item=linked[0]
+        limit,spent=item['budget_limit'],item['budget_used']
+        budget=dict(limit=limit,spent=spent,remaining=None if limit is None or spent is None else limit-spent,
+                    status=item['status'],basis=item['basis'])
+        order={'reader':0,'verify':1,'appendix':2}
+        found=query('SELECT stage,status FROM steps WHERE run_id=?',(item['run_id'],))
+        checkpoints=[dict(stage=step['stage'],status=step['status']) for step in sorted(found,key=lambda step:order.get(step['stage'],9)) if step['stage'] in order]
+    steps=[]
+    stored=query('SELECT trace FROM research WHERE id=?',(uid,))
+    try:trace=json.loads((stored[0]['trace'] if stored else None) or '[]')
+    except Exception:trace=[]
+    if not isinstance(trace,list):trace=[]
+    for step in trace:
+        if isinstance(step,dict) and isinstance(step.get('text'),str):
+            steps.append(dict(at=str(step.get('at') or '')[:40],text=step['text'][:200]))
+    actions=[]
+    if row.get('reviewOffer'):actions.append('rereview')
+    if result:actions.append('openReport')
+    return dict(id=row['id'],q=row.get('q') or '',created=row.get('created') or '',state=row['state'],
+                stage=row.get('stage') or '',parent=row.get('parent'),steps=steps,brief=row.get('brief'),
+                reviewOffer=row.get('reviewOffer'),outcomes=row.get('outcomes'),budget=budget,
+                checkpoints=checkpoints,actions=actions,reportReady=bool(result))
+
+def events_after(uid,after):
+    try:seq=int(after)
+    except (TypeError,ValueError):seq=0
+    if seq<0:seq=0
+    if not query('SELECT id FROM research WHERE id=?',(uid,)):return None
+    linked=query('SELECT run_id FROM runs WHERE legacy_id=?',(uid,))
+    if not linked:return []
+    return query('SELECT seq,kind,detail,created FROM events WHERE run_id=? AND seq>? ORDER BY seq',(linked[0]['run_id'],seq))
+
 def save(uid,x):
     updated=query("UPDATE research SET state='done',stage='研究完成',snapshot=NULL,result=? WHERE id=? AND state='running' RETURNING id",
           (json.dumps(x,ensure_ascii=False),uid))
