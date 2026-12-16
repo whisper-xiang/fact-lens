@@ -360,6 +360,28 @@ def resume(uid,key,search):
         threading.Thread(target=_resume,args=(uid,search),daemon=True).start()
     return result
 
+def start(q,key,search,fixed=None):
+    """Create one research for a repeated submit. The same key never starts a second run."""
+    key=(key or '').strip()
+    if not key or len(key)>80:raise ValueError('缺少 Idempotency-Key')
+    fixed=report.validate_outline(fixed)
+    def tx(db):
+        found=db.execute('SELECT run_id FROM idempotency WHERE key=?',(key,)).fetchone()
+        if found:
+            row=db.execute('SELECT id,state FROM research WHERE id=?',(found['run_id'],)).fetchone()
+            if row:return dict(id=row['id'],state=row['state'],duplicate=True)
+        if db.execute("SELECT id FROM research WHERE state='running'").fetchone():return {'state':'busy'}
+        uid=uuid.uuid4().hex
+        stamp=now()
+        db.execute('''INSERT INTO research(id,q,created,state,stage,trace) VALUES (?,?,?,?,?,?)''',
+                   (uid,q,stamp,'running','准备研究',json.dumps([dict(at=stamp,text='准备研究')],ensure_ascii=False)))
+        db.execute('INSERT INTO idempotency(key,run_id,created) VALUES (?,?,?)',(key,uid,stamp))
+        return dict(id=uid,state='running',duplicate=False)
+    result=transaction(tx)
+    if result.get('state')=='running' and not result.get('duplicate'):
+        threading.Thread(target=execute,args=(result['id'],q,search,fixed),daemon=True).start()
+    return result
+
 def submit(q,search,fixed=None):
     fixed=report.validate_outline(fixed)
     uid=uuid.uuid4().hex

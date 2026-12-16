@@ -255,7 +255,7 @@ async function previewPlan(){
  }catch{if(ticket===planRequest)$('status').textContent='目录生成失败，请检查本地服务。'}
  finally{if(ticket===planRequest)$('plan').disabled=false}
 }
-let saved=[],watch=0,thinkClock=0
+let saved=[],watch=0,thinkClock=0,runKey=''
 const thinkSeen=new Map()
 const PHASES=['规划问题','检索证据','分章撰写','全文审读','事实审稿','研究附录']
 function phaseOf(text){
@@ -737,9 +737,11 @@ try{
 if(config.ark&&!paste&&$('depth').selectedIndex){
   const outline=$('outline').hidden?null:Array.from($('outline-list').querySelectorAll('input'),el=>el.value.trim())
   if(outline&&(outline.some(t=>!t)||new Set(outline).size!==outline.length))return $('status').textContent='请填写不同的章名。'
-  const job=await (await fetch('/jobs',{method:'POST',body:JSON.stringify({q,outline})})).json()
+  if(!runKey)runKey=(crypto.randomUUID?crypto.randomUUID():String(Date.now()))
+  const job=await (await fetch('/api/v2/runs',{method:'POST',headers:{'Content-Type':'application/json','Idempotency-Key':runKey},body:JSON.stringify({q,outline})})).json()
   if(job.state==='busy'){$('status').textContent='已有深度研究正在运行，点击侧栏查看。';await refresh();return}
   if(!job.id)throw Error()
+  runKey=''
   discardPlan();clearInterval(ticker);await refresh();await openRun(job.id);return
 }
 let res=await fetch('/search',{method:'POST',body:JSON.stringify({q,paste,deep:$('depth').selectedIndex})})

@@ -217,6 +217,11 @@ class Handler(BaseHTTPRequestHandler):
                 if not re.fullmatch(r'[a-f0-9]{32}',uid):return self.send_error(404)
                 result=jobs.submit_review(uid,self.headers.get('Idempotency-Key',''))
                 return self.reply(result,status=202 if result.get('id') else 200)
+            if self.path=='/api/v2/runs':
+                q=(data.get('q') or '').strip()[:200]
+                if not q or not ark.configured() or data.get('paste'):return self.send_error(400)
+                result=jobs.start(q,self.headers.get('Idempotency-Key',''),search,data.get('outline'))
+                return self.reply(result,status=202 if result.get('state')=='running' else 200)
             if self.path in ('/jobs','/outline'):
                 q=data['q'].strip()[:200]
                 if not q or not ark.configured() or data.get('paste'):return self.send_error(400)
