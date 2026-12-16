@@ -203,9 +203,9 @@ function label(){
  $('go').textContent=$('paste').hidden?'生成报告　→':config.ai?'发送至模型分析 →':'本地分析 →'}
 function toggle(){discardPlan();let a=$('paste');a.hidden=!a.hidden;$('depth').hidden=!a.hidden;$('imp').textContent=a.hidden?'＋ 导入原文':'切换网络检索';label()}
 
-let planRequest=0
+let planRequest=0,planKey=''
 function discardPlan(){
- planRequest++
+ planRequest++;planKey=''
  $('plan').disabled=false
  $('outline-list').replaceChildren()
  $('outline').hidden=true
@@ -223,11 +223,12 @@ function updatePlan(){
  $('add').disabled=n>=10
  $('outline-count').textContent=n+' 章 · 本次研究最多 '+(7+3*n+Math.ceil((n*10+1)/10))+' 次模型请求'
 }
-function addChapter(value=''){
+function addChapter(value='',id=''){
  const list=$('outline-list')
  if(list.children.length>=10)return
  const row=document.createElement('div')
  row.className='chapter-edit'
+ row.dataset.id=id||(crypto.randomUUID?crypto.randomUUID().replaceAll('-',''):String(Date.now()))
  row.innerHTML='<input maxlength="60" required placeholder="输入章名"><button type="button" aria-label="上移">↑</button><button type="button" aria-label="下移">↓</button><button type="button" aria-label="删除章节">×</button>'
  row.querySelector('input').value=value
  const [up,down,del]=row.querySelectorAll('button')
@@ -244,12 +245,13 @@ async function previewPlan(){
  $('plan').disabled=true
  $('status').textContent='正在拟定目录，尚未启动全文研究…'
  try{
-  const res=await fetch('/outline',{method:'POST',body:JSON.stringify({q})})
+  if(!planKey)planKey=(crypto.randomUUID?crypto.randomUUID():String(Date.now()))
+  const res=await fetch('/api/v2/outlines',{method:'POST',headers:{'Content-Type':'application/json','Idempotency-Key':planKey},body:JSON.stringify({q})})
   if(!res.ok)throw Error()
   const x=await res.json()
   if(ticket!==planRequest)return
   $('outline').hidden=false
-  x.questions.forEach(t=>addChapter(t.title))
+  x.chapters.forEach(t=>addChapter(t.title,t.id))
   $('status').textContent=x.warning||''
   label()
  }catch{if(ticket===planRequest)$('status').textContent='目录生成失败，请检查本地服务。'}
@@ -735,8 +737,8 @@ const ticker=setInterval(()=>{$('status').textContent='正在处理 · 已等待
 $('status').textContent=paste?'正在整理证据…':'正在检索与撰写，深度模式包含补查和引文检查，请稍候…'
 try{
 if(config.ark&&!paste&&$('depth').selectedIndex){
-  const outline=$('outline').hidden?null:Array.from($('outline-list').querySelectorAll('input'),el=>el.value.trim())
-  if(outline&&(outline.some(t=>!t)||new Set(outline).size!==outline.length))return $('status').textContent='请填写不同的章名。'
+  const outline=$('outline').hidden?null:Array.from($('outline-list').querySelectorAll('.chapter-edit'),row=>({id:row.dataset.id||'',title:row.querySelector('input').value.trim()}))
+  if(outline&&(outline.some(t=>!t.title)||new Set(outline.map(t=>t.title)).size!==outline.length))return $('status').textContent='请填写不同的章名。'
   if(!runKey)runKey=(crypto.randomUUID?crypto.randomUUID():String(Date.now()))
   const job=await (await fetch('/api/v2/runs',{method:'POST',headers:{'Content-Type':'application/json','Idempotency-Key':runKey},body:JSON.stringify({q,outline})})).json()
   if(job.state==='busy'){$('status').textContent='已有深度研究正在运行，点击侧栏查看。';await refresh();return}

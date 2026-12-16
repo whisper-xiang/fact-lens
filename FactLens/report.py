@@ -1,6 +1,6 @@
 """Long-form research. Keep investigation questions separate from the reader's outline."""
 import concurrent.futures as futures
-import copy,re
+import copy,re,uuid
 from decimal import Decimal
 
 import ark
@@ -43,6 +43,47 @@ def validate_outline(raw):
     if any(not t or len(t)>60 for t in titles) or len(set(titles))!=len(titles):
         raise ValueError('请填写不同的章节标题，每项最多 60 字')
     return titles
+
+
+def parse_chapters(raw):
+    """Keep a chapter id with its title. Reordering the list does not mint a new id."""
+    if raw is None:
+        return None,None
+    if not isinstance(raw,list) or not 2<=len(raw)<=MAX_CHAPTERS:
+        raise ValueError('章节数量应为 2 至 10')
+    titles,ids,seen=[],[],set()
+    for item in raw:
+        if isinstance(item,str):
+            title,cid=item,''
+        elif isinstance(item,dict) and isinstance(item.get('title'),str):
+            title,cid=item['title'],item.get('id') or ''
+            if not isinstance(cid,str):cid=''
+        else:
+            raise ValueError('请填写不同的章节标题，每项最多 60 字')
+        title=re.sub(r'^(?:第[一二三四五六七八九十\d]+章|[一二三四五六七八九十\d]+[、.．])\s*','',clean(title)).strip()
+        cid=cid.strip().lower()
+        if cid in seen:
+            raise ValueError('章节编号重复')
+        if not re.fullmatch(r'[a-f0-9]{32}',cid):
+            cid=uuid.uuid4().hex
+        seen.add(cid)
+        titles.append(title)
+        ids.append(cid)
+    if any(not t or len(t)>60 for t in titles) or len(set(titles))!=len(titles):
+        raise ValueError('请填写不同的章节标题，每项最多 60 字')
+    return titles,ids
+
+
+def stamp_chapters(x):
+    """Give each planned chapter the id chosen before research started."""
+    tasks=[t for t in (x.get('questions') or []) if isinstance(t,dict)]
+    ids=x.get('chapterIds') if isinstance(x.get('chapterIds'),list) else []
+    valid=len(ids)==len(tasks) and len(set(ids))==len(ids) and all(isinstance(i,str) and re.fullmatch(r'[a-f0-9]{32}',i) for i in ids)
+    if not valid:
+        ids=[uuid.uuid4().hex for _ in tasks]
+    for task,cid in zip(tasks,ids):
+        if not task.get('id'):task['id']=cid
+    x['chapterIds']=[t['id'] for t in tasks]
 
 
 def outline(q, fixed=None, scout=None):
@@ -120,6 +161,7 @@ def investigate(x,fixed,notify,checkpoint):
         warning=plan.pop('warning')
         if warning:x['notes'].append(warning)
         x.update(plan,formatVersion=2)
+        stamp_chapters(x)
         x['outlineDone']=True
         checkpoint(x)
     tasks=x['questions']
@@ -425,11 +467,12 @@ def evaluate(x):
     return checks
 
 
-def run(q,search,notify=print,checkpoint=lambda x:None,fixed=None):
+def run(q,search,notify=print,checkpoint=lambda x:None,fixed=None,chapter_ids=None):
     fixed=validate_outline(fixed)
     x=research.gather(q,search,notify,checkpoint)
     x['gatherDone']=True
     if fixed:x['fixedOutline']=fixed
+    if chapter_ids:x['chapterIds']=list(chapter_ids)
     checkpoint(x)
     investigate(x,fixed,notify,checkpoint)
     write(x,notify,checkpoint)
@@ -445,10 +488,12 @@ def continue_research(saved,search,notify=print,checkpoint=lambda x:None):
     if not isinstance(saved,dict) or not resume_offer(saved):raise ValueError('没有可继续的进度')
     x=copy.deepcopy(saved)
     fixed=x.get('fixedOutline')
+    chapter_ids=x.get('chapterIds')
     if not x.get('gatherDone'):
         fresh=research.gather(x.get('q') or '',search,notify,checkpoint)
         fresh['gatherDone']=True
         if fixed:fresh['fixedOutline']=fixed
+        if chapter_ids:fresh['chapterIds']=chapter_ids
         x=fresh
         checkpoint(x)
     investigate(x,fixed,notify,checkpoint)

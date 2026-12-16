@@ -91,6 +91,47 @@ export async function resumeRun(target: string) {
   return res.json() as Promise<{ id?: string; state?: string }>
 }
 
+export type Chapter = { id: string; title: string }
+export type OutlineDraft = { q: string; title: string; thread: string; warning: string; chapters: Chapter[]; duplicate?: boolean }
+
+function planKey(q: string, fresh: boolean) {
+  const raw = sessionStorage.getItem('fl-plan')
+  let saved: { q?: string; key?: string } = {}
+  try { saved = raw ? JSON.parse(raw) as { q?: string; key?: string } : {} } catch { saved = {} }
+  if (!fresh && saved.q === q && saved.key) return saved.key
+  const key = crypto.randomUUID()
+  sessionStorage.setItem('fl-plan', JSON.stringify({ q, key }))
+  return key
+}
+
+export async function draftOutline(q: string, fresh: boolean) {
+  const res = await fetch('/api/v2/outlines', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'Idempotency-Key': planKey(q, fresh) },
+    body: JSON.stringify({ q }),
+  })
+  if (!res.ok) throw new Error(String(res.status))
+  return res.json() as Promise<OutlineDraft>
+}
+
+export async function startRun(q: string, outline: Chapter[] | null) {
+  const name = 'fl-run-new'
+  let key = sessionStorage.getItem(name)
+  if (!key) {
+    key = crypto.randomUUID()
+    sessionStorage.setItem(name, key)
+  }
+  const res = await fetch('/api/v2/runs', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'Idempotency-Key': key },
+    body: JSON.stringify({ q, outline }),
+  })
+  if (!res.ok && res.status !== 202) throw new Error(String(res.status))
+  const job = await res.json() as { id?: string; state?: string }
+  if (job.id) sessionStorage.removeItem(name)
+  return job
+}
+
 export async function rereview(target: string) {
   const name = 'fl-review-' + target
   let key = sessionStorage.getItem(name)

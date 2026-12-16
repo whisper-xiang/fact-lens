@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { cancelRun, jobs, progress, rereview, resumeRun, type Progress } from './api'
 import { PHASES, elapsed, phaseOf } from './phases'
+import { OutlineEditor } from './Outline'
 import { ReportView } from './Reader'
 
 const LABELS: Record<string, string> = {
@@ -22,7 +23,7 @@ function useRoute() {
   }, [])
   const report = hash.match(/^#report-([a-f0-9]{32})$/)?.[1] || ''
   const run = hash.match(/^#run-([a-f0-9]{32})$/)?.[1] || ''
-  return { report, run, id: report || run }
+  return { report, run, outline: hash === '#outline', id: report || run }
 }
 
 function when(created: string) {
@@ -52,11 +53,12 @@ export function App() {
             </button>
           ))}
         </div>
+        <button className={route.outline ? 'current' : ''} onClick={() => { location.hash = '#outline' }}>编辑目录</button>
         <a className="quiet" href="/sample">八章样稿</a>
       </aside>
       <main>
         <div className={route.report ? 'sheet reading' : 'sheet'}>
-          {list.isError ? <p>进度暂时读不到。请从本机服务打开这一页。</p> : route.report ? <ReportView id={route.report} /> : route.run ? <Run id={route.run} onReview={next => { location.hash = '#run-' + next; void client.invalidateQueries({ queryKey: ['jobs'] }) }} /> : <Empty />}
+          {list.isError ? <p>进度暂时读不到。请从本机服务打开这一页。</p> : route.report ? <ReportView id={route.report} /> : route.outline ? <OutlineEditor onStart={next => { location.hash = '#run-' + next; void client.invalidateQueries({ queryKey: ['jobs'] }) }} /> : route.run ? <Run id={route.run} onReview={next => { location.hash = '#run-' + next; void client.invalidateQueries({ queryKey: ['jobs'] }) }} /> : <Empty />}
         </div>
       </main>
     </>

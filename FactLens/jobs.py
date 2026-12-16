@@ -51,6 +51,7 @@ def init():
     query('''CREATE TABLE IF NOT EXISTS events(
         run_id TEXT,seq INTEGER,kind TEXT,detail TEXT,created TEXT,PRIMARY KEY(run_id,seq))''')
     query('''CREATE TABLE IF NOT EXISTS idempotency(key TEXT PRIMARY KEY,run_id TEXT,created TEXT)''')
+    query('''CREATE TABLE IF NOT EXISTS outlines(key TEXT PRIMARY KEY,body TEXT NOT NULL,created TEXT)''')
     query('''CREATE TABLE IF NOT EXISTS worker_slot(id INTEGER PRIMARY KEY CHECK(id=1),owner TEXT,heartbeat TEXT)''')
     # A live worker lease keeps its task. Everything else still stops on process start.
     query("""UPDATE research SET state='interrupted',stage='服务已重启，未自动重发请求'
@@ -310,10 +311,10 @@ def cancel(uid):
         return dict(id=uid,state='cancelled',duplicate=False)
     return transaction(tx)
 
-def execute(uid,q,search,fixed=None):
+def execute(uid,q,search,fixed=None,chapter_ids=None):
     def notify(stage):mark(uid,stage)
     try:
-        x=report.run(q,search,notify,lambda item:remember(uid,item),fixed)
+        x=report.run(q,search,notify,lambda item:remember(uid,item),fixed,chapter_ids)
         x['time']=datetime.now().astimezone().isoformat()
         save(uid,x)
     except Cancelled:pass
@@ -360,11 +361,39 @@ def resume(uid,key,search):
         threading.Thread(target=_resume,args=(uid,search),daemon=True).start()
     return result
 
+def draft_outline(q,key):
+    """Plan once per key. A repeated request returns the same chapter ids."""
+    key=(key or '').strip()
+    if not key or len(key)>80:raise ValueError('缺少 Idempotency-Key')
+    q=(q or '').strip()[:200]
+    if not q:raise ValueError('请补充主题')
+    def read(db):
+        row=db.execute('SELECT body FROM outlines WHERE key=?',(key,)).fetchone()
+        if not row:return None
+        body=json.loads(row['body'])
+        body['duplicate']=True
+        return body
+    cached=transaction(read)
+    if cached:return cached
+    plan=report.outline(q)
+    chapters=[dict(id=uuid.uuid4().hex,title=item['title']) for item in plan['questions']]
+    body=dict(q=q,title=plan.get('reportTitle') or q,thread=plan.get('thread') or '',warning=plan.get('warning') or '',chapters=chapters,duplicate=False)
+    def save(db):
+        row=db.execute('SELECT body FROM outlines WHERE key=?',(key,)).fetchone()
+        if row:
+            kept=json.loads(row['body'])
+            kept['duplicate']=True
+            return kept
+        db.execute('INSERT INTO outlines(key,body,created) VALUES (?,?,?)',(key,json.dumps(body,ensure_ascii=False),now()))
+        return body
+    return transaction(save)
+
 def start(q,key,search,fixed=None):
     """Create one research for a repeated submit. The same key never starts a second run."""
     key=(key or '').strip()
     if not key or len(key)>80:raise ValueError('缺少 Idempotency-Key')
-    fixed=report.validate_outline(fixed)
+    titles,ids=report.parse_chapters(fixed)
+    fixed=titles
     def tx(db):
         found=db.execute('SELECT run_id FROM idempotency WHERE key=?',(key,)).fetchone()
         if found:
@@ -379,7 +408,7 @@ def start(q,key,search,fixed=None):
         return dict(id=uid,state='running',duplicate=False)
     result=transaction(tx)
     if result.get('state')=='running' and not result.get('duplicate'):
-        threading.Thread(target=execute,args=(result['id'],q,search,fixed),daemon=True).start()
+        threading.Thread(target=execute,args=(result['id'],q,search,fixed,ids),daemon=True).start()
     return result
 
 def submit(q,search,fixed=None):
