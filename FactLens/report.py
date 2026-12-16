@@ -1,6 +1,6 @@
 """Long-form research. Keep investigation questions separate from the reader's outline."""
 import concurrent.futures as futures
-import re
+import copy,re
 from decimal import Decimal
 
 import ark
@@ -208,6 +208,7 @@ def screen_stories(x):
                 x['screened'].append(dict(chapter=section['index'],removed=discarded))
                 body=''.join(kept).strip()
                 if len(body)<18:continue
+                row.pop('_checked',None)
                 row.update(body=body,text=body)
             accepted.append(row)
         section['paragraphs']=accepted
@@ -215,6 +216,8 @@ def screen_stories(x):
 
 def read_through(x,notify):
     notify('全文读者审稿 · 检查概念、例子、数字含义和前后衔接')
+    if x.get('reviewBasis')!='成稿' and 'sourceDrafts' not in x and x.get('drafts'):
+        x['sourceDrafts']=copy.deepcopy(x['drafts'])
     screen_stories(x)
     sections=x['drafts']
     rows=[p for s in sections for p in s['paragraphs']]
@@ -413,3 +416,157 @@ def finalize(x):
           body='第二年卖粮多得了 10 元，却少买了 1.2 米布。因为布价涨得更快，卖同样多的粮能换回的布少了 12%。这说明交换条件变差了。要算出农民少收了多少钱，还得知道在另一种定价方式下，这批粮能卖到什么价。')
     x['quality']=evaluate(x)
     return x
+
+
+def _checked(decision,reason,body,claim):
+    item=dict(decision=decision,reason=reason or '')
+    if decision=='收窄':item.update(body=body,claim=claim or body)
+    return item
+
+
+def _para_from_row(row,index):
+    evidence=row.get('e') if isinstance(row.get('e'),list) else []
+    return dict(body=row.get('body') or row.get('text') or '',text=row.get('text') or row.get('body') or '',
+                e=evidence,pages=row.get('pages') or [None]*len(evidence),
+                locations=row.get('locations') or ['']*len(evidence),why=row.get('why') or '',
+                type=row.get('type') or '观点',role=row.get('role') if row.get('role') in ('支持','反例','限定') else '限定',
+                question=row.get('question') if type(row.get('question')) is int else index,part=row.get('part'))
+
+
+def drafts_from_manuscript(saved):
+    review=saved.get('review') if isinstance(saved.get('review'),list) else []
+    rows=saved.get('rows') if isinstance(saved.get('rows'),list) else []
+    questions=saved.get('questions') if isinstance(saved.get('questions'),list) else []
+    sections={}
+    def section(i):
+        title=''
+        if 0<=i<len(questions) and isinstance(questions[i],dict):
+            title=questions[i].get('title') or questions[i].get('question') or ''
+        return sections.setdefault(i,dict(index=i,title=title or '第'+str(i+1)+'章',read=[],paragraphs=[],missing='',issues=[]))
+    if review:
+        for item in review:
+            if not isinstance(item,dict):continue
+            i=item.get('question') if type(item.get('question')) is int else 0
+            if type(item.get('row')) is int and 0<=item['row']<len(rows) and isinstance(rows[item['row']],dict):
+                para=_para_from_row(rows[item['row']],i)
+            else:
+                body=item.get('candidate') or item.get('original') or ''
+                evidence=item.get('e') if isinstance(item.get('e'),list) else []
+                para=dict(body=body,text=item.get('original') or body,e=evidence,pages=[None]*len(evidence),
+                          locations=['']*len(evidence),why='',type='观点',role='限定',question=i)
+            decision=item.get('decision')
+            if decision in ('保留','收窄','排除','移入附录'):
+                para['_checked']=_checked(decision,str(item.get('reason') or ''),para['body'],para.get('text'))
+            section(i)['paragraphs'].append(para)
+    else:
+        for row in rows:
+            if not isinstance(row,dict):continue
+            i=row.get('question') if type(row.get('question')) is int else 0
+            para=_para_from_row(row,i)
+            if row.get('verdict') in ('保留','收窄','排除','移入附录'):
+                para['_checked']=_checked(row['verdict'],str(row.get('reason') or ''),para['body'],para.get('text'))
+            section(i)['paragraphs'].append(para)
+    return [sections[i] for i in sorted(sections)]
+
+
+def _stamp_drafts(x):
+    review=x.get('review') if isinstance(x.get('review'),list) else []
+    rows=x.get('rows') if isinstance(x.get('rows'),list) else []
+    known={}
+    for item in review:
+        if not isinstance(item,dict):continue
+        body=None
+        if type(item.get('row')) is int and 0<=item['row']<len(rows) and isinstance(rows[item['row']],dict):
+            body=rows[item['row']].get('body')
+        body=body or item.get('candidate')
+        decision=item.get('decision')
+        if body and decision in ('保留','收窄','排除','移入附录'):
+            known[(item.get('question'),body)]=(decision,str(item.get('reason') or ''))
+    for section in x.get('drafts') or []:
+        for para in section.get('paragraphs') or []:
+            hit=known.get((para.get('question',section.get('index')),para.get('body')))
+            if hit and not para.get('beforeEdit'):
+                para['_checked']=_checked(hit[0],hit[1],para.get('body'),para.get('text'))
+
+
+def prepare_review(saved):
+    """Copy a finished or checkpointed report into a review-only working set."""
+    if not isinstance(saved,dict):raise ValueError('没有可复审的报告')
+    x=copy.deepcopy(saved)
+    if x.get('sourceDrafts'):
+        x['drafts']=copy.deepcopy(x['sourceDrafts'])
+        x['reviewBasis']='草稿'
+        _stamp_drafts(x)
+    elif x.get('drafts') and not x.get('rows'):
+        x['sourceDrafts']=copy.deepcopy(x['drafts'])
+        x['reviewBasis']='草稿'
+        _stamp_drafts(x)
+    else:
+        x['drafts']=drafts_from_manuscript(x)
+        x.pop('sourceDrafts',None)
+        x['reviewBasis']='成稿'
+    if not any(section.get('paragraphs') for section in x.get('drafts') or []):
+        raise ValueError('没有可复审的正文')
+    x['notes']=list(x.get('notes') or [])
+    x.setdefault('thread','')
+    x.setdefault('q','')
+    x.setdefault('docs',[])
+    x.setdefault('questions',[])
+    for key in ('rows','chapters','review','appendices','readerCheck','quality','edition','stats'):
+        x.pop(key,None)
+    return x
+
+
+def rereview(saved,notify=print):
+    """Reader pass, checks for edited paragraphs, then the appendix. Never searches."""
+    x=prepare_review(saved)
+    read_through(x,notify)
+    verify(x,notify)
+    appendices(x,notify)
+    if x.get('reviewBasis')=='成稿':
+        note='基于成稿复审，未恢复原草稿'
+        if note not in x['notes']:x['notes'].append(note)
+    return x
+
+
+def review_budget(saved):
+    if not isinstance(saved,dict):return None
+    rows=[r for r in (saved.get('rows') or []) if isinstance(r,dict)]
+    review=[a for a in (saved.get('review') or []) if isinstance(a,dict)]
+    drafts=saved.get('sourceDrafts') if isinstance(saved.get('sourceDrafts'),list) else []
+    if not drafts and isinstance(saved.get('drafts'),list) and not rows:
+        drafts=saved['drafts']
+    draft_count=sum(len(s.get('paragraphs') or []) for s in drafts if isinstance(s,dict))
+    paragraphs=len(rows) or draft_count or len(review)
+    if not paragraphs:return None
+    unverified=sum(r.get('verdict')=='未复核' for r in rows)
+    affected=unverified+min(4,paragraphs)+1
+    reader_check=saved.get('readerCheck') if isinstance(saved.get('readerCheck'),dict) else {}
+    failed=''
+    if not reader_check.get('completed'):failed='全文读者审稿'
+    elif unverified or (drafts and not rows):failed='事实审稿'
+    cites={i for r in rows for i,_t in (r.get('e') or []) if type(i) is int}
+    chapters=len(saved.get('chapters') or []) or len(drafts)
+    batches=(affected+9)//10
+    return dict(basis='草稿' if drafts else '成稿',failedStep=failed,
+                retained=dict(paragraphs=len(rows) or draft_count,chapters=chapters,citations=len(cites)),
+                estimate=dict(reader=1,verifyBatches=batches,appendix=1,total=2+batches),remaining=None,
+                note='历史任务未记录已用次数，本次复审单独记账。未改段落不重新核查。定价未知时只显示次数。')
+
+
+def revision_diff(old,new):
+    def bodies(item):
+        return [r.get('body') or '' for r in (item.get('rows') or []) if isinstance(r,dict)]
+    def titles(item):
+        docs=item.get('docs') or []
+        ids=sorted({i for r in (item.get('rows') or []) if isinstance(r,dict) for i,_t in (r.get('e') or [])
+                    if type(i) is int and i<len(docs)})
+        return [str((docs[i] or {}).get('title') or '') for i in ids]
+    old_bodies,new_bodies=bodies(old or {}),bodies(new or {})
+    old_set,new_set=set(old_bodies),set(new_bodies)
+    old_titles,new_titles=titles(old or {}),titles(new or {})
+    return dict(kept=len(old_set & new_set),
+                removed=[t[:80] for t in old_bodies if t not in new_set][:12],
+                added=[t[:80] for t in new_bodies if t not in old_set][:12],
+                citations=dict(removed=[t for t in old_titles if t not in set(new_titles)],
+                               added=[t for t in new_titles if t not in set(old_titles)]))

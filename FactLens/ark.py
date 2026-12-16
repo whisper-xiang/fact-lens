@@ -1,13 +1,52 @@
 import international
 import concurrent.futures as cf
-import html,json,os,re
+import contextvars,hashlib,html,json,os,re,time
 import urllib.request as u,urllib.parse as p,urllib.error
 
 def env(k):return os.getenv(k,'')
 def configured():return bool(env('ARK_API_KEY') and env('ARK_MODEL_ID'))
 class Failure(Exception):pass
+_hooks=contextvars.ContextVar('factlens_hooks',default=None)
+
+class Hooks:
+    """Replay and ledger hooks. Records never include the prompt, material or API key."""
+    def __init__(self,step='',replay=None,offline=False,on_reserved=None,on_response=None):
+        self.step=step
+        self.replay=replay
+        self.offline=offline
+        self.on_reserved=on_reserved
+        self.on_response=on_response
+
+def use(hooks):return _hooks.set(hooks)
+def reset(token):_hooks.reset(token)
+
+def fingerprint(prompt,material,limit,web,think):
+    blob=json.dumps(dict(p=prompt,m=material,limit=limit,web=web,think=bool(think),model=env('ARK_MODEL_ID')),
+                    ensure_ascii=False,sort_keys=True,default=str)
+    return hashlib.sha256(blob.encode()).hexdigest()
+
+def transport(req,timeout):
+    with u.urlopen(req,timeout=timeout) as r:return json.load(r)
+
+def _usage(data):
+    raw=data.get('usage') if isinstance(data,dict) else None
+    if not isinstance(raw,dict):return {}
+    keep=('input_tokens','output_tokens','total_tokens','prompt_tokens','completion_tokens')
+    return {k:raw[k] for k in keep if k in raw}
+
+def _notify(hooks,fn,info):
+    if hooks and fn:fn(info)
 
 def model(prompt,material,limit=8000,web=0,think=False):
+    hooks=_hooks.get()
+    step=hooks.step if hooks else ''
+    fp=fingerprint(prompt,material,limit,web,think)
+    if hooks and hooks.replay is not None:
+        if fp not in hooks.replay or hooks.replay[fp] is None:
+            raise Failure('回放失败 · 步骤 '+step)
+        return hooks.replay[fp]
+    if os.getenv('FACTLENS_OFFLINE')=='1' or (hooks and hooks.offline):
+        raise Failure('离线测试拒绝外网 · 步骤 '+step)
     base=env('ARK_CHAT_BASE_URL').rstrip('/') or 'https://ark.cn-beijing.volces.com/api/v3'
     if base!='https://ark.cn-beijing.volces.com/api/v3':raise Failure('请核对北京方舟地址')
     payload=dict(model=env('ARK_MODEL_ID'),store=False,thinking=dict(type='disabled'),max_output_tokens=limit,
@@ -18,16 +57,31 @@ def model(prompt,material,limit=8000,web=0,think=False):
         payload['tools']=[dict(type='web_search',sources=['search_engine'],limit=web,max_keyword=3)]
         payload['input'][0]['content']=prompt
     req=u.Request(base+'/responses',json.dumps(payload).encode(),{'Authorization':'Bearer '+env('ARK_API_KEY'),'Content-Type':'application/json'})
+    _notify(hooks,hooks.on_reserved if hooks else None,dict(request_hash=fp,step=step,model=env('ARK_MODEL_ID'),web=bool(web)))
+    started=time.perf_counter()
     try:
-        with u.urlopen(req,timeout=180) as r:data=json.load(r)
+        data=transport(req,180)
     except urllib.error.HTTPError as e:
         try:code=json.loads(e.read())['error']['code']
         except Exception:code=''
+        _notify(hooks,hooks.on_response if hooks else None,dict(request_hash=fp,step=step,status='http',error_type='http',
+            elapsed_ms=int((time.perf_counter()-started)*1000),response=''))
         raise Failure('方舟 HTTP '+str(e.code)+' '+str(code)[:60]) from None
     except OSError:raise Failure('方舟连接失败或超时') from None
-    if web:return data['output']
-    if data.get('status')=='incomplete':raise Failure('输出超过上限')
+    usage=_usage(data)
+    provider=data.get('id') if isinstance(data.get('id'),str) else ''
+    elapsed=int((time.perf_counter()-started)*1000)
+    if web:
+        _notify(hooks,hooks.on_response if hooks else None,dict(request_hash=fp,step=step,status='ok',usage=usage,
+            provider_request_id=provider[:80],elapsed_ms=elapsed,response=''))
+        return data['output']
+    if data.get('status')=='incomplete':
+        _notify(hooks,hooks.on_response if hooks else None,dict(request_hash=fp,step=step,status='incomplete',error_type='format',
+            usage=usage,provider_request_id=provider[:80],elapsed_ms=elapsed,response=''))
+        raise Failure('输出超过上限')
     text=''.join(c['text'] for m in data['output'] if m['type']=='message' for c in m['content'] if c['type']=='output_text')
+    _notify(hooks,hooks.on_response if hooks else None,dict(request_hash=fp,step=step,status='ok',usage=usage,
+        provider_request_id=provider[:80],elapsed_ms=elapsed,response=text[:200000]))
     try:return json.loads(text[text.index('{'):text.rindex('}')+1])
     except ValueError:raise Failure('返回格式不完整') from None
 

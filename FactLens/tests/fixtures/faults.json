@@ -1,0 +1,45 @@
+{
+  "note": "合成夹具，不含个人资料、真实作者或未公开原文。",
+  "cases": [
+    {
+      "id": "missing-abstract",
+      "title": "价格差额测算论文",
+      "kind": "标题",
+      "text": "",
+      "year": "1978",
+      "gap": "未检出摘要"
+    },
+    {
+      "id": "same-year-different-unit",
+      "year": "1978",
+      "rows": [
+        {"label": "农业剩余", "value": "141.2", "unit": "亿元"},
+        {"label": "农业剩余", "value": "141.2", "unit": "万元"}
+      ]
+    },
+    {
+      "id": "same-unit-different-year",
+      "unit": "亿元",
+      "rows": [
+        {"label": "收购价格", "year": "1965", "value": "80", "unit": "亿元"},
+        {"label": "收购价格", "year": "1978", "value": "80", "unit": "亿元"}
+      ]
+    },
+    {
+      "id": "unsourced-person",
+      "body": "张大爷记得那年少换了一匹布。原文讨论了多个省份不同农产品的实际收购价格。"
+    },
+    {
+      "id": "english-pdf",
+      "title": "Agricultural surplus transfer",
+      "kind": "PDF 文本节选",
+      "text": "The published estimate is 14.1 billion yuan. This page is synthetic."
+    },
+    {
+      "id": "middle-dot-decimal",
+      "quote": "文中测算为141·2亿元。",
+      "normalized": "141.2",
+      "claim": "测算为141.2亿元。"
+    }
+  ]
+}

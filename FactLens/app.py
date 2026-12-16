@@ -1,7 +1,7 @@
 import os,re,json,html,urllib.request as u,urllib.parse as p,concurrent.futures as cf
 from pathlib import Path
 from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
-import reader,ark,jobs,report
+import reader,ark,jobs,report,worker,library
 ROOT=Path(__file__).resolve().parent
 for line in (ROOT/'.env').read_text().splitlines() if (ROOT/'.env').exists() else []:
     if '=' in line and not line.startswith('#'):
@@ -129,10 +129,28 @@ def run(b):
         else:chapters=reader.extract(q,docs)
     return dict(q=q,docs=docs,rows=rows,notes=notes,mode=mode,chapters=chapters,edition=edition)
 class Handler(BaseHTTPRequestHandler):
-    def reply(self,data,ct='application/json'):
-        self.send_response(200);self.send_header('Content-Type',ct+'; charset=utf-8');self.end_headers()
-        self.wfile.write(data if isinstance(data,bytes) else json.dumps(data).encode())
+    def reply(self,data,ct='application/json',status=200):
+        self.send_response(status);self.send_header('Content-Type',ct+'; charset=utf-8');self.end_headers()
+        self.wfile.write(data if isinstance(data,bytes) else json.dumps(data,ensure_ascii=False).encode())
     def do_GET(self):
+        parsed=p.urlsplit(self.path)
+        if parsed.path=='/api/v2/library':
+            if self.headers.get('Host')!=f'127.0.0.1:{self.server.server_port}':return self.send_error(403)
+            q=(p.parse_qs(parsed.query).get('q') or [''])[0]
+            return self.reply(library.search(q[:200]))
+        if parsed.path.startswith('/api/v2/passages/'):
+            if self.headers.get('Host')!=f'127.0.0.1:{self.server.server_port}':return self.send_error(403)
+            pid=parsed.path.rsplit('/',1)[-1]
+            if not re.fullmatch(r'[a-f0-9]{32}',pid):return self.send_error(404)
+            item=library.read_passage(pid)
+            if not item:return self.send_error(404)
+            return self.reply(item)
+        if self.path.startswith('/api/v2/runs/'):
+            if self.headers.get('Host')!=f'127.0.0.1:{self.server.server_port}':return self.send_error(403)
+            parts=self.path.split('/')
+            uid=parts[4] if len(parts)>4 else ''
+            if not re.fullmatch(r'[a-f0-9]{32}',uid) or self.path.endswith('/revisions'):return self.send_error(404)
+            return self.reply(jobs.get(uid))
         if self.path.startswith('/jobs'):
             if self.headers.get('Host')!=f'127.0.0.1:{self.server.server_port}':return self.send_error(403)
             self.send_response(200)
@@ -156,6 +174,11 @@ class Handler(BaseHTTPRequestHandler):
         try:
             data=json.loads(self.rfile.read(min(1500000,int(self.headers['Content-Length']))))
             if self.path=='/remove':return self.reply(jobs.remove(data['id']))
+            if self.path.startswith('/api/v2/runs/') and self.path.endswith('/revisions'):
+                uid=self.path.split('/')[4]
+                if not re.fullmatch(r'[a-f0-9]{32}',uid):return self.send_error(404)
+                result=jobs.submit_review(uid,self.headers.get('Idempotency-Key',''))
+                return self.reply(result,status=202 if result.get('id') else 200)
             if self.path in ('/jobs','/outline'):
                 q=data['q'].strip()[:200]
                 if not q or not ark.configured() or data.get('paste'):return self.send_error(400)
@@ -168,4 +191,5 @@ class Handler(BaseHTTPRequestHandler):
 if __name__=='__main__':
     server=ThreadingHTTPServer(('127.0.0.1',8765),Handler)
     jobs.init()
+    worker.start()
     server.serve_forever()

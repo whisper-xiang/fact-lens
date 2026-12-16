@@ -27,6 +27,7 @@ aside button{text-align:left}
 aside .primary{text-align:center;padding:10px}
 small{font-size:12px}
 .muted{font-size:12px}
+#outcomes span{display:inline-block}
 #hist{overflow:auto;flex:1}
 #hist button{width:100%;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
 main{margin-left:226px;padding:30px 5vw 80px}
@@ -312,6 +313,10 @@ function renderThink(job){
  const holder=$('think-brief'),bsig=JSON.stringify(job.brief||null)
  if(holder.dataset.sig!==bsig){holder.dataset.sig=bsig;holder.innerHTML=briefHtml(job.brief)}
  $('think-foot').textContent=live?'可以离开页面，从侧栏回到这里。刷新不会重新提交。':(job.stage||'')
+ const offer=$('review-offer')
+ const html=reviewOfferHtml(job.reviewOffer)
+ if(offer)offer.outerHTML=html
+ else if(html)$('think-foot').insertAdjacentHTML('afterend',html)
  $('status').textContent=''
  const known=saved.find(j=>j.id===job.id)
  if(!known||known.stage!==job.stage||known.state!==job.state)refresh()
@@ -335,7 +340,7 @@ async function openRun(id){
    if(!res.ok)throw Error()
    const job=await res.json()
    if(ticket!==watch)return
-   if(job.state==='running'||((job.state==='error'||job.state==='interrupted')&&job.trace&&job.trace.length)){
+   if(job.state==='running'||((job.state==='error'||job.state==='interrupted'||job.state==='partial')&&!job.result)){
      if(location.hash!=='#run-'+id)history.replaceState(null,'','#run-'+id)
      $('query').value=job.q
      renderThink(job)
@@ -345,6 +350,9 @@ async function openRun(id){
    stopThink()
    if(job.result){
      const x=job.result
+     x.jobId=id
+     x.reviewOffer=job.reviewOffer
+     x.outcomes=job.outcomes
      if(location.hash!=='#run-'+id)history.replaceState(null,'','#run-'+id)
      const prev=saved.find(a=>a.q===x.q&&a.created<job.created&&a.state==='done')
      if(prev){
@@ -466,7 +474,7 @@ function locate(n,i){
    cite(i)
  }
 }
-function nav(){$('hist').innerHTML=saved.map((j,i)=>'<div class="saved"><button onclick="openRun(saved['+i+'].id)">'+esc(j.q)+'<small>'+esc(j.created.slice(5,16).replace('T',' '))+' · '+(j.state==='done'?'深度研究':j.state==='running'?esc(j.stage||'研究中'):'已中断')+'</small></button>'+(j.state==='running'?'':'<button aria-label="删除研究" onclick="removeRun(saved['+i+'].id)">×</button>')+'</div>').join('')+historyList.map((x,i)=>'<button onclick="show(historyList['+i+'])">'+esc(x.q)+'</button>').join('')}
+function nav(){$('hist').innerHTML=saved.map((j,i)=>'<div class="saved"><button onclick="openRun(saved['+i+'].id)">'+esc(j.q)+'<small>'+esc(j.created.slice(5,16).replace('T',' '))+' · '+(j.state==='done'?'深度研究':j.state==='running'?esc(j.stage||'研究中'):j.state==='partial'?'待复审':'已中断')+'</small></button>'+(j.state==='running'?'':'<button aria-label="删除研究" onclick="removeRun(saved['+i+'].id)">×</button>')+'</div>').join('')+historyList.map((x,i)=>'<button onclick="show(historyList['+i+'])">'+esc(x.q)+'</button>').join('')}
 function reset(){discardPlan();watch++;stopThink();cur=null;$('query').value=$('paste').value=$('status').textContent='';if(!$('paste').hidden)toggle();$('out').innerHTML='<div id="empty"><svg width="118" height="84" viewBox="0 0 118 84" fill="none" stroke="#4F5F6C" stroke-width="1.6"><ellipse cx="59" cy="42" rx="52" ry="23" transform="rotate(-28 59 42)"/><ellipse cx="59" cy="42" rx="52" ry="23" transform="rotate(28 59 42)"/><circle cx="59" cy="42" r="11" fill="#7B6251"/><circle cx="97" cy="20" r="4" fill="#EEE6D9"/></svg><h2>从一个主题开始</h2><p class="muted">合并重复陈述，保留每条证据。再次检索可对比新增内容。</p><button onclick="essay()">阅读《工农剪刀差》样稿 ↗</button><button onclick="example()">试搜 AI coding →</button></div>'}
 function example(){$('query').value='AI coding';$('form').requestSubmit()}
 function help(){discardPlan();watch++;$('out').innerHTML='<div class="panel"><h2>数据源与设置</h2><p>'+(config.ark?'豆包 Seed 2.1 Pro · 方舟 Responses API。联网内容插件与公开渠道并行检索。快速模式一轮，深度模式并行检索 OpenAlex、Crossref 英文文献并补查证据。模型与联网工具按实际用量计费。导入资料时不联网搜索。':'OpenAlex · Hacker News · Wikipedia')+'</p><p>Tavily 网页检索 '+(config.web?'已开启':'未配置')+' · AI 分析 '+(config.ai?'已开启':'未配置')+'</p><p>在 FactLens/.env 填入密钥后重启。配置模型后，检索和导入资料会发送给模型。深度报告和证据存于本机 SQLite，可从侧栏逐条删除。快速检索记录仅存此浏览器，最多 10 份。导入原文不保存。</p><button onclick="if(confirm(\'清除浏览器历史？\')){localStorage.removeItem(\'fl\');historyList=[];nav();reset()}">清除浏览器历史</button></div>'}
@@ -534,6 +542,45 @@ function paperTables(md=false){
  (a.timeline.length?table(['时间','转折点','影响'],a.timeline):'')+
  heading(1,appendixTitles[1])+table(['研究方法','衡量对象','关键假定与局限'],a.methods,'目前的证据不足以对照研究方法。')+
  heading(2,appendixTitles[2])+table(['章节','仍待查明'],a.gaps,'本次没有记录具体缺口，仍需核对关键结论。')
+}
+function outcomeLine(counts){
+ if(!counts)return ''
+ const parts=['未检出','未读到','模型失败','校验丢弃','审稿排除'].filter(k=>counts[k]).map(k=>k+' '+counts[k])
+ if(!parts.length)return ''
+ return '<div class="muted" id="outcomes">'+parts.map(p=>'<span>'+esc(p)+'</span>').join('<span>　·　</span>')+'</div>'
+}
+const reviewKeys=new Map()
+function reviewOfferHtml(offer){
+ if(!offer||!offer.target)return ''
+ const est=offer.estimate||{}
+ const left=offer.remaining==null?'剩余预算未知':'剩余 '+offer.remaining+' 次'
+ const basis=offer.basis==='成稿'?'基于成稿复审，未恢复原草稿':'引用已保存的分章草稿与证据'
+ const fail=offer.failedStep?('失败步骤　'+offer.failedStep+'。'):''
+ const keep='已保留 '+offer.retained.chapters+' 章、'+offer.retained.paragraphs+' 段、'+offer.retained.citations+' 份引用。'
+ return '<div class="brief" id="review-offer"><b>仅重做审稿</b><p>'+esc(fail+keep+basis+'。')+'</p><p>预计最多 '+est.total+' 次模型请求（审读 '+est.reader+'、核查 '+est.verifyBatches+' 批、附录 '+est.appendix+'）。'+esc(left)+'。不重新检索，不改写未变章节。</p><button type="button" class="primary" onclick="startReview(\''+offer.target+'\')">仅重做审稿</button></div>'
+}
+function diffHtml(d){
+ if(!d)return ''
+ const cite=d.citations||{added:[],removed:[]}
+ return '<div class="panel"><h2>与原稿对照</h2><p>措辞相同的段落 '+d.kept+' 段。新增 '+d.added.length+' 段，删去 '+d.removed.length+' 段。引用新增 '+cite.added.length+'，移除 '+cite.removed.length+'。</p>'+
+  d.added.map(t=>'<div class="proof">新增　'+esc(t)+'</div>').join('')+
+  d.removed.map(t=>'<div class="proof">删去　'+esc(t)+'</div>').join('')+'</div>'
+}
+async function startReview(id){
+ if(busy)return
+ busy=true
+ let key=reviewKeys.get(id)
+ if(!key){key=(crypto.randomUUID?crypto.randomUUID():String(Date.now()));reviewKeys.set(id,key)}
+ try{
+  const res=await fetch('/api/v2/runs/'+id+'/revisions',{method:'POST',headers:{'Idempotency-Key':key,'Content-Type':'application/json'},body:'{}'})
+  const job=await res.json()
+  if(job.state==='busy'){$('status').textContent='已有研究正在运行，点击侧栏查看。';return}
+  if(!job.id){$('status').textContent='这份记录不能单独复审。';return}
+  reviewKeys.delete(id)
+  if(location.hash!=='#run-'+job.id)history.replaceState(null,'','#run-'+job.id)
+  await refresh();await openRun(job.id)
+ }catch{$('status').textContent='复审没有提交。'}
+ finally{busy=false}
 }
 function readerNotes(x){
  const r=x.readerCheck
@@ -608,7 +655,7 @@ if(cur.compare)groups['新增']=rows.filter(r=>r.fresh)
 for(let k of ['事实','实测','观点','分歧','修正'])groups[k]=rows.filter(r=>r.type===k)
 groups['资料']=docs
 if(docs.some(d=>d.englishSearch))groups['英文文献']=docs.filter(d=>d.englishSearch)
-$('out').innerHTML='<div class="flex report"><h2>'+esc(cur.reportTitle||q)+'</h2><span class="tag">'+esc(mode)+'</span><button class="push" onclick="save()">↓ 导出 JSON</button></div><div class="muted">'+docs.length+' 份资料　·　'+rows.length+' 条陈述　·　'+esc([...new Set(notes)].join(' / '))+'</div>'+(cur.queries?.length?'<details><summary>检索过程 · '+cur.queries.length+' 条检索记录</summary><div class="proof">'+cur.queries.map(esc).join('<br>')+'</div></details>':'')+'<div class="tabs">'+Object.entries(groups).map(([k,v])=>'<button class="'+(tab===k?'active':'')+'" onclick="tab=this.dataset.t;draw()" data-t="'+k+'">'+k+' '+v.length+'</button>').join('')+'</div>';if(tab==='读者审稿'){$('out').insertAdjacentHTML('beforeend',readerNotes(cur));return}if(tab==='原子事实'){
+$('out').innerHTML='<div class="flex report"><h2>'+esc(cur.reportTitle||q)+'</h2><span class="tag">'+esc(mode)+'</span><button class="push" onclick="save()">↓ 导出 JSON</button></div><div class="muted">'+docs.length+' 份资料　·　'+rows.length+' 条陈述　·　'+esc([...new Set(notes)].join(' / '))+'</div>'+outcomeLine(cur.outcomes)+(cur.queries?.length?'<details><summary>检索过程 · '+cur.queries.length+' 条检索记录</summary><div class="proof">'+cur.queries.map(esc).join('<br>')+'</div></details>':'')+reviewOfferHtml(cur.reviewOffer)+diffHtml(cur.revisionDiff)+'<div class="tabs">'+Object.entries(groups).map(([k,v])=>'<button class="'+(tab===k?'active':'')+'" onclick="tab=this.dataset.t;draw()" data-t="'+k+'">'+k+' '+v.length+'</button>').join('')+'</div>';if(tab==='读者审稿'){$('out').insertAdjacentHTML('beforeend',readerNotes(cur));return}if(tab==='原子事实'){
  const cards=cur.facts.map(f=>'<details><summary><small>'+esc([f.subject,f.period,f.metric,f.value+f.unit].filter(Boolean).join(' · '))+'</small><div class="claim">'+esc(f.claim)+'</div>'+esc([f.author,f.origin,f.method].filter(Boolean).join(' · '))+'</summary>'+
  f.sources.map(s=>'<div class="proof">['+(s.doc+1)+'] '+title(docs[s.doc])+' · '+esc(docs[s.doc].kind)+contextAt(s.doc,s.quote,s.offset)+'</div>').join('')+'</details>')
  $('out').insertAdjacentHTML('beforeend','<p class="muted">从选读材料抽取的候选事实，可能包含未采纳的主张。展开查看逐字原文和上下文。</p>'+(cards.join('')||'暂无可定位的原子事实。'));return

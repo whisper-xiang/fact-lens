@@ -2,7 +2,7 @@
 from pathlib import Path
 from contextlib import closing
 import json,sqlite3,threading,uuid
-from datetime import datetime
+from datetime import datetime,timedelta
 import report
 
 DB=Path(__file__).with_name('research.sqlite3')
@@ -13,13 +13,52 @@ def query(sql,args=()):
         db.row_factory=sqlite3.Row
         return [dict(row) for row in db.execute(sql,args).fetchall()]
 
+def now():return datetime.now().astimezone().isoformat(timespec='seconds')
+
+def later(seconds):return (datetime.now().astimezone()+timedelta(seconds=seconds)).isoformat(timespec='seconds')
+
+def transaction(fn):
+    with closing(sqlite3.connect(DB,timeout=10)) as db:
+        db.row_factory=sqlite3.Row
+        db.execute('BEGIN IMMEDIATE')
+        try:
+            result=fn(db)
+            db.commit()
+            return result
+        except Exception:
+            db.rollback()
+            raise
+
 def init():
+    query('PRAGMA journal_mode=WAL')
     query('''CREATE TABLE IF NOT EXISTS research(
         id TEXT PRIMARY KEY,q TEXT NOT NULL,created TEXT,state TEXT,
         stage TEXT,snapshot TEXT,result TEXT,trace TEXT)''')
-    if 'trace' not in {row['name'] for row in query('PRAGMA table_info(research)')}:
-        query('ALTER TABLE research ADD COLUMN trace TEXT')
-    query("UPDATE research SET state='interrupted',stage='服务已重启，未自动重发请求' WHERE state='running'")
+    names={row['name'] for row in query('PRAGMA table_info(research)')}
+    if 'trace' not in names:query('ALTER TABLE research ADD COLUMN trace TEXT')
+    if 'parent' not in names:query('ALTER TABLE research ADD COLUMN parent TEXT')
+    query('''CREATE TABLE IF NOT EXISTS runs(
+        run_id TEXT PRIMARY KEY,parent_run_id TEXT,legacy_id TEXT UNIQUE,topic TEXT,
+        status TEXT,basis TEXT,budget_limit INTEGER,budget_used INTEGER,created TEXT)''')
+    query('''CREATE TABLE IF NOT EXISTS steps(
+        step_id TEXT PRIMARY KEY,run_id TEXT NOT NULL,chapter_id TEXT NOT NULL,stage TEXT NOT NULL,
+        revision INTEGER NOT NULL,status TEXT NOT NULL,owner TEXT,lease_until TEXT,attempt INTEGER NOT NULL DEFAULT 0,
+        checkpoint TEXT,UNIQUE(run_id,chapter_id,stage,revision))''')
+    query('''CREATE TABLE IF NOT EXISTS attempts(
+        attempt_id INTEGER PRIMARY KEY,step_id TEXT NOT NULL,attempt INTEGER NOT NULL,request_hash TEXT,
+        provider_request_id TEXT,model TEXT,usage TEXT,status TEXT,error_type TEXT,elapsed_ms INTEGER,response TEXT,
+        UNIQUE(step_id,request_hash))''')
+    query('''CREATE TABLE IF NOT EXISTS events(
+        run_id TEXT,seq INTEGER,kind TEXT,detail TEXT,created TEXT,PRIMARY KEY(run_id,seq))''')
+    query('''CREATE TABLE IF NOT EXISTS idempotency(key TEXT PRIMARY KEY,run_id TEXT,created TEXT)''')
+    query('''CREATE TABLE IF NOT EXISTS worker_slot(id INTEGER PRIMARY KEY CHECK(id=1),owner TEXT,heartbeat TEXT)''')
+    # A live worker lease keeps its task. Everything else still stops on process start.
+    query("""UPDATE research SET state='interrupted',stage='服务已重启，未自动重发请求'
+             WHERE state='running' AND id NOT IN (
+               SELECT r.legacy_id FROM runs r JOIN steps s ON s.run_id=r.run_id
+               WHERE r.legacy_id IS NOT NULL AND s.status='running' AND s.lease_until > ?)""",(now(),))
+    import library
+    library.ensure()
 
 def listing():
     return query("SELECT id,q,created,state,stage FROM research ORDER BY created DESC LIMIT 100")
@@ -43,23 +82,67 @@ def summarize(raw):
         queries=[str(q)[:120] for q in (x.get('queries') or []) if isinstance(q,str)][-8:],
         docs=len(docs),read=sum(1 for d in docs if isinstance(d,dict) and (d.get('readUrl') or d.get('kind') in kinds)))
 
+def load_saved(row):
+    for raw in (row.get('result'),row.get('snapshot')):
+        if not raw:continue
+        try:
+            saved=json.loads(raw)
+        except Exception:continue
+        if isinstance(saved,dict):return saved
+    return None
+
 def get(uid):
-    matches=query('SELECT id,q,created,state,stage,result,trace,snapshot FROM research WHERE id=?',(uid,))
+    matches=query('SELECT id,q,created,state,stage,result,trace,snapshot,parent FROM research WHERE id=?',(uid,))
     if not matches:return {'state':'missing'}
     row=matches[0]
-    row['result']=json.loads(row['result']) if row['result'] else None
+    raw_result=row['result']
+    row['result']=json.loads(raw_result) if raw_result else None
     raw_trace=row.pop('trace',None)
     raw_snap=row.pop('snapshot',None)
-    if row['state'] in ('running','error','interrupted'):
+    if row['state'] in ('running','error','interrupted','partial'):
         try:row['trace']=json.loads(raw_trace or '[]')
         except Exception:row['trace']=[]
         if not isinstance(row['trace'],list):row['trace']=[]
         if row['state']=='running':row['brief']=summarize(raw_snap)
+    if row['state']!='running':
+        saved=row['result'] if isinstance(row['result'],dict) else None
+        target=uid
+        if saved is None and raw_snap:
+            try:
+                parsed=json.loads(raw_snap)
+                if isinstance(parsed,dict):saved=parsed
+            except Exception:pass
+        if saved is None and row.get('parent'):
+            parents=query('SELECT result,snapshot FROM research WHERE id=?',(row['parent'],))
+            if parents:
+                saved=load_saved(parents[0])
+                target=row['parent']
+        offer=report.review_budget(saved) if isinstance(saved,dict) else None
+        if offer:
+            offer['target']=target
+            linked=query('SELECT budget_limit,budget_used,status FROM runs WHERE legacy_id=?',(uid,))
+            if linked and target==uid:
+                offer['limit']=linked[0]['budget_limit']
+                offer['spent']=linked[0]['budget_used']
+                offer['remaining']=linked[0]['budget_limit']-linked[0]['budget_used']
+                offer['runStatus']=linked[0]['status']
+            elif target!=uid:
+                offer['note']='上次复审结果未知，没有自动重发。'+offer['note']
+            row['reviewOffer']=offer
+    result=row.get('result')
+    if row['state']=='done' and isinstance(result,dict):
+        import library
+        library.ingest(uid,result)
+        counts=library.summary(uid)
+        if any(counts.values()):row['outcomes']=counts
     return row
 
 def save(uid,x):
-    query("UPDATE research SET state='done',stage='研究完成',snapshot=NULL,result=? WHERE id=? AND state='running'",
+    updated=query("UPDATE research SET state='done',stage='研究完成',snapshot=NULL,result=? WHERE id=? AND state='running' RETURNING id",
           (json.dumps(x,ensure_ascii=False),uid))
+    if updated:
+        import library
+        library.ingest(uid,x)
 
 def mark(uid,stage):
     rows=query("SELECT trace FROM research WHERE id=? AND state='running'",(uid,))
@@ -101,3 +184,36 @@ def submit(q,search,fixed=None):
 def remove(uid):
     query("DELETE FROM research WHERE id=?",(uid,))
     return {'ok':True}
+
+def submit_review(parent_id,key):
+    key=(key or '').strip()
+    if not key or len(key)>80:raise ValueError('缺少 Idempotency-Key')
+    parents=query('SELECT id,q,state,result,snapshot FROM research WHERE id=?',(parent_id,))
+    if not parents:return {'state':'missing'}
+    parent=parents[0]
+    saved=load_saved(parent)
+    preview=report.review_budget(saved) if saved else None
+    if not preview:return {'state':'unavailable'}
+    def tx(db):
+        found=db.execute('SELECT run_id FROM idempotency WHERE key=?',(key,)).fetchone()
+        if found:
+            row=db.execute('SELECT legacy_id,status,basis FROM runs WHERE run_id=?',(found['run_id'],)).fetchone()
+            return dict(id=row['legacy_id'],run_id=found['run_id'],state=row['status'],basis=row['basis'],duplicate=True)
+        if db.execute("SELECT id FROM research WHERE state='running'").fetchone():
+            return {'state':'busy'}
+        uid=uuid.uuid4().hex
+        run_id=uuid.uuid4().hex
+        stamp=now()
+        limit=preview['estimate']['total']
+        db.execute('''INSERT INTO research(id,q,created,state,stage,trace,parent) VALUES (?,?,?,?,?,?,?)''',
+                   (uid,parent['q'],stamp,'running','准备复审',json.dumps([dict(at=stamp,text='准备复审')],ensure_ascii=False),parent_id))
+        db.execute('''INSERT INTO runs(run_id,parent_run_id,legacy_id,topic,status,basis,budget_limit,budget_used,created)
+                      VALUES (?,?,?,?,?,?,?,?,?)''',
+                   (run_id,parent_id,uid,parent['q'],'queued',preview['basis'],limit,0,stamp))
+        db.execute('''INSERT INTO steps(step_id,run_id,chapter_id,stage,revision,status,attempt)
+                      VALUES (?,?,?,?,?,?,0)''',(uuid.uuid4().hex,run_id,'all','reader',1,'queued'))
+        db.execute('INSERT INTO idempotency(key,run_id,created) VALUES (?,?,?)',(key,run_id,stamp))
+        db.execute('INSERT INTO events(run_id,seq,kind,detail,created) VALUES (?,?,?,?,?)',
+                   (run_id,1,'queued','仅重做审稿',stamp))
+        return dict(id=uid,run_id=run_id,state='queued',basis=preview['basis'],duplicate=False)
+    return transaction(tx)
