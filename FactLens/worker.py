@@ -200,17 +200,62 @@ def execute_available(owner):
     execute_run(rows[0]['run_id'],owner)
     return True
 
+def claim_dispatch(owner):
+    """Take one research that has not started. An expired lease is left for the user to resume."""
+    def tx(db):
+        row=db.execute('SELECT id,kind,payload FROM dispatch WHERE owner IS NULL ORDER BY rowid LIMIT 1').fetchone()
+        if not row:return None
+        live=db.execute("SELECT q FROM research WHERE id=? AND state='running'",(row['id'],)).fetchone()
+        if not live:
+            db.execute('DELETE FROM dispatch WHERE id=?',(row['id'],))
+            return None
+        changed=db.execute("""UPDATE dispatch SET owner=?,lease_until=?
+                              WHERE id=? AND owner IS NULL RETURNING id""",
+                           (owner,jobs.later(120),row['id'])).fetchone()
+        if not changed:return None
+        item=dict(row)
+        item['q']=live['q']
+        return item
+    return jobs.transaction(tx)
+
+def run_claimed(item,owner):
+    stop=threading.Event()
+    def renew():
+        while not stop.wait(3):
+            jobs.query('UPDATE dispatch SET lease_until=? WHERE id=? AND owner=?',(jobs.later(120),item['id'],owner))
+    threading.Thread(target=renew,daemon=True).start()
+    try:
+        import app as gateway
+        payload=json.loads(item['payload'] or '{}')
+        if item['kind']=='resume':
+            jobs._resume(item['id'],gateway.search)
+        else:
+            jobs.execute(item['id'],item['q'],gateway.search,payload.get('titles'),payload.get('ids'))
+    finally:
+        stop.set()
+        jobs.query('DELETE FROM dispatch WHERE id=? AND owner=?',(item['id'],owner))
+
+def once(owner='worker'):
+    item=claim_dispatch(owner)
+    if not item:return False
+    run_claimed(item,owner)
+    return True
+
 def loop(owner):
     if not acquire_slot(owner):return
     while not _stop:
         try:
-            if not execute_available(owner):
-                renew_slot(owner)
-                time.sleep(0.4)
+            if execute_available(owner) or once(owner):
+                continue
+            renew_slot(owner)
+            time.sleep(0.4)
         except Exception:
             time.sleep(0.4)
 
-def start():
-    if getattr(start,'started',False):return
-    start.started=True
-    threading.Thread(target=loop,args=(uuid.uuid4().hex,),daemon=True).start()
+def main():
+    """Run reviews and new research. Starting this process does not interrupt a live lease."""
+    jobs.init(interrupt=False)
+    loop(uuid.uuid4().hex)
+
+if __name__=='__main__':
+    main()

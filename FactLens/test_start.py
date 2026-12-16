@@ -25,19 +25,17 @@ class StartTest(unittest.TestCase):
         jobs.DB=self.old
         self.tmp.cleanup()
     def test_same_key_starts_one_research(self):
-        with patch.object(jobs.threading,'Thread') as started:
-            first=jobs.start('题','same',lambda *args:None)
-            second=jobs.start('题','same',lambda *args:None)
-            third=jobs.start('另一题','other',lambda *args:None)
-            self.assertEqual(started.call_count,1)
+        first=jobs.start('题','same',lambda *args:None)
+        second=jobs.start('题','same',lambda *args:None)
+        third=jobs.start('另一题','other',lambda *args:None)
+        self.assertEqual(len(jobs.query('SELECT id FROM dispatch')),1)
         self.assertEqual(first['id'],second['id'])
         self.assertTrue(second['duplicate'])
         self.assertEqual(third['state'],'busy')
         self.assertEqual(len(jobs.query('SELECT id FROM research')),1)
         jobs.query("UPDATE research SET state='done',stage='研究完成' WHERE id=?",(first['id'],))
-        with patch.object(jobs.threading,'Thread') as started:
-            again=jobs.start('新题','same',lambda *args:None)
-            self.assertEqual(started.call_count,0)
+        again=jobs.start('新题','same',lambda *args:None)
+        self.assertEqual(len(jobs.query('SELECT id FROM dispatch')),1)
         self.assertEqual(again['id'],first['id'])
         self.assertTrue(again['duplicate'])
         self.assertEqual(len(jobs.query('SELECT id FROM research')),1)

@@ -6,7 +6,7 @@ from unittest.mock import patch
 from urllib.error import HTTPError
 from urllib.request import Request,urlopen
 
-import app,jobs,report
+import app,jobs,report,worker
 
 
 A='a'*32
@@ -43,7 +43,7 @@ class OutlineTest(unittest.TestCase):
         seen=[]
         with patch.object(jobs,'execute',lambda *args:seen.append(args)):
             first=jobs.start('题','once',None,[dict(id=B,title='乙'),dict(id=A,title='甲')])
-            time.sleep(0.2)
+            self.assertTrue(worker.once('outline-test'))
             second=jobs.start('题','once',None,[dict(id=A,title='甲'),dict(id=B,title='乙')])
         self.assertEqual(len(seen),1)
         self.assertEqual(seen[0][3],['乙','甲'])

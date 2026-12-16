@@ -1,7 +1,7 @@
 import os,re,json,html,urllib.request as u,urllib.parse as p,concurrent.futures as cf
 from pathlib import Path
-from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
-import reader,ark,jobs,report,worker,library
+from http.server import BaseHTTPRequestHandler
+import reader,ark,jobs,report,library
 ROOT=Path(__file__).resolve().parent
 DIST=ROOT/'web'/'dist'
 MEDIA={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.svg':'image/svg+xml'}
@@ -130,113 +130,156 @@ def run(b):
         if essay:chapters=essay;edition='预编专题 · 依据四份选读资料'
         else:chapters=reader.extract(q,docs)
     return dict(q=q,docs=docs,rows=rows,notes=notes,mode=mode,chapters=chapters,edition=edition)
-class Handler(BaseHTTPRequestHandler):
-    def reply(self,data,ct='application/json',status=200):
-        self.send_response(status);self.send_header('Content-Type',ct+'; charset=utf-8');self.end_headers()
-        self.wfile.write(data if isinstance(data,bytes) else json.dumps(data,ensure_ascii=False).encode())
-    def do_GET(self):
-        parsed=p.urlsplit(self.path)
+def pack(data,ctype='application/json',status=200,extra=None):
+    if isinstance(data,bytes):
+        raw=data
+        if ctype.startswith('text/') or ctype.startswith('application/json'):
+            if 'charset' not in ctype:ctype+='; charset=utf-8'
+    else:
+        raw=json.dumps(data,ensure_ascii=False).encode()
+        ctype='application/json; charset=utf-8'
+    return status,ctype,raw,extra or {}
+
+def miss(status):
+    return status,'',b'',{}
+
+def perform(method,path,headers,raw,port):
+    """One route table for the compatibility server and FastAPI."""
+    def header(name,default=''):
+        value=headers.get(name)
+        return default if value is None else value
+    local=header('Host')==f'127.0.0.1:{port}'
+    parsed=p.urlsplit(path)
+    if method=='GET':
         if parsed.path=='/api/v2/library':
-            if self.headers.get('Host')!=f'127.0.0.1:{self.server.server_port}':return self.send_error(403)
+            if not local:return miss(403)
             q=(p.parse_qs(parsed.query).get('q') or [''])[0]
-            return self.reply(library.search(q[:200]))
+            return pack(library.search(q[:200]))
         if parsed.path.startswith('/api/v2/passages/'):
-            if self.headers.get('Host')!=f'127.0.0.1:{self.server.server_port}':return self.send_error(403)
+            if not local:return miss(403)
             pid=parsed.path.rsplit('/',1)[-1]
-            if not re.fullmatch(r'[a-f0-9]{32}',pid):return self.send_error(404)
+            if not re.fullmatch(r'[a-f0-9]{32}',pid):return miss(404)
             item=library.read_passage(pid)
-            if not item:return self.send_error(404)
-            return self.reply(item)
+            if not item:return miss(404)
+            return pack(item)
         if parsed.path.startswith('/api/v2/reports/'):
-            if self.headers.get('Host')!=f'127.0.0.1:{self.server.server_port}':return self.send_error(403)
+            if not local:return miss(403)
             uid=parsed.path.rsplit('/',1)[-1]
-            if not re.fullmatch(r'[a-f0-9]{32}',uid):return self.send_error(404)
-            return self.reply(jobs.report_view(uid))
-        if parsed.path=='/app' or parsed.path.startswith('/app/'):return self.send_app(parsed.path)
+            if not re.fullmatch(r'[a-f0-9]{32}',uid):return miss(404)
+            return pack(jobs.report_view(uid))
+        if parsed.path=='/app' or parsed.path.startswith('/app/'):
+            return app_file(parsed.path)
         if parsed.path.startswith('/api/v2/runs/'):
-            if self.headers.get('Host')!=f'127.0.0.1:{self.server.server_port}':return self.send_error(403)
+            if not local:return miss(403)
             bits=[part for part in parsed.path.split('/') if part]
             uid=bits[3] if len(bits)>3 else ''
-            if not re.fullmatch(r'[a-f0-9]{32}',uid) or len(bits) not in (4,5):return self.send_error(404)
+            if not re.fullmatch(r'[a-f0-9]{32}',uid) or len(bits) not in (4,5):return miss(404)
             if len(bits)==5:
-                if bits[4]!='events':return self.send_error(404)
-                rows=jobs.events_after(uid,self.headers.get('Last-Event-ID') or '0')
-                if rows is None:return self.send_error(404)
-                return self.reply(rows)
-            return self.reply(jobs.progress(uid))
-        if self.path.startswith('/jobs'):
-            if self.headers.get('Host')!=f'127.0.0.1:{self.server.server_port}':return self.send_error(403)
-            self.send_response(200)
-            self.send_header('Content-Type','application/json; charset=utf-8')
-            self.send_header('Cache-Control','no-store')
-            self.end_headers()
-            data=jobs.listing() if self.path=='/jobs' else jobs.get(self.path.split('/')[-1])
-            return self.wfile.write(json.dumps(data,ensure_ascii=False).encode())
-        if self.path=='/sample':
-            return self.reply((ROOT/'docs'/'样稿'/'工农剪刀差.html').read_bytes(),'text/html')
-        if self.path=='/trial' and (ROOT/'.trial.json').exists():
-            return self.reply((ROOT/'.trial.json').read_bytes())
-        if self.path=='/essay':
+                if bits[4]!='events':return miss(404)
+                rows=jobs.events_after(uid,header('Last-Event-ID','0'))
+                if rows is None:return miss(404)
+                return pack(rows)
+            return pack(jobs.progress(uid))
+        if parsed.path.startswith('/jobs'):
+            if not local:return miss(403)
+            data=jobs.listing() if parsed.path=='/jobs' else jobs.get(parsed.path.split('/')[-1])
+            return pack(data,extra={'Cache-Control':'no-store'})
+        if parsed.path=='/sample':
+            return pack((ROOT/'docs'/'样稿'/'工农剪刀差.html').read_bytes(),'text/html')
+        if parsed.path=='/trial' and (ROOT/'.trial.json').exists():
+            return pack((ROOT/'.trial.json').read_bytes())
+        if parsed.path=='/essay':
             docs,chapters=reader.read_essay()
-            return self.reply(dict(q='工农剪刀差',docs=docs,rows=rules(docs),mode='本地规则',notes=['预选文献，可重新检索'],chapters=chapters,edition='预编专题 · 依据四份选读资料'))
-        if self.path=='/config':return self.reply(dict(ai=bool(key) or ark.configured(),ark=ark.configured(),plugin=ark.configured(),web=bool(tv)))
-        self.reply((ROOT/'index.html').read_bytes(),'text/html')
-    def send_app(self,path):
-        if path=='/app':
-            self.send_response(302);self.send_header('Location','/app/');self.end_headers();return
-        rel=path[len('/app/'):] or 'index.html'
-        root=DIST.resolve()
-        target=(root/rel).resolve()
-        kind=MEDIA.get(target.suffix)
-        if not target.is_relative_to(root) or not target.is_file() or not kind:return self.send_error(404)
-        data=target.read_bytes()
-        self.send_response(200)
-        self.send_header('Content-Type',kind)
-        self.send_header('Cache-Control','no-store' if target.suffix=='.html' else 'public, max-age=86400')
+            return pack(dict(q='工农剪刀差',docs=docs,rows=rules(docs),mode='本地规则',notes=['预选文献，可重新检索'],chapters=chapters,edition='预编专题 · 依据四份选读资料'))
+        if parsed.path=='/config':return pack(dict(ai=bool(key) or ark.configured(),ark=ark.configured(),plugin=ark.configured(),web=bool(tv)))
+        return pack((ROOT/'index.html').read_bytes(),'text/html')
+    if method!='POST':return miss(404)
+    if header('Content-Type').startswith('application/x-www-form-urlencoded'):return miss(403)
+    if header('Origin')!=f'http://127.0.0.1:{port}':return miss(403)
+    try:
+        data=json.loads(raw)
+        route=parsed.path
+        if route=='/remove':return pack(jobs.remove(data['id']))
+        if route.startswith('/api/v2/runs/') and route.endswith('/cancel'):
+            uid=route.split('/')[4]
+            if not re.fullmatch(r'[a-f0-9]{32}',uid):return miss(404)
+            result=jobs.cancel(uid)
+            return pack(result,status=202 if result.get('state')=='cancelled' else 200)
+        if route.startswith('/api/v2/runs/') and route.endswith('/resume'):
+            uid=route.split('/')[4]
+            if not re.fullmatch(r'[a-f0-9]{32}',uid):return miss(404)
+            result=jobs.resume(uid,header('Idempotency-Key'),search)
+            return pack(result,status=202 if result.get('state')=='running' else 200)
+        if route.startswith('/api/v2/runs/') and route.endswith('/revisions'):
+            uid=route.split('/')[4]
+            if not re.fullmatch(r'[a-f0-9]{32}',uid):return miss(404)
+            result=jobs.submit_review(uid,header('Idempotency-Key'))
+            return pack(result,status=202 if result.get('id') else 200)
+        if route=='/api/v2/outlines':
+            q=(data.get('q') or '').strip()[:200]
+            if not q or not ark.configured() or data.get('paste'):return miss(400)
+            return pack(jobs.draft_outline(q,header('Idempotency-Key')))
+        if route=='/api/v2/runs':
+            q=(data.get('q') or '').strip()[:200]
+            if not q or not ark.configured() or data.get('paste'):return miss(400)
+            result=jobs.start(q,header('Idempotency-Key'),search,data.get('outline'))
+            return pack(result,status=202 if result.get('state')=='running' else 200)
+        if route in ('/jobs','/outline'):
+            q=data['q'].strip()[:200]
+            if not q or not ark.configured() or data.get('paste'):return miss(400)
+            if route=='/outline':return pack(report.outline(q))
+            return pack(jobs.submit(q,search,data.get('outline')))
+        if route=='/search':return pack(run(data))
+        return miss(404)
+    except Exception:
+        return miss(400)
+
+def app_file(path):
+    if path=='/app':
+        return 302,'',b'',{'Location':'/app/'}
+    rel=path[len('/app/'):] or 'index.html'
+    root=DIST.resolve()
+    target=(root/rel).resolve()
+    kind=MEDIA.get(target.suffix)
+    if not target.is_relative_to(root) or not target.is_file() or not kind:return miss(404)
+    cache='no-store' if target.suffix=='.html' else 'public, max-age=86400'
+    return pack(target.read_bytes(),kind,extra={'Cache-Control':cache})
+
+class Handler(BaseHTTPRequestHandler):
+    def emit(self,status,ctype,data,extra):
+        if status in (400,403,404):return self.send_error(status)
+        self.send_response(status)
+        if ctype:self.send_header('Content-Type',ctype)
+        for name,value in extra.items():self.send_header(name,value)
         self.send_header('Content-Length',str(len(data)))
         self.end_headers()
         self.wfile.write(data)
+    def do_GET(self):
+        self.emit(*perform('GET',self.path,self.headers,b'',self.server.server_port))
     def do_POST(self):
-        if self.headers.get('Content-Type','').startswith('application/x-www-form-urlencoded'):return self.send_error(403)
-        if self.headers.get('Origin')!=f'http://127.0.0.1:{self.server.server_port}':return self.send_error(403)
         try:
-            data=json.loads(self.rfile.read(min(1500000,int(self.headers['Content-Length']))))
-            if self.path=='/remove':return self.reply(jobs.remove(data['id']))
-            if self.path.startswith('/api/v2/runs/') and self.path.endswith('/cancel'):
-                uid=self.path.split('/')[4]
-                if not re.fullmatch(r'[a-f0-9]{32}',uid):return self.send_error(404)
-                result=jobs.cancel(uid)
-                return self.reply(result,status=202 if result.get('state')=='cancelled' else 200)
-            if self.path.startswith('/api/v2/runs/') and self.path.endswith('/resume'):
-                uid=self.path.split('/')[4]
-                if not re.fullmatch(r'[a-f0-9]{32}',uid):return self.send_error(404)
-                result=jobs.resume(uid,self.headers.get('Idempotency-Key',''),search)
-                return self.reply(result,status=202 if result.get('state')=='running' else 200)
-            if self.path.startswith('/api/v2/runs/') and self.path.endswith('/revisions'):
-                uid=self.path.split('/')[4]
-                if not re.fullmatch(r'[a-f0-9]{32}',uid):return self.send_error(404)
-                result=jobs.submit_review(uid,self.headers.get('Idempotency-Key',''))
-                return self.reply(result,status=202 if result.get('id') else 200)
-            if self.path=='/api/v2/outlines':
-                q=(data.get('q') or '').strip()[:200]
-                if not q or not ark.configured() or data.get('paste'):return self.send_error(400)
-                return self.reply(jobs.draft_outline(q,self.headers.get('Idempotency-Key','')))
-            if self.path=='/api/v2/runs':
-                q=(data.get('q') or '').strip()[:200]
-                if not q or not ark.configured() or data.get('paste'):return self.send_error(400)
-                result=jobs.start(q,self.headers.get('Idempotency-Key',''),search,data.get('outline'))
-                return self.reply(result,status=202 if result.get('state')=='running' else 200)
-            if self.path in ('/jobs','/outline'):
-                q=data['q'].strip()[:200]
-                if not q or not ark.configured() or data.get('paste'):return self.send_error(400)
-                if self.path=='/outline':
-                    return self.reply(report.outline(q))
-                return self.reply(jobs.submit(q,search,data.get('outline')))
-            if self.path=='/search':return self.reply(run(data))
-            self.send_error(404)
-        except Exception:self.send_error(400)
-if __name__=='__main__':
-    server=ThreadingHTTPServer(('127.0.0.1',8765),Handler)
+            raw=self.rfile.read(min(1500000,int(self.headers['Content-Length'])))
+        except Exception:
+            return self.send_error(400)
+        self.emit(*perform('POST',self.path,self.headers,raw,self.server.server_port))
+
+def main():
+    import signal,subprocess,sys
+    python=ROOT/'.venv'/'bin'/'python'
+    if python.exists() and Path(sys.executable).resolve()!=python.resolve():
+        os.execv(python,[str(python),*sys.argv])
+    import uvicorn
     jobs.init()
-    worker.start()
-    server.serve_forever()
+    proc=subprocess.Popen([sys.executable,'-m','worker'],cwd=ROOT)
+    def stop(*_):
+        if proc.poll() is None:proc.terminate()
+    signal.signal(signal.SIGTERM,stop)
+    try:
+        uvicorn.run('gateway:api',host='127.0.0.1',port=8765,reload=False)
+    finally:
+        stop()
+        try:proc.wait(5)
+        except subprocess.TimeoutExpired:proc.kill()
+
+if __name__=='__main__':
+    main()

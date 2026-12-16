@@ -29,7 +29,7 @@ def transaction(fn):
             db.rollback()
             raise
 
-def init():
+def init(interrupt=True):
     query('PRAGMA journal_mode=WAL')
     query('''CREATE TABLE IF NOT EXISTS research(
         id TEXT PRIMARY KEY,q TEXT NOT NULL,created TEXT,state TEXT,
@@ -53,11 +53,16 @@ def init():
     query('''CREATE TABLE IF NOT EXISTS idempotency(key TEXT PRIMARY KEY,run_id TEXT,created TEXT)''')
     query('''CREATE TABLE IF NOT EXISTS outlines(key TEXT PRIMARY KEY,body TEXT NOT NULL,created TEXT)''')
     query('''CREATE TABLE IF NOT EXISTS worker_slot(id INTEGER PRIMARY KEY CHECK(id=1),owner TEXT,heartbeat TEXT)''')
+    query('''CREATE TABLE IF NOT EXISTS dispatch(
+        id TEXT PRIMARY KEY,kind TEXT NOT NULL,payload TEXT,owner TEXT,lease_until TEXT)''')
     # A live worker lease keeps its task. Everything else still stops on process start.
-    query("""UPDATE research SET state='interrupted',stage='服务已重启，未自动重发请求'
-             WHERE state='running' AND id NOT IN (
-               SELECT r.legacy_id FROM runs r JOIN steps s ON s.run_id=r.run_id
-               WHERE r.legacy_id IS NOT NULL AND s.status='running' AND s.lease_until > ?)""",(now(),))
+    if interrupt:
+        query("""UPDATE research SET state='interrupted',stage='服务已重启，未自动重发请求'
+                 WHERE state='running' AND id NOT IN (
+                   SELECT r.legacy_id FROM runs r JOIN steps s ON s.run_id=r.run_id
+                   WHERE r.legacy_id IS NOT NULL AND s.status='running' AND s.lease_until > ?)
+                 AND id NOT IN (
+                   SELECT id FROM dispatch WHERE owner IS NOT NULL AND lease_until > ?)""",(now(),now()))
     import library
     library.ensure()
 
@@ -355,10 +360,9 @@ def resume(uid,key,search):
             WHERE id=? AND state IN ('interrupted','error','partial','cancelled') RETURNING id""",(uid,)).fetchone()
         if not changed:return {'state':'busy'}
         db.execute('INSERT INTO idempotency(key,run_id,created) VALUES (?,?,?)',(key,uid,now()))
+        db.execute('INSERT INTO dispatch(id,kind,payload) VALUES (?,?,?)',(uid,'resume','{}'))
         return dict(id=uid,state='running',duplicate=False)
     result=transaction(tx)
-    if result.get('state')=='running' and not result.get('duplicate'):
-        threading.Thread(target=_resume,args=(uid,search),daemon=True).start()
     return result
 
 def draft_outline(q,key):
@@ -405,21 +409,24 @@ def start(q,key,search,fixed=None):
         db.execute('''INSERT INTO research(id,q,created,state,stage,trace) VALUES (?,?,?,?,?,?)''',
                    (uid,q,stamp,'running','准备研究',json.dumps([dict(at=stamp,text='准备研究')],ensure_ascii=False)))
         db.execute('INSERT INTO idempotency(key,run_id,created) VALUES (?,?,?)',(key,uid,stamp))
+        db.execute('INSERT INTO dispatch(id,kind,payload) VALUES (?,?,?)',
+                   (uid,'research',json.dumps(dict(titles=fixed,ids=ids),ensure_ascii=False)))
         return dict(id=uid,state='running',duplicate=False)
-    result=transaction(tx)
-    if result.get('state')=='running' and not result.get('duplicate'):
-        threading.Thread(target=execute,args=(result['id'],q,search,fixed,ids),daemon=True).start()
-    return result
+    return transaction(tx)
 
 def submit(q,search,fixed=None):
     fixed=report.validate_outline(fixed)
     uid=uuid.uuid4().hex
-    now=datetime.now().astimezone().isoformat(timespec='seconds')
-    rows=query("""INSERT INTO research(id,q,created,state,stage,trace)
-        SELECT ?,?,?,'running','准备研究',? WHERE NOT EXISTS(SELECT 1 FROM research WHERE state='running') RETURNING id""",
-        (uid,q,now,json.dumps([dict(at=now,text='准备研究')],ensure_ascii=False)))
-    if not rows:return {'state':'busy'}
-    threading.Thread(target=execute,args=(uid,q,search,fixed),daemon=True).start()
+    stamp=now()
+    def tx(db):
+        row=db.execute("""INSERT INTO research(id,q,created,state,stage,trace)
+            SELECT ?,?,?,'running','准备研究',? WHERE NOT EXISTS(SELECT 1 FROM research WHERE state='running') RETURNING id""",
+            (uid,q,stamp,json.dumps([dict(at=stamp,text='准备研究')],ensure_ascii=False))).fetchone()
+        if not row:return None
+        db.execute('INSERT INTO dispatch(id,kind,payload) VALUES (?,?,?)',
+                   (uid,'research',json.dumps(dict(titles=fixed,ids=None),ensure_ascii=False)))
+        return uid
+    if not transaction(tx):return {'state':'busy'}
     return dict(id=uid,state='running')
 
 def remove(uid):
