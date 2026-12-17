@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { draftOutline, startRun, type Chapter } from './api'
 
 function requests(count: number) {
-  return 7 + 3 * count + Math.ceil((count * 10 + 1) / 10)
+  return 10 + 3 * count + Math.ceil((count * 10 + 1) / 10)
 }
 
 export function OutlineEditor({ onStart }: { onStart: (id: string) => void }) {
@@ -67,14 +67,14 @@ export function OutlineEditor({ onStart }: { onStart: (id: string) => void }) {
     const q = topic.trim()
     const titles = chapters.map(item => item.title.trim())
     if (!q) { setNotice('请补充主题'); return }
-    if (titles.length < 2 || titles.some(title => !title) || new Set(titles).size !== titles.length) {
+    if (titles.length && (titles.length < 2 || titles.some(title => !title) || new Set(titles).size !== titles.length)) {
       setNotice('请填写不同的章名。')
       return
     }
     setBusy(true)
     setNotice('正在提交研究…')
     try {
-      const job = await startRun(q, chapters.map((item, index) => ({ id: item.id, title: titles[index] })))
+      const job = await startRun(q, chapters.length ? chapters.map((item, index) => ({ id: item.id, title: titles[index] })) : null)
       if (job.state === 'busy') { setNotice('已有深度研究正在运行，点击侧栏查看。'); return }
       if (!job.id) throw new Error('missing')
       onStart(job.id)
@@ -87,13 +87,13 @@ export function OutlineEditor({ onStart }: { onStart: (id: string) => void }) {
 
   return (
     <>
-      <h1>编辑目录</h1>
-      <p className="muted">先定章节和顺序。编号跟章节走，调整顺序仍是原来的章节。</p>
-      <form onSubmit={event => { event.preventDefault(); void (chapters.length ? submit() : plan(false)) }}>
+      <h1>{chapters.length ? "编辑目录" : "你想了解什么？"}</h1>
+      <p className="muted">从中英文公开资料和本地原文中查证。可以直接研究，也可以先调整章节。</p>
+      <form onSubmit={event => { event.preventDefault(); void submit() }}>
         <input className="topic" aria-label="研究主题" maxLength={200} placeholder="输入主题，查找事实、观点与原始证据" value={topic} onChange={event => { setTopic(event.target.value); setChapters([]); setHeading(''); setThread(''); setNotice('') }} required />
         <div className="row">
           <button type="button" disabled={busy || !topic.trim()} onClick={() => void plan(chapters.length > 0)}>{chapters.length ? '重新拟定' : '拟定目录'}</button>
-          {chapters.length ? <button className="primary" type="submit" disabled={busy}>按目录研究</button> : null}
+          <button className="primary push" type="submit" disabled={busy || !topic.trim()}>{chapters.length ? "按目录研究" : "开始深度研究"}</button>
         </div>
         {heading ? <p><b>{heading}</b></p> : null}
         {thread ? <p className="muted">{thread}</p> : null}

@@ -79,3 +79,52 @@ button.cite.current { background: var(--walnut-wash) }
   .toc { position: static; flex-direction: row; overflow: auto }
   .toc button { flex-shrink: 0 }
 }
+aside a { text-decoration: none; border-radius: 9px }
+aside a.quiet { padding: 4px 12px }
+form { background: var(--card); padding: 20px; border-radius: 14px; margin: 24px 0 }
+form .row { margin-top: 15px }
+textarea { resize: vertical; margin: 14px 0 }
+summary { cursor: pointer; padding: 12px 0; color: var(--walnut) }
+details { margin: 12px 0; border-top: 1px solid var(--line) }
+.prose, .rail, .drawer, .panel { min-width: 0; overflow-wrap: anywhere }
+.rail { inset: 18px auto auto auto; width: 100%; border: 0; border-radius: 12px; padding: 16px }
+.toc { max-height: calc(100vh - 48px); overflow: auto }
+.scroll { overflow: auto; margin: 12px 0 22px }
+table { width: 100%; text-align: left; border-collapse: collapse }
+td, th { padding: 10px; border-bottom: 1px solid var(--line); vertical-align: top; min-width: 78px }
+th { background: var(--card) }
+.prose p.muted { font: 13px/1.7 var(--sans) }
+@media (min-width: 761px) and (max-width: 1280px) {
+  main { padding: 24px }
+  .read { grid-template-columns: minmax(0,1fr) 220px; gap: 16px }
+  .toc { grid-column: 1/-1; position: static; flex-direction: row; overflow: auto }
+  .toc button { flex-shrink: 0 }
+}
+@media (max-width: 760px) {
+  .read { grid-template-columns: minmax(0,1fr) }
+  .rail { display:none }
+}
+
+.audit { max-height: 52vh; overflow: auto; padding-right: 10px }
+.audit > div { border-bottom: 1px solid var(--line); padding: 12px 0 }
+.studies h2, .studies h3 { font-family: var(--serif); font-weight: 500; line-height: 1.55 }
+.studies h2 { margin: 26px 0 12px; font-size: 21px }
+.studies .panel h2, .studies h3 { margin: 6px 0 12px }
+.studies h3 { font-size: 19px }
+.studies h3 a { text-decoration-thickness: 1px; text-underline-offset: 4px }
+.studies summary { line-height: 1.85; color: var(--ink) }
+.studies b, .studies strong { color: var(--walnut); margin-right: 6px }
+.studies blockquote { margin: 6px 0 16px; font: 16px/1.8 var(--serif); border-left: 2px solid var(--walnut); padding-left: 14px }
+.studies blockquote small { font: 12px/1.6 var(--sans); margin-bottom: 6px }
+.studies input { background: var(--card); padding: 12px; margin: 0 0 12px; border-radius: 9px }
+.studies .sides { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; margin: 12px 0 }
+.studies .sides > div { background: var(--paper); padding: 14px; border-radius: 8px; overflow-wrap: anywhere }
+.studies .sides .assumption { font: 600 17px/1.6 var(--serif); margin: 6px 0 }
+.studies .sides details { margin-bottom: 4px }
+.studies .sides blockquote { max-height: 350px; overflow: auto }
+.studies .comparison table { font-variant-numeric: tabular-nums }
+.studies .comparison td { white-space: nowrap }
+@media (max-width: 860px) {
+  .studies .sides { grid-template-columns: minmax(0,1fr) }
+  .studies .panel { padding: 14px }
+}

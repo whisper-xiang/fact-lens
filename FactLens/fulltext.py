@@ -45,6 +45,12 @@ def article(raw):
     for z in re.split(r'</(?:p|section|div|h[1-6]|tr|li)\s*>|<br[^>]*>',s,flags=re.I):
         line=' '.join(html.unescape(re.sub('<[^>]+>','',z)).split())
         if len(line)>=14 and line not in lines:lines.append(line)
+    # Freeze column headers with each group of rows for statistical yearbooks.
+    first=next((i for i,line in enumerate(lines) if re.match(r'^(?:19|20)\d{2} *[|]',line)),None)
+    if first and first<10 and sum(line.count('|')>=4 for line in lines)>=6:
+        header=' '.join(lines[:first])
+        if len(header)<320 and '指数' in header:
+            lines=[header+' '+line for line in lines[first:] if re.search('[0-9一-鿿]',line)]
     return '\n'.join(lines)[:100000],pdf
 
 def pdf_noise(text):
@@ -100,7 +106,7 @@ def expand(d):
                 if extra:
                     pdf=url.urljoin(link,extra)
                     if permitted(pdf) and pdf!=target and pdf not in choices:choices.insert(0,pdf)
-                if len(text)<600 or not re.search('[。！？]|[a-z]\\. ',text):
+                if len(text)<600 or not (re.search(r'[。！？]|[a-z]\. ',text) or len(re.findall(r'19\d{2} *[|]',text))>=5):
                     reasons.append('页面只有摘要或正文过短');continue
                 if len(text)<len(d['text']) and text[:80] in d['text']:
                     reasons.append('与摘要重复');continue

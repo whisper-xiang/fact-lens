@@ -65,6 +65,8 @@ def init(interrupt=True):
                    SELECT id FROM dispatch WHERE owner IS NOT NULL AND lease_until > ?)""",(now(),now()))
     import library
     library.ensure()
+    import studies
+    studies.ensure()
 
 def listing():
     return query("SELECT id,q,created,state,stage FROM research ORDER BY created DESC LIMIT 100")
@@ -142,7 +144,8 @@ def get(uid):
     result=row.get('result')
     if row['state']=='done' and isinstance(result,dict):
         import library
-        library.ingest(uid,result)
+        if not query('SELECT 1 FROM run_sources WHERE run_id=? LIMIT 1',(uid,)):
+            library.ingest(uid,result)
         counts=library.summary(uid)
         if any(counts.values()):row['outcomes']=counts
     return row
@@ -178,6 +181,7 @@ def progress(uid):
     if result:actions.append('openReport')
     return dict(id=row['id'],q=row.get('q') or '',created=row.get('created') or '',state=row['state'],
                 stage=row.get('stage') or '',parent=row.get('parent'),steps=steps,brief=row.get('brief'),
+                repairOffer=report.repair_budget(result) if row['state']=='done' else None,
                 reviewOffer=row.get('reviewOffer'),resumeOffer=row.get('resumeOffer'),outcomes=row.get('outcomes'),budget=budget,
                 checkpoints=checkpoints,actions=actions,reportReady=bool(result))
 
@@ -185,7 +189,7 @@ def _citations(row):
     found=[]
     for pair in row.get('e') or []:
         if isinstance(pair,(list,tuple)) and len(pair)>=2 and type(pair[0]) is int:
-            found.append((pair[0],str(pair[1])[:500]))
+            found.append((pair[0],str(pair[1])))
     return found
 
 def report_view(uid):
@@ -196,6 +200,10 @@ def report_view(uid):
     if not result:return dict(id=row.get('id') or uid,state=row.get('state'),ready=False)
     docs=result.get('docs') if isinstance(result.get('docs'),list) else []
     saved_rows=[item for item in (result.get('rows') or []) if isinstance(item,dict)]
+    import library
+    locations=library.locations(uid)
+    def reference(index,quote):
+        return dict(index=index,quote=quote,**locations.get((index,quote),{}))
     by_text,cited,first_quote={},set(),{}
     for item in saved_rows:
         pairs=_citations(item)
@@ -204,6 +212,7 @@ def report_view(uid):
         for index,quote in pairs:
             cited.add(index)
             first_quote.setdefault(index,quote)
+    intro=next((item.get('body') for item in saved_rows if item.get('part')=='intro'),None)
     chapters=[]
     raw=result.get('chapters') if isinstance(result.get('chapters'),list) else []
     for block in raw:
@@ -215,9 +224,15 @@ def report_view(uid):
             elif isinstance(para,str):
                 text,cites=para,[]
             else:continue
-            known={index:quote for index,quote in by_text.get(text,[])}
-            if not cites:cites=[index for index,_quote in by_text.get(text,[])]
-            evidence=[dict(index=index,quote=known.get(index) or first_quote.get(index) or '') for index in cites if index>=0]
+            known=by_text.get(text,[])
+            if not cites:cites=list(dict.fromkeys(index for index,_quote in known))
+            evidence=[]
+            for index in cites:
+                if index<0:continue
+                refs=[reference(index,q) for q in dict.fromkeys(q for i,q in known if i==index)]
+                item=refs[0] if refs else reference(index,'')
+                if len(refs)>1:item['more']=refs[1:]
+                evidence.append(item)
             cited.update(item['index'] for item in evidence)
             paragraphs.append(dict(text=text,evidence=evidence))
         if paragraphs:chapters.append(dict(title=str(block[0])[:80],paragraphs=paragraphs))
@@ -227,7 +242,7 @@ def report_view(uid):
             text=str(item.get('body') or item.get('text') or '')
             if not text:continue
             pairs=_citations(item)
-            paragraphs.append(dict(text=text,evidence=[dict(index=index,quote=quote) for index,quote in pairs]))
+            paragraphs.append(dict(text=text,evidence=[reference(index,quote) for index,quote in pairs]))
             cited.update(index for index,_quote in pairs)
         if paragraphs:chapters.append(dict(title='正文',paragraphs=paragraphs))
     sources=[]
@@ -237,7 +252,7 @@ def report_view(uid):
         url=str(doc.get('url') or '')
         if not url.startswith(('http://','https://')):url=''
         sources.append(dict(index=index,title=str(doc.get('title') or '未命名')[:200],url=url[:500],
-                            kind=str(doc.get('kind') or '')[:40],quote=first_quote.get(index,'')))
+                            libraryVersion=doc.get('libraryVersion'),kind=str(doc.get('kind') or '')[:40],quote=first_quote.get(index,'')))
     compare=None
     parent=row.get('parent')
     if parent:
@@ -251,8 +266,32 @@ def report_view(uid):
             cells=[str(cell) for cell in (gap.get('cells') or []) if isinstance(cell,str)]
             if cells:gaps.append('　'.join(cells)[:160])
         elif isinstance(gap,str):gaps.append(gap[:160])
+    fact_summary=[]
+    for section in result.get('sourceDrafts') or []:
+        if not isinstance(section,dict):continue
+        fact_summary.append(dict(title=section.get('title'),count=len(section.get('facts') or []),
+                                 rejected=section.get('factDiagnostics') or {}))
+    facts=[]
+    for f in result.get('facts') or []:
+        if not isinstance(f,dict):continue
+        fact_sources=[]
+        for src in f.get('sources') or []:
+            if not isinstance(src,dict):continue
+            i,offset,quote=src.get('doc'),src.get('offset'),src.get('quote')
+            if type(i)!=int or not 0<=i<len(docs) or not isinstance(quote,str) or not quote:continue
+            doc=docs[i]
+            if type(offset)!=int or offset<0 or doc.get('text','')[offset:offset+len(quote)]!=quote:continue
+            fact_sources.append(dict(doc=i,offset=offset,quote=quote,title=doc.get('title'),kind=doc.get('kind')))
+        if fact_sources:facts.append(dict(claim=f.get('claim'),origin=f.get('origin'),sources=fact_sources))
     return dict(id=row['id'],q=str(result.get('q') or row.get('q') or '')[:200],created=row.get('created') or '',
                 state=row['state'],ready=bool(chapters),edition=str(result.get('edition') or '')[:80],
+                planned=[dict(title=t.get('title'),missing=t.get('missing') if t.get('chapter') is None else '')
+                         for t in result.get('questions') or [] if isinstance(t,dict) and t.get('title')] if result.get('formatVersion') else [],
+                intro=intro,claims=[dict(text=r.get('text'),type=r.get('type'),verdict=r.get('verdict'),
+                    evidence=[reference(i,q) for i,q in _citations(r)]) for r in saved_rows],
+                reportTitle=result.get('reportTitle'),prewrite=result.get('prewrite'),libraryStats=result.get('libraryStats'),
+                appendices=appendices,example=result.get('example'),quality=result.get('quality'),
+                stats=result.get('stats'),facts=facts,factSummary=fact_summary,
                 chapters=chapters,sources=sources,gaps=gaps,compare=compare,parent=parent,
                 review=dict(completed=bool(review.get('completed')),
                             issues=[str(item)[:160] for item in (review.get('issues') or []) if isinstance(item,str)][:6]),
@@ -273,6 +312,8 @@ def save(uid,x):
     if updated:
         import library
         library.ingest(uid,x)
+        for vid,card in x.get('preCards',{}).items():
+            query('INSERT OR IGNORE INTO study_cards VALUES (?,?,?)',(vid,json.dumps(card,ensure_ascii=False),now()))
 
 def mark(uid,stage):
     rows=query("SELECT trace FROM research WHERE id=? AND state='running'",(uid,))
@@ -319,7 +360,7 @@ def cancel(uid):
 def execute(uid,q,search,fixed=None,chapter_ids=None):
     def notify(stage):mark(uid,stage)
     try:
-        x=report.run(q,search,notify,lambda item:remember(uid,item),fixed,chapter_ids)
+        x=report.run(q,search,notify,lambda item:remember(uid,item),fixed,chapter_ids,use_library=True)
         x['time']=datetime.now().astimezone().isoformat()
         save(uid,x)
     except Cancelled:pass
@@ -433,14 +474,15 @@ def remove(uid):
     query("DELETE FROM research WHERE id=?",(uid,))
     return {'ok':True}
 
-def submit_review(parent_id,key):
+def submit_review(parent_id,key,repair=False):
     key=(key or '').strip()
     if not key or len(key)>80:raise ValueError('缺少 Idempotency-Key')
     parents=query('SELECT id,q,state,result,snapshot FROM research WHERE id=?',(parent_id,))
     if not parents:return {'state':'missing'}
     parent=parents[0]
     saved=load_saved(parent)
-    preview=report.review_budget(saved) if saved else None
+    preview=report.repair_budget(saved) if repair else report.review_budget(saved) if saved else None
+    if repair and parent['state']!='done':return {'state':'unavailable'}
     if not preview:return {'state':'unavailable'}
     def tx(db):
         found=db.execute('SELECT run_id FROM idempotency WHERE key=?',(key,)).fetchone()
@@ -453,15 +495,17 @@ def submit_review(parent_id,key):
         run_id=uuid.uuid4().hex
         stamp=now()
         limit=preview['estimate']['total']
+        label='准备补写缺章' if repair else '准备复审'
+        first='facts:'+str(preview['indices'][0]) if repair else 'reader'
         db.execute('''INSERT INTO research(id,q,created,state,stage,trace,parent) VALUES (?,?,?,?,?,?,?)''',
-                   (uid,parent['q'],stamp,'running','准备复审',json.dumps([dict(at=stamp,text='准备复审')],ensure_ascii=False),parent_id))
+                   (uid,parent['q'],stamp,'running',label,json.dumps([dict(at=stamp,text=label)],ensure_ascii=False),parent_id))
         db.execute('''INSERT INTO runs(run_id,parent_run_id,legacy_id,topic,status,basis,budget_limit,budget_used,created)
                       VALUES (?,?,?,?,?,?,?,?,?)''',
                    (run_id,parent_id,uid,parent['q'],'queued',preview['basis'],limit,0,stamp))
         db.execute('''INSERT INTO steps(step_id,run_id,chapter_id,stage,revision,status,attempt)
-                      VALUES (?,?,?,?,?,?,0)''',(uuid.uuid4().hex,run_id,'all','reader',1,'queued'))
+                      VALUES (?,?,?,?,?,?,0)''',(uuid.uuid4().hex,run_id,'all',first,1,'queued'))
         db.execute('INSERT INTO idempotency(key,run_id,created) VALUES (?,?,?)',(key,run_id,stamp))
         db.execute('INSERT INTO events(run_id,seq,kind,detail,created) VALUES (?,?,?,?,?)',
-                   (run_id,1,'queued','仅重做审稿',stamp))
+                   (run_id,1,'queued',label if repair else '仅重做审稿',stamp))
         return dict(id=uid,run_id=run_id,state='queued',basis=preview['basis'],duplicate=False)
     return transaction(tx)

@@ -134,7 +134,9 @@ def execute_run(run_id,owner='worker'):
     if not running():return 'cancelled'
     jobs.query("UPDATE runs SET status='running' WHERE run_id=? AND status NOT IN ('cancelled','succeeded')",(run_id,))
     state=None
-    for stage in ('reader','verify','appendix'):
+    repair=run['basis']=='补缺'
+    stages=[f'{kind}:{i}' for i in report.missing_chapters(saved) for kind in ('facts','draft')] if repair else []
+    for stage in stages+['reader','verify','appendix']:
         if not running():
             jobs.query("UPDATE steps SET status='skipped' WHERE run_id=? AND status='queued'",(run_id,))
             return 'cancelled'
@@ -156,13 +158,21 @@ def execute_run(run_id,owner='worker'):
             return 'failed'
         claimed=claim(step['step_id'],owner)
         if not claimed:return 'busy'
-        if state is None:state=report.prepare_review(saved)
+        if state is None:state=report.prepare_repair(saved) if repair else report.prepare_review(saved)
         def work(stage=stage):
             notify=lambda text:jobs.mark(run['legacy_id'],text)
-            if stage=='reader':report.read_through(state,notify)
+            if ':' in stage:report.repair_stage(state,stage,notify)
+            elif stage=='reader':report.read_through(state,notify)
             elif stage=='verify':report.verify(state,notify)
             else:report.appendices(state,notify)
-        status=invoke(claimed,work,state,None if not isinstance(replay,dict) else replay)
+        try:
+            status=invoke(claimed,work,state,None if not isinstance(replay,dict) else replay)
+        except Exception:
+            if not running():return 'cancelled'
+            unknown=replay_for(claimed['step_id'])=='unknown'
+            jobs.query("UPDATE steps SET status=?,lease_until=NULL WHERE step_id=?",('unknown' if unknown else 'failed',claimed['step_id']))
+            halt(run,'请求状态未知，未自动重发' if unknown else '步骤失败，原报告已保留 · '+stage)
+            return 'unknown' if unknown else 'failed'
         if not running():return 'cancelled'
         if status=='unknown':
             halt(run,'结果未知，未自动重发审稿请求')
@@ -180,6 +190,7 @@ def execute_run(run_id,owner='worker'):
     if state.get('reviewBasis')=='成稿':
         note='基于成稿复审，未恢复原草稿'
         if note not in state['notes']:state['notes'].append(note)
+    state['time']=jobs.now()
     state['revisionDiff']=report.revision_diff(saved,state)
     state['parentId']=run['parent_run_id']
     state['reviewBasis']=run['basis']
@@ -242,10 +253,14 @@ def once(owner='worker'):
     return True
 
 def loop(owner):
-    if not acquire_slot(owner):return
+    import studies
+    # During a quick service restart the previous heartbeat can still be fresh.
+    if not acquire_slot(owner):
+        time.sleep(3.2)
+        if not acquire_slot(owner):return
     while not _stop:
         try:
-            if execute_available(owner) or once(owner):
+            if execute_available(owner) or once(owner) or studies.once():
                 continue
             renew_slot(owner)
             time.sleep(0.4)

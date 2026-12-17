@@ -5,8 +5,8 @@ export function phaseOf(text: string) {
   if (/读者审稿/.test(text)) return 3
   if (/审稿|引文与数据/.test(text)) return 4
   if (/统稿/.test(text)) return 3
-  if (/研读|撰写|原子事实/.test(text)) return 2
-  if (/专题目录|检索|收录|对照|追踪|缺口/.test(text)) return 1
+  if (/写前|补检|补写|研读|撰写|原子事实/.test(text)) return 2
+  if (/本地资料库|专题目录|追查原文|检索|收录|对照|追踪|缺口/.test(text)) return 1
   return 0
 }
 

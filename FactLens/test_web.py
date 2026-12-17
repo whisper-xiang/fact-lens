@@ -63,7 +63,8 @@ class ProgressTest(unittest.TestCase):
         self.assertEqual(denied[0],403)
     def test_classic_page_and_progress_app(self):
         status,headers,body=self.get('/')
-        page=body.decode()
+        self.assertIn('id="root"',body.decode())
+        page=self.get('/legacy')[2].decode()
         self.assertIn('你想了解什么',page)
         self.assertIn('任务进度',page)
         self.assertIn('工农剪刀差',self.get('/sample')[2].decode())

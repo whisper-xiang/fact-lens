@@ -1,8 +1,10 @@
+import { Studies } from './Studies'
 import { useEffect, useState } from 'react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { cancelRun, jobs, progress, rereview, resumeRun, type Progress } from './api'
 import { PHASES, elapsed, phaseOf } from './phases'
 import { OutlineEditor } from './Outline'
+import { Library, Quick } from './Workspace'
 import { ReportView } from './Reader'
 
 const LABELS: Record<string, string> = {
@@ -21,9 +23,14 @@ function useRoute() {
     window.addEventListener('hashchange', onHash)
     return () => window.removeEventListener('hashchange', onHash)
   }, [])
+  useEffect(() => {
+    if (hash === '#trial' || hash === '#essay') location.replace('/legacy' + hash)
+    window.scrollTo(0, 0)
+  }, [hash])
   const report = hash.match(/^#report-([a-f0-9]{32})$/)?.[1] || ''
   const run = hash.match(/^#run-([a-f0-9]{32})$/)?.[1] || ''
-  return { report, run, outline: hash === '#outline', id: report || run }
+  const studies = hash.match(/^#studies-([a-f0-9]{32})$/)?.[1] || ''
+  return { report, run, studies, library: hash === '#library', quick: hash === '#quick', id: report || run || studies }
 }
 
 function when(created: string) {
@@ -34,6 +41,10 @@ export function App() {
   const route = useRoute()
   const id = route.id
   const client = useQueryClient()
+  function onStart(next: string) {
+    location.hash = '#run-' + next
+    void client.invalidateQueries({ queryKey: ['jobs'] })
+  }
   const list = useQuery({
     queryKey: ['jobs'],
     queryFn: jobs,
@@ -43,33 +54,32 @@ export function App() {
     <>
       <aside>
         <a className="logo" href="/">FactLens</a>
-        <a className="primary" href="/">返回工作台</a>
+        <a className="primary" href="#outline">＋ 新研究</a>
         <small>最近研究</small>
         <div className="list">
           {(list.data || []).map(job => (
-            <button key={job.id} className={job.id === id ? 'current' : ''} onClick={() => { location.hash = '#run-' + job.id }}>
+            <button key={job.id} className={job.id === id ? 'current' : ''} onClick={() => { location.hash = (job.state === 'done' ? '#report-' : '#run-') + job.id }}>
               {job.q}
               <small>{when(job.created)} · {LABELS[job.state] || job.stage || '研究'}</small>
             </button>
           ))}
         </div>
-        <button className={route.outline ? 'current' : ''} onClick={() => { location.hash = '#outline' }}>编辑目录</button>
+        <a className="quiet" href="#library">本地资料库</a>
+        <a className="quiet" href="#quick">快速研究与材料导入</a>
         <a className="quiet" href="/sample">八章样稿</a>
+        <a className="quiet" href="/legacy">经典版</a>
       </aside>
       <main>
         <div className={route.report ? 'sheet reading' : 'sheet'}>
-          {list.isError ? <p>进度暂时读不到。请从本机服务打开这一页。</p> : route.report ? <ReportView id={route.report} /> : route.outline ? <OutlineEditor onStart={next => { location.hash = '#run-' + next; void client.invalidateQueries({ queryKey: ['jobs'] }) }} /> : route.run ? <Run id={route.run} onReview={next => { location.hash = '#run-' + next; void client.invalidateQueries({ queryKey: ['jobs'] }) }} /> : <Empty />}
+          {list.isError ? <p>进度暂时读不到。请从本机服务打开这一页。</p>
+            : route.report ? <ReportView key={route.report} id={route.report} />
+            : route.studies ? <Studies key={route.studies} id={route.studies} />
+            : route.library ? <Library />
+            : route.quick ? <Quick />
+            : route.run ? <Run key={route.run} id={route.run} onReview={onStart} />
+            : <OutlineEditor onStart={onStart} />}
         </div>
       </main>
-    </>
-  )
-}
-
-function Empty() {
-  return (
-    <>
-      <h1>任务进度</h1>
-      <p className="muted">从左侧选择一次研究。完成后可以在这里阅读报告，原报告仍留在工作台。</p>
     </>
   )
 }
@@ -82,7 +92,7 @@ function Run({ id, onReview }: { id: string; onReview: (id: string) => void }) {
     refetchInterval: query => query.state.data?.state === 'running' ? 2500 : false,
   })
   const review = useMutation({
-    mutationFn: (target: string) => rereview(target),
+    mutationFn: ({target, repair}: {target: string; repair?: boolean}) => rereview(target,repair),
     onSuccess: job => { if (job.state === 'busy') return; if (job.id) onReview(job.id) },
   })
   const cancel = useMutation({
@@ -106,10 +116,10 @@ function Run({ id, onReview }: { id: string; onReview: (id: string) => void }) {
   if (view.isError) return <p>没有读到这次研究。</p>
   if (!view.data) return <p className="muted">正在读取进度…</p>
   const notice = review.data?.state === 'busy' || resume.data?.state === 'busy' ? '已有研究正在运行。' : review.isError ? '复审没有提交。' : resume.isError ? '继续没有提交。' : cancel.isError ? '取消没有提交。' : ''
-  return <Detail job={view.data} busy={review.isPending || resume.isPending || cancel.isPending} notice={notice} onReview={target => review.mutate(target)} onResume={target => resume.mutate(target)} onCancel={target => cancel.mutate(target)} />
+  return <Detail job={view.data} busy={review.isPending || resume.isPending || cancel.isPending} notice={notice} onReview={(target, repair) => review.mutate({target,repair})} onResume={target => resume.mutate(target)} onCancel={target => cancel.mutate(target)} />
 }
 
-function Detail({ job, busy, notice, onReview, onResume, onCancel }: { job: Progress; busy: boolean; notice: string; onReview: (id: string) => void; onResume: (id: string) => void; onCancel: (id: string) => void }) {
+function Detail({ job, busy, notice, onReview, onResume, onCancel }: { job: Progress; busy: boolean; notice: string; onReview: (id: string, repair?: boolean) => void; onResume: (id: string) => void; onCancel: (id: string) => void }) {
   const steps = job.steps || []
   const live = job.state === 'running'
   useClock(live)
@@ -150,6 +160,11 @@ function Detail({ job, busy, notice, onReview, onResume, onCancel }: { job: Prog
           {notice ? <p className="muted">{notice}</p> : null}
         </div>
       ) : null}
+      {job.repairOffer && job.id && <div className="panel">
+        <b>补写缺章 · {job.repairOffer.titles.join('、')}</b>
+        <p>复用本次收录的原文，重新提取缺章事实、补写正文，再审读全篇、核查改动并更新附录。最多调用模型 {job.repairOffer.estimate.total} 次，另存为新版本。</p>
+        <button className="primary" disabled={busy} onClick={() => onReview(job.id!,true)}>仅补写缺章</button>
+      </div>}
       {resume?.target ? (
         <div className="panel">
           <b>从断点继续</b>
@@ -167,7 +182,7 @@ function Detail({ job, busy, notice, onReview, onResume, onCancel }: { job: Prog
           {notice ? <p className="muted">{notice}</p> : null}
         </div>
       ) : null}
-      {job.reportReady && job.id ? <p className="jumps"><a className="back" href={'#report-' + job.id}>阅读报告</a><a className="back" href={'/#run-' + job.id}>打开原报告</a></p> : null}
+      {job.reportReady && job.id ? <p className="jumps"><a className="back" href={'#report-' + job.id}>阅读报告</a><a className="back" href={'/legacy#run-' + job.id}>打开原报告</a></p> : null}
     </>
   )
 }

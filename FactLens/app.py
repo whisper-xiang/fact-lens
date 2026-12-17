@@ -1,7 +1,7 @@
 import os,re,json,html,urllib.request as u,urllib.parse as p,concurrent.futures as cf
 from pathlib import Path
 from http.server import BaseHTTPRequestHandler
-import reader,ark,jobs,report,library
+import reader,ark,jobs,report,library,studies
 ROOT=Path(__file__).resolve().parent
 DIST=ROOT/'web'/'dist'
 MEDIA={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.svg':'image/svg+xml'}
@@ -151,6 +151,12 @@ def perform(method,path,headers,raw,port):
     local=header('Host')==f'127.0.0.1:{port}'
     parsed=p.urlsplit(path)
     if method=='GET':
+        if parsed.path=='/' and (DIST/'index.html').is_file():return app_file('/app/')
+        if parsed.path.startswith('/api/v2/studies/'):
+            if not local:return miss(403)
+            uid=parsed.path.rsplit('/',1)[-1]
+            if not re.fullmatch(r'[a-f0-9]{32}',uid):return miss(404)
+            return pack(studies.view(uid))
         if parsed.path=='/api/v2/library':
             if not local:return miss(403)
             q=(p.parse_qs(parsed.query).get('q') or [''])[0]
@@ -199,6 +205,16 @@ def perform(method,path,headers,raw,port):
     try:
         data=json.loads(raw)
         route=parsed.path
+        if route.startswith('/api/v2/studies/') and route.endswith('/compare'):
+            if not local:return miss(403)
+            uid=route.split('/')[-2]
+            if not re.fullmatch(r'[a-f0-9]{32}',uid) or not ark.configured():return miss(400)
+            return pack(studies.comparisons.enqueue(uid,studies.read_cards(studies.groups(uid))),status=202)
+        if route.startswith('/api/v2/studies/'):
+            if not local:return miss(403)
+            uid=route.rsplit('/',1)[-1]
+            if not re.fullmatch(r'[a-f0-9]{32}',uid) or not ark.configured():return miss(400)
+            return pack(studies.submit(uid),status=202)
         if route=='/remove':return pack(jobs.remove(data['id']))
         if route.startswith('/api/v2/runs/') and route.endswith('/cancel'):
             uid=route.split('/')[4]
@@ -210,6 +226,11 @@ def perform(method,path,headers,raw,port):
             if not re.fullmatch(r'[a-f0-9]{32}',uid):return miss(404)
             result=jobs.resume(uid,header('Idempotency-Key'),search)
             return pack(result,status=202 if result.get('state')=='running' else 200)
+        if route.startswith('/api/v2/runs/') and route.endswith('/repair'):
+            uid=route.split('/')[4]
+            if not re.fullmatch(r'[a-f0-9]{32}',uid) or not ark.configured():return miss(400)
+            result=jobs.submit_review(uid,header('Idempotency-Key'),repair=True)
+            return pack(result,status=202 if result.get('state')=='queued' else 200)
         if route.startswith('/api/v2/runs/') and route.endswith('/revisions'):
             uid=route.split('/')[4]
             if not re.fullmatch(r'[a-f0-9]{32}',uid):return miss(404)

@@ -203,8 +203,9 @@ def ingest(run_id,saved):
                 quote=source.get('quote')
                 if not version_id or not isinstance(quote,str):continue
                 body=db.execute('SELECT text FROM document_versions WHERE version_id=?',(version_id,)).fetchone()['text']
-                offset=body.find(quote)
-                if offset<0:continue
+                offset=source.get('offset')
+                if offset is None:offset=body.find(quote)
+                if type(offset)!=int or offset<0 or body[offset:offset+len(quote)]!=quote:continue
                 passage=db.execute('''SELECT passage_id FROM passages WHERE version_id=? AND start<=? AND end>=?
                                       ORDER BY start LIMIT 1''',(version_id,offset,offset+len(quote))).fetchone()
                 if passage:
@@ -262,3 +263,81 @@ def citation_span(run_id,display_no,quote):
     if not rows:return None
     row=rows[0]
     return row['text'][row['start']:row['end']]
+
+def enrich(x):
+    """Reuse public originals, keeping online source numbers and newer full texts intact."""
+    docs=x['docs']
+    by_key={research.identity(d):i for i,d in enumerate(docs)}
+    stats=x['libraryStats']=dict(matched=0,added=0,upgraded=0,shared=0,used=0)
+    query=match_query(x['q'])
+    if not query:return
+    # Use chapter vocabulary for variant names, keeping an anchor in the original topic.
+    anchor=research.tokens(x['q'])
+    terms=[w for chapter in x.get('questions',[]) for w in chapter.get('terms',[])
+           if len(w)>=3 and research.tokens(w)&anchor and match_query(w)]
+    # A recurring term shared with the topic can survive changes in word order
+    # or inserted modifiers. Require two distinct chapter terms, never a lone bigram.
+    terms=list(dict.fromkeys(terms))
+    stems=[]
+    for run in re.findall('[一-鿿]{3,}',x['q']):
+        for size in range(min(len(run),8),2,-1):
+            for i in range(len(run)-size+1):
+                phrase=run[i:i+size]
+                if not any(phrase in stem for stem in stems) and sum(phrase in w for w in terms)>=2:
+                    stems.append(phrase)
+    queries=[query]+[match_query(w) for w in stems[:3]+terms[:12]]
+    hits=[]
+    for term in dict.fromkeys(queries):
+        hits.extend(jobs.query('''SELECT p.version_id,p.start,p.end FROM passage_fts
+        JOIN passages p ON p.passage_id=passage_fts.passage_id
+        JOIN document_versions v ON v.version_id=p.version_id
+        WHERE passage_fts MATCH ? AND v.kind IN ('正文','PDF 文本节选','网页正文节选')
+        ORDER BY rank LIMIT 160''',(term,)))
+    ranges={}
+    for h in hits:
+        ranges.setdefault(h['version_id'],[]).append([h['start'],h['end']])
+    seen=set()
+    bodies={hashlib.sha256(d['text'].encode()).digest() for d in docs if d['kind'] in READ_KINDS}
+    for vid,spans in ranges.items():
+        row=jobs.query('''SELECT d.title,d.canonical_key,v.kind,v.source_url,v.text,v.access_state
+                          FROM document_versions v JOIN documents d USING(doc_id) WHERE version_id=?''',(vid,))[0]
+        key=row['canonical_key']
+        if key in seen or row['kind'] not in READ_KINDS or not row['source_url'].startswith(('https://','http://')):continue
+        doc=dict(title=row['title'],text=row['text'],url=row['source_url'],kind=row['kind'],
+                 source='本地资料库',access=row['access_state'],attempted=True)
+        if research.identity(doc)!=key:continue
+        seen.add(key)
+        stats['matched']+=1
+        if key in by_key:
+            current=docs[by_key[key]]
+            if current['text']==doc['text']:
+                stats['shared']+=1
+            elif current['kind'] in READ_KINDS:continue
+            else:
+                current.update(doc)
+                stats['upgraded']+=1
+            doc=current
+        else:
+            digest=hashlib.sha256(doc['text'].encode()).digest()
+            if stats['added']>=24 or digest in bodies:continue
+            bodies.add(digest)
+            docs.append(doc)
+            stats['added']+=1
+        doc.update(libraryVersion=vid,librarySpans=spans)
+    # Only raw evidence goes back into research. Card summaries never become sources.
+    import studies
+    indexed=[dict(vid=d['libraryVersion'],n=i) for i,d in enumerate(docs) if d.get('libraryVersion')]
+    for item in studies.read_cards(indexed):
+        if 'card' in item:
+            docs[item['n']]['studyOffsets']=sorted({r['start'] for entry in item['card']['items'] for r in entry['refs']})
+
+
+def locations(run_id):
+    """Only expose context links whose stored offsets still resolve to the cited text."""
+    rows=jobs.query("""SELECT c.display_no,c.passage_id,c.start,c.end,c.quote_hash,p.page,
+                       substr(v.text,c.start+1,c.end-c.start) AS quote FROM citations c
+                       JOIN passages p ON p.passage_id=c.passage_id
+                       JOIN run_sources s ON s.run_id=c.run_id AND s.display_no=c.display_no AND s.version_id=p.version_id
+                       JOIN document_versions v ON v.version_id=p.version_id WHERE c.run_id=?""",(run_id,))
+    return {(r['display_no']-1,r['quote']):dict(passageId=r['passage_id'],page=r['page'],start=r['start'],end=r['end'])
+            for r in rows if _id('q',r['quote'])==r['quote_hash']}

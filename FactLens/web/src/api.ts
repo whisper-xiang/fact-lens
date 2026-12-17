@@ -27,6 +27,7 @@ export type Progress = {
     gaps?: string[]
     queries?: string[]
   } | null
+  repairOffer?: {titles:string[]; estimate:{total:number}} | null
   reviewOffer?: Offer | null
   resumeOffer?: { target: string; chapters: number; searched: number; drafted: number; repeatGather: boolean } | null
   outcomes?: Record<string, number> | null
@@ -42,10 +43,26 @@ async function read<T>(path: string): Promise<T> {
   return res.json() as Promise<T>
 }
 
-export type Evidence = { index: number; quote: string }
+export type Evidence = { index: number; quote: string; passageId?: string; page?: number; start?: number; end?: number; more?: Evidence[] }
 export type ReportChapter = { title: string; paragraphs: { text: string; evidence: Evidence[] }[] }
-export type Source = { index: number; title: string; url: string; kind: string; quote: string }
+export type Source = { libraryVersion?: string; index: number; title: string; url: string; kind: string; quote: string }
 export type Report = {
+  reportTitle?: string
+  intro?: string
+  planned?: {title:string; missing?:string}[]
+  claims?: { text: string; type: string; verdict?: string; evidence: Evidence[] }[]
+  quality?: { name: string; passed: boolean }[]
+  factSummary?: { title:string; count:number; rejected:Record<string,number> }[]
+  facts?: { claim: string; origin?: string; sources?: { doc: number; quote: string; title?: string; kind?: string; offset?: number }[] }[]
+  prewrite?: {
+    excerpts: Record<string, { title: string; quote: string }>
+    documents: number; cards: number; comparisons: number; facts: number; notes: string[]
+    chapters: { title: string; direct: number; gaps: string[]; comparisons: { kind: string; reason: string; ids: string[] }[] }[]
+    searches: { chapter: number; query: string; engine: string; status: string }[]
+  }
+  libraryStats?: { matched: number; added: number; upgraded: number; shared: number; used: number }
+  appendices?: Record<string, { cells: string[]; rows: number[] }[]>
+  example?: { title: string; note: string; head: string[]; lines: string[][]; body: string }
   id?: string
   q?: string
   state: string
@@ -132,14 +149,14 @@ export async function startRun(q: string, outline: Chapter[] | null) {
   return job
 }
 
-export async function rereview(target: string) {
-  const name = 'fl-review-' + target
+export async function rereview(target: string, repair = false) {
+  const name = (repair ? 'fl-repair-' : 'fl-review-') + target
   let key = sessionStorage.getItem(name)
   if (!key) {
     key = crypto.randomUUID()
     sessionStorage.setItem(name, key)
   }
-  const res = await fetch('/api/v2/runs/' + target + '/revisions', {
+  const res = await fetch('/api/v2/runs/' + target + (repair ? '/repair' : '/revisions'), {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', 'Idempotency-Key': key },
     body: '{}',

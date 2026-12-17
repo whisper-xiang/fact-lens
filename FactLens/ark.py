@@ -75,15 +75,37 @@ def model(prompt,material,limit=8000,web=0,think=False):
         _notify(hooks,hooks.on_response if hooks else None,dict(request_hash=fp,step=step,status='ok',usage=usage,
             provider_request_id=provider[:80],elapsed_ms=elapsed,response=''))
         return data['output']
-    if data.get('status')=='incomplete':
-        _notify(hooks,hooks.on_response if hooks else None,dict(request_hash=fp,step=step,status='incomplete',error_type='format',
-            usage=usage,provider_request_id=provider[:80],elapsed_ms=elapsed,response=''))
-        raise Failure('输出超过上限')
-    text=''.join(c['text'] for m in data['output'] if m['type']=='message' for c in m['content'] if c['type']=='output_text')
-    _notify(hooks,hooks.on_response if hooks else None,dict(request_hash=fp,step=step,status='ok',usage=usage,
-        provider_request_id=provider[:80],elapsed_ms=elapsed,response=text[:200000]))
-    try:return json.loads(text[text.index('{'):text.rindex('}')+1])
-    except ValueError:raise Failure('返回格式不完整') from None
+    text=''.join(c['text'] for m in data.get('output') or [] if m.get('type')=='message' for c in m.get('content',[]) if c.get('type')=='output_text')
+    incomplete=data.get('status')=='incomplete'
+    _notify(hooks,hooks.on_response if hooks else None,dict(request_hash=fp,step=step,status='incomplete' if incomplete else 'ok',
+        usage=usage,provider_request_id=provider[:80],elapsed_ms=elapsed,response=text[:200000]))
+    try:
+        if not incomplete:return json.loads(text[text.index('{'):text.rindex('}')+1])
+    except ValueError:pass
+    # Recover only draft paragraphs. A partial review must never be treated as approval.
+    if isinstance(material,dict) and {'focus','outline','evidence','chapter'}<=material.keys():
+        paragraphs=complete_paragraphs(text)
+        if paragraphs:return dict(paragraphs=paragraphs,missing='模型输出不完整，仅保留可解析且通过引用检查的段落。')
+    raise Failure('输出超过上限' if incomplete else '返回格式不完整')
+
+
+def complete_paragraphs(text):
+    match=re.match(r'(?:```(?:json)?\s*)?\{\s*"paragraphs"\s*:\s*\[\s*',text.lstrip())
+    if not match:return []
+    pos=match.end()
+    rows=[]
+    decoder=json.JSONDecoder()
+    while len(rows)<10:
+        try:item,pos=decoder.raw_decode(text,pos)
+        except ValueError:break
+        if not isinstance(item,dict):break
+        if isinstance(item.get('body'),str) and isinstance(item.get('ids'),list) and item['ids']:
+            rows.append(item)
+        comma=re.match(r'\s*,\s*',text[pos:])
+        if not comma:break
+        pos+=comma.end()
+    return rows
+
 
 def clean(t):return re.sub(r'\s+',' ',html.unescape(re.sub('<[^>]*>','',t))).strip()
 def sogou(q):

@@ -70,7 +70,9 @@ def pick(docs,question,budget=14000):
     """Rank complete spans across the whole document. Keep source and language diversity."""
     target=tokens(question['question']+' '+question['need']+' '+' '.join(question['terms']))
     candidates=[];fingerprints=set()
-    for i,d in enumerate(docs):
+    # Prefer the original when the same span is also present in a search snippet.
+    ordered=sorted(enumerate(docs),key=lambda item:item[1]['kind'] not in fulltext.KINDS)
+    for i,d in ordered:
         if d['kind']=='标题' or d.get('offTopic'):continue
         for offset,s,page in parts(d['text']):
             if len(s.strip())<10:continue
@@ -87,6 +89,8 @@ def pick(docs,question,budget=14000):
             score=overlap+direct*4+bonus+int(bool(re.search(r'\d+(?:%|亿|年)',s)))
             if d['kind'] in fulltext.KINDS:score+=5
             if targeted:score+=5
+            if overlap and offset in d.get("studyOffsets",()):score+=3
+            if overlap and any(a<offset+len(s) and b>offset for a,b in d.get('librarySpans',())):score+=4
             if question.get('compare') and len(re.findall(r'\d+(?:[·.]\d+)?(?:万|亿|%|％|倍)',s))>=2:
                 score+=8
             candidates.append((score,i,offset,s,page))
@@ -105,10 +109,22 @@ def pick(docs,question,budget=14000):
         if related<2:return 0
         return min(count,5)+min(related,8)+4*bool(re.search('折算|返销|扣除|基期|对照|comparison|estimated',text,re.I))
     passes=[]
+    primary=[c for c in candidates if docs[c[1]].get('route') and c[1] in question.get('hits',())]
+    if primary:
+        def priority(c):
+            if docs[c[1]]['route']=='英文论文':
+                return 20*bool(re.search('scissors|agricultural surplus|price gap',c[3],re.I))+c[0]
+            return c[0]
+        passes.append((sorted(primary,key=priority,reverse=True),3,.18))
     if question.get('compare'):
         quant=[(value,item) for item in candidates if (value:=quantified(item))]
         passes.append(([c for _,c in sorted(quant,key=lambda a:-a[0])],7,.27))
-    passes.extend([([c for c in candidates if docs[c[1]].get('englishSearch')],2 if question.get('global') else 1,.30 if question.get('global') else .15),
+    originals=[c for c in candidates if docs[c[1]]['kind'] in fulltext.KINDS and target & tokens(c[3])]
+    english=[c for c in originals if docs[c[1]].get('englishSearch')]
+    if question.get('global') and not english:
+        english=[c for c in candidates if docs[c[1]].get('englishSearch') and target & tokens(c[3])]
+    passes.extend([(english,2 if question.get('global') else 1,.26 if question.get('global') else .08),
+                   (originals,5,.55),
                    (candidates,3,1),(candidates,8,1)])
     for pool,cap,share in passes:
         start_limit=limit
@@ -235,9 +251,25 @@ def comparison_warning(body):
         return '金额与比例混合比较，需核对量纲、时间和测算对象'
     return ''
 
-def draft(x,index,prompt=WRITE):
+def reading_notes(x,index,selected):
+    chapters=x.get('prewrite',{}).get('chapters',[])
+    if index>=len(chapters) or chapters[index]['title']!=x['questions'][index].get('title'):return
+    chapter=chapters[index]
+    for item in chapter['comparisons']:
+        for pid in item['ids']:
+            n,start=map(int,pid.split('.'))
+            if pid in selected:continue
+            for offset,text,page in parts(x['docs'][n-1]['text']):
+                if start==offset:
+                    selected[pid]=(n-1,text,page)
+                    break
+    return chapter
+
+
+def collect_facts(x,index):
     docs=x['docs'];question=x['questions'][index]
     selected=pick(docs,question,18500 if x.get("formatVersion") else 14000)
+    reading_notes(x,index,selected)
     section=dict(index=index,question=question['question'],title=question['question'],
                  read=sorted({i for i,s,page in selected.values()}),paragraphs=[],issues=[],missing='')
     if not selected:
@@ -245,17 +277,53 @@ def draft(x,index,prompt=WRITE):
         return section
     evidence=bundle(docs,selected)
     try:
-        section['facts']=depth.extract(question,evidence,numeric_flags)
+        section['factDiagnostics']={}
+        section['facts']=depth.extract(question,evidence,numeric_flags,section['factDiagnostics'])
+        if not section['facts']:section['issues'].append('没有通过校验的原子事实，使用原文撰写')
     except Exception:
         section['issues'].append('原子事实提取失败，使用原文撰写')
+    return section
+
+
+def draft(x,index,prompt=WRITE,prepared=None):
+    section=prepared if prepared is not None else collect_facts(x,index)
+    question=x['questions'][index]
+    section['title']=question.get('title') or question['question']
+    if not section['read']:return section
     longform=bool(x.get('formatVersion'))
+    selected=pick(x['docs'],question,18500 if longform else 14000)
+    notes=reading_notes(x,index,selected)
+    # Atomic sentences may start inside a selected passage. Accept the precise ID
+    # only if both the archived characters and the selected enclosing span agree.
+    for fact in section.get('facts',[]):
+        for src in fact.get('sources',[]):
+            i,offset,quote=src.get('doc'),src.get('offset'),src.get('quote')
+            if type(i)!=int or type(offset)!=int or not isinstance(quote,str) or not quote:continue
+            key=f'{i+1}.{offset}'
+            if src.get('id')!=key or key in selected or not 0<=i<len(x['docs']):continue
+            if x['docs'][i]['text'][offset:offset+len(quote)]!=quote:continue
+            for pid,(doc,text,page) in list(selected.items()):
+                start=int(pid.split('.')[1])
+                if doc==i and start<=offset and offset+len(quote)<=start+len(text):
+                    selected[key]=(i,quote,page)
+                    break
+    evidence=bundle(x['docs'],selected)
     payload=dict(topic=x['q'],focus=question,outline=[t.get('title') or t['question'] for t in x['questions']],
                  facts=section.get('facts',[]),evidence=evidence)
+    if notes:
+        payload['analysis']=notes
     if longform:
         goal=1800 if question.get('compare') or question.get('global') else 1300
         if index in (0,len(x['questions'])-1):goal=1050
         payload.update(thread=x.get('thread',''),chapter=index+1,targetChars=goal)
-    data=ark.model(prompt,payload,6100 if longform else 4300)
+    try:
+        data=ark.model(prompt,payload,6100 if longform else 4300)
+        if not isinstance(data,dict) or not isinstance(data.get('paragraphs'),list):
+            raise ark.Failure('缺少段落列表')
+    except ark.Failure as exc:
+        section.update(missing=str(exc),writeFailed=True)
+        section['issues'].append('撰写中断，已保留事实和选材')
+        return section
     section.update(title=str(data.get('title') or question['question']),missing=str(data.get('missing') or ''))
     section['title']=question.get('title') or section['title']
     for p in data['paragraphs'][:10 if longform else 6]:
