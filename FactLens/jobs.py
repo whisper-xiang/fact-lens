@@ -1,7 +1,7 @@
 """Local online research tasks. Pasted documents never enter this queue."""
 from pathlib import Path
 from contextlib import closing
-import hashlib,json,os,sqlite3,threading,uuid
+import hashlib,json,os,sqlite3,threading,time,uuid
 from datetime import datetime,timedelta
 import report
 
@@ -49,6 +49,9 @@ def init(interrupt=True):
         attempt_id INTEGER PRIMARY KEY,step_id TEXT NOT NULL,attempt INTEGER NOT NULL,request_hash TEXT,
         provider_request_id TEXT,model TEXT,usage TEXT,status TEXT,error_type TEXT,elapsed_ms INTEGER,response TEXT,
         UNIQUE(step_id,request_hash))''')
+    query('''CREATE TABLE IF NOT EXISTS charges(
+        charge_id INTEGER PRIMARY KEY,task_id TEXT NOT NULL,kind TEXT NOT NULL,step TEXT,
+        status TEXT,usage TEXT,elapsed_ms INTEGER,created TEXT)''')
     query('''CREATE TABLE IF NOT EXISTS events(
         run_id TEXT,seq INTEGER,kind TEXT,detail TEXT,created TEXT,PRIMARY KEY(run_id,seq))''')
     query('''CREATE TABLE IF NOT EXISTS idempotency(key TEXT PRIMARY KEY,run_id TEXT,created TEXT)''')
@@ -189,7 +192,7 @@ def progress(uid):
                 stage=row.get('stage') or '',parent=row.get('parent'),steps=steps,brief=row.get('brief'),
                 repairOffer=report.repair_budget(result) if row['state']=='done' else None,
                 reviewOffer=row.get('reviewOffer'),resumeOffer=row.get('resumeOffer'),outcomes=row.get('outcomes'),budget=budget,
-                checkpoints=checkpoints,actions=actions,reportReady=bool(result))
+                cost=cost_summary(uid),checkpoints=checkpoints,actions=actions,reportReady=bool(result))
 
 def _citations(row):
     found=[]
@@ -301,7 +304,7 @@ def report_view(uid):
                 chapters=chapters,sources=sources,gaps=gaps,compare=compare,parent=parent,
                 review=dict(completed=bool(review.get('completed')),
                             issues=[str(item)[:160] for item in (review.get('issues') or []) if isinstance(item,str)][:6]),
-                outcomes=row.get('outcomes'),origin=library.origin_for(uid),
+                outcomes=row.get('outcomes'),origin=library.origin_for(uid),cost=cost_summary(uid),
                 updates=library.affected_paragraphs(uid,result))
 
 def events_after(uid,after):
@@ -366,8 +369,46 @@ def cancel(uid):
         return dict(id=uid,state='cancelled',duplicate=False)
     return transaction(tx)
 
+def note_charge(task_id,kind,info):
+    """Record token use for one task. The prompt, material and key stay out."""
+    usage=info.get('usage') if isinstance(info.get('usage'),dict) else {}
+    kept={key:usage[key] for key in ('input_tokens','output_tokens','total_tokens','prompt_tokens','completion_tokens') if isinstance(usage.get(key),int)}
+    sql='''INSERT INTO charges(task_id,kind,step,status,usage,elapsed_ms,created) VALUES (?,?,?,?,?,?,?)'''
+    args=(task_id,kind,str(info.get('step') or '')[:40],str(info.get('status') or '')[:20],
+          json.dumps(kept,ensure_ascii=False),int(info.get('elapsed_ms') or 0),now())
+    for attempt in range(8):
+        try:
+            query(sql,args)
+            return
+        except sqlite3.OperationalError:
+            if attempt==7:raise
+            time.sleep(0.4)
+
+def cost_summary(task_id):
+    rows=query('SELECT status,usage,elapsed_ms FROM charges WHERE task_id=?',(task_id,))
+    totals={'input_tokens':0,'output_tokens':0}
+    for row in rows:
+        try:usage=json.loads(row['usage'] or '{}')
+        except Exception:usage={}
+        for key in totals:
+            if isinstance(usage.get(key),int):totals[key]+=usage[key]
+    return dict(requests=len(rows),failed=sum(row['status'] not in ('ok','incomplete') for row in rows),
+                elapsed_ms=sum(row['elapsed_ms'] or 0 for row in rows),**totals)
+
+def _charge(task_id,kind):
+    import ark
+    def remember(info):
+        try:note_charge(task_id,kind,info)
+        except Exception:pass
+    return ark.use(ark.Hooks(step=kind,on_response=remember))
+
+def _uncharge(token):
+    import ark
+    if token is not None:ark.reset(token)
+
 def execute(uid,q,search,fixed=None,chapter_ids=None):
     def notify(stage):mark(uid,stage)
+    token=_charge(uid,'research')
     try:
         x=report.run(q,search,notify,lambda item:remember(uid,item),fixed,chapter_ids,use_library=True)
         x['time']=datetime.now().astimezone().isoformat()
@@ -375,6 +416,7 @@ def execute(uid,q,search,fixed=None,chapter_ids=None):
     except Cancelled:pass
     except Exception:
         query("UPDATE research SET state='error',stage='研究中断，未自动重试' WHERE id=? AND state='running'",(uid,))
+    finally:_uncharge(token)
 
 def _resume(uid,search):
     rows=query('SELECT snapshot FROM research WHERE id=? AND state=?',(uid,'running'))
@@ -382,6 +424,7 @@ def _resume(uid,search):
     try:saved=json.loads(rows[0]['snapshot'] or '{}')
     except Exception:saved={}
     def notify(stage):mark(uid,stage)
+    token=_charge(uid,'research')
     try:
         x=report.continue_research(saved,search,notify,lambda item:remember(uid,item))
         x['time']=datetime.now().astimezone().isoformat()
@@ -389,6 +432,7 @@ def _resume(uid,search):
     except Cancelled:pass
     except Exception:
         query("UPDATE research SET state='error',stage='继续研究未完成，未自动重试' WHERE id=? AND state='running'",(uid,))
+    finally:_uncharge(token)
 
 def resume(uid,key,search):
     """Continue the same research. A restart never calls this by itself."""
@@ -546,9 +590,11 @@ def search_view(search_id):
     if not rows:return None
     row=rows[0]
     result=json.loads(row['result'] or '{}')
+    logs=query('SELECT status,hits FROM channel_log WHERE search_id=?',(search_id,))
     return dict(id=row['search_id'],q=row['q'],created=row['created'],state=row['state'],stage=row['stage'],
                 snapshot_id=result.get('snapshot_id') or '',budget=dict(limit=row['budget_limit'],spent=row['budget_used']),
-                parent_snapshot=row['parent_snapshot'] or '')
+                cost=cost_summary(search_id),channels=dict(requests=len(logs),hits=sum(item['hits'] or 0 for item in logs),
+                failed=sum(item['status']!='ok' for item in logs)),parent_snapshot=row['parent_snapshot'] or '')
 
 def start_search(body,key):
     key=(key or '').strip()
@@ -678,6 +724,7 @@ def execute_from_snapshot(uid):
     def notify(stage):mark(uid,stage)
     def blocked(*_args,**_kwargs):
         raise RuntimeError('关闭补检时不应访问外部检索')
+    token=_charge(uid,'research')
     try:
         if isinstance(saved,dict) and saved.get('gatherDone') and report.resume_offer(saved):
             x=report.continue_research(saved,blocked,notify,lambda item:remember(uid,item))
@@ -690,4 +737,5 @@ def execute_from_snapshot(uid):
     except Exception:
         query("UPDATE research SET state='error',stage='研究中断，未自动重试' WHERE id=? AND state='running'",(uid,))
         return 'error'
+    finally:_uncharge(token)
     return 'ok'

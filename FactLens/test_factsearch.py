@@ -209,6 +209,44 @@ class SearchTest(Isolated):
         self.assertEqual(jobs.query('SELECT COUNT(*) AS n FROM fact_support')[0]['n'],support)
         self.assertNotIn('run_id',{row['name'] for row in jobs.query('PRAGMA table_info(canonical_facts)')})
 
+    def test_closed_supplement_does_not_search(self):
+        saved=dict(q='为何不同',docs=[dict(title='通告',url='https://example.test/n',text='数量为18艘。',kind='正文')],
+                   questions=[dict(question='为何不同',title='数量',need='核对',terms=[],alternatives=[])],
+                   gatherDone=True,allowSupplement=False,notes=[],rows=[])
+        def model(prompt,material,limit=8000,web=0,think=False):
+            self.assertFalse(web)
+            return dict(title='数量',thread='两组数字为何不同？',chapters=[dict(title='章',question='问',need='核对',query='数量') for _ in range(8)])
+        with patch.object(ark,'model',side_effect=model),patch.object(ark,'plugin',side_effect=AssertionError('不应联网')),patch.object(ark,'sogou',side_effect=AssertionError('不应搜索')),patch.object(report.international,'fetch',side_effect=AssertionError('不应检索')):
+            report.investigate(saved,None,lambda *_args:None,lambda *_args:None)
+        self.assertTrue(saved['searchDone'])
+        self.assertTrue(all(item.get('searched') and item.get('errors')==['已关闭补检'] for item in saved['questions']))
+
+    def test_model_use_stays_on_the_task(self):
+        os.environ['FACTLENS_FACT_SEARCH']='1'
+        started=jobs.start_search(dict(q='甲港',materials=wire_set(),max_model_requests=2),'cost-search')
+        factsearch.spend(started['id'])
+        self.assertEqual(factsearch.execute(started['id']),'ok')
+        view=jobs.search_view(started['id'])
+        self.assertEqual(view['budget']['spent'],1)
+        self.assertEqual(view['cost']['requests'],0)
+        members=json.loads(jobs.query('SELECT members FROM search_snapshots WHERE search_id=? ORDER BY created DESC LIMIT 1',(started['id'],))[0]['members'])
+        self.assertEqual(members['model_calls'],1)
+        created=jobs.start('费用', 'cost-run', lambda *_args, **_kwargs: ([], []))
+        payload={'output':[{'type':'message','content':[{'type':'output_text','text':'{"ok":1}'}]}],
+                 'usage':{'input_tokens':3,'output_tokens':4},'id':'req_cost'}
+        env={'ARK_CHAT_BASE_URL':'https://ark.cn-beijing.volces.com/api/v3','ARK_API_KEY':'secret-key','ARK_MODEL_ID':'m','FACTLENS_OFFLINE':''}
+        def once(*_args, **_kwargs):
+            return ark.model('PROMPT SECRET', {'private': True}, 100)
+        with patch.object(report,'run',side_effect=once),patch.object(ark,'transport',return_value=payload),patch.dict(os.environ,env):
+            jobs.execute(created['id'],'费用',lambda *_args, **_kwargs: ([], []))
+        blob=json.dumps(jobs.query('SELECT step,status,usage FROM charges WHERE task_id=?',(created['id'],)),ensure_ascii=False)
+        self.assertNotIn('PROMPT SECRET',blob)
+        self.assertNotIn('secret-key',blob)
+        self.assertNotIn('private',blob)
+        cost=jobs.progress(created['id'])['cost']
+        self.assertEqual((cost['requests'],cost['failed'],cost['input_tokens'],cost['output_tokens']),(1,0,3,4))
+        self.assertGreaterEqual(cost['elapsed_ms'],0)
+
     def test_cancel_resume_budget_and_backfill(self):
         body=dict(q='甲港',materials=wire_set(),max_model_requests=1)
         started=jobs.start_search(body,'cancel-me')

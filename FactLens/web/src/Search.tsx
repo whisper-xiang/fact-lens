@@ -88,6 +88,7 @@ export function SearchResult({ id, fromSearch, onResearch }: { id: string; fromS
         <div className="row"><a className="back" href="#search">新的搜索</a><small className="push">{job.data.stage || job.data.state}</small></div>
         <h1>{job.data.q}</h1>
         <p className="muted">{data?.as_of ? '截至 ' + data.as_of + '。' : ''}{data?.partial ? '这是首批可核验结果，其余仍在补齐。' : '境外参照默认是中国大陆。'}未知归属不计入境外。</p>
+        <p className="muted">渠道请求 {job.data.channels?.requests || 0} · 已记录模型请求 {job.data.cost?.requests || 0} 次 · 输入 {job.data.cost?.input_tokens || 0} · 输出 {job.data.cost?.output_tokens || 0}</p>
         <div className="row" role="tablist" aria-label="结果筛选">
           {FILTERS.map(item => <button type="button" key={item} role="tab" aria-selected={filter === item} className={filter === item ? 'primary' : ''} onClick={() => setFilter(item)}>{item}</button>)}
         </div>

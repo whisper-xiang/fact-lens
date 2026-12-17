@@ -166,6 +166,10 @@ def investigate(x,fixed,notify,checkpoint):
         checkpoint(x)
     tasks=x['questions']
     pending=[(i,t) for i,t in enumerate(tasks) if isinstance(t,dict) and not t.get('searched')]
+    if x.get('allowSupplement') is False:
+        for _,t in pending:
+            t.update(hits=[],added=0,actual=[],errors=['已关闭补检'],searched=True)
+        pending=[]
     if pending:
         notify(f'逐章检索 · {len(pending)} 个未完成章节')
         import jobs as jobdb
@@ -198,7 +202,7 @@ def investigate(x,fixed,notify,checkpoint):
         choices=[j for j in (t.get('hits') or []) if j not in selected and j<len(docs) and not docs[j].get('attempted') and fulltext.links(docs[j])]
         choices.sort(key=lambda j:len(terms & research.tokens(docs[j]['title']))+4*bool(docs[j].get('openLinks')),reverse=True)
         selected.extend(choices[:3])
-    if selected:
+    if selected and x.get('allowSupplement') is not False:
         notify(f'分章研读 · 尝试读取 {len(selected)} 份公开正文')
         for j in selected:docs[j]['attempted']=True
         with futures.ThreadPoolExecutor(6) as pool:

@@ -94,6 +94,7 @@ export function ReportView({ id }: { id: string }) {
           {exportError && <small role="alert">未取得报告原始数据。</small>}
         </div>
         <h1>{data.reportTitle || data.q || '报告'}</h1>
+        {data.cost ? <p className="muted">已记录模型请求 {data.cost.requests} 次 · 输入 {data.cost.input_tokens} · 输出 {data.cost.output_tokens}{data.cost.failed ? ' · 失败 ' + data.cost.failed : ''}</p> : null}
         {data.origin?.snapshot_id ? <p className="muted">起始快照 {data.origin.snapshot_id.slice(0, 8)} 已保留。{data.origin.search_id ? <a className="back" href={'#search-' + data.origin.search_id}>查看起始快照</a> : null} 搜索结果本身不会因这份报告改写。</p> : null}
         {data.origin?.supplements?.length ? <p className="muted">本次新增证据：{data.origin.supplements.map(item => item.reason).join('、')}。</p> : null}
         {data.updates?.length ? <div className="panel">

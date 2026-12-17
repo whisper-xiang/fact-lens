@@ -144,6 +144,7 @@ function Detail({ job, busy, notice, onReview, onResume, onCancel }: { job: Prog
         {live && job.created ? <small className="push">已进行 {elapsed(job.created)}</small> : null}
       </div>
       <h1>{job.q || '未命名研究'}</h1>
+      {job.cost ? <p className="muted">已记录模型请求 {job.cost.requests} 次 · 输入 {job.cost.input_tokens} · 输出 {job.cost.output_tokens}{job.cost.failed ? ' · 失败 ' + job.cost.failed : ''}</p> : null}
       <div className="phases">
         {PHASES.map((name, index) => <span key={name} className={index === phase ? 'now' : index < phase ? 'done' : ''}>{name}</span>)}
       </div>

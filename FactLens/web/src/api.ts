@@ -32,6 +32,7 @@ export type Progress = {
   resumeOffer?: { target: string; chapters: number; searched: number; drafted: number; repeatGather: boolean } | null
   outcomes?: Record<string, number> | null
   budget?: { limit: number | null; spent: number | null; remaining: number | null; basis?: string } | null
+  cost?: { requests: number; failed: number; elapsed_ms: number; input_tokens: number; output_tokens: number }
   checkpoints?: { stage: string; status: string }[]
   actions?: string[]
   reportReady?: boolean
@@ -76,6 +77,7 @@ export type Report = {
   review?: { completed: boolean; issues: string[] }
   outcomes?: Record<string, number> | null
   origin?: { snapshot_id?: string; search_id?: string; supplements?: { reason: string; at: string }[] } | null
+  cost?: { requests: number; failed: number; input_tokens: number; output_tokens: number }
   updates?: { paragraph: number; quote: string; reason: string }[]
 }
 
@@ -188,7 +190,7 @@ export async function startSearch(q: string, windowLabel: string) {
   return res.json() as Promise<{ id?: string; state?: string; duplicate?: boolean }>
 }
 
-export const searchJob = (id: string) => read<{ id: string; q: string; state: string; stage?: string; snapshot_id?: string }>(`/api/v2/searches/${id}`)
+export const searchJob = (id: string) => read<{ id: string; q: string; state: string; stage?: string; snapshot_id?: string; budget?: { limit: number; spent: number }; cost?: { requests: number; input_tokens: number; output_tokens: number }; channels?: { requests: number; hits: number; failed: number } }>(`/api/v2/searches/${id}`)
 export const snapshotFacts = (id: string) => read<SnapshotFacts>(`/api/v2/snapshots/${id}/facts`)
 export const factEvidence = (id: string) => read<FactEvidence>(`/api/v2/facts/${id}/evidence`)
 

@@ -33,18 +33,18 @@ def execute(search_id):
             checkpoint.setdefault('cached',[]).append(version['version_id'])
             if not first and version.get('body_state')=='正文':
                 elapsed=int((time.perf_counter()-float(checkpoint.get('started') or started))*1000)
-                first=library.save_bundle(search_id,bundle,True,elapsed,hits,misses,0)
+                first=library.save_bundle(search_id,bundle,True,elapsed,hits,misses,_spent(search_id))
                 checkpoint['first_snapshot']=first
                 jobs.query('UPDATE searches SET result=? WHERE search_id=? AND state=?',(json.dumps(dict(snapshot_id=first)),search_id,'running'))
                 _touch(search_id,'首批可核验',checkpoint)
             else:
                 _touch(search_id,'提取',checkpoint)
         elapsed=int((time.perf_counter()-float(checkpoint.get('started') or started))*1000)
-        snapshot_id=library.save_bundle(search_id,bundle,False,elapsed,hits,misses,0)
+        snapshot_id=library.save_bundle(search_id,bundle,False,elapsed,hits,misses,_spent(search_id))
         checkpoint['snapshot_id']=snapshot_id
-        jobs.query("""UPDATE searches SET state='done',stage='搜索完成',checkpoint=?,result=?,budget_used=?
+        jobs.query("""UPDATE searches SET state='done',stage='搜索完成',checkpoint=?,result=?
                       WHERE search_id=? AND state='running'""",
-                   (json.dumps(checkpoint,ensure_ascii=False),json.dumps(dict(snapshot_id=snapshot_id),ensure_ascii=False),0,search_id))
+                   (json.dumps(checkpoint,ensure_ascii=False),json.dumps(dict(snapshot_id=snapshot_id),ensure_ascii=False),search_id))
         return 'ok'
     except jobs.Cancelled:
         return 'cancelled'
@@ -61,6 +61,10 @@ def _touch(search_id,stage,checkpoint):
     if not jobs.query("UPDATE searches SET stage=?,checkpoint=? WHERE search_id=? AND state='running' RETURNING search_id",
                       (stage,json.dumps(checkpoint,ensure_ascii=False),search_id)):
         raise jobs.Cancelled()
+
+def _spent(search_id):
+    rows=jobs.query('SELECT budget_used FROM searches WHERE search_id=?',(search_id,))
+    return rows[0]['budget_used'] if rows else 0
 
 def spend(search_id):
     """Count one model request. Local extraction does not call this."""
