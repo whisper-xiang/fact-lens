@@ -1,5 +1,5 @@
 """Local evidence library. Original characters stay fixed; search uses a separate token field."""
-import hashlib,re,sqlite3
+import hashlib,json,re,sqlite3,uuid
 import jobs,research
 
 PARSER='factlens-1'
@@ -33,6 +33,7 @@ def ensure():
     jobs.query('''CREATE TABLE IF NOT EXISTS outcomes(
         outcome_id INTEGER PRIMARY KEY,run_id TEXT,scope TEXT,ref TEXT,kind TEXT,detail TEXT)''')
     jobs.query('''CREATE VIRTUAL TABLE IF NOT EXISTS passage_fts USING fts5(passage_id UNINDEXED,tokens)''')
+    _fact_schema()
 
 def _id(*parts):
     return hashlib.sha256('\n'.join(str(p) for p in parts).encode()).hexdigest()[:32]
@@ -341,3 +342,276 @@ def locations(run_id):
                        JOIN document_versions v ON v.version_id=p.version_id WHERE c.run_id=?""",(run_id,))
     return {(r['display_no']-1,r['quote']):dict(passageId=r['passage_id'],page=r['page'],start=r['start'],end=r['end'])
             for r in rows if _id('q',r['quote'])==r['quote_hash']}
+
+
+def _fact_schema():
+    jobs.query('''CREATE TABLE IF NOT EXISTS news_events(
+        event_id TEXT PRIMARY KEY,subject TEXT,place TEXT,action TEXT,period TEXT,parent_id TEXT,note TEXT)''')
+    jobs.query('''CREATE TABLE IF NOT EXISTS publishers(
+        publisher_id TEXT PRIMARY KEY,name TEXT NOT NULL,region TEXT,basis TEXT,group_name TEXT,aliases TEXT,verified_at TEXT)''')
+    jobs.query('''CREATE TABLE IF NOT EXISTS source_records(
+        record_id TEXT PRIMARY KEY,version_id TEXT NOT NULL,publisher_id TEXT,language TEXT,author TEXT,
+        published_at TEXT,published_raw TEXT,published_tz TEXT,updated_at TEXT,fetched_at TEXT,
+        access TEXT,url TEXT,body_state TEXT,UNIQUE(version_id))''')
+    jobs.query('''CREATE TABLE IF NOT EXISTS claims(
+        claim_id TEXT PRIMARY KEY,version_id TEXT NOT NULL,speaker TEXT,claim_type TEXT,subject TEXT,predicate TEXT,
+        object TEXT,value TEXT,unit TEXT,period TEXT,scope TEXT,method TEXT,start INTEGER,end INTEGER,quote TEXT,
+        extract_config TEXT NOT NULL,polarity TEXT,UNIQUE(version_id,start,end,extract_config))''')
+    jobs.query('''CREATE TABLE IF NOT EXISTS canonical_facts(
+        fact_id TEXT PRIMARY KEY,proposition TEXT NOT NULL,metric TEXT,unit TEXT,period TEXT,scope TEXT,
+        status TEXT,first_seen TEXT,last_seen TEXT)''')
+    jobs.query('''CREATE TABLE IF NOT EXISTS fact_topics(
+        fact_id TEXT,topic TEXT,event_id TEXT,PRIMARY KEY(fact_id,topic))''')
+    jobs.query('''CREATE TABLE IF NOT EXISTS fact_support(
+        fact_id TEXT,claim_id TEXT,role TEXT,chain_id TEXT,quote TEXT,start INTEGER,end INTEGER,reason TEXT,
+        PRIMARY KEY(fact_id,claim_id,role))''')
+    jobs.query('''CREATE TABLE IF NOT EXISTS source_edges(
+        edge_id TEXT PRIMARY KEY,from_version TEXT,to_version TEXT,kind TEXT,evidence TEXT,judgment TEXT,revoked INTEGER DEFAULT 0)''')
+    jobs.query('''CREATE TABLE IF NOT EXISTS fact_edges(
+        edge_id TEXT PRIMARY KEY,from_fact TEXT,to_fact TEXT,kind TEXT,basis TEXT,since TEXT)''')
+    jobs.query('''CREATE TABLE IF NOT EXISTS search_snapshots(
+        snapshot_id TEXT PRIMARY KEY,search_id TEXT NOT NULL,scope_hash TEXT NOT NULL,channels TEXT,watermark TEXT,
+        members TEXT,rank_reason TEXT,created TEXT)''')
+    jobs.query('''CREATE TABLE IF NOT EXISTS research_inputs(
+        input_id TEXT PRIMARY KEY,run_id TEXT UNIQUE,snapshot_id TEXT,selection TEXT,scope TEXT,budget INTEGER,
+        idempotency_key TEXT UNIQUE,body_hash TEXT,created TEXT)''')
+    jobs.query('''CREATE TABLE IF NOT EXISTS research_evidence(
+        run_id TEXT,version_id TEXT,claim_id TEXT,origin TEXT,reason TEXT,fetched_at TEXT,
+        PRIMARY KEY(run_id,version_id,claim_id,origin))''')
+    jobs.query('''CREATE TABLE IF NOT EXISTS report_fact_links(
+        report_id TEXT,paragraph INTEGER,fact_id TEXT,claim_id TEXT,version_id TEXT,
+        PRIMARY KEY(report_id,paragraph,fact_id,claim_id))''')
+    jobs.query('''CREATE TABLE IF NOT EXISTS fact_revision_candidates(
+        candidate_id TEXT PRIMARY KEY,fact_id TEXT,evidence_id TEXT,relation TEXT,reason TEXT,status TEXT)''')
+    jobs.query('''CREATE TABLE IF NOT EXISTS extract_cache(
+        cache_key TEXT PRIMARY KEY,version_id TEXT,config TEXT,claims_json TEXT,unread TEXT,created TEXT)''')
+    jobs.query('''CREATE TABLE IF NOT EXISTS channel_log(
+        log_id INTEGER PRIMARY KEY,search_id TEXT,channel TEXT,region TEXT,role TEXT,language TEXT,
+        request TEXT,status TEXT,hits INTEGER,created TEXT)''')
+    jobs.query('CREATE INDEX IF NOT EXISTS idx_canonical_prop ON canonical_facts(proposition)')
+    jobs.query('CREATE INDEX IF NOT EXISTS idx_claims_version ON claims(version_id)')
+    jobs.query('CREATE INDEX IF NOT EXISTS idx_snap_search ON search_snapshots(search_id)')
+
+
+def backfill_legacy():
+    """Copy locatable legacy facts once. This path never calls a model."""
+    ensure()
+    import steps
+    located=jobs.query('''SELECT f.claim,f.subject,f.period,f.metric,f.value,f.unit,f.method,f.author,f.origin,
+                                 p.version_id,p.start,p.end,p.text FROM facts f
+                          JOIN evidence e ON e.fact_id=f.fact_id JOIN passages p ON p.passage_id=e.passage_id''')
+    for row in located:
+        if not row['text']:continue
+        claim_id=steps.claim_id(row['version_id'],row['start'],row['end'])
+        fact_id=steps.fact_id(('legacy',row['claim'],row['subject'],row['period'],row['metric'],row['value'],row['unit']))
+        jobs.query('''INSERT OR IGNORE INTO claims(claim_id,version_id,speaker,claim_type,subject,predicate,object,value,unit,period,scope,method,start,end,quote,extract_config,polarity)
+                      VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)''',
+                   (claim_id,row['version_id'],row['author'] or '','事实',row['subject'] or '',row['metric'] or '',row['claim'] or '',
+                    row['value'] or '',row['unit'] or '',row['period'] or '',row['method'] or '',row['origin'] or '',row['start'],row['end'],row['text'],steps.EXTRACT,'肯定'))
+        jobs.query('''INSERT OR IGNORE INTO canonical_facts(fact_id,proposition,metric,unit,period,scope,status,first_seen,last_seen)
+                      VALUES (?,?,?,?,?,?,?,?,?)''',
+                   (fact_id,row['claim'] or '',row['metric'] or '',row['unit'] or '',row['period'] or '',row['method'] or '','单一来源',jobs.now(),jobs.now()))
+        jobs.query('INSERT OR IGNORE INTO fact_support(fact_id,claim_id,role,chain_id,quote,start,end,reason) VALUES (?,?,?,?,?,?,?,?)',
+                   (fact_id,claim_id,'支持','',row['text'],row['start'],row['end'],'历史回填'))
+    for row in jobs.query('''SELECT f.fact_id,f.claim FROM facts f WHERE NOT EXISTS(SELECT 1 FROM evidence e WHERE e.fact_id=f.fact_id)'''):
+        jobs.query('INSERT OR IGNORE INTO fact_revision_candidates(candidate_id,fact_id,evidence_id,relation,reason,status) VALUES (?,?,?,?,?,?)',
+                   (_id('review',row['fact_id']),row['fact_id'],'','缺出处','缺出处，排队复核','待复核'))
+
+
+def cache_extract(version,bundle_claims):
+    """Reuse an extract when the version and extract config are unchanged."""
+    import steps
+    key=steps.cache_key(version['version_id'])
+    found=jobs.query('SELECT claims_json FROM extract_cache WHERE cache_key=?',(key,))
+    if found:return True
+    own=[claim for claim in bundle_claims if claim['version_id']==version['version_id']]
+    jobs.query('INSERT OR IGNORE INTO extract_cache(cache_key,version_id,config,claims_json,unread,created) VALUES (?,?,?,?,?,?)',
+               (key,version['version_id'],steps.EXTRACT,json.dumps(own,ensure_ascii=False),json.dumps(version.get('unread') or []),jobs.now()))
+    return False
+
+
+def save_bundle(search_id,bundle,partial,elapsed_ms,cache_hits,extract_misses,model_calls):
+    import steps
+    ensure()
+    snapshot_id=uuid.uuid4().hex
+    for item in bundle['versions']:
+        if not item.get('url') and not item.get('text'):continue
+        doc_id=_id('d',item.get('url') or item.get('title') or item['version_id'])
+        jobs.query('INSERT OR IGNORE INTO documents(doc_id,canonical_key,title) VALUES (?,?,?)',(doc_id,item.get('url') or doc_id,item.get('title') or '未命名'))
+        if item.get('text'):
+            jobs.query('''INSERT OR IGNORE INTO document_versions(version_id,doc_id,content_hash,text,kind,parser,text_layer,source_url,fetched_at,access_state)
+                          VALUES (?,?,?,?,?,?,?,?,?,?)''',
+                       (item['version_id'],doc_id,item.get('content_hash') or '',item['text'],item.get('body_state') or '',steps.EXTRACT,'原文',item.get('url') or '',jobs.now(),item.get('body_state') or ''))
+        publisher_id=''
+        if item.get('publisher'):
+            publisher_id=_id('pub',item['publisher'],item.get('region_basis') or '')
+            jobs.query('INSERT OR IGNORE INTO publishers(publisher_id,name,region,basis,group_name,aliases,verified_at) VALUES (?,?,?,?,?,?,?)',
+                       (publisher_id,item['publisher'],item.get('region') or '',item.get('region_basis') or '','','',jobs.now() if item.get('region_basis') else ''))
+        jobs.query('''INSERT OR IGNORE INTO source_records(record_id,version_id,publisher_id,language,author,published_at,published_raw,published_tz,updated_at,fetched_at,access,url,body_state)
+                      VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)''',
+                   (_id('src',item['version_id']),item['version_id'],publisher_id,item.get('language') or '',item.get('author') or '',
+                    item.get('published') or '',item.get('published_raw') or '',item.get('published_tz') or '',item.get('updated') or '',jobs.now(),
+                    item.get('body_state') or '',item.get('url') or '',item.get('body_state') or ''))
+    for claim in bundle['claims']:
+        jobs.query('''INSERT OR IGNORE INTO claims(claim_id,version_id,speaker,claim_type,subject,predicate,object,value,unit,period,scope,method,start,end,quote,extract_config,polarity)
+                      VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)''',
+                   (steps.claim_id(claim['version_id'],claim['start'],claim['end']),claim['version_id'],claim.get('speaker') or '',claim.get('claim_type') or '',
+                    claim.get('place') or '',claim.get('action') or '',claim.get('quote') or '',claim.get('value') or '',claim.get('unit') or '',
+                    claim.get('period') or '',claim.get('scope') or '',claim.get('base') or '',claim['start'],claim['end'],claim['quote'],steps.EXTRACT,claim.get('polarity') or ''))
+    for fact in bundle['facts']:
+        jobs.query('''INSERT OR IGNORE INTO canonical_facts(fact_id,proposition,metric,unit,period,scope,status,first_seen,last_seen)
+                      VALUES (?,?,?,?,?,?,?,?,?)''',
+                   (fact['fact_id'],fact['proposition'],fact.get('metric') or fact.get('action') or '',fact.get('unit') or '',fact.get('period') or '',
+                    fact.get('scope') or '',fact.get('status') or '',jobs.now(),jobs.now()))
+        jobs.query('UPDATE canonical_facts SET last_seen=?,status=? WHERE fact_id=?',(jobs.now(),fact.get('status') or '',fact['fact_id']))
+    for support in bundle['supports']:
+        claim=support['claim']
+        jobs.query('INSERT OR IGNORE INTO fact_support(fact_id,claim_id,role,chain_id,quote,start,end,reason) VALUES (?,?,?,?,?,?,?,?)',
+                   (support['fact_id'],support['support_id'],support.get('role') or '支持',claim.get('chain') or '',claim.get('quote') or '',claim.get('start') or 0,claim.get('end') or 0,'原文定位'))
+    for edge in bundle['source_edges']:
+        jobs.query('INSERT OR IGNORE INTO source_edges(edge_id,from_version,to_version,kind,evidence,judgment,revoked) VALUES (?,?,?,?,?,?,?)',
+                   (edge['edge_id'],edge['from_version'],edge['to_version'],edge['kind'],'',edge.get('judgment') or '自动',edge.get('revoked') or 0))
+    for edge in bundle['fact_edges']:
+        jobs.query('INSERT OR IGNORE INTO fact_edges(edge_id,from_fact,to_fact,kind,basis,since) VALUES (?,?,?,?,?,?)',
+                   (edge['edge_id'],edge['from_fact'],edge['to_fact'],edge['kind'],edge.get('basis') or '',edge.get('since') or ''))
+    for event in bundle['events']:
+        jobs.query('INSERT OR IGNORE INTO news_events(event_id,subject,place,action,period,parent_id,note) VALUES (?,?,?,?,?,?,?)',
+                   (event['event_id'],'',event['place'],event['action'],event['period'],'','自动归并'))
+    members=dict(bundle,partial=partial,elapsed_ms=elapsed_ms,cache_hits=cache_hits,extract_misses=extract_misses,model_calls=model_calls,created=jobs.now())
+    jobs.query('''INSERT INTO search_snapshots(snapshot_id,search_id,scope_hash,channels,watermark,members,rank_reason,created)
+                  VALUES (?,?,?,?,?,?,?,?)''',
+               (snapshot_id,search_id,bundle.get('scope_hash') or '',json.dumps(bundle.get('failures') or [],ensure_ascii=False),
+                jobs.now(),json.dumps(members,ensure_ascii=False),'相关性、直接证据、独立性',jobs.now()))
+    return snapshot_id
+
+
+def load_snapshot(snapshot_id):
+    rows=jobs.query('SELECT * FROM search_snapshots WHERE snapshot_id=?',(snapshot_id,))
+    if not rows:return None
+    row=rows[0]
+    members=json.loads(row['members'] or '{}')
+    members['snapshot_id']=snapshot_id
+    members['search_id']=row['search_id']
+    members['created']=row['created']
+    return members
+
+
+def snapshot_facts(snapshot_id):
+    data=load_snapshot(snapshot_id)
+    if not data:return None
+    facts=[]
+    for fact in data.get('facts') or []:
+        facts.append(dict(id=fact['fact_id'],text=fact['proposition'],status=fact.get('status') or '',kind=fact.get('kind') or '事实',
+                          place=fact.get('place') or '',period=fact.get('period') or '',
+                          evidence=len(fact.get('supports') or [])))
+    return dict(snapshot_id=snapshot_id,as_of=data.get('created') or '',partial=bool(data.get('partial')),
+                facts=facts,clues=data.get('clues') or [],failures=data.get('failures') or [],gaps=data.get('gaps') or [],
+                stats=data.get('stats') or {},edges=data.get('fact_edges') or [],scope_hash=data.get('scope_hash') or '')
+
+
+def fact_evidence(fact_id):
+    rows=jobs.query('''SELECT s.quote,s.start,s.end,s.role,r.url,r.published_raw,r.language,c.speaker,v.text
+                       FROM fact_support s JOIN claims c ON c.claim_id=s.claim_id
+                       JOIN document_versions v ON v.version_id=c.version_id
+                       LEFT JOIN source_records r ON r.version_id=c.version_id
+                       WHERE s.fact_id=?''',(fact_id,))
+    items=[]
+    for row in rows:
+        if row['text'][row['start']:row['end']]!=row['quote']:continue
+        items.append(dict(quote=row['quote'],translation='',url=row['url'] or '',time=row['published_raw'] or '',
+                          role=row['role'] or '',speaker=row['speaker'] or '',language=row['language'] or '',start=row['start'],end=row['end']))
+    return dict(fact_id=fact_id,items=items) if items else None
+
+
+def diff_snapshots(snapshot_id,earlier_id):
+    import relate
+    left=load_snapshot(earlier_id)
+    right=load_snapshot(snapshot_id)
+    if left is None or right is None:return None
+    changed=relate.changes(left,right)
+    changed['snapshot_id']=snapshot_id
+    changed['from']=earlier_id
+    return changed
+
+
+def selection_problem(snapshot_id,fact_ids,version_ids,relation_ids):
+    data=load_snapshot(snapshot_id)
+    if data is None:return 404,None
+    known_facts={item['fact_id'] for item in data.get('facts') or []}
+    known_versions={item['version_id'] for item in data.get('versions') or []}
+    edges={edge['edge_id']:edge for edge in (data.get('fact_edges') or [])+(data.get('source_edges') or [])}
+    if any(item not in known_facts for item in fact_ids):return 422,None
+    if any(item not in known_versions for item in version_ids):return 422,None
+    if any(item not in edges for item in relation_ids):return 422,None
+    chosen=set(fact_ids);gaps=[]
+    for edge_id in relation_ids:
+        edge=edges[edge_id]
+        sides=[edge.get('from_fact'),edge.get('to_fact')]
+        sides=[item for item in sides if item]
+        if len(sides)<2:gaps.append(edge_id)
+        chosen.update(sides)
+    return 200,dict(fact_ids=sorted(chosen),version_ids=list(version_ids),relation_ids=list(relation_ids),gaps=gaps,snapshot=data)
+
+
+def save_input(run_id,snapshot_id,selection,scope,budget,key,body_hash):
+    input_id=uuid.uuid4().hex
+    jobs.query('''INSERT INTO research_inputs(input_id,run_id,snapshot_id,selection,scope,budget,idempotency_key,body_hash,created)
+                  VALUES (?,?,?,?,?,?,?,?,?)''',
+               (input_id,run_id,snapshot_id,json.dumps(selection,ensure_ascii=False),json.dumps(scope,ensure_ascii=False),budget,key,body_hash,jobs.now()))
+    return input_id
+
+
+def input_for_key(key):
+    rows=jobs.query('SELECT * FROM research_inputs WHERE idempotency_key=?',(key,))
+    return rows[0] if rows else None
+
+
+def input_for_run(run_id):
+    rows=jobs.query('SELECT * FROM research_inputs WHERE run_id=?',(run_id,))
+    return rows[0] if rows else None
+
+
+def note_evidence(run_id,version_id,claim_id,origin,reason):
+    jobs.query('INSERT OR IGNORE INTO research_evidence(run_id,version_id,claim_id,origin,reason,fetched_at) VALUES (?,?,?,?,?,?)',
+               (run_id,version_id,claim_id,origin,reason[:180],jobs.now()))
+
+
+def writeback_report(report_id,saved):
+    """Link a paragraph only when the quote is still at the stored offset. Report prose is not a source."""
+    if not isinstance(saved,dict):return dict(ok=False,retry=True)
+    docs=saved.get('docs') if isinstance(saved.get('docs'),list) else []
+    linked=0
+    failed=[]
+    for index,row in enumerate(saved.get('rows') or []):
+        if not isinstance(row,dict):continue
+        paragraph=str(row.get('body') or row.get('text') or '')
+        for pair in row.get('e') or []:
+            if not isinstance(pair,(list,tuple)) or len(pair)<2 or type(pair[0]) is not int:continue
+            doc_index,quote=pair[0],str(pair[1])
+            if quote==paragraph:
+                failed.append(index);continue
+            if not 0<=doc_index<len(docs) or not isinstance(docs[doc_index],dict):
+                failed.append(index);continue
+            text=docs[doc_index].get('text') or ''
+            start=text.find(quote)
+            if start<0:
+                failed.append(index);continue
+            version_id=docs[doc_index].get('libraryVersion') or _id('report-doc',docs[doc_index].get('url') or '',text)
+            fact_id=_id('linked',quote)
+            claim_id=_id('linked-claim',version_id,start,quote)
+            jobs.query('INSERT OR IGNORE INTO report_fact_links(report_id,paragraph,fact_id,claim_id,version_id) VALUES (?,?,?,?,?)',
+                       (report_id,index,fact_id,claim_id,version_id))
+            linked+=1
+        if paragraph and not row.get('e'):
+            failed.append(index)
+            jobs.query('INSERT OR IGNORE INTO fact_revision_candidates(candidate_id,fact_id,evidence_id,relation,reason,status) VALUES (?,?,?,?,?,?)',
+                       (_id('wb',report_id,index), '', '', '写回', '段落没有可定位引文', '待重试'))
+    return dict(ok=not failed,retry=bool(failed),linked=linked,failed=failed)
+
+
+def origin_for(run_id):
+    row=input_for_run(run_id)
+    if not row:return None
+    added=jobs.query('SELECT reason,fetched_at FROM research_evidence WHERE run_id=? AND origin=?',(run_id,'补检'))
+    return dict(snapshot_id=row['snapshot_id'] or '',supplements=[dict(reason=item['reason'],at=item['fetched_at']) for item in added],
+                input_id=row['input_id'])

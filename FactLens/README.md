@@ -1,6 +1,8 @@
 # FactLens
 
-[2.0 技术栈升级方案与开发清单](docs/TECH-UPGRADE.md)
+**2.0 开发入口**　[双模式产品决策](docs/DUAL-MODE.md) → [事实搜索设计](docs/FACT-SEARCH.md) → [逐项实施与验收](docs/FACT-SEARCH-TODO.md)
+
+事实搜索和 AI 深度研究均为核心入口。新功能按主清单推进，先从 B01 备份与恢复演练开始。下文保留现有运行说明。[技术栈升级历史方案](docs/TECH-UPGRADE.md)
 
 在本目录运行 `python3 app.py`，浏览器打开 http://127.0.0.1:8765 。使用 Python 3.10+ 和 SQLite 3.35+，使用 requirements.txt 安装 FastAPI、Uvicorn 和 PDF 解析依赖。Ctrl+C 结束服务。
 

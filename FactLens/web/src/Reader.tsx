@@ -85,6 +85,8 @@ export function ReportView({ id }: { id: string }) {
           {exportError && <small role="alert">未取得报告原始数据。</small>}
         </div>
         <h1>{data.reportTitle || data.q || '报告'}</h1>
+        {data.origin?.snapshot_id ? <p className="muted">起始快照 {data.origin.snapshot_id.slice(0, 8)} 已保留。搜索结果本身不会因这份报告改写。</p> : null}
+        {data.origin?.supplements?.length ? <p className="muted">本次新增证据：{data.origin.supplements.map(item => item.reason).join('、')}。原文更正后可从受影响段落发起复审，已发布的正文和引文保持不变。</p> : null}
         {audit && <details>
           <summary>写前研读 · {audit.cards} / {audit.documents} 份正文形成卡片 · {audit.comparisons} 组对照 · {audit.facts} 条去重事实</summary>
           <p className="muted">以下为补检前的判断。展开对照可核对选材原文，最终结论以正文为准。</p>

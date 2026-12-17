@@ -1,12 +1,13 @@
 """Local online research tasks. Pasted documents never enter this queue."""
 from pathlib import Path
 from contextlib import closing
-import json,sqlite3,threading,uuid
+import hashlib,json,os,sqlite3,threading,uuid
 from datetime import datetime,timedelta
 import report
 
-DB=Path(__file__).with_name('research.sqlite3')
+DB=Path(os.environ.get('FACTLENS_DB') or Path(__file__).with_name('research.sqlite3'))
 class Cancelled(Exception):pass
+class Conflict(Exception):pass
 
 def query(sql,args=()):
     with closing(sqlite3.connect(DB,timeout=10)) as db,db:
@@ -55,6 +56,11 @@ def init(interrupt=True):
     query('''CREATE TABLE IF NOT EXISTS worker_slot(id INTEGER PRIMARY KEY CHECK(id=1),owner TEXT,heartbeat TEXT)''')
     query('''CREATE TABLE IF NOT EXISTS dispatch(
         id TEXT PRIMARY KEY,kind TEXT NOT NULL,payload TEXT,owner TEXT,lease_until TEXT)''')
+    query('''CREATE TABLE IF NOT EXISTS controls(key TEXT PRIMARY KEY,value TEXT)''')
+    query('''CREATE TABLE IF NOT EXISTS searches(
+        search_id TEXT PRIMARY KEY,q TEXT NOT NULL,created TEXT,state TEXT,stage TEXT,scope TEXT,scope_hash TEXT,
+        checkpoint TEXT,result TEXT,budget_limit INTEGER,budget_used INTEGER,parent_snapshot TEXT)''')
+    query('''CREATE TABLE IF NOT EXISTS search_keys(key TEXT PRIMARY KEY,search_id TEXT NOT NULL,body_hash TEXT NOT NULL,created TEXT)''')
     # A live worker lease keeps its task. Everything else still stops on process start.
     if interrupt:
         query("""UPDATE research SET state='interrupted',stage='服务已重启，未自动重发请求'
@@ -295,7 +301,7 @@ def report_view(uid):
                 chapters=chapters,sources=sources,gaps=gaps,compare=compare,parent=parent,
                 review=dict(completed=bool(review.get('completed')),
                             issues=[str(item)[:160] for item in (review.get('issues') or []) if isinstance(item,str)][:6]),
-                outcomes=row.get('outcomes'))
+                outcomes=row.get('outcomes'),origin=library.origin_for(uid))
 
 def events_after(uid,after):
     try:seq=int(after)
@@ -312,6 +318,8 @@ def save(uid,x):
     if updated:
         import library
         library.ingest(uid,x)
+        import flags
+        if flags.on('writeback'):library.writeback_report(uid,x)
         for vid,card in x.get('preCards',{}).items():
             query('INSERT OR IGNORE INTO study_cards VALUES (?,?,?)',(vid,json.dumps(card,ensure_ascii=False),now()))
 
@@ -396,12 +404,13 @@ def resume(uid,key,search):
         if db.execute("SELECT id FROM research WHERE state='running'").fetchone():return {'state':'busy'}
         try:saved=json.loads(row['snapshot'] or '')
         except Exception:saved=None
-        if not report.resume_offer(saved):return {'state':'unavailable'}
+        linked=db.execute('SELECT input_id FROM research_inputs WHERE run_id=?',(uid,)).fetchone()
+        if not linked and not report.resume_offer(saved):return {'state':'unavailable'}
         changed=db.execute("""UPDATE research SET state='running',stage='从断点继续'
             WHERE id=? AND state IN ('interrupted','error','partial','cancelled') RETURNING id""",(uid,)).fetchone()
         if not changed:return {'state':'busy'}
         db.execute('INSERT INTO idempotency(key,run_id,created) VALUES (?,?,?)',(key,uid,now()))
-        db.execute('INSERT INTO dispatch(id,kind,payload) VALUES (?,?,?)',(uid,'resume','{}'))
+        db.execute('INSERT INTO dispatch(id,kind,payload) VALUES (?,?,?)',(uid,'from_snapshot' if linked else 'resume','{}'))
         return dict(id=uid,state='running',duplicate=False)
     result=transaction(tx)
     return result
@@ -509,3 +518,169 @@ def submit_review(parent_id,key,repair=False):
                    (run_id,1,'queued',label if repair else '仅重做审稿',stamp))
         return dict(id=uid,run_id=run_id,state='queued',basis=preview['basis'],duplicate=False)
     return transaction(tx)
+
+def paused():
+    rows=query('SELECT value FROM controls WHERE key=?',('dispatch_paused',))
+    return bool(rows) and rows[0]['value']=='1'
+
+def set_paused(flag):
+    query('''INSERT INTO controls(key,value) VALUES ('dispatch_paused',?)
+             ON CONFLICT(key) DO UPDATE SET value=excluded.value''',('1' if flag else '0',))
+
+def _scope_hash(body):
+    import steps
+    return steps.plan(body) and __import__('relate')._scope_hash(body)
+
+def list_searches():
+    return query('SELECT search_id AS id,q,created,state,stage FROM searches ORDER BY created DESC LIMIT 100')
+
+def search_view(search_id):
+    rows=query('SELECT * FROM searches WHERE search_id=?',(search_id,))
+    if not rows:return None
+    row=rows[0]
+    result=json.loads(row['result'] or '{}')
+    return dict(id=row['search_id'],q=row['q'],created=row['created'],state=row['state'],stage=row['stage'],
+                snapshot_id=result.get('snapshot_id') or '',budget=dict(limit=row['budget_limit'],spent=row['budget_used']),
+                parent_snapshot=row['parent_snapshot'] or '')
+
+def start_search(body,key):
+    key=(key or '').strip()
+    if not key or len(key)>80:raise ValueError('缺少 Idempotency-Key')
+    q=(body.get('q') or '').strip()[:200]
+    if not q:raise ValueError('请补充主题')
+    digest=hashlib.sha256(json.dumps(body,ensure_ascii=False,sort_keys=True,default=str).encode()).hexdigest()
+    scope_hash=_scope_hash(body)
+    def tx(db):
+        found=db.execute('SELECT search_id,body_hash FROM search_keys WHERE key=?',(key,)).fetchone()
+        if found:
+            if found['body_hash']!=digest:raise Conflict()
+            row=db.execute('SELECT state FROM searches WHERE search_id=?',(found['search_id'],)).fetchone()
+            return dict(id=found['search_id'],state=row['state'] if row else 'missing',duplicate=True)
+        search_id=uuid.uuid4().hex
+        stamp=now()
+        limit=int(body.get('max_model_requests') or 0)
+        db.execute('''INSERT INTO searches(search_id,q,created,state,stage,scope,scope_hash,checkpoint,budget_limit,budget_used)
+                      VALUES (?,?,?,?,?,?,?,?,?,0)''',
+                   (search_id,q,stamp,'running','准备搜索',json.dumps(dict(body,q=q),ensure_ascii=False),scope_hash,'{}',limit))
+        db.execute('INSERT INTO search_keys(key,search_id,body_hash,created) VALUES (?,?,?,?)',(key,search_id,digest,stamp))
+        db.execute('INSERT INTO dispatch(id,kind,payload) VALUES (?,?,?)',(search_id,'fact_search','{}'))
+        return dict(id=search_id,state='running',duplicate=False)
+    return transaction(tx)
+
+def cancel_search(search_id):
+    def tx(db):
+        row=db.execute('SELECT state FROM searches WHERE search_id=?',(search_id,)).fetchone()
+        if not row:return {'state':'missing'}
+        if row['state']=='cancelled':return dict(id=search_id,state='cancelled',duplicate=True)
+        if row['state']!='running':return {'state':'unavailable'}
+        db.execute("UPDATE searches SET state='cancelled',stage='已取消，未继续检索' WHERE search_id=? AND state='running'",(search_id,))
+        return dict(id=search_id,state='cancelled',duplicate=False)
+    return transaction(tx)
+
+def resume_search(search_id,key):
+    key=(key or '').strip()
+    if not key or len(key)>80:raise ValueError('缺少 Idempotency-Key')
+    def tx(db):
+        found=db.execute('SELECT search_id,body_hash FROM search_keys WHERE key=?',(key,)).fetchone()
+        if found:return dict(id=found['search_id'],state='running',duplicate=True)
+        row=db.execute('SELECT state,checkpoint FROM searches WHERE search_id=?',(search_id,)).fetchone()
+        if not row:return {'state':'missing'}
+        if row['state']=='running':return {'state':'busy'}
+        if row['state'] not in ('cancelled','interrupted','error'):return {'state':'unavailable'}
+        db.execute("UPDATE searches SET state='running',stage='从断点继续' WHERE search_id=?",(search_id,))
+        db.execute('INSERT INTO search_keys(key,search_id,body_hash,created) VALUES (?,?,?,?)',(key,search_id,'resume',now()))
+        db.execute('''INSERT INTO dispatch(id,kind,payload) VALUES (?,?,?)
+                      ON CONFLICT(id) DO UPDATE SET kind='fact_search',owner=NULL,lease_until=NULL,payload=excluded.payload''',
+                   (search_id,'fact_search','{}'))
+        return dict(id=search_id,state='running',duplicate=False)
+    return transaction(tx)
+
+def refresh_search(search_id,extra=None):
+    rows=query('SELECT * FROM searches WHERE search_id=?',(search_id,))
+    if not rows:return {'state':'missing'}
+    row=rows[0]
+    scope=json.loads(row['scope'] or '{}')
+    if extra:scope['materials']=list(scope.get('materials') or [])+list(extra)
+    result=json.loads(row['result'] or '{}')
+    query('''UPDATE searches SET state='running',stage='增量刷新',scope=?,checkpoint=?,parent_snapshot=? WHERE search_id=?''',
+          (json.dumps(scope,ensure_ascii=False),'{}',result.get('snapshot_id') or row['parent_snapshot'] or '',search_id))
+    query('''INSERT INTO dispatch(id,kind,payload) VALUES (?,?,?)
+             ON CONFLICT(id) DO UPDATE SET kind='fact_search',owner=NULL,lease_until=NULL,payload=excluded.payload''',
+          (search_id,'fact_search','{}'))
+    return dict(id=search_id,state='running',parent_snapshot=result.get('snapshot_id') or '')
+
+def start_from_snapshot(body,key):
+    import library
+    key=(key or '').strip()
+    if not key or len(key)>80:raise ValueError('缺少 Idempotency-Key')
+    snapshot_id=str(body.get('snapshot_id') or '')
+    fact_ids=list(body.get('fact_ids') or [])
+    version_ids=list(body.get('document_version_ids') or [])
+    relation_ids=list(body.get('relation_ids') or [])
+    if not fact_ids and not version_ids and not relation_ids:raise ValueError('至少选择一项')
+    code,chosen=library.selection_problem(snapshot_id,fact_ids,version_ids,relation_ids)
+    if code!=200:return {'state':'missing' if code==404 else 'invalid','code':code}
+    digest=hashlib.sha256(json.dumps(body,ensure_ascii=False,sort_keys=True,default=str).encode()).hexdigest()
+    previous=library.input_for_key(key)
+    if previous:
+        if previous['body_hash']!=digest:raise Conflict()
+        return dict(id=previous['run_id'],state='running',duplicate=True)
+    allow=bool(body.get('allow_supplement'))
+    limit=int(body.get('max_model_requests') or 0)
+    needed=4 if allow else 2
+    if limit<needed:
+        return dict(state='budget',needed=needed,hint='减少补检或提高请求上限')
+    question=(body.get('question') or chosen['snapshot'].get('facts',[{}])[0].get('proposition') or '已选材料').strip()[:200]
+    docs=[]
+    chosen_facts=set(chosen['fact_ids'])
+    versions=chosen['snapshot'].get('versions') or []
+    for version in versions:
+        used=version['version_id'] in chosen['version_ids'] or any(item['fact_id'] in chosen_facts and item['claim']['version_id']==version['version_id'] for item in chosen['snapshot'].get('supports') or [])
+        if not used or not version.get('text'):continue
+        docs.append(dict(title=version.get('title') or '材料',url=version.get('url') or '',text=version['text'],kind='正文',libraryVersion=version['version_id']))
+    material=dict(q=question,docs=docs,questions=[dict(question=question,title=question[:40] or '已选问题',need='核对已选证据',terms=[],alternatives=[])],
+                  gatherDone=True,allowSupplement=allow,notes=['来自事实快照'],rows=[])
+    def tx(db):
+        again=db.execute('SELECT run_id,body_hash FROM research_inputs WHERE idempotency_key=?',(key,)).fetchone()
+        if again:
+            if again['body_hash']!=digest:raise Conflict()
+            return dict(id=again['run_id'],state='running',duplicate=True)
+        if db.execute("SELECT id FROM research WHERE state='running'").fetchone():return {'state':'busy'}
+        uid=uuid.uuid4().hex
+        stamp=now()
+        db.execute('''INSERT INTO research(id,q,created,state,stage,trace) VALUES (?,?,?,?,?,?)''',
+                   (uid,question,stamp,'running','准备研究',json.dumps([dict(at=stamp,text='准备研究')],ensure_ascii=False)))
+        db.execute('INSERT INTO dispatch(id,kind,payload) VALUES (?,?,?)',(uid,'from_snapshot','{}'))
+        return dict(id=uid,state='running',duplicate=False,stamp=stamp)
+    result=transaction(tx)
+    if result.get('state')!='running' or result.get('duplicate'):return result
+    library.save_input(result['id'],snapshot_id,dict(chosen,material=material,allow_supplement=allow),body,limit,key,digest)
+    return dict(id=result['id'],state='running',duplicate=False,gaps=chosen['gaps'])
+
+def execute_from_snapshot(uid):
+    import library
+    row=library.input_for_run(uid)
+    if not row:return 'unavailable'
+    selection=json.loads(row['selection'])
+    material=selection['material']
+    existing=query('SELECT snapshot FROM research WHERE id=?',(uid,))
+    saved=None
+    if existing and existing[0].get('snapshot'):
+        try:saved=json.loads(existing[0]['snapshot'])
+        except Exception:saved=None
+    def notify(stage):mark(uid,stage)
+    def blocked(*_args,**_kwargs):
+        raise RuntimeError('关闭补检时不应访问外部检索')
+    try:
+        if isinstance(saved,dict) and saved.get('gatherDone') and report.resume_offer(saved):
+            x=report.continue_research(saved,blocked,notify,lambda item:remember(uid,item))
+        else:
+            x=report.run(material.get('q') or '',blocked,notify,lambda item:remember(uid,item),materials=material,allow_supplement=selection.get('allow_supplement'))
+        x['time']=now()
+        x['inputId']=row['input_id']
+        save(uid,x)
+    except Cancelled:return 'cancelled'
+    except Exception:
+        query("UPDATE research SET state='error',stage='研究中断，未自动重试' WHERE id=? AND state='running'",(uid,))
+        return 'error'
+    return 'ok'

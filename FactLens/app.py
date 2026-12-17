@@ -1,7 +1,7 @@
 import os,re,json,html,urllib.request as u,urllib.parse as p,concurrent.futures as cf
 from pathlib import Path
 from http.server import BaseHTTPRequestHandler
-import reader,ark,jobs,report,library,studies
+import reader,ark,jobs,report,library,studies,flags
 ROOT=Path(__file__).resolve().parent
 DIST=ROOT/'web'/'dist'
 MEDIA={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.svg':'image/svg+xml'}
@@ -186,6 +186,10 @@ def perform(method,path,headers,raw,port):
                 if rows is None:return miss(404)
                 return pack(rows)
             return pack(jobs.progress(uid))
+        if parsed.path=='/api/v2/searches' or parsed.path.startswith('/api/v2/searches/') or parsed.path.startswith('/api/v2/snapshots/') or parsed.path.startswith('/api/v2/facts/'):
+            if not flags.on('fact_search'):return miss(404)
+            if not local:return miss(403)
+            return search_get(parsed)
         if parsed.path.startswith('/jobs'):
             if not local:return miss(403)
             data=jobs.listing() if parsed.path=='/jobs' else jobs.get(parsed.path.split('/')[-1])
@@ -197,7 +201,7 @@ def perform(method,path,headers,raw,port):
         if parsed.path=='/essay':
             docs,chapters=reader.read_essay()
             return pack(dict(q='工农剪刀差',docs=docs,rows=rules(docs),mode='本地规则',notes=['预选文献，可重新检索'],chapters=chapters,edition='预编专题 · 依据四份选读资料'))
-        if parsed.path=='/config':return pack(dict(ai=bool(key) or ark.configured(),ark=ark.configured(),plugin=ark.configured(),web=bool(tv)))
+        if parsed.path=='/config':return pack(dict(ai=bool(key) or ark.configured(),ark=ark.configured(),plugin=ark.configured(),web=bool(tv),flags=flags.public()))
         return pack((ROOT/'index.html').read_bytes(),'text/html')
     if method!='POST':return miss(404)
     if header('Content-Type').startswith('application/x-www-form-urlencoded'):return miss(403)
@@ -250,10 +254,57 @@ def perform(method,path,headers,raw,port):
             if not q or not ark.configured() or data.get('paste'):return miss(400)
             if route=='/outline':return pack(report.outline(q))
             return pack(jobs.submit(q,search,data.get('outline')))
+        if route=='/api/v2/searches' or route.startswith('/api/v2/searches/') or route=='/api/v2/research/from-snapshot':
+            return search_post(route,data,header)
         if route=='/search':return pack(run(data))
         return miss(404)
+    except jobs.Conflict:
+        return pack(dict(state='conflict'),status=409)
     except Exception:
         return miss(400)
+
+def search_get(parsed):
+    bits=[part for part in parsed.path.split('/') if part]
+    if parsed.path=='/api/v2/searches':return pack(jobs.list_searches())
+    if len(bits)==4 and bits[2]=='searches' and re.fullmatch(r'[a-f0-9]{32}',bits[3]):
+        view=jobs.search_view(bits[3])
+        return pack(view) if view else miss(404)
+    if len(bits)==5 and bits[2]=='snapshots' and bits[4]=='facts' and re.fullmatch(r'[a-f0-9]{32}',bits[3]):
+        data=library.snapshot_facts(bits[3])
+        return pack(data) if data else miss(404)
+    if len(bits)==5 and bits[2]=='snapshots' and bits[4]=='changes' and re.fullmatch(r'[a-f0-9]{32}',bits[3]):
+        earlier=(p.parse_qs(parsed.query).get('from') or [''])[0]
+        if not re.fullmatch(r'[a-f0-9]{32}',earlier):return miss(404)
+        data=library.diff_snapshots(bits[3],earlier)
+        return pack(data) if data else miss(404)
+    if len(bits)==5 and bits[2]=='facts' and bits[4]=='evidence' and re.fullmatch(r'[a-f0-9]{32}',bits[3]):
+        data=library.fact_evidence(bits[3])
+        return pack(data) if data else miss(404)
+    return miss(404)
+
+def search_post(route,data,header):
+    if route=='/api/v2/research/from-snapshot':
+        if not flags.on('from_search'):return miss(404)
+        result=jobs.start_from_snapshot(data,header('Idempotency-Key'))
+        code=result.pop('code',None)
+        if code==404:return miss(404)
+        if code==422:return pack(result,status=422)
+        return pack(result,status=202 if result.get('state')=='running' else 200)
+    if not flags.on('fact_search'):return miss(404)
+    if route=='/api/v2/searches':
+        result=jobs.start_search(data,header('Idempotency-Key'))
+        return pack(result,status=202 if result.get('state')=='running' else 200)
+    bits=[part for part in route.split('/') if part]
+    if len(bits)==5 and bits[2]=='searches' and re.fullmatch(r'[a-f0-9]{32}',bits[3]):
+        if bits[4]=='refresh':
+            result=jobs.refresh_search(bits[3],data.get('materials'))
+            return pack(result,status=202 if result.get('state')=='running' else 200)
+        if bits[4]=='cancel':
+            return pack(jobs.cancel_search(bits[3]),status=202)
+        if bits[4]=='resume':
+            result=jobs.resume_search(bits[3],header('Idempotency-Key'))
+            return pack(result,status=202 if result.get('state')=='running' else 200)
+    return miss(404)
 
 def app_file(path):
     if path=='/app':

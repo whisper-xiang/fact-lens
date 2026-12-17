@@ -166,11 +166,15 @@ def prepare(x,todo,notify,checkpoint):
     audit=x['prewrite']
     for request in audit['searches']:
         if 'status' in request:continue
+        if x.get('allowSupplement') is False:
+            request.update(status='已关闭补检',added=0)
+            continue
         notify('证据补检 · '+request['query'])
         x.setdefault('queries',[]).append(request['query'])
         try:
             count=supplement(x,request)
             request.update(status='新增正文' if count else '未取得新正文',added=count)
+            if count:x.setdefault('supplements',[]).append(dict(query=request['query'],reason=request['query'],added=count))
         except jobs.Cancelled:raise
         except Exception:request.update(status='检索失败',added=0)
         checkpoint(x)

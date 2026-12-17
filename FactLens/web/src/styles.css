@@ -105,6 +105,19 @@ th { background: var(--card) }
   .rail { display:none }
 }
 
+.modes a { padding: 6px 12px; border-radius: 999px; text-decoration: none }
+.modes a[aria-selected="true"] { background: var(--ink); color: var(--paper) }
+.search-layout { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 22px; align-items: start }
+.evidence-rail, .results article { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px }
+.evidence-rail { position: sticky; top: 18px; max-height: calc(100vh - 48px); overflow: auto }
+.results { display: flex; flex-direction: column; gap: 10px; margin-top: 12px }
+.results article.current { outline: 2px solid var(--walnut) }
+.results small, .evidence-rail small { display: block; color: var(--walnut) }
+.results label { display: flex; gap: 8px; align-items: flex-start }
+@media (max-width: 760px) {
+  .search-layout { grid-template-columns: 1fr }
+  .evidence-rail { position: static; max-height: none }
+}
 .audit { max-height: 52vh; overflow: auto; padding-right: 10px }
 .audit > div { border-bottom: 1px solid var(--line); padding: 12px 0 }
 .studies h2, .studies h3 { font-family: var(--serif); font-weight: 500; line-height: 1.55 }

@@ -75,7 +75,25 @@ export type Report = {
   compare?: { kept: number; added: string[]; removed: string[]; citations: { added: string[]; removed: string[] } } | null
   review?: { completed: boolean; issues: string[] }
   outcomes?: Record<string, number> | null
+  origin?: { snapshot_id?: string; supplements?: { reason: string; at: string }[] } | null
 }
+
+export type Flags = { fact_search?: boolean; from_search?: boolean; writeback?: boolean }
+export const config = () => read<{ flags?: Flags }>('/config')
+
+export type SearchFact = { id: string; text: string; status: string; kind: string; place?: string; period?: string; evidence: number }
+export type SnapshotFacts = {
+  snapshot_id: string
+  as_of?: string
+  partial?: boolean
+  facts: SearchFact[]
+  clues: { title: string; url?: string; reason: string; channel?: string }[]
+  failures: string[]
+  gaps: string[]
+  stats?: { foreign?: number; local?: number; languages?: Record<string, number>; chains?: number; readable?: number; independent?: number; publishers?: number; unknown_region?: number }
+  edges?: { edge_id: string; from_fact?: string; to_fact?: string; kind: string }[]
+}
+export type FactEvidence = { fact_id: string; items: { quote: string; translation?: string; url: string; time: string; role: string; speaker?: string; language?: string }[] }
 
 export const jobs = () => read<Job[]>('/jobs')
 export const progress = (id: string) => read<Progress>('/api/v2/runs/' + id)
@@ -146,6 +164,44 @@ export async function startRun(q: string, outline: Chapter[] | null) {
   if (!res.ok && res.status !== 202) throw new Error(String(res.status))
   const job = await res.json() as { id?: string; state?: string }
   if (job.id) sessionStorage.removeItem(name)
+  return job
+}
+
+function idempotency(name: string) {
+  let key = sessionStorage.getItem(name)
+  if (!key) {
+    key = crypto.randomUUID()
+    sessionStorage.setItem(name, key)
+  }
+  return key
+}
+
+export async function startSearch(q: string, windowLabel: string) {
+  const key = idempotency('fl-search-' + q + windowLabel)
+  const res = await fetch('/api/v2/searches', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'Idempotency-Key': key },
+    body: JSON.stringify({ q, window: windowLabel ? { label: windowLabel } : {}, languages: ['zh', 'en'], max_model_requests: 0, max_requests: 12 }),
+  })
+  if (!res.ok && res.status !== 202) throw new Error(String(res.status))
+  return res.json() as Promise<{ id?: string; state?: string; duplicate?: boolean }>
+}
+
+export const searchJob = (id: string) => read<{ id: string; q: string; state: string; stage?: string; snapshot_id?: string }>(`/api/v2/searches/${id}`)
+export const snapshotFacts = (id: string) => read<SnapshotFacts>(`/api/v2/snapshots/${id}/facts`)
+export const factEvidence = (id: string) => read<FactEvidence>(`/api/v2/facts/${id}/evidence`)
+
+export async function researchFromSnapshot(snapshot: string, factIds: string[], relationIds: string[], question: string): Promise<{ id?: string; state?: string }> {
+  const key = idempotency('fl-from-' + snapshot + factIds.join(','))
+  const res = await fetch('/api/v2/research/from-snapshot', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'Idempotency-Key': key },
+    body: JSON.stringify({ snapshot_id: snapshot, fact_ids: factIds, relation_ids: relationIds, question, allow_supplement: false, max_model_requests: 2 }),
+  })
+  if (res.status === 409 || res.status === 422) return res.json() as Promise<{ id?: string; state?: string }>
+  if (!res.ok && res.status !== 202) throw new Error(String(res.status))
+  const job = await res.json() as { id?: string; state?: string }
+  if (job.id) sessionStorage.removeItem('fl-from-' + snapshot + factIds.join(','))
   return job
 }
 

@@ -5,8 +5,18 @@ function requests(count: number) {
   return 10 + 3 * count + Math.ceil((count * 10 + 1) / 10)
 }
 
-export function OutlineEditor({ onStart }: { onStart: (id: string) => void }) {
-  const [topic, setTopic] = useState('')
+export function ModeLinks({ mode, topic }: { mode: 'search' | 'research'; topic: string }) {
+  const query = topic.trim() ? '?q=' + encodeURIComponent(topic.trim()) : ''
+  return (
+    <div className="row modes" role="tablist" aria-label="工作模式">
+      <a role="tab" aria-selected={mode === 'search'} href={'#search' + query}>事实搜索</a>
+      <a role="tab" aria-selected={mode === 'research'} href={'#outline' + query}>深度研究</a>
+    </div>
+  )
+}
+
+export function OutlineEditor({ onStart, initial = '', searchEnabled = false }: { onStart: (id: string) => void; initial?: string; searchEnabled?: boolean }) {
+  const [topic, setTopic] = useState(initial)
   const [chapters, setChapters] = useState<Chapter[]>([])
   const [heading, setHeading] = useState('')
   const [thread, setThread] = useState('')
@@ -87,6 +97,7 @@ export function OutlineEditor({ onStart }: { onStart: (id: string) => void }) {
 
   return (
     <>
+      {searchEnabled ? <ModeLinks mode="research" topic={topic} /> : null}
       <h1>{chapters.length ? "编辑目录" : "你想了解什么？"}</h1>
       <p className="muted">从中英文公开资料和本地原文中查证。可以直接研究，也可以先调整章节。</p>
       <form onSubmit={event => { event.preventDefault(); void submit() }}>

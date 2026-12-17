@@ -213,10 +213,14 @@ def execute_available(owner):
 
 def claim_dispatch(owner):
     """Take one research that has not started. An expired lease is left for the user to resume."""
+    if jobs.paused():return None
     def tx(db):
         row=db.execute('SELECT id,kind,payload FROM dispatch WHERE owner IS NULL ORDER BY rowid LIMIT 1').fetchone()
         if not row:return None
-        live=db.execute("SELECT q FROM research WHERE id=? AND state='running'",(row['id'],)).fetchone()
+        if row['kind']=='fact_search':
+            live=db.execute("SELECT q FROM searches WHERE search_id=? AND state='running'",(row['id'],)).fetchone()
+        else:
+            live=db.execute("SELECT q FROM research WHERE id=? AND state='running'",(row['id'],)).fetchone()
         if not live:
             db.execute('DELETE FROM dispatch WHERE id=?',(row['id'],))
             return None
@@ -238,7 +242,12 @@ def run_claimed(item,owner):
     try:
         import app as gateway
         payload=json.loads(item['payload'] or '{}')
-        if item['kind']=='resume':
+        if item['kind']=='fact_search':
+            import factsearch
+            factsearch.execute(item['id'])
+        elif item['kind']=='from_snapshot':
+            jobs.execute_from_snapshot(item['id'])
+        elif item['kind']=='resume':
             jobs._resume(item['id'],gateway.search)
         else:
             jobs.execute(item['id'],item['q'],gateway.search,payload.get('titles'),payload.get('ids'))

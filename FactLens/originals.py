@@ -14,6 +14,12 @@ CATALOG=[
  ('Performance and mechanisms of the Maoist economy – a holistic approach, 1950-1980','https://eprints.lse.ac.uk/124262/3/article-p646_2.pdf','英文论文','国内外|国外|反事实|国际研究')]
 DOI=re.compile(r'10\.\d{4,9}/[-._;()/:a-zA-Z0-9]+',re.I)
 
+def catalog():
+    raw=os.getenv('FACTLENS_CATALOG')
+    if raw is None:return list(CATALOG)
+    if raw.strip() in ('','0','off'):return []
+    return [tuple(item) for item in json.loads(raw)]
+
 def locations(doi):
     path='https://api.openalex.org/works/https://doi.org/'+url.quote(doi,safe='/')+'?select=doi,locations,title'
     with http.urlopen(path,timeout=8) as response:data=json.load(response)
@@ -34,7 +40,7 @@ def acquire(x,notify,checkpoint):
     if 'acquisition' in x or os.getenv('FACTLENS_OFFLINE')=='1':return
     docs=x['docs'];tasks=x['questions'];todo=[]
     if re.search('工农(?:业)?(?:产品)?(?:价格)?剪刀差|统购统销|工农业商品综合比价',x['q']):
-        for title,link,route,pattern in CATALOG:
+        for title,link,route,pattern in catalog():
             matches=[i for i,t in enumerate(tasks) if re.search(pattern,t['title'])]
             if not matches:matches=[i for i,t in enumerate(tasks) if re.search(pattern,t['need'])][:2]
             if not matches:continue

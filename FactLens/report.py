@@ -482,11 +482,18 @@ def evaluate(x):
     return checks
 
 
-def run(q,search,notify=print,checkpoint=lambda x:None,fixed=None,chapter_ids=None,use_library=False):
+def run(q,search,notify=print,checkpoint=lambda x:None,fixed=None,chapter_ids=None,use_library=False,materials=None,allow_supplement=None):
     fixed=validate_outline(fixed)
-    x=research.gather(q,search,notify,checkpoint)
-    x['useLibrary']=use_library
-    x['gatherDone']=True
+    if isinstance(materials,dict):
+        x=copy.deepcopy(materials)
+        x['useLibrary']=use_library
+        x['gatherDone']=True
+        if allow_supplement is not None:x['allowSupplement']=bool(allow_supplement)
+    else:
+        x=research.gather(q,search,notify,checkpoint)
+        x['useLibrary']=use_library
+        x['gatherDone']=True
+        if allow_supplement is not None:x['allowSupplement']=bool(allow_supplement)
     if fixed:x['fixedOutline']=fixed
     if chapter_ids:x['chapterIds']=list(chapter_ids)
     checkpoint(x)

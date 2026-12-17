@@ -4,8 +4,10 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { cancelRun, jobs, progress, rereview, resumeRun, type Progress } from './api'
 import { PHASES, elapsed, phaseOf } from './phases'
 import { OutlineEditor } from './Outline'
+import { SearchHome, SearchResult } from './Search'
 import { Library, Quick } from './Workspace'
 import { ReportView } from './Reader'
+import { config } from './api'
 
 const LABELS: Record<string, string> = {
   running: '进行中', done: '已完成', partial: '待复审', interrupted: '已中断', error: '已中断', cancelled: '已取消', queued: '排队',
@@ -30,7 +32,9 @@ function useRoute() {
   const report = hash.match(/^#report-([a-f0-9]{32})$/)?.[1] || ''
   const run = hash.match(/^#run-([a-f0-9]{32})$/)?.[1] || ''
   const studies = hash.match(/^#studies-([a-f0-9]{32})$/)?.[1] || ''
-  return { report, run, studies, library: hash === '#library', quick: hash === '#quick', id: report || run || studies }
+  const search = hash.match(/^#search-([a-f0-9]{32})$/)?.[1] || ''
+  const topic = new URLSearchParams(hash.split('?')[1] || '').get('q') || ''
+  return { report, run, studies, search, topic, library: hash === '#library', quick: hash === '#quick', outline: hash.startsWith('#outline'), finder: hash === '#search' || hash.startsWith('#search?'), id: report || run || studies }
 }
 
 function when(created: string) {
@@ -45,6 +49,9 @@ export function App() {
     location.hash = '#run-' + next
     void client.invalidateQueries({ queryKey: ['jobs'] })
   }
+  const settings = useQuery({ queryKey: ['config'], queryFn: config })
+  const factSearch = !!settings.data?.flags?.fact_search
+  const fromSearch = !!settings.data?.flags?.from_search
   const list = useQuery({
     queryKey: ['jobs'],
     queryFn: jobs,
@@ -54,7 +61,8 @@ export function App() {
     <>
       <aside>
         <a className="logo" href="/">FactLens</a>
-        <a className="primary" href="#outline">＋ 新研究</a>
+        {factSearch ? <a className="primary" href="#search">搜索事实</a> : null}
+        <a className={factSearch ? 'quiet' : 'primary'} href="#outline">＋ 新研究</a>
         <small>最近研究</small>
         <div className="list">
           {(list.data || []).map(job => (
@@ -77,7 +85,9 @@ export function App() {
             : route.library ? <Library />
             : route.quick ? <Quick />
             : route.run ? <Run key={route.run} id={route.run} onReview={onStart} />
-            : <OutlineEditor onStart={onStart} />}
+            : route.search && factSearch ? <SearchResult id={route.search} fromSearch={fromSearch} onResearch={onStart} />
+            : factSearch && !route.outline ? <SearchHome initial={route.topic} fromSearch={fromSearch} />
+            : <OutlineEditor key={route.topic} onStart={onStart} initial={route.topic} searchEnabled={factSearch} />}
         </div>
       </main>
     </>
