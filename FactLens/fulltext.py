@@ -16,7 +16,8 @@ KINDS=('PDF 文本节选','网页正文节选','正文')
 def permitted(link):
     if not isinstance(link,str) or not re.match(r'^https?://[A-Za-z0-9.-]+/',link):return False
     host=url.urlsplit(link).hostname or ''
-    return any(host==suffix or host.endswith('.'+suffix) for suffix in SUFFIXES)
+    from news import DOMAINS
+    return any(host==suffix or host.endswith('.'+suffix) for suffix in (*SUFFIXES,*DOMAINS,'reuters.com','unnews.org'))
 
 def links(d):
     return list(dict.fromkeys(v for v in [*d.get('openLinks',[]),d.get('url')] if permitted(v)))
@@ -87,13 +88,14 @@ def download(link):
         if len(raw)>12000000:raise ValueError('size')
         return raw,r.geturl(),r.headers.get_content_type()
 
-def expand(d):
-    choices=links(d);reasons=[]
+def expand(d,reader=None):
+    choices=[d['url']] if reader else links(d)
+    reasons=[]
     for _ in range(3):
         if not choices:break
         target=choices.pop(0)
         try:
-            raw,link,kind=download(target)
+            raw,link,kind=(reader or download)(target)
             if raw.startswith(b'%PDF-'):
                 text,count=read_pdf(raw)
                 if pdf_noise(text):
@@ -103,10 +105,15 @@ def expand(d):
                 label='PDF 文本节选'
             elif 'html' in kind:
                 text,extra=article(raw)
+                head=raw[:130000].decode('utf-8','ignore')
+                lang=re.search(r"""<html[^>]*?\blang=["']([a-zA-Z-]{2,12})""",head,re.I)
+                stamp=re.search(r"""(?:article:published_time|datePublished|publishdate|pubdate)["'][^<>]{0,40}?["'](20\d\d-\d\d-\d\d[^"']{0,28})["']""",head,re.I)
+                if stamp:d['article_time']=stamp[1]
+                if lang:d['article_language']=lang[1].split('-')[0].lower()
                 if extra:
                     pdf=url.urljoin(link,extra)
                     if permitted(pdf) and pdf!=target and pdf not in choices:choices.insert(0,pdf)
-                if len(text)<600 or not (re.search(r'[。！？]|[a-z]\. ',text) or len(re.findall(r'19\d{2} *[|]',text))>=5):
+                if len(text)<(220 if d.get('news_article') else 600) or not (re.search(r'[。！？]|[a-z]\. ',text) or len(re.findall(r'19\d{2} *[|]',text))>=5):
                     reasons.append('页面只有摘要或正文过短');continue
                 if len(text)<len(d['text']) and text[:80] in d['text']:
                     reasons.append('与摘要重复');continue
@@ -124,6 +131,7 @@ def expand(d):
                 d['pageCount']=count;return
             if not extra:return
         except urllib.error.HTTPError as e:reasons.append(f'HTTP {e.code}')
+        except PermissionError:reasons.append('访问受限或站点不允许读取')
         except OSError:reasons.append('连接失败或超时')
         except ImportError:reasons.append('未安装 PDF 阅读库')
         except Exception:reasons.append('解析失败或超出大小限制')

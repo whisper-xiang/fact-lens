@@ -1,5 +1,6 @@
 """One fact-search task. It never plans a report or writes chapters."""
-import json,time
+import json,time,os
+import news,ark,atoms
 import channels,jobs,library,relate,steps
 
 def execute(search_id):
@@ -16,16 +17,51 @@ def execute(search_id):
                 records=scope['materials']
                 meta=dict(requests=0,quotas={})
             else:
-                planned=steps.plan(scope)
-                _touch(search_id,'检索',dict(checkpoint,plan=planned,started=started))
-                records,meta=channels.gather(planned,scope,search_id)
+                def progress(stage):
+                    _touch(search_id,stage,checkpoint)
+                def call(*args,**kwargs):
+                    _alive(search_id)
+                    if not ark.configured() or os.getenv('FACTLENS_OFFLINE')=='1':raise ark.Failure('未启用在线模型')
+                    if _spent(search_id)>=row['budget_limit']:raise ark.Failure('模型请求已达上限')
+                    spend(search_id)
+                    token=jobs._charge(search_id,'fact_search')
+                    try:return ark.model(*args,**kwargs)
+                    finally:jobs._uncharge(token)
+                checkpoint['started']=started
+                if 'plan' not in checkpoint:
+                    progress('规划多语言查询')
+                    try:checkpoint['plan']=news.plan(scope,call)
+                    except jobs.Cancelled:raise
+                    except Exception:
+                        checkpoint['plan']=dict(steps.plan(scope),window=news.window(scope))
+                        checkpoint['warning']='未能生成多语言查询，使用原词检索'
+                planned=checkpoint['plan']
+                if 'records' not in checkpoint:
+                    progress('全球检索')
+                    records,meta=news.discover(planned,scope,search_id,call)
+                    progress('读取公开正文')
+                    records,meta['filtered']=news.acquire(records,planned)
+                    checkpoint.update(records=records,channel=meta)
+                    progress('原文已归档')
+                records,meta=checkpoint['records'],checkpoint['channel']
+                meta['extraction']=atoms.extract(records,planned,call,progress)
+                if checkpoint.get('warning'):meta['extraction']['errors'].append(checkpoint['warning'])
             bundle=relate.analyze(records,scope)
+            if 'extraction' in meta:
+                bundle['failures'].extend(meta.get('errors',[])+meta['extraction']['errors'])
+                bundle['failures']=list(dict.fromkeys(bundle['failures']))
+                bundle['stats']['independent']=None
+                bundle['stats']['rejected']=meta['extraction']['rejected']
+                bundle['queries']=checkpoint['plan']['queries']
+                if not bundle['facts']:bundle['gaps'].append('没有通过原文校验的主张，请检查渠道、时间范围或模型预算。')
             checkpoint=dict(plan=checkpoint.get('plan') or steps.plan(scope),bundle=bundle,channel=meta,started=started,cached=[])
             _touch(search_id,'提取',checkpoint)
         bundle=checkpoint['bundle']
-        hits=0;misses=0
+        extraction=checkpoint.get('channel',{}).get('extraction')
+        hits=extraction['hits'] if extraction else 0
+        misses=extraction['misses'] if extraction else 0
         first=checkpoint.get('first_snapshot')
-        for version in bundle.get('versions') or []:
+        for version in ([] if extraction else bundle.get('versions') or []):
             _alive(search_id)
             if version['version_id'] in checkpoint.get('cached',[]):continue
             if library.cache_extract(version,bundle.get('claims') or []):hits+=1

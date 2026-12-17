@@ -280,7 +280,7 @@ def search_get(parsed):
         data=library.diff_snapshots(bits[3],earlier)
         return pack(data) if data else miss(404)
     if len(bits)==5 and bits[2]=='facts' and bits[4]=='evidence' and re.fullmatch(r'[a-f0-9]{32}',bits[3]):
-        data=library.fact_evidence(bits[3])
+        data=library.fact_evidence(bits[3],p.parse_qs(parsed.query).get('snapshot',[None])[0])
         return pack(data) if data else miss(404)
     return miss(404)
 

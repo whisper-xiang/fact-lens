@@ -104,6 +104,9 @@ def claims_from(record):
     return rows
 
 def _fact_key(claim):
+    if claim.get('statement'):
+        return ('atom',claim['subject'],claim['action'],claim['scope'],claim['period'],claim['claim_type'],
+                claim['polarity'],claim['statement'])
     if claim['value']:
         return ('data',claim['metric'],claim['value'],claim['unit'],claim['period'],claim['base'],claim['scope'],claim['place'],claim['polarity'])
     action=claim['action']
@@ -162,13 +165,17 @@ def analyze(records,scope=None):
             failures.append(_failure(item))
             clues.append(dict(title=item.get('title') or item['channel'],url=item.get('url') or '',reason=failures[-1],channel=item['channel']))
             continue
-        if item.get('body_state')=='标题':
-            clues.append(dict(title=item.get('title') or '',url=item.get('url') or '',reason='仅有标题，尚未核验正文',channel=item['channel']))
+        if item.get('body_state') in ('标题','摘要'):
+            clues.append(dict(title=item.get('title') or '',url=item.get('url') or '',reason=item.get('reason') or '仅有标题，尚未核验正文',channel=item['channel']))
             continue
         if item.get('body_state')!='正文':
             failures.append(_failure(item))
             continue
-        claims.extend(claims_from(item))
+        if 'atoms' in item:
+            for atom in item['atoms']:
+                claims.append(dict(atom,version_id=item['version_id'],url=item['url'],chain=item['chain'],
+                                   publisher=item['publisher'],published=item['published'],language=item['language']))
+        else:claims.extend(claims_from(item))
     facts={};supports=[]
     for claim in claims:
         if claim['claim_type']=='观点':
@@ -176,7 +183,7 @@ def analyze(records,scope=None):
         else:
             key=_fact_key(claim)
         fid=steps.fact_id(key)
-        fact=facts.setdefault(fid,dict(fact_id=fid,proposition=_proposition(claim),kind='观点' if claim['claim_type']=='观点' else ('数据' if claim['value'] else '事实'),
+        fact=facts.setdefault(fid,dict(fact_id=fid,proposition=_proposition(claim),kind=claim['claim_type'] if claim.get('statement') else ('观点' if claim['claim_type']=='观点' else ('数据' if claim['value'] else '事实')),subject=claim.get('subject',''),
                                         status='单一来源',place=claim['place'],action=claim['action'],period=claim['period'],
                                         value=claim['value'],unit=claim['unit'],base=claim['base'],metric=claim['metric'],scope=claim['scope'],
                                         polarity=claim['polarity'],published=claim['published'],supports=[]))
@@ -185,7 +192,7 @@ def analyze(records,scope=None):
         support=dict(support_id=support_id,fact_id=fid,claim=claim,role=claim['role'] or '未知')
         fact['supports'].append(support)
         supports.append(support)
-    _inherit(versions,facts,supports)
+
     source_edges=_source_edges(versions,parent)
     fact_edges=_fact_edges(list(facts.values()))
     _mark_status(facts,fact_edges,source_edges)
@@ -202,7 +209,7 @@ def analyze(records,scope=None):
     statements={body_key(claim['quote']) for claim in claims if '声明' in claim['quote'] or claim['speaker']=='港务局'}
     roles=sorted({support['claim']['role'] for support in supports if support['claim']['role'] and support['claim']['role']!='未知'})
     gaps=[]
-    if any(item.get('place','').endswith('港') or '港' in (item.get('text') or '') for item in versions):
+    if not any('atoms' in v for v in versions) and any(item.get('place','').endswith('港') or '港' in (item.get('text') or '') for item in versions):
         if '受影响方' not in roles and '货主' not in roles:gaps.append('受影响方视角缺少公开陈述')
     expect=scope.get('expect_roles') or []
     for role in expect:
@@ -230,31 +237,10 @@ def _failure(item):
     return err
 
 def _proposition(claim):
+    if claim.get('statement'):return claim['statement']
     if claim['claim_type']=='观点':return claim['speaker']+'：'+claim['quote'][:40]
     if claim['value']:return ' '.join(part for part in (claim['place'],claim['period'],claim['base'],claim['metric'],claim['value']+claim['unit'],claim['scope']) if part)
     return ' '.join(part for part in (claim['place'],claim['period'],claim['scope'],claim['action']) if part)
-
-def _inherit(versions,facts,supports):
-    """A translation or reprint keeps the root fact and adds its own located text."""
-    by_chain={}
-    for item in versions:by_chain.setdefault(item['chain'],[]).append(item)
-    for group in by_chain.values():
-        rooted=[fact for fact in facts.values() if any(support['claim']['version_id'] in {item['version_id'] for item in group} for support in fact['supports'])]
-        if not rooted:continue
-        for item in group:
-            if any(support['claim']['version_id']==item['version_id'] for fact in rooted for support in fact['supports']):continue
-            if item.get('body_state')!='正文' or not item.get('text'):continue
-            quote=item['text'].strip().split('。')[0][:80]
-            located=steps.locate(item['text'],quote)
-            if not located:continue
-            for fact in rooted:
-                if fact['kind']=='观点':continue
-                support_id=steps.claim_id(item['version_id'],located[0],located[1])
-                claim=dict(version_id=item['version_id'],url=item['url'],quote=quote,start=located[0],end=located[1],
-                           role='转载',speaker='',claim_type='事实',place=fact['place'],action=fact['action'],published=item.get('published') or '')
-                support=dict(support_id=support_id,fact_id=fact['fact_id'],claim=claim,role='转载')
-                fact['supports'].append(support)
-                supports.append(support)
 
 def _source_edges(versions,parent):
     edges=[];seen=set()
@@ -286,6 +272,10 @@ def _fact_edges(facts):
         for right in facts:
             if left['fact_id']>=right['fact_id']:continue
             kind=''
+            if left.get('subject') or right.get('subject'):
+                # No automatic numeric conflict without an explicit shared definition.
+                continue
+            if left['unit']!=right['unit'] or left['place']!=right['place']:continue
             same_metric=left['value'] and right['value'] and left.get('value') and left['metric']==right['metric']
             corrected=any(item['claim']['claim_type']=='修正' for item in left['supports']+right['supports'])
             if same_metric and left['base'] and right['base'] and left['base']!=right['base']:kind='口径差异'
@@ -308,6 +298,7 @@ def _mark_status(facts,fact_edges,source_edges):
         if '撤回' in kinds:fact['status']='已撤回'
         elif '纠正' in kinds:fact['status']='已修正'
         elif '冲突' in kinds:fact['status']='存在争议'
+        elif fact.get('subject'):fact['status']='多篇提及 · 独立性待核' if len(chains)>1 else '原文已定位'
         elif len(chains)>1:fact['status']='多组独立证据'
         else:fact['status']='单一来源'
 

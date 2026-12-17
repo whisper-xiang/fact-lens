@@ -141,3 +141,6 @@ th { background: var(--card) }
   .studies .sides { grid-template-columns: minmax(0,1fr) }
   .studies .panel { padding: 14px }
 }
+
+.search-layout, .evidence-rail { overflow-wrap: anywhere }
+form .row select { font: inherit; color: var(--ink); border: 1px solid var(--line); background: var(--card); border-radius: 8px; padding: 6px 8px }

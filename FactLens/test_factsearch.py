@@ -334,7 +334,7 @@ class SearchTest(Isolated):
         self.assertEqual(meta['quotas']['国际'],2)
         self.assertEqual(meta['quotas']['一手'],0)
         self.assertEqual(meta['quotas']['事发地'],3)
-        self.assertTrue(any(item['publisher']=='当地港务' and item['body_state']=='正文' for item in records))
+        self.assertTrue(any(item['publisher']=='当地港务' and item['body_state']=='摘要' for item in records))
 
     def test_replay_table(self):
         chain=relate.analyze(wire_set(),dict(q='甲港',incident_region='甲国'))

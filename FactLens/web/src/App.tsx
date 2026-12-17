@@ -85,7 +85,7 @@ export function App() {
             : route.library ? <Library />
             : route.quick ? <Quick />
             : route.run ? <Run key={route.run} id={route.run} onReview={onStart} />
-            : route.search && factSearch ? <SearchResult id={route.search} fromSearch={fromSearch} onResearch={onStart} />
+            : route.search && factSearch ? <SearchResult key={route.search} id={route.search} fromSearch={fromSearch} onResearch={onStart} />
             : factSearch && !route.outline ? <SearchHome initial={route.topic} fromSearch={fromSearch} />
             : <OutlineEditor key={route.topic} onStart={onStart} initial={route.topic} searchEnabled={factSearch} />}
         </div>

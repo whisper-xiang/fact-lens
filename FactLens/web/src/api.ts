@@ -87,6 +87,8 @@ export const config = () => read<{ flags?: Flags }>('/config')
 export type SearchFact = { id: string; text: string; status: string; kind: string; place?: string; period?: string; evidence: number }
 export type SnapshotFacts = {
   snapshot_id: string
+  sources?: {id:string; title:string; publisher:string; region:string; language:string; url:string; time:string; count:number}[]
+  queries?: string[]
   as_of?: string
   partial?: boolean
   facts: SearchFact[]
@@ -179,20 +181,22 @@ function idempotency(name: string) {
   return key
 }
 
-export async function startSearch(q: string, windowLabel: string) {
-  const key = idempotency('fl-search-' + q + windowLabel)
+export async function startSearch(q: string, days: number, languages: string[], budget: number) {
+  const key = idempotency('fl-search-' + JSON.stringify([q,days,languages,budget]))
   const res = await fetch('/api/v2/searches', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', 'Idempotency-Key': key },
-    body: JSON.stringify({ q, window: windowLabel ? { label: windowLabel } : {}, languages: ['zh', 'en'], max_model_requests: 0, max_requests: 12 }),
+    body: JSON.stringify({ q, window: days ? { days } : {}, languages, max_model_requests: budget, max_requests: 12 }),
   })
   if (!res.ok && res.status !== 202) throw new Error(String(res.status))
-  return res.json() as Promise<{ id?: string; state?: string; duplicate?: boolean }>
+  const value = await res.json()
+  if (value.id) sessionStorage.removeItem('fl-search-' + JSON.stringify([q,days,languages,budget]))
+  return value
 }
 
 export const searchJob = (id: string) => read<{ id: string; q: string; state: string; stage?: string; snapshot_id?: string; budget?: { limit: number; spent: number }; cost?: { requests: number; input_tokens: number; output_tokens: number }; channels?: { requests: number; hits: number; failed: number } }>(`/api/v2/searches/${id}`)
 export const snapshotFacts = (id: string) => read<SnapshotFacts>(`/api/v2/snapshots/${id}/facts`)
-export const factEvidence = (id: string) => read<FactEvidence>(`/api/v2/facts/${id}/evidence`)
+export const factEvidence = (id: string, snapshot: string) => read<FactEvidence>(`/api/v2/facts/${id}/evidence?snapshot=${snapshot}`)
 
 export async function researchFromSnapshot(snapshot: string, factIds: string[], relationIds: string[], question: string): Promise<{ id?: string; state?: string }> {
   const key = idempotency('fl-from-' + snapshot + factIds.join(','))

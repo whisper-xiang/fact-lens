@@ -25,7 +25,7 @@ def gdelt(query,opener=None):
     rows=[]
     for item in payload.get('articles') or []:
         rows.append(dict(title=item.get('title') or '',url=item.get('url') or '',text=item.get('title') or '',
-                         published=item.get('seendate') or '',language=item.get('language') or '',
+                         published='',indexed=item.get('seendate') or '',language=item.get('language') or '',
                          channel_region=item.get('sourcecountry') or '',publisher=item.get('domain') or '',
                          source='GDELT'))
     return rows,'ok'
@@ -82,6 +82,7 @@ def gather(plan,scope,search_id,opener=None,feed_loader=None):
         _log(search_id,'GDELT','国际','新闻',','.join(plan['languages']),query,status,len(found))
         if status!='ok':
             records.append(steps.adapt(dict(title=query,url=''),'GDELT',error=status))
+            if status=='限流':break
             continue
         for item in found:
             records.append(steps.adapt(item,'GDELT'))
@@ -104,7 +105,9 @@ def gather(plan,scope,search_id,opener=None,feed_loader=None):
             item['region']=feed.get('region') or ''
             item['region_basis']=feed.get('region_basis') or ''
             item['publisher']=feed.get('name') or ''
-            records.append(steps.adapt(item,'RSS'))
+            entry=steps.adapt(item,'RSS')
+            if entry['body_state']=='正文':entry['body_state']='摘要'
+            records.append(entry)
     return records,dict(requests=used,quotas=quotas)
 
 def _load(url):

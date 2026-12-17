@@ -456,7 +456,7 @@ def save_bundle(search_id,bundle,partial,elapsed_ms,cache_hits,extract_misses,mo
         jobs.query('''INSERT OR IGNORE INTO claims(claim_id,version_id,speaker,claim_type,subject,predicate,object,value,unit,period,scope,method,start,end,quote,extract_config,polarity)
                       VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)''',
                    (steps.claim_id(claim['version_id'],claim['start'],claim['end']),claim['version_id'],claim.get('speaker') or '',claim.get('claim_type') or '',
-                    claim.get('place') or '',claim.get('action') or '',claim.get('quote') or '',claim.get('value') or '',claim.get('unit') or '',
+                    claim.get('subject') or claim.get('place') or '',claim.get('action') or '',claim.get('quote') or '',claim.get('value') or '',claim.get('unit') or '',
                     claim.get('period') or '',claim.get('scope') or '',claim.get('base') or '',claim['start'],claim['end'],claim['quote'],steps.EXTRACT,claim.get('polarity') or ''))
     for fact in bundle['facts']:
         jobs.query('''INSERT OR IGNORE INTO canonical_facts(fact_id,proposition,metric,unit,period,scope,status,first_seen,last_seen)
@@ -500,16 +500,34 @@ def snapshot_facts(snapshot_id):
     data=load_snapshot(snapshot_id)
     if not data:return None
     facts=[]
+    sources=[dict(id=d['version_id'],title=d['title'],publisher=d.get('publisher',''),region=d.get('region','') if d.get('region_basis') else '',
+                  language=d.get('language',''),url=d.get('read_url') or d.get('url',''),time=d.get('published',''),
+                  count=len({s['fact_id'] for s in data.get('supports',[]) if s['claim']['version_id']==d['version_id']}))
+             for d in data.get('versions',[]) if d.get('body_state')=='正文']
     for fact in data.get('facts') or []:
         facts.append(dict(id=fact['fact_id'],text=fact['proposition'],status=fact.get('status') or '',kind=fact.get('kind') or '事实',
                           place=fact.get('place') or '',period=fact.get('period') or '',
                           evidence=len(fact.get('supports') or [])))
     return dict(snapshot_id=snapshot_id,as_of=data.get('created') or '',partial=bool(data.get('partial')),
-                facts=facts,clues=data.get('clues') or [],failures=data.get('failures') or [],gaps=data.get('gaps') or [],
+                sources=sources,queries=data.get('queries',[]),facts=facts,clues=data.get('clues') or [],failures=data.get('failures') or [],gaps=data.get('gaps') or [],
                 stats=data.get('stats') or {},edges=data.get('fact_edges') or [],scope_hash=data.get('scope_hash') or '')
 
 
-def fact_evidence(fact_id):
+def fact_evidence(fact_id,snapshot_id=None):
+    if snapshot_id:
+        data=load_snapshot(snapshot_id)
+        if not data:return None
+        docs={v['version_id']:v for v in data['versions']}
+        items=[]
+        for support in data['supports']:
+            if support['fact_id']!=fact_id:continue
+            c=support['claim']
+            d=docs.get(c['version_id'])
+            if not d or d['text'][c['start']:c['end']]!=c['quote']:continue
+            items.append(dict(quote=c['quote'],translation=c.get('translation',''),url=d.get('read_url') or d['url'],
+                              time=d.get('published',''),role=c.get('role',''),speaker=c.get('speaker',''),
+                              language=d.get('language',''),start=c['start'],end=c['end'],title=d.get('title','')))
+        return dict(fact_id=fact_id,items=items) if items else None
     rows=jobs.query('''SELECT s.quote,s.start,s.end,s.role,r.url,r.published_raw,r.language,c.speaker,v.text
                        FROM fact_support s JOIN claims c ON c.claim_id=s.claim_id
                        JOIN document_versions v ON v.version_id=c.version_id

@@ -601,6 +601,9 @@ def start_search(body,key):
     if not key or len(key)>80:raise ValueError('缺少 Idempotency-Key')
     q=(body.get('q') or '').strip()[:200]
     if not q:raise ValueError('请补充主题')
+    import news
+    news.window(body)
+    if not 0<=int(body.get('max_model_requests') or 0)<=12:raise ValueError('搜索模型请求上限应在 0 到 12 之间')
     digest=hashlib.sha256(json.dumps(body,ensure_ascii=False,sort_keys=True,default=str).encode()).hexdigest()
     scope_hash=_scope_hash(body)
     def tx(db):
