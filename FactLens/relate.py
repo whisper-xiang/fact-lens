@@ -106,7 +106,7 @@ def claims_from(record):
 def _fact_key(claim):
     if claim.get('statement'):
         return ('atom',claim['subject'],claim['action'],claim['scope'],claim['period'],claim['claim_type'],
-                claim['polarity'],claim['statement'])
+                claim['polarity'],claim['statement']) + ((claim['speaker'],) if claim['claim_type']=='观点' else ())
     if claim['value']:
         return ('data',claim['metric'],claim['value'],claim['unit'],claim['period'],claim['base'],claim['scope'],claim['place'],claim['polarity'])
     action=claim['action']
@@ -178,7 +178,7 @@ def analyze(records,scope=None):
         else:claims.extend(claims_from(item))
     facts={};supports=[]
     for claim in claims:
-        if claim['claim_type']=='观点':
+        if claim['claim_type']=='观点' and not claim.get('statement'):
             key=('opinion',claim['speaker'],claim['quote'][:80],claim['place'])
         else:
             key=_fact_key(claim)
@@ -187,7 +187,9 @@ def analyze(records,scope=None):
                                         status='单一来源',place=claim['place'],action=claim['action'],period=claim['period'],
                                         value=claim['value'],unit=claim['unit'],base=claim['base'],metric=claim['metric'],scope=claim['scope'],
                                         polarity=claim['polarity'],published=claim['published'],supports=[]))
-        support_id=steps.claim_id(claim['version_id'],claim['start'],claim['end'])
+        if claim.get('statement'):
+            claim['config']='atom-'+steps.fact_id(key)
+        support_id=steps.claim_id(claim['version_id'],claim['start'],claim['end'],claim.get('config',steps.EXTRACT))
         if any(item['support_id']==support_id for item in fact['supports']):continue
         support=dict(support_id=support_id,fact_id=fid,claim=claim,role=claim['role'] or '未知')
         fact['supports'].append(support)

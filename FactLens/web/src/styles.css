@@ -144,3 +144,4 @@ th { background: var(--card) }
 
 .search-layout, .evidence-rail { overflow-wrap: anywhere }
 form .row select { font: inherit; color: var(--ink); border: 1px solid var(--line); background: var(--card); border-radius: 8px; padding: 6px 8px }
+.evidence-rail .trace { overflow-wrap:anywhere; border-left: 2px solid currentColor; padding-left: .7rem; margin: .6rem 0; font-size: .9rem; }

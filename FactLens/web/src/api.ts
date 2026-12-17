@@ -84,7 +84,7 @@ export type Report = {
 export type Flags = { fact_search?: boolean; from_search?: boolean; writeback?: boolean }
 export const config = () => read<{ flags?: Flags }>('/config')
 
-export type SearchFact = { id: string; text: string; status: string; kind: string; place?: string; period?: string; evidence: number }
+export type SearchFact = { id: string; text: string; status: string; kind: string; place?: string; period?: string; members?: number; provenance?: { chains:number; documents:number; direct:number; linked:number; unknown:number; judgment:string }; evidence: number }
 export type SnapshotFacts = {
   snapshot_id: string
   sources?: {id:string; title:string; publisher:string; region:string; language:string; url:string; time:string; count:number}[]
@@ -95,10 +95,10 @@ export type SnapshotFacts = {
   clues: { title: string; url?: string; reason: string; channel?: string }[]
   failures: string[]
   gaps: string[]
-  stats?: { foreign?: number; local?: number; languages?: Record<string, number>; chains?: number; readable?: number; independent?: number; publishers?: number; unknown_region?: number }
+  stats?: { split_count?:number; split_added?:number; split_state?:string; source_links?:number; traced?:number; passages?:number; evidence_links?:number; direct_publishers?:number; before_merge?: number; merged_groups?: number; merge_state?: string; foreign?: number; local?: number; languages?: Record<string, number>; chains?: number; readable?: number; independent?: number; publishers?: number; unknown_region?: number }
   edges?: { edge_id: string; from_fact?: string; to_fact?: string; kind: string }[]
 }
-export type FactEvidence = { fact_id: string; items: { quote: string; translation?: string; url: string; time: string; role: string; speaker?: string; language?: string }[] }
+export type FactEvidence = { fact_id: string; items: { parent?:string; span?:string; trace?:{publisher:string; byline:string; kind:string; origin:string; basis:string; links:{kind:string;basis:string;peer:string;url:string}[]}; statement?: string; quote: string; translation?: string; url: string; time: string; role: string; speaker?: string; language?: string }[] }
 
 export const jobs = () => read<Job[]>('/jobs')
 export const progress = (id: string) => read<Progress>('/api/v2/runs/' + id)

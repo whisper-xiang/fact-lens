@@ -455,9 +455,9 @@ def save_bundle(search_id,bundle,partial,elapsed_ms,cache_hits,extract_misses,mo
     for claim in bundle['claims']:
         jobs.query('''INSERT OR IGNORE INTO claims(claim_id,version_id,speaker,claim_type,subject,predicate,object,value,unit,period,scope,method,start,end,quote,extract_config,polarity)
                       VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)''',
-                   (steps.claim_id(claim['version_id'],claim['start'],claim['end']),claim['version_id'],claim.get('speaker') or '',claim.get('claim_type') or '',
+                   (steps.claim_id(claim['version_id'],claim['start'],claim['end'],claim.get('config',steps.EXTRACT)),claim['version_id'],claim.get('speaker') or '',claim.get('claim_type') or '',
                     claim.get('subject') or claim.get('place') or '',claim.get('action') or '',claim.get('quote') or '',claim.get('value') or '',claim.get('unit') or '',
-                    claim.get('period') or '',claim.get('scope') or '',claim.get('base') or '',claim['start'],claim['end'],claim['quote'],steps.EXTRACT,claim.get('polarity') or ''))
+                    claim.get('period') or '',claim.get('scope') or '',claim.get('base') or '',claim['start'],claim['end'],claim['quote'],claim.get('config',steps.EXTRACT),claim.get('polarity') or ''))
     for fact in bundle['facts']:
         jobs.query('''INSERT OR IGNORE INTO canonical_facts(fact_id,proposition,metric,unit,period,scope,status,first_seen,last_seen)
                       VALUES (?,?,?,?,?,?,?,?,?)''',
@@ -470,7 +470,7 @@ def save_bundle(search_id,bundle,partial,elapsed_ms,cache_hits,extract_misses,mo
                    (support['fact_id'],support['support_id'],support.get('role') or '支持',claim.get('chain') or '',claim.get('quote') or '',claim.get('start') or 0,claim.get('end') or 0,'原文定位'))
     for edge in bundle['source_edges']:
         jobs.query('INSERT OR IGNORE INTO source_edges(edge_id,from_version,to_version,kind,evidence,judgment,revoked) VALUES (?,?,?,?,?,?,?)',
-                   (edge['edge_id'],edge['from_version'],edge['to_version'],edge['kind'],'',edge.get('judgment') or '自动',edge.get('revoked') or 0))
+                   (edge['edge_id'],edge['from_version'],edge['to_version'],edge['kind'],edge.get('evidence',''),edge.get('judgment') or '自动',edge.get('revoked') or 0))
     for edge in bundle['fact_edges']:
         jobs.query('INSERT OR IGNORE INTO fact_edges(edge_id,from_fact,to_fact,kind,basis,since) VALUES (?,?,?,?,?,?)',
                    (edge['edge_id'],edge['from_fact'],edge['to_fact'],edge['kind'],edge.get('basis') or '',edge.get('since') or ''))
@@ -507,7 +507,7 @@ def snapshot_facts(snapshot_id):
     for fact in data.get('facts') or []:
         facts.append(dict(id=fact['fact_id'],text=fact['proposition'],status=fact.get('status') or '',kind=fact.get('kind') or '事实',
                           place=fact.get('place') or '',period=fact.get('period') or '',
-                          evidence=len(fact.get('supports') or [])))
+                          provenance=fact.get('provenance'),members=len(fact.get('member_ids') or []) or 1,evidence=len(fact.get('supports') or [])))
     return dict(snapshot_id=snapshot_id,as_of=data.get('created') or '',partial=bool(data.get('partial')),
                 sources=sources,queries=data.get('queries',[]),facts=facts,clues=data.get('clues') or [],failures=data.get('failures') or [],gaps=data.get('gaps') or [],
                 stats=data.get('stats') or {},edges=data.get('fact_edges') or [],scope_hash=data.get('scope_hash') or '')
@@ -524,7 +524,7 @@ def fact_evidence(fact_id,snapshot_id=None):
             c=support['claim']
             d=docs.get(c['version_id'])
             if not d or d['text'][c['start']:c['end']]!=c['quote']:continue
-            items.append(dict(quote=c['quote'],translation=c.get('translation',''),url=d.get('read_url') or d['url'],
+            items.append(dict(trace=support.get('trace'),parent=c.get('parent_statement',''),span=c.get('span',''),statement=c.get('statement',''),quote=c['quote'],translation=c.get('translation',''),url=d.get('read_url') or d['url'],
                               time=d.get('published',''),role=c.get('role',''),speaker=c.get('speaker',''),
                               language=d.get('language',''),start=c['start'],end=c['end'],title=d.get('title','')))
         return dict(fact_id=fact_id,items=items) if items else None

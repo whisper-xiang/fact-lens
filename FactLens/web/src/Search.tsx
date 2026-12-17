@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from 'react'
 import { useQuery } from '@tanstack/react-query'
-import { factEvidence, researchFromSnapshot, searchJob, snapshotFacts, startSearch, type SearchFact } from './api'
+import { factEvidence, researchFromSnapshot, searchJob, snapshotFacts, startSearch, type SearchFact, type FactEvidence } from './api'
 import { ModeLinks } from './Outline'
 
 const FILTERS = ['全部', '事实', '数据', '观点', '修正', '撤回', '待核线索', '来源'] as const
@@ -48,12 +48,12 @@ export function SearchHome({ initial = '', fromSearch = false }: { initial?: str
             <option value="zh,en">中文与英文</option><option value="zh,en,ja">中英日</option><option value="zh,en,fr">中英法</option><option value="zh,en,es">中英西</option><option value="zh">中文</option>
           </select></label>
           <label>模型预算 <select value={budget} onChange={e=>setBudget(Number(e.target.value))}>
-            {[9,6,0].map(n=><option key={n} value={n}>{n ? '最多 '+n+' 次' : '仅检索线索'}</option>)}
+            {[12,9,6,0].map(n=><option key={n} value={n}>{n ? '最多 '+n+' 次' : '仅检索线索'}</option>)}
           </select></label>
           <button className="primary" type="submit" disabled={busy || !topic.trim()}>搜索事实</button>
           {fromSearch ? <small className="muted">选中结果后可以再深入研究。</small> : null}
         </div>
-        <small className="muted">时间按报道发布时间筛选。联网规划和正文提取可能产生费用。仅检索线索不调用模型。</small>
+        <small className="muted">时间按报道发布时间筛选。联网规划、正文提取、拆分和语义归并共享预算，可能产生费用。仅检索线索不调用模型。</small>
         <p role="status">{notice}</p>
       </form>
       {history.data?.length ? <section><h2>最近搜索</h2>{history.data.slice(0,10).map(j =>
@@ -113,6 +113,9 @@ export function SearchResult({ id, fromSearch, onResearch }: { id: string; fromS
           {FILTERS.map(item => <button type="button" key={item} role="tab" aria-selected={filter === item} className={filter === item ? 'primary' : ''} onClick={() => setFilter(item)}>{item}</button>)}
         </div>
         {data?.stats ? <p className="muted">境外发布机构 {data.stats.foreign || 0} · 事发地媒体 {data.stats.local || 0} · 语言 {Object.entries(data.stats.languages || {}).map(([name, count]) => name + ' ' + count).join('、') || '未标注'} · 独立来源链 {data.stats.independent ?? '待核'} · 正文可读 {data.stats.readable || 0}</p> : null}
+        {data?.stats?.split_state && <p className="muted">复合主张 · {data.stats.split_state} · 拆分 {data.stats.split_count} 条，增加 {data.stats.split_added} 条表述</p>}
+        {data?.stats?.source_links != null && <p className="muted">溯源 · {data.stats.passages} 处原文 · {data.stats.evidence_links} 条证据关联 · {data.stats.source_links} 条来源关系 · {data.stats.direct_publishers} 家自述实测或核验</p>}
+        {data?.stats?.merge_state && <p className="muted">语义归并 · {data.stats.merge_state} · {data.stats.before_merge} 条候选主张 → {data.facts.length} 条结果 · {data.stats.merged_groups} 组重复表述</p>}
         {!!data?.queries?.length && <details><summary>检索词</summary>{data.queries.map(q=><p key={q}>{q}</p>)}</details>}
         {(data?.failures || []).map(line => <p key={line} role="status">{line}</p>)}
         {(data?.gaps || []).map(line => <p className="muted" key={line}>{line}</p>)}
@@ -126,8 +129,10 @@ export function SearchResult({ id, fromSearch, onResearch }: { id: string; fromS
         <div className="results">
           {visible.map(fact => (
             <article key={fact.id} className={active === fact.id ? 'current' : ''}>
-              <label><input type="checkbox" checked={picked.includes(fact.id)} onChange={() => toggle(fact)} /> {fact.text}</label>
+              <label><input type="checkbox" checked={picked.includes(fact.id)} onChange={() => toggle(fact)} /> {(fact.members || 0) > 1 ? '代表表述 · ' : ''}{fact.text}</label>
               <small>{fact.kind} · {fact.status} · 证据 {fact.evidence}</small>
+              {fact.provenance && <small>涉及 {fact.provenance.documents} 篇 · {fact.provenance.chains} 组文档（按明确转载和相同正文去重） · {fact.provenance.judgment}</small>}
+              {(fact.members || 0) > 1 && <small>合并了 {fact.members} 条表述，细节以各自原文为准</small>}
               <button type="button" onClick={() => setActive(fact.id)}>查看证据</button>
             </article>
           ))}
@@ -158,11 +163,26 @@ export function SearchResult({ id, fromSearch, onResearch }: { id: string; fromS
   )
 }
 
-function Evidence({ items, narrow }: { items: { quote: string; url: string; time: string; role: string; speaker?: string; language?: string; translation?: string }[]; narrow: boolean }) {
+function Evidence({ items, narrow }: { items: FactEvidence['items']; narrow: boolean }) {
   const body = items.length ? items.map((item, index) => (
     <article key={item.quote + index}>
       <small>{[item.role, item.speaker, item.language, item.time].filter(Boolean).join(' · ')}</small>
-      <blockquote>{item.quote}</blockquote>
+      {item.trace && <div className="trace">
+        <b>{item.trace.kind}</b> · {item.trace.publisher}
+        {item.trace.byline && <p>页面署源 · {item.trace.byline}</p>}
+        {item.trace.origin && item.trace.origin !== item.trace.byline && <p>所引来源 · {item.trace.origin}</p>}
+        {item.trace.basis && <small>依据 · {item.trace.basis}</small>}
+        {item.trace.links.map((link,i)=><details key={i}>
+          <summary>{link.kind} · {link.peer}</summary>
+          <p>{link.basis}</p>
+          {/^https?:[/][/]/.test(link.url) && <a href={link.url} target="_blank" rel="noreferrer">对照报道</a>}
+        </details>)}
+      </div>}
+      {item.parent && <details><summary>拆分前的主张</summary><p>{item.parent}</p></details>}
+      {item.statement && <p>提取表述 · {item.statement}</p>}
+      <blockquote>{item.span && item.quote.includes(item.span) && item.quote !== item.span
+        ? <>{item.quote.slice(0,item.quote.indexOf(item.span))}<mark>{item.span}</mark>{item.quote.slice(item.quote.indexOf(item.span)+item.span.length)}</>
+        : item.quote}</blockquote>
       {item.translation ? <p>{item.translation}</p> : null}
       {/^https?:[/][/]/.test(item.url) ? <a target="_blank" rel="noreferrer" href={item.url}>原始链接</a> : null}
     </article>

@@ -1,6 +1,6 @@
 """One fact-search task. It never plans a report or writes chapters."""
 import json,time,os
-import news,ark,atoms
+import news,ark,atoms,semantic,decomposition,provenance
 import channels,jobs,library,relate,steps
 
 def execute(search_id):
@@ -45,6 +45,9 @@ def execute(search_id):
                     progress('原文已归档')
                 records,meta=checkpoint['records'],checkpoint['channel']
                 meta['extraction']=atoms.extract(records,planned,call,progress)
+                progress('拆分复合主张')
+                # Preserve the last request for semantic merging.
+                split=decomposition.run(records,call if _spent(search_id)+1<row['budget_limit'] else None)
                 if checkpoint.get('warning'):meta['extraction']['errors'].append(checkpoint['warning'])
             bundle=relate.analyze(records,scope)
             if 'extraction' in meta:
@@ -52,6 +55,11 @@ def execute(search_id):
                 bundle['failures']=list(dict.fromkeys(bundle['failures']))
                 bundle['stats']['independent']=None
                 bundle['stats']['rejected']=meta['extraction']['rejected']
+                progress('跨来源语义归并')
+                semantic.merge(bundle,call if _spent(search_id)<row['budget_limit'] else None)
+                bundle['stats'].update(split)
+                progress('核查出处与同源线索')
+                provenance.trace(bundle)
                 bundle['queries']=checkpoint['plan']['queries']
                 if not bundle['facts']:bundle['gaps'].append('没有通过原文校验的主张，请检查渠道、时间范围或模型预算。')
             checkpoint=dict(plan=checkpoint.get('plan') or steps.plan(scope),bundle=bundle,channel=meta,started=started,cached=[])
