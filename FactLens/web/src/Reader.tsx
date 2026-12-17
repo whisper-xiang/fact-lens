@@ -2,7 +2,7 @@ import { Audit, archive } from './Audit'
 import { useEffect, useRef, useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { download, heading, markdown, references, sections, tables, warnings } from './export'
-import { report, type Source, type Evidence } from './api'
+import { report, rereview, type Source, type Evidence } from './api'
 
 function useNarrow() {
   const [narrow, setNarrow] = useState(() => window.matchMedia('(max-width: 760px)').matches)
@@ -21,6 +21,15 @@ export function ReportView({ id }: { id: string }) {
   const opener = useRef<HTMLButtonElement | null>(null)
   const closeButton = useRef<HTMLButtonElement | null>(null)
   const [exportError, setError] = useState(false)
+  const [reviewNote, setReviewNote] = useState<{ id?: string; text: string } | null>(null)
+  async function reviewParagraph(index: number) {
+    try {
+      const job = await rereview(id, false, [index])
+      setReviewNote(job.id ? { id: job.id, text: '已另存复审，这份报告的正文和引文没有改。' } : { text: '没有启动复审。' })
+    } catch {
+      setReviewNote({ text: '复审没有提交。' })
+    }
+  }
   async function rawExport() {
     try {
       download('json', JSON.stringify(await archive(id),null,2))
@@ -85,8 +94,14 @@ export function ReportView({ id }: { id: string }) {
           {exportError && <small role="alert">未取得报告原始数据。</small>}
         </div>
         <h1>{data.reportTitle || data.q || '报告'}</h1>
-        {data.origin?.snapshot_id ? <p className="muted">起始快照 {data.origin.snapshot_id.slice(0, 8)} 已保留。搜索结果本身不会因这份报告改写。</p> : null}
-        {data.origin?.supplements?.length ? <p className="muted">本次新增证据：{data.origin.supplements.map(item => item.reason).join('、')}。原文更正后可从受影响段落发起复审，已发布的正文和引文保持不变。</p> : null}
+        {data.origin?.snapshot_id ? <p className="muted">起始快照 {data.origin.snapshot_id.slice(0, 8)} 已保留。{data.origin.search_id ? <a className="back" href={'#search-' + data.origin.search_id}>查看起始快照</a> : null} 搜索结果本身不会因这份报告改写。</p> : null}
+        {data.origin?.supplements?.length ? <p className="muted">本次新增证据：{data.origin.supplements.map(item => item.reason).join('、')}。</p> : null}
+        {data.updates?.length ? <div className="panel">
+          <b>原文已更新</b>
+          <p>旧报告仍显示当时的正文和引文。复审会另存为新版本。</p>
+          {data.updates.map(item => <p key={item.paragraph}>第 {item.paragraph + 1} 段仍引用「{item.quote}」。{item.reason} <button type="button" onClick={() => reviewParagraph(item.paragraph)}>从这段复审</button></p>)}
+          {reviewNote ? <p className="muted">{reviewNote.text}{reviewNote.id ? <a className="back" href={'#run-' + reviewNote.id}>查看复审进度</a> : null}</p> : null}
+        </div> : null}
         {audit && <details>
           <summary>写前研读 · {audit.cards} / {audit.documents} 份正文形成卡片 · {audit.comparisons} 组对照 · {audit.facts} 条去重事实</summary>
           <p className="muted">以下为补检前的判断。展开对照可核对选材原文，最终结论以正文为准。</p>

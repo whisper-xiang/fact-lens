@@ -238,7 +238,9 @@ def perform(method,path,headers,raw,port):
         if route.startswith('/api/v2/runs/') and route.endswith('/revisions'):
             uid=route.split('/')[4]
             if not re.fullmatch(r'[a-f0-9]{32}',uid):return miss(404)
-            result=jobs.submit_review(uid,header('Idempotency-Key'))
+            paragraphs=data.get('paragraphs') if isinstance(data.get('paragraphs'),list) else None
+            result=jobs.submit_review(uid,header('Idempotency-Key'),paragraphs=paragraphs)
+            if result.get('state')=='rejected':return pack(result,status=422)
             return pack(result,status=202 if result.get('id') else 200)
         if route=='/api/v2/outlines':
             q=(data.get('q') or '').strip()[:200]

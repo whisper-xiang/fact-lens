@@ -310,6 +310,10 @@ def screen_stories(x):
 
 
 def read_through(x,notify):
+    if x.get('paragraphReview'):
+        x['readerCheck']=dict(completed=True,changes=[],issues=['只复审受影响段落，未重做全文读者审稿'])
+        notify('只复审受影响段落')
+        return
     notify('全文读者审稿 · 检查概念、例子、数字含义和前后衔接')
     if x.get('reviewBasis')!='成稿' and 'sourceDrafts' not in x and x.get('drafts'):
         x['sourceDrafts']=copy.deepcopy(x['drafts'])
@@ -606,12 +610,14 @@ def drafts_from_manuscript(saved):
             decision=item.get('decision')
             if decision in ('保留','收窄','排除','移入附录'):
                 para['_checked']=_checked(decision,str(item.get('reason') or ''),para['body'],para.get('text'))
+            para['_row']=item.get('row') if type(item.get('row')) is int else None
             section(i)['paragraphs'].append(para)
     else:
-        for row in rows:
+        for row_index,row in enumerate(rows):
             if not isinstance(row,dict):continue
             i=row.get('question') if type(row.get('question')) is int else 0
             para=_para_from_row(row,i)
+            para['_row']=row_index
             if row.get('verdict') in ('保留','收窄','排除','移入附录'):
                 para['_checked']=_checked(row['verdict'],str(row.get('reason') or ''),para['body'],para.get('text'))
             section(i)['paragraphs'].append(para)
@@ -642,6 +648,9 @@ def prepare_review(saved):
     """Copy a finished or checkpointed report into a review-only working set."""
     if not isinstance(saved,dict):raise ValueError('没有可复审的报告')
     x=copy.deepcopy(saved)
+    if isinstance(x.get('reviewParagraphs'),list):
+        x.pop('sourceDrafts',None)
+        x.pop('drafts',None)
     if x.get('sourceDrafts'):
         x['drafts']=copy.deepcopy(x['sourceDrafts'])
         x['reviewBasis']='草稿'
@@ -663,6 +672,16 @@ def prepare_review(saved):
     x.setdefault('questions',[])
     for key in ('rows','chapters','review','appendices','readerCheck','quality','edition','stats'):
         x.pop(key,None)
+    wanted=x.get('reviewParagraphs')
+    if isinstance(wanted,list):
+        chosen={item for item in wanted if type(item) is int}
+        for section in x.get('drafts') or []:
+            for para in section.get('paragraphs') or []:
+                if para.get('_row') in chosen:para.pop('_checked',None)
+                elif not para.get('_checked'):
+                    para['_checked']=_checked('保留','原文未改，本次不重新核查',para.get('body') or '',para.get('text') or '')
+        x['paragraphReview']=True
+        if '只复审受影响段落' not in x['notes']:x['notes'].append('只复审受影响段落')
     return x
 
 

@@ -613,5 +613,38 @@ def origin_for(run_id):
     row=input_for_run(run_id)
     if not row:return None
     added=jobs.query('SELECT reason,fetched_at FROM research_evidence WHERE run_id=? AND origin=?',(run_id,'补检'))
-    return dict(snapshot_id=row['snapshot_id'] or '',supplements=[dict(reason=item['reason'],at=item['fetched_at']) for item in added],
-                input_id=row['input_id'])
+    search_id=''
+    if row['snapshot_id']:
+        found=jobs.query('SELECT search_id FROM search_snapshots WHERE snapshot_id=?',(row['snapshot_id'],))
+        if found:search_id=found[0]['search_id'] or ''
+    return dict(snapshot_id=row['snapshot_id'] or '',search_id=search_id,
+                supplements=[dict(reason=item['reason'],at=item['fetched_at']) for item in added],input_id=row['input_id'])
+
+
+def affected_paragraphs(report_id,saved):
+    """Paragraphs whose cited quote is missing from a newer version of the same document."""
+    if not isinstance(saved,dict):return []
+    rows=saved.get('rows') if isinstance(saved.get('rows'),list) else []
+    updates=[]
+    seen=set()
+    for link in jobs.query('SELECT paragraph,claim_id,version_id FROM report_fact_links WHERE report_id=? ORDER BY paragraph',(report_id,)):
+        index=link['paragraph']
+        if type(index) is not int or index in seen or not 0<=index<len(rows) or not isinstance(rows[index],dict):continue
+        version=jobs.query('SELECT doc_id,text,fetched_at FROM document_versions WHERE version_id=?',(link['version_id'],))
+        if not version:continue
+        old=version[0]['text'] or ''
+        quote=''
+        for pair in rows[index].get('e') or []:
+            if not isinstance(pair,(list,tuple)) or len(pair)<2 or type(pair[0]) is not int:continue
+            text=str(pair[1])
+            start=old.find(text)
+            if start<0:continue
+            if _id('linked-claim',link['version_id'],start,text)==link['claim_id']:
+                quote=text
+                break
+        if not quote:continue
+        current=jobs.query('SELECT version_id,text FROM document_versions WHERE doc_id=? ORDER BY fetched_at DESC LIMIT 1',(version[0]['doc_id'],))
+        if not current or current[0]['version_id']==link['version_id'] or quote in (current[0]['text'] or ''):continue
+        seen.add(index)
+        updates.append(dict(paragraph=index,quote=quote[:80],reason='原文已更新，本报告仍保留当时的引文'))
+    return updates

@@ -30,6 +30,33 @@ def baseline_sample():
     return json.loads((Path(__file__).parent/'tests'/'fixtures'/'dr_baseline.json').read_text())
 
 
+def seed_corrected_report():
+    """A published report whose first citation was corrected in a newer document version."""
+    uid='d'*32
+    old='通告写明数量为18艘。'
+    new='通告写明数量为16艘。'
+    stable='小型客船可以复航。'
+    saved=dict(q='甲港恢复通航了吗',reportTitle='甲港通航范围',formatVersion=1,
+               docs=[dict(title='通告',url='https://example.test/notice',text=old,libraryVersion='ver-old',kind='正文'),
+                     dict(title='范围',url='https://example.test/scope',text=stable,libraryVersion='ver-stable',kind='正文')],
+               rows=[dict(question=0,body='当时依据18艘。',text='当时依据18艘。',verdict='保留',e=[[0,'18艘']]),
+                     dict(question=0,body='范围仍是小型客船可以复航。',text='范围仍是小型客船可以复航。',verdict='保留',e=[[1,stable]])],
+               chapters=[['结论',[['当时依据18艘。',[0]],['范围仍是小型客船可以复航。',[1]]]]],
+               questions=[dict(title='结论',searched=True)],readerCheck=dict(completed=True,issues=[]))
+    jobs.query('INSERT INTO research(id,q,created,state,stage,result) VALUES (?,?,?,?,?,?)',
+               (uid,saved['q'],'2026-12-17T00:00:00+08:00','done','完成',json.dumps(saved,ensure_ascii=False)))
+    library.writeback_report(uid,saved)
+    jobs.query('INSERT INTO documents(doc_id,canonical_key,title) VALUES (?,?,?)',('doc-notice','example.test/notice','通告'))
+    jobs.query('''INSERT INTO document_versions(version_id,doc_id,content_hash,text,kind,source_url,fetched_at)
+                  VALUES (?,?,?,?,?,?,?)''',('ver-old','doc-notice','h-old',old,'正文','https://example.test/notice','2026-12-17T00:00:00+08:00'))
+    jobs.query('''INSERT INTO document_versions(version_id,doc_id,content_hash,text,kind,source_url,fetched_at)
+                  VALUES (?,?,?,?,?,?,?)''',('ver-new','doc-notice','h-new',new,'正文','https://example.test/notice','2026-12-17T02:00:00+08:00'))
+    jobs.query('INSERT INTO documents(doc_id,canonical_key,title) VALUES (?,?,?)',('doc-scope','example.test/scope','范围'))
+    jobs.query('''INSERT INTO document_versions(version_id,doc_id,content_hash,text,kind,source_url,fetched_at)
+                  VALUES (?,?,?,?,?,?,?)''',('ver-stable','doc-scope','h-stable',stable,'正文','https://example.test/scope','2026-12-17T00:00:00+08:00'))
+    return uid
+
+
 def install_baseline():
     """Load the desensitized eight-chapter, resume, repair and review samples."""
     sample=baseline_sample()
@@ -455,6 +482,38 @@ class SearchTest(Isolated):
         self.assertEqual(y['supplements'][0]['reason'],'甲港 复航')
         checks=steps.check_numbers('样本为100人。',['样本为100人。'])
         self.assertEqual(checks['missing'],[])
+
+    def test_corrected_source_reviews_one_paragraph(self):
+        uid=seed_corrected_report()
+        before=jobs.query('SELECT result FROM research WHERE id=?',(uid,))[0]['result']
+        links=jobs.query('SELECT paragraph,claim_id,version_id FROM report_fact_links WHERE report_id=? ORDER BY paragraph',(uid,))
+        view=jobs.report_view(uid)
+        self.assertEqual([item['paragraph'] for item in view['updates']],[0])
+        self.assertEqual(view['updates'][0]['quote'],'18艘')
+        self.assertIn('18艘',view['chapters'][0]['paragraphs'][0]['text'])
+        def post(paragraphs,key):
+            headers={'Host':'127.0.0.1:9','Origin':'http://127.0.0.1:9','Content-Type':'application/json','Idempotency-Key':key}
+            status,_,raw,_=app.perform('POST','/api/v2/runs/'+uid+'/revisions',headers,json.dumps(dict(paragraphs=paragraphs)).encode(),9)
+            return status,json.loads(raw or b'{}')
+        created=post([0],'rev-1')
+        self.assertEqual(created[0],202)
+        duplicate=post([0],'rev-1')
+        self.assertTrue(duplicate[1]['duplicate'])
+        self.assertEqual(duplicate[1]['id'],created[1]['id'])
+        rejected=post([1],'rev-2')
+        self.assertEqual(rejected[0],422)
+        self.assertEqual(jobs.query('SELECT result FROM research WHERE id=?',(uid,))[0]['result'],before)
+        self.assertEqual(jobs.query('SELECT paragraph,claim_id,version_id FROM report_fact_links WHERE report_id=? ORDER BY paragraph',(uid,)),links)
+        child=jobs.query('SELECT result,snapshot,parent FROM research WHERE id=?',(created[1]['id'],))[0]
+        self.assertEqual(child['parent'],uid)
+        self.assertIsNone(child['result'])
+        self.assertEqual(json.loads(child['snapshot'])['reviewParagraphs'],[0])
+        prepared=report.prepare_review(dict(json.loads(before),reviewParagraphs=[0]))
+        pending=[para['_row'] for section in prepared['drafts'] for para in section['paragraphs'] if not para.get('_checked')]
+        self.assertEqual(pending,[0])
+        with patch.object(ark,'model',side_effect=AssertionError('不应调用模型')):
+            report.read_through(prepared,lambda *_:None)
+        self.assertTrue(prepared['readerCheck']['completed'])
 
 
 if __name__=='__main__':

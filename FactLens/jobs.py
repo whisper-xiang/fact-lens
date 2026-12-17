@@ -301,7 +301,8 @@ def report_view(uid):
                 chapters=chapters,sources=sources,gaps=gaps,compare=compare,parent=parent,
                 review=dict(completed=bool(review.get('completed')),
                             issues=[str(item)[:160] for item in (review.get('issues') or []) if isinstance(item,str)][:6]),
-                outcomes=row.get('outcomes'),origin=library.origin_for(uid))
+                outcomes=row.get('outcomes'),origin=library.origin_for(uid),
+                updates=library.affected_paragraphs(uid,result))
 
 def events_after(uid,after):
     try:seq=int(after)
@@ -483,13 +484,18 @@ def remove(uid):
     query("DELETE FROM research WHERE id=?",(uid,))
     return {'ok':True}
 
-def submit_review(parent_id,key,repair=False):
+def submit_review(parent_id,key,repair=False,paragraphs=None):
     key=(key or '').strip()
     if not key or len(key)>80:raise ValueError('缺少 Idempotency-Key')
     parents=query('SELECT id,q,state,result,snapshot FROM research WHERE id=?',(parent_id,))
     if not parents:return {'state':'missing'}
     parent=parents[0]
     saved=load_saved(parent)
+    if paragraphs is not None:
+        if not isinstance(paragraphs,list) or not all(type(item) is int for item in paragraphs):return {'state':'rejected'}
+        import library
+        affected={item['paragraph'] for item in library.affected_paragraphs(parent_id,saved)}
+        if not paragraphs or any(item not in affected for item in paragraphs):return {'state':'rejected'}
     preview=report.repair_budget(saved) if repair else report.review_budget(saved) if saved else None
     if repair and parent['state']!='done':return {'state':'unavailable'}
     if not preview:return {'state':'unavailable'}
@@ -506,8 +512,9 @@ def submit_review(parent_id,key,repair=False):
         limit=preview['estimate']['total']
         label='准备补写缺章' if repair else '准备复审'
         first='facts:'+str(preview['indices'][0]) if repair else 'reader'
-        db.execute('''INSERT INTO research(id,q,created,state,stage,trace,parent) VALUES (?,?,?,?,?,?,?)''',
-                   (uid,parent['q'],stamp,'running',label,json.dumps([dict(at=stamp,text=label)],ensure_ascii=False),parent_id))
+        scope=json.dumps(dict(reviewParagraphs=list(paragraphs)),ensure_ascii=False) if paragraphs is not None else None
+        db.execute('''INSERT INTO research(id,q,created,state,stage,trace,parent,snapshot) VALUES (?,?,?,?,?,?,?,?)''',
+                   (uid,parent['q'],stamp,'running',label,json.dumps([dict(at=stamp,text=label)],ensure_ascii=False),parent_id,scope))
         db.execute('''INSERT INTO runs(run_id,parent_run_id,legacy_id,topic,status,basis,budget_limit,budget_used,created)
                       VALUES (?,?,?,?,?,?,?,?,?)''',
                    (run_id,parent_id,uid,parent['q'],'queued',preview['basis'],limit,0,stamp))

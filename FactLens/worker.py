@@ -128,6 +128,13 @@ def execute_run(run_id,owner='worker'):
     parent=jobs.query('SELECT result,snapshot FROM research WHERE id=?',(run['parent_run_id'],))
     saved=jobs.load_saved(parent[0]) if parent else None
     if not saved:return 'unavailable'
+    saved=json.loads(json.dumps(saved))
+    child=jobs.query('SELECT snapshot FROM research WHERE id=?',(run['legacy_id'],))
+    if child and child[0]['snapshot']:
+        try:extra=json.loads(child[0]['snapshot'])
+        except Exception:extra=None
+        if isinstance(extra,dict) and isinstance(extra.get('reviewParagraphs'),list):
+            saved['reviewParagraphs']=list(extra['reviewParagraphs'])
     def running():
         fresh=jobs.query('SELECT state FROM research WHERE id=?',(run['legacy_id'],))
         return bool(fresh) and fresh[0]['state']=='running'

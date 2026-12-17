@@ -75,7 +75,8 @@ export type Report = {
   compare?: { kept: number; added: string[]; removed: string[]; citations: { added: string[]; removed: string[] } } | null
   review?: { completed: boolean; issues: string[] }
   outcomes?: Record<string, number> | null
-  origin?: { snapshot_id?: string; supplements?: { reason: string; at: string }[] } | null
+  origin?: { snapshot_id?: string; search_id?: string; supplements?: { reason: string; at: string }[] } | null
+  updates?: { paragraph: number; quote: string; reason: string }[]
 }
 
 export type Flags = { fact_search?: boolean; from_search?: boolean; writeback?: boolean }
@@ -205,8 +206,8 @@ export async function researchFromSnapshot(snapshot: string, factIds: string[], 
   return job
 }
 
-export async function rereview(target: string, repair = false) {
-  const name = (repair ? 'fl-repair-' : 'fl-review-') + target
+export async function rereview(target: string, repair = false, paragraphs?: number[]) {
+  const name = (repair ? 'fl-repair-' : 'fl-review-') + target + (paragraphs ? '-' + paragraphs.join('.') : '')
   let key = sessionStorage.getItem(name)
   if (!key) {
     key = crypto.randomUUID()
@@ -215,7 +216,7 @@ export async function rereview(target: string, repair = false) {
   const res = await fetch('/api/v2/runs/' + target + (repair ? '/repair' : '/revisions'), {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', 'Idempotency-Key': key },
-    body: '{}',
+    body: JSON.stringify(paragraphs ? { paragraphs } : {}),
   })
   if (!res.ok) throw new Error(String(res.status))
   return res.json() as Promise<{ id?: string; state?: string }>
