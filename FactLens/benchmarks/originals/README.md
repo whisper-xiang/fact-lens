@@ -25,7 +25,7 @@
 ```sh
 .venv/bin/python benchmark_originals.py
 .venv/bin/python benchmark_originals.py --output ../work/benchmark-replay
-FACTLENS_OFFLINE=1 .venv/bin/python -m unittest test_benchmark_originals
+FACTLENS_OFFLINE=1 .venv/bin/python -m unittest tests.test_benchmark_originals
 ```
 
 新版本可通过 `--compare mapping.json` 追加一组相同主题、相同时间窗的完整快照。映射例子如下。
