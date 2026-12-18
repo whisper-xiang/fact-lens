@@ -84,13 +84,22 @@ export type Report = {
 export type Flags = { fact_search?: boolean; from_search?: boolean; writeback?: boolean }
 export const config = () => read<{ flags?: Flags }>('/config')
 
-export type SearchFact = { id: string; text: string; status: string; kind: string; place?: string; period?: string; members?: number; provenance?: { chains:number; documents:number; direct:number; linked:number; unknown:number; judgment:string }; evidence: number }
+export type SearchFact = { change?: string; id: string; text: string; status: string; kind: string; place?: string; period?: string; members?: number; provenance?: { chains:number; documents:number; direct:number; linked:number; unknown:number; judgment:string }; evidence: number }
+export type Overview = {
+  order: string[]; core: string[]; numbers: string[]; events: string[]; replies: string[]
+  issues: {ids:string[]; reason:string}[]; gaps:string[]
+  info: Record<string,{source:string; reasons:string[]; day:string; attributed:boolean}>
+}
 export type SnapshotFacts = {
+  overview?: Overview
   snapshot_id: string
-  sources?: {id:string; title:string; publisher:string; region:string; language:string; url:string; time:string; count:number}[]
+  reading?: {documents:number; complete:number; unread:number}
+  recall?: {before:number; added:number; reinforced:number}
+  sources?: {id:string; unread?:[number,number][]; title:string; publisher:string; region:string; language:string; url:string; time:string; count:number}[]
   queries?: string[]
   as_of?: string
   partial?: boolean
+  followup?: {state:string; initial:number; before:string[]; after:string[]; queries?:string[]; hits?:number; read?:number; selected?:number; revisited?:number; added?:number; reinforced?:number; evidence?:number}
   facts: SearchFact[]
   clues: { title: string; url?: string; reason: string; channel?: string }[]
   failures: string[]
@@ -98,7 +107,7 @@ export type SnapshotFacts = {
   stats?: { split_count?:number; split_added?:number; split_state?:string; source_links?:number; traced?:number; passages?:number; evidence_links?:number; direct_publishers?:number; before_merge?: number; merged_groups?: number; merge_state?: string; foreign?: number; local?: number; languages?: Record<string, number>; chains?: number; readable?: number; independent?: number; publishers?: number; unknown_region?: number }
   edges?: { edge_id: string; from_fact?: string; to_fact?: string; kind: string }[]
 }
-export type FactEvidence = { fact_id: string; items: { parent?:string; span?:string; trace?:{publisher:string; byline:string; kind:string; origin:string; basis:string; links:{kind:string;basis:string;peer:string;url:string}[]}; statement?: string; quote: string; translation?: string; url: string; time: string; role: string; speaker?: string; language?: string }[] }
+export type FactEvidence = { fact_id: string; items: { quantities?:{raw:string; display:string}[]; recalled?:boolean; round?:number; revisited?:boolean; parent?:string; span?:string; trace?:{publisher:string; byline:string; kind:string; origin:string; basis:string; links:{kind:string;basis:string;peer:string;url:string}[]}; statement?: string; quote: string; translation?: string; url: string; time: string; role: string; speaker?: string; language?: string }[] }
 
 export const jobs = () => read<Job[]>('/jobs')
 export const progress = (id: string) => read<Progress>('/api/v2/runs/' + id)
@@ -181,16 +190,16 @@ function idempotency(name: string) {
   return key
 }
 
-export async function startSearch(q: string, days: number, languages: string[], budget: number) {
-  const key = idempotency('fl-search-' + JSON.stringify([q,days,languages,budget]))
+export async function startSearch(q: string, days: number, languages: string[], budget: number, followup = true) {
+  const key = idempotency('fl-search-' + JSON.stringify([q,days,languages,budget,followup]))
   const res = await fetch('/api/v2/searches', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', 'Idempotency-Key': key },
-    body: JSON.stringify({ q, window: days ? { days } : {}, languages, max_model_requests: budget, max_requests: 12 }),
+    body: JSON.stringify({ q, window: days ? { days } : {}, languages, followup, max_model_requests: budget, max_requests: 12 }),
   })
   if (!res.ok && res.status !== 202) throw new Error(String(res.status))
   const value = await res.json()
-  if (value.id) sessionStorage.removeItem('fl-search-' + JSON.stringify([q,days,languages,budget]))
+  if (value.id) sessionStorage.removeItem('fl-search-' + JSON.stringify([q,days,languages,budget,followup]))
   return value
 }
 

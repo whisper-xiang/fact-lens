@@ -604,8 +604,14 @@ def start_search(body,key):
     import news
     news.window(body)
     if not 0<=int(body.get('max_model_requests') or 0)<=12:raise ValueError('搜索模型请求上限应在 0 到 12 之间')
+    parent=body.get('reread_snapshot')
+    if parent:
+        import library
+        base=library.load_snapshot(parent) if isinstance(parent,str) else None
+        if not base or base.get('partial') or not base.get('queries') or base['queries'][0]!=q or body.get('materials'):
+            raise ValueError('需要完整的联网搜索快照')
     digest=hashlib.sha256(json.dumps(body,ensure_ascii=False,sort_keys=True,default=str).encode()).hexdigest()
-    scope_hash=_scope_hash(body)
+    scope_hash=base['scope_hash'] if parent else _scope_hash(body)
     def tx(db):
         found=db.execute('SELECT search_id,body_hash FROM search_keys WHERE key=?',(key,)).fetchone()
         if found:
@@ -618,6 +624,7 @@ def start_search(body,key):
         db.execute('''INSERT INTO searches(search_id,q,created,state,stage,scope,scope_hash,checkpoint,budget_limit,budget_used)
                       VALUES (?,?,?,?,?,?,?,?,?,0)''',
                    (search_id,q,stamp,'running','准备搜索',json.dumps(dict(body,q=q),ensure_ascii=False),scope_hash,'{}',limit))
+        if parent:db.execute('UPDATE searches SET parent_snapshot=? WHERE search_id=?',(parent,search_id))
         db.execute('INSERT INTO search_keys(key,search_id,body_hash,created) VALUES (?,?,?,?)',(key,search_id,digest,stamp))
         db.execute('INSERT INTO dispatch(id,kind,payload) VALUES (?,?,?)',(search_id,'fact_search','{}'))
         return dict(id=search_id,state='running',duplicate=False)

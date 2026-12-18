@@ -1,6 +1,6 @@
 """Local evidence library. Original characters stay fixed; search uses a separate token field."""
 import hashlib,json,re,sqlite3,uuid
-import jobs,research
+import jobs,research,reading,ranking
 
 PARSER='factlens-1'
 READ_KINDS=('PDF 文本节选','网页正文节选','正文')
@@ -500,16 +500,16 @@ def snapshot_facts(snapshot_id):
     data=load_snapshot(snapshot_id)
     if not data:return None
     facts=[]
-    sources=[dict(id=d['version_id'],title=d['title'],publisher=d.get('publisher',''),region=d.get('region','') if d.get('region_basis') else '',
+    sources=[dict(id=d['version_id'],unread=d.get('unread') if d.get('reading') else None,title=d['title'],publisher=d.get('publisher',''),region=d.get('region','') if d.get('region_basis') else '',
                   language=d.get('language',''),url=d.get('read_url') or d.get('url',''),time=d.get('published',''),
                   count=len({s['fact_id'] for s in data.get('supports',[]) if s['claim']['version_id']==d['version_id']}))
              for d in data.get('versions',[]) if d.get('body_state')=='正文']
     for fact in data.get('facts') or []:
-        facts.append(dict(id=fact['fact_id'],text=fact['proposition'],status=fact.get('status') or '',kind=fact.get('kind') or '事实',
+        facts.append(dict(id=fact['fact_id'],change=fact.get('change',''),text=fact['proposition'],status=fact.get('status') or '',kind=fact.get('kind') or '事实',
                           place=fact.get('place') or '',period=fact.get('period') or '',
                           provenance=fact.get('provenance'),members=len(fact.get('member_ids') or []) or 1,evidence=len(fact.get('supports') or [])))
-    return dict(snapshot_id=snapshot_id,as_of=data.get('created') or '',partial=bool(data.get('partial')),
-                sources=sources,queries=data.get('queries',[]),facts=facts,clues=data.get('clues') or [],failures=data.get('failures') or [],gaps=data.get('gaps') or [],
+    return dict(overview=ranking.organize(data),snapshot_id=snapshot_id,as_of=data.get('created') or '',partial=bool(data.get('partial')),
+                reading=reading.summary(data.get('versions',[])),recall=data.get('recall'),followup=data.get('followup'),sources=sources,queries=data.get('queries',[]),facts=facts,clues=data.get('clues') or [],failures=data.get('failures') or [],gaps=data.get('gaps') or [],
                 stats=data.get('stats') or {},edges=data.get('fact_edges') or [],scope_hash=data.get('scope_hash') or '')
 
 
@@ -524,7 +524,7 @@ def fact_evidence(fact_id,snapshot_id=None):
             c=support['claim']
             d=docs.get(c['version_id'])
             if not d or d['text'][c['start']:c['end']]!=c['quote']:continue
-            items.append(dict(trace=support.get('trace'),parent=c.get('parent_statement',''),span=c.get('span',''),statement=c.get('statement',''),quote=c['quote'],translation=c.get('translation',''),url=d.get('read_url') or d['url'],
+            items.append(dict(quantities=c.get('quantities',[]),recalled=c.get('recalled',False),round=d.get('round',1),revisited=d.get('revisited',False),trace=support.get('trace'),parent=c.get('parent_statement',''),span=c.get('span',''),statement=c.get('statement',''),quote=c['quote'],translation=c.get('translation',''),url=d.get('read_url') or d['url'],
                               time=d.get('published',''),role=c.get('role',''),speaker=c.get('speaker',''),
                               language=d.get('language',''),start=c['start'],end=c['end'],title=d.get('title','')))
         return dict(fact_id=fact_id,items=items) if items else None

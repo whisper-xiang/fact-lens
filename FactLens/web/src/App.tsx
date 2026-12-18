@@ -78,7 +78,7 @@ export function App() {
         <a className="quiet" href="/legacy">经典版</a>
       </aside>
       <main>
-        <div className={route.report ? 'sheet reading' : 'sheet'}>
+        <div className={route.report || route.search ? 'sheet reading' : 'sheet'}>
           {list.isError ? <p>进度暂时读不到。请从本机服务打开这一页。</p>
             : route.report ? <ReportView key={route.report} id={route.report} />
             : route.studies ? <Studies key={route.studies} id={route.studies} />

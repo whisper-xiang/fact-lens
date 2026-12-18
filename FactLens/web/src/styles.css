@@ -145,3 +145,21 @@ th { background: var(--card) }
 .search-layout, .evidence-rail { overflow-wrap: anywhere }
 form .row select { font: inherit; color: var(--ink); border: 1px solid var(--line); background: var(--card); border-radius: 8px; padding: 6px 8px }
 .evidence-rail .trace { overflow-wrap:anywhere; border-left: 2px solid currentColor; padding-left: .7rem; margin: .6rem 0; font-size: .9rem; }
+
+.brief-nav { justify-content: space-between; font-size: 13px; margin: 14px 0 }
+.brief { display:grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap:12px }
+.brief section { border-top:1px solid var(--line); padding:12px 6px }
+.brief section:first-child,.brief section:last-child { grid-column:1/-1 }
+.brief section:first-child { padding:18px; background:var(--card); border-radius:14px; border:1px solid var(--line) }
+.brief h2, #all-facts h2 { font: 600 19px/1.5 var(--serif); margin:0 0 8px }
+.brief-item { display:block; width:100%; padding:9px 6px; line-height:1.65; overflow-wrap:anywhere }
+.brief section:first-child .brief-item { font-size:16px }
+.brief-item[aria-pressed=true] { background:var(--mist-wash) }
+.brief-item small, .brief-item time { display:block; font-size:12px; color:var(--walnut); margin-top:4px }
+.brief ul { display:flex; flex-wrap:wrap; gap:6px; list-style:none; padding:0; margin:0 }
+.brief li { background:var(--card); padding:4px 9px; border-radius:6px }
+.search-audit { border-top:1px solid var(--line); margin:12px 0 24px; padding:12px 0 }
+.search-audit summary { cursor:pointer }
+#all-facts { scroll-margin-top:20px; margin-bottom:10px }
+#all-facts select { font:inherit; color:inherit; background:var(--card); border:1px solid var(--line); border-radius:6px; padding:5px }
+@media (max-width: 760px) { .brief { grid-template-columns:minmax(0,1fr) } }

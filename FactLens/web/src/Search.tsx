@@ -1,15 +1,17 @@
 import { useState, type FormEvent } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { factEvidence, researchFromSnapshot, searchJob, snapshotFacts, startSearch, type SearchFact, type FactEvidence } from './api'
+import { FactOverview } from './FactOverview'
 import { ModeLinks } from './Outline'
 
-const FILTERS = ['全部', '事实', '数据', '观点', '修正', '撤回', '待核线索', '来源'] as const
+const FILTERS = ['全部', '全文新增', '事实', '数据', '观点', '修正', '撤回', '待核线索', '来源'] as const
 
 export function SearchHome({ initial = '', fromSearch = false }: { initial?: string; fromSearch?: boolean }) {
   const [topic, setTopic] = useState(initial)
   const [notice, setNotice] = useState('')
   const [days,setDays] = useState(14)
   const [languages,setLanguages] = useState('zh,en')
+  const [supplement,setSupplement] = useState(true)
   const [budget,setBudget] = useState(9)
   const history = useQuery({queryKey:['search-history'],queryFn:async () => {
     const res = await fetch('/api/v2/searches')
@@ -24,7 +26,7 @@ export function SearchHome({ initial = '', fromSearch = false }: { initial?: str
     setBusy(true)
     setNotice('正在提交搜索，不会开始写作。')
     try {
-      const job = await startSearch(q, days, languages.split(','), budget)
+      const job = await startSearch(q, days, languages.split(','), budget, supplement)
       if (!job.id) throw new Error('missing')
       location.hash = '#search-' + job.id
     } catch {
@@ -50,10 +52,11 @@ export function SearchHome({ initial = '', fromSearch = false }: { initial?: str
           <label>模型预算 <select value={budget} onChange={e=>setBudget(Number(e.target.value))}>
             {[12,9,6,0].map(n=><option key={n} value={n}>{n ? '最多 '+n+' 次' : '仅检索线索'}</option>)}
           </select></label>
-          <button className="primary" type="submit" disabled={busy || !topic.trim()}>搜索事实</button>
+          <label><input type="checkbox" checked={supplement && budget>0} disabled={!budget} onChange={e=>setSupplement(e.target.checked)} /> 按证据缺口补检一轮</label>
+          <button className="primary" type="submit"  disabled={busy || !topic.trim()}>搜索事实</button>
           {fromSearch ? <small className="muted">选中结果后可以再深入研究。</small> : null}
         </div>
-        <small className="muted">时间按报道发布时间筛选。联网规划、正文提取、拆分和语义归并共享预算，可能产生费用。仅检索线索不调用模型。</small>
+        <small className="muted">时间按报道发布时间筛选。联网规划、正文提取、拆分和语义归并共享预算，可能产生费用。补检共享预算，首轮结束需剩余至少 3 次请求。仅检索线索不调用模型。</small>
         <p role="status">{notice}</p>
       </form>
       {history.data?.length ? <section><h2>最近搜索</h2>{history.data.slice(0,10).map(j =>
@@ -66,9 +69,12 @@ export function SearchResult({ id, fromSearch, onResearch }: { id: string; fromS
   const job = useQuery({ queryKey: ['search', id], queryFn: () => searchJob(id), refetchInterval: query => query.state.data?.state === 'running' ? 1500 : false })
   const snapshot = job.data?.snapshot_id || ''
   const facts = useQuery({ queryKey: ['snapshot', snapshot], queryFn: () => snapshotFacts(snapshot), enabled: !!snapshot })
+  const [rereading,setRereading]=useState(false)
+  const [readError,setReadError]=useState('')
   const [filter, setFilter] = useState<(typeof FILTERS)[number]>('全部')
   const [picked, setPicked] = useState<string[]>([])
   const [edge, setEdge] = useState<string[]>([])
+  const [original,setOriginal]=useState(false)
   const [active, setActive] = useState('')
   const [question, setQuestion] = useState('')
   const [note, setNote] = useState('')
@@ -76,8 +82,28 @@ export function SearchResult({ id, fromSearch, onResearch }: { id: string; fromS
   if (job.isError) return <p>没有读到这次搜索。</p>
   if (!job.data) return <p className="muted">正在读取搜索…</p>
   const data = facts.data
-  const visible = (data?.facts || []).filter(fact => filter === '全部' || fact.kind === filter)
+  const overview=data?.overview
+  const byId=new Map(data?.facts.map(f=>[f.id,f]))
+  const ordered=!original && overview ? overview.order.flatMap(id=>byId.get(id) || []) : data?.facts || []
+  function openEvidence(id:string) {
+    setActive(id)
+    if (matchMedia('(max-width: 760px)').matches) {
+      document.querySelector('.evidence-rail')?.scrollIntoView({block:'start'})
+    }
+  }
+  const visible = ordered.filter(fact => filter === '全部' || fact.kind === filter || (filter === '全文新增' && fact.change === '全文新增候选'))
   const clues = filter === '全部' || filter === '待核线索' ? data?.clues || [] : []
+  async function reread() {
+    if (rereading || !snapshot) return
+    setRereading(true)
+    try {
+      const res=await fetch('/api/v2/searches',{method:'POST',headers:{'Content-Type':'application/json','Idempotency-Key':crypto.randomUUID()},
+        body:JSON.stringify({q:job.data?.q,reread_snapshot:snapshot,max_model_requests:10})})
+      if (!res.ok) throw new Error()
+      location.hash='#search-'+(await res.json()).id
+    } catch { setReadError('未能提交全文复核。') }
+    finally {setRereading(false)}
+  }
   function toggle(fact: SearchFact) {
     setPicked(list => list.includes(fact.id) ? list.filter(item => item !== fact.id) : [...list, fact.id])
     setActive(fact.id)
@@ -100,6 +126,7 @@ export function SearchResult({ id, fromSearch, onResearch }: { id: string; fromS
       setNote('深入研究没有提交。')
     }
   }
+  const audit = data?.followup
   const selectedFacts = (data?.facts || []).filter(fact => picked.includes(fact.id))
   return (
     <div className="search-layout">
@@ -108,10 +135,31 @@ export function SearchResult({ id, fromSearch, onResearch }: { id: string; fromS
         <div className="row"><a className="back" href="#search">新的搜索</a><small className="push">{job.data.stage || job.data.state}</small></div>
         <h1>{job.data.q}</h1>
         <p className="muted">{data?.as_of ? '截至 ' + data.as_of + '。' : ''}{data?.partial ? '这是首批可核验结果，其余仍在补齐。' : '境外参照默认是中国大陆。'}未知归属不计入境外。</p>
+        {overview && <div className="row brief-nav"><a href="#all-facts" onClick={e=>{e.preventDefault();document.getElementById('all-facts')?.scrollIntoView()}}>查看全部 {data?.facts.length} 条 ↓</a><span>点选主张核对原文 · 排名不代表可信度</span></div>}
+        {overview && !original && <FactOverview overview={overview} facts={data?.facts || []} active={active} open={openEvidence} />}
+        <details className="search-audit"><summary>检索过程、研读覆盖与费用</summary>
         <p className="muted">渠道请求 {job.data.channels?.requests || 0} · 已记录模型请求 {job.data.cost?.requests || 0} 次 · 输入 {job.data.cost?.input_tokens || 0} · 输出 {job.data.cost?.output_tokens || 0}</p>
-        <div className="row" role="tablist" aria-label="结果筛选">
-          {FILTERS.map(item => <button type="button" key={item} role="tab" aria-selected={filter === item} className={filter === item ? 'primary' : ''} onClick={() => setFilter(item)}>{item}</button>)}
-        </div>
+        {data?.queries?.length && !data.partial && job.data.state==='done' ? <details>
+          <summary>复核已有正文</summary>
+          <p>将已保存的公开正文和原结果发送给模型，最多 10 次模型请求，可能产生费用。保留原快照，不重新联网搜索。</p>
+          <button disabled={rereading} onClick={()=>void reread()}>开始全文复核</button>
+          {readError && <p role="status">{readError}</p>}
+        </details> : null}
+        {data?.reading && <section className="panel">
+          <b>全文研读 · {data.reading.complete} / {data.reading.documents} 份正文完整送读</b>
+          <p>{data.reading.unread ? '仍有 '+data.reading.unread+' 个字符未覆盖，详见来源。' : '已覆盖全部存档正文。模型仍可能遗漏信息。'}</p>
+          {data.recall && <p>复核前 {data.recall.before} 条 · 新增候选 {data.recall.added} 条 · 为 {data.recall.reinforced} 条补充证据</p>}
+        </section>}
+        {audit && !data?.recall && <section className="panel">
+          <b>证据补检 · {audit.state}</b>
+          <p>首轮 {audit.initial} 条 → 当前 {data?.facts.length} 条 · 新增候选 {audit.added ?? 0} 条 · 为 {audit.reinforced ?? 0} 条补充证据</p>
+          {audit.hits != null && <p>返回 {audit.hits} 条引用 · 读到 {audit.read} 份新正文 · 复核 {audit.revisited ?? 0} 份存档 · 新增 {audit.evidence ?? 0} 条证据关联</p>}
+          <p>仍待核查 · {audit.after.join('、') || '未检出缺口'}</p>
+          <details><summary>查看首轮缺口与补检词</summary>
+            <p>{audit.before.join('、') || '未检出缺口'}</p>
+            {audit.queries?.map(q=><p key={q}>{q}</p>)}
+          </details>
+        </section>}
         {data?.stats ? <p className="muted">境外发布机构 {data.stats.foreign || 0} · 事发地媒体 {data.stats.local || 0} · 语言 {Object.entries(data.stats.languages || {}).map(([name, count]) => name + ' ' + count).join('、') || '未标注'} · 独立来源链 {data.stats.independent ?? '待核'} · 正文可读 {data.stats.readable || 0}</p> : null}
         {data?.stats?.split_state && <p className="muted">复合主张 · {data.stats.split_state} · 拆分 {data.stats.split_count} 条，增加 {data.stats.split_added} 条表述</p>}
         {data?.stats?.source_links != null && <p className="muted">溯源 · {data.stats.passages} 处原文 · {data.stats.evidence_links} 条证据关联 · {data.stats.source_links} 条来源关系 · {data.stats.direct_publishers} 家自述实测或核验</p>}
@@ -119,9 +167,20 @@ export function SearchResult({ id, fromSearch, onResearch }: { id: string; fromS
         {!!data?.queries?.length && <details><summary>检索词</summary>{data.queries.map(q=><p key={q}>{q}</p>)}</details>}
         {(data?.failures || []).map(line => <p key={line} role="status">{line}</p>)}
         {(data?.gaps || []).map(line => <p className="muted" key={line}>{line}</p>)}
+        </details>
+        <div className="row" id="all-facts">
+          <h2>全部结果 · {data?.facts.length ?? 0}</h2>
+          {overview && <label className="push">排序 <select value={original?'original':'ranked'} onChange={e=>setOriginal(e.target.value==='original')}>
+            <option value="ranked">重要性优先</option><option value="original">原始顺序</option>
+          </select></label>}
+        </div>
+        <div className="row" role="tablist"  aria-label="结果筛选">
+          {FILTERS.filter(item=>item!=='全文新增' || data?.recall).map(item => <button type="button" key={item} role="tab" aria-selected={filter === item} className={filter === item ? 'primary' : ''} onClick={() => setFilter(item)}>{item}</button>)}
+        </div>
         {!data && job.data.state === 'running' ? <p className="muted">正在检索，已完成的线索会先出现。</p> : null}
         {filter === '来源' && data?.sources?.map((s,n) => <article key={s.id+n}>
           <p>{/^https?:[/][/]/.test(s.url) ? <a target="_blank" rel="noreferrer" href={s.url}>{s.title}</a> : s.title}</p>
+          {s.unread && (s.unread.length ? <details><summary>未覆盖的字符区间</summary>{s.unread.map(([a,b])=><small key={a}>{a}–{b}（不含末位）</small>)}</details> : <small>已完整送读</small>)}
           <small>{[s.publisher,s.region,s.language,s.time].filter(Boolean).join(' · ')} · 支持 {s.count} 条</small>
         </article>)}
         {data && !(filter === '来源' && data.sources?.length) && !visible.length && !clues.length ? <p>这一筛选项下还没有可展示的结果。</p> : null}
@@ -130,10 +189,12 @@ export function SearchResult({ id, fromSearch, onResearch }: { id: string; fromS
           {visible.map(fact => (
             <article key={fact.id} className={active === fact.id ? 'current' : ''}>
               <label><input type="checkbox" checked={picked.includes(fact.id)} onChange={() => toggle(fact)} /> {(fact.members || 0) > 1 ? '代表表述 · ' : ''}{fact.text}</label>
+              {fact.change && <strong>{fact.change} </strong>}
               <small>{fact.kind} · {fact.status} · 证据 {fact.evidence}</small>
               {fact.provenance && <small>涉及 {fact.provenance.documents} 篇 · {fact.provenance.chains} 组文档（按明确转载和相同正文去重） · {fact.provenance.judgment}</small>}
               {(fact.members || 0) > 1 && <small>合并了 {fact.members} 条表述，细节以各自原文为准</small>}
-              <button type="button" onClick={() => setActive(fact.id)}>查看证据</button>
+              {!original && overview && <small>排序依据 · {overview.info[fact.id].reasons.join('、')}</small>}
+              <button type="button" onClick={() => openEvidence(fact.id)}>查看证据</button>
             </article>
           ))}
           {clues.map(clue => <article key={clue.reason + clue.title + clue.url}><b>线索</b> {clue.url && /^https?:[/][/]/.test(clue.url) ? <a target="_blank" rel="noreferrer" href={clue.url}>{clue.title}</a> : clue.title || clue.channel}<small>{clue.reason}</small></article>)}
@@ -167,6 +228,8 @@ function Evidence({ items, narrow }: { items: FactEvidence['items']; narrow: boo
   const body = items.length ? items.map((item, index) => (
     <article key={item.quote + index}>
       <small>{[item.role, item.speaker, item.language, item.time].filter(Boolean).join(' · ')}</small>
+      {item.recalled && <b>全文复核 · </b>}
+      {item.round === 2 && <b>{item.revisited ? '补检复核存档' : '补检新正文'}</b>}
       {item.trace && <div className="trace">
         <b>{item.trace.kind}</b> · {item.trace.publisher}
         {item.trace.byline && <p>页面署源 · {item.trace.byline}</p>}
@@ -183,6 +246,7 @@ function Evidence({ items, narrow }: { items: FactEvidence['items']; narrow: boo
       <blockquote>{item.span && item.quote.includes(item.span) && item.quote !== item.span
         ? <>{item.quote.slice(0,item.quote.indexOf(item.span))}<mark>{item.span}</mark>{item.quote.slice(item.quote.indexOf(item.span)+item.span.length)}</>
         : item.quote}</blockquote>
+      {item.quantities?.filter(q=>q.raw!==q.display).map((q,i)=><p key={i}>原文数值 · {q.raw} → {q.display}</p>)}
       {item.translation ? <p>{item.translation}</p> : null}
       {/^https?:[/][/]/.test(item.url) ? <a target="_blank" rel="noreferrer" href={item.url}>原始链接</a> : null}
     </article>

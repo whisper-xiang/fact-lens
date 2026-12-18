@@ -1,6 +1,6 @@
 """One fact-search task. It never plans a report or writes chapters."""
 import json,time,os
-import news,ark,atoms,semantic,decomposition,provenance
+import news,ark,atoms,semantic,decomposition,provenance,followup,reading
 import channels,jobs,library,relate,steps
 
 def execute(search_id):
@@ -13,20 +13,30 @@ def execute(search_id):
     started=checkpoint.get('started') or time.perf_counter()
     try:
         if 'bundle' not in checkpoint:
-            if scope.get('materials'):
+            def progress(stage):
+                _touch(search_id,stage,checkpoint)
+            def call(*args,**kwargs):
+                _alive(search_id)
+                if not ark.configured() or os.getenv('FACTLENS_OFFLINE')=='1':raise ark.Failure('未启用在线模型')
+                if _spent(search_id)>=row['budget_limit']:raise ark.Failure('模型请求已达上限')
+                spend(search_id)
+                token=jobs._charge(search_id,'fact_search')
+                try:return ark.model(*args,**kwargs)
+                finally:jobs._uncharge(token)
+            if scope.get('reread_snapshot'):
+                base=library.load_snapshot(scope['reread_snapshot'])
+                docs=[dict(d) for d in base['versions'] if d.get('body_state')=='正文']
+                plan=dict(topic=row['q'],queries=base['queries'],known=[f['proposition'] for f in base['facts']])
+                meta=dict(extraction=atoms.extract(docs,plan,call,progress))
+                progress('核对全文新增候选')
+                bundle=reading.reconcile(base,docs,scope,call)
+                reading.focus(base,bundle,call)
+                bundle['failures'].extend(meta['extraction']['errors'])
+                checkpoint['plan']=plan
+            elif scope.get('materials'):
                 records=scope['materials']
                 meta=dict(requests=0,quotas={})
             else:
-                def progress(stage):
-                    _touch(search_id,stage,checkpoint)
-                def call(*args,**kwargs):
-                    _alive(search_id)
-                    if not ark.configured() or os.getenv('FACTLENS_OFFLINE')=='1':raise ark.Failure('未启用在线模型')
-                    if _spent(search_id)>=row['budget_limit']:raise ark.Failure('模型请求已达上限')
-                    spend(search_id)
-                    token=jobs._charge(search_id,'fact_search')
-                    try:return ark.model(*args,**kwargs)
-                    finally:jobs._uncharge(token)
                 checkpoint['started']=started
                 if 'plan' not in checkpoint:
                     progress('规划多语言查询')
@@ -49,8 +59,8 @@ def execute(search_id):
                 # Preserve the last request for semantic merging.
                 split=decomposition.run(records,call if _spent(search_id)+1<row['budget_limit'] else None)
                 if checkpoint.get('warning'):meta['extraction']['errors'].append(checkpoint['warning'])
-            bundle=relate.analyze(records,scope)
-            if 'extraction' in meta:
+            if not scope.get('reread_snapshot'):bundle=relate.analyze(records,scope)
+            if 'extraction' in meta and not scope.get('reread_snapshot'):
                 bundle['failures'].extend(meta.get('errors',[])+meta['extraction']['errors'])
                 bundle['failures']=list(dict.fromkeys(bundle['failures']))
                 bundle['stats']['independent']=None
@@ -62,6 +72,17 @@ def execute(search_id):
                 provenance.trace(bundle)
                 bundle['queries']=checkpoint['plan']['queries']
                 if not bundle['facts']:bundle['gaps'].append('没有通过原文校验的主张，请检查渠道、时间范围或模型预算。')
+                if scope.get('followup',True) and row['budget_limit']:
+                    def remaining():
+                        return row['budget_limit']-_spent(search_id)
+                    if remaining()>=3 and followup.inspect(bundle,scope):
+                        first=library.save_bundle(search_id,bundle,True,int((time.perf_counter()-float(started))*1000),
+                                                  meta['extraction']['hits'],meta['extraction']['misses'],_spent(search_id))
+                        jobs.query("UPDATE searches SET result=? WHERE search_id=? AND state='running'",
+                                   (json.dumps(dict(snapshot_id=first)),search_id))
+                    bundle=followup.run(bundle,planned,scope,search_id,call,progress,remaining)
+                    supplement=bundle['followup'].get('extraction',{})
+                    for k in ('hits','misses'):meta['extraction'][k]+=supplement.get(k,0)
             checkpoint=dict(plan=checkpoint.get('plan') or steps.plan(scope),bundle=bundle,channel=meta,started=started,cached=[])
             _touch(search_id,'提取',checkpoint)
         bundle=checkpoint['bundle']

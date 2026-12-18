@@ -18,6 +18,10 @@ def compatible(a,b,aliases=()):
     if any(s['claim'].get('multiple_actors') for f in (a,b) for s in f['supports']):
         names=frozenset(f['subject'].casefold().strip() for f in (a,b))
         if len(names)>1 and names not in aliases:return False
+    # A time-limited or attributed assertion cannot prove an unqualified denial.
+    if a.get('polarity')=='否定':
+        for pattern in (r'截至|截止|截至目前|as of',r'未公开|没有公开|not publicly',r'置评请求|回应请求|requests? for comment'):
+            if bool(re.search(pattern,a['proposition'],re.I))!=bool(re.search(pattern,b['proposition'],re.I)):return False
     # Aggregated statements can swap actors and predicates while retaining vocabulary.
     if any(re.search(r'、|[，,;/；]|\band\b',f['subject'],re.I) for f in (a,b)):
         if (a['subject'],a['action'])!=(b['subject'],b['action']):return False
@@ -58,7 +62,7 @@ def groups(facts,answer,aliases=()):
             if common:
                 yield facts[lead-1] if facts[lead-1] in common else min(common,key=lambda m:len(m['proposition'])),members
 
-def merge(bundle,call):
+def merge(bundle,call,protected=None):
     facts=bundle['facts']
     stats=bundle['stats']
     stats.update(before_merge=len(facts),merged_groups=0,merge_state='无需归并')
@@ -84,7 +88,14 @@ def merge(bundle,call):
           for i,f in enumerate(pool,1)]
     try:
         answer=call(PROMPT,dict(items=rows),1800)
-        accepted=list(groups(pool,answer,aliases))
+        accepted=[]
+        for lead,members in groups(pool,answer,aliases):
+            existing=[m for m in members if protected and m['fact_id'] in protected]
+            if len(existing)>1:continue
+            if existing:
+                lead=existing[0]
+                if not all(numbers(lead)<=numbers(m) for m in members):continue
+            accepted.append((lead,members))
     except jobs.Cancelled:raise
     except Exception:
         stats['merge_state']='归并失败，保留原始主张'
@@ -94,8 +105,8 @@ def merge(bundle,call):
     if not accepted:return
     replace={}
     for lead,members in accepted:
-        ids=[m['fact_id'] for m in members]
-        supports=[dict(s,fact_id=lead['fact_id'],original_fact_id=m['fact_id'])
+        ids=[i for m in members for i in (m.get('member_ids') or [m['fact_id']])]
+        supports=[dict(s,fact_id=lead['fact_id'],original_fact_id=s.get('original_fact_id',m['fact_id']))
                   for m in members for s in m['supports']]
         merged=dict(lead,member_ids=ids,supports=supports,status='语义归并 · 独立性待核')
         for fid in ids:replace[fid]=merged
