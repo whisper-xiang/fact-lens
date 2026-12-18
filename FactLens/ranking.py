@@ -1,5 +1,6 @@
 """Read-only, deterministic presentation of a fact snapshot."""
 from datetime import date
+from decimal import Decimal, InvalidOperation
 from urllib.parse import urlsplit
 import re
 import research
@@ -35,11 +36,13 @@ def disagreements(bundle):
         key=tuple(f.get(k) for k in ('subject','metric','period','unit','scope','base','place'))
         if not all(key[:4]) or not f.get('value'):continue
         for ref in metrics.setdefault(key,[]):
-            if f['value']!=ref['value']:add(ref['fact_id'],f['fact_id'],'同口径数值待核')
+            try:
+                if Decimal(f['value'])!=Decimal(ref['value']):add(ref['fact_id'],f['fact_id'],'同口径数值待核')
+            except InvalidOperation:continue
         metrics[key].append(f)
     return pairs
 
-def feature(f,docs,query,asof,disputed):
+def feature(f,docs,query,asof,disputed,phrases=()):
     text=f['proposition'];kind=f.get('kind','事实');fid=f['fact_id']
     supports=[]
     for s in f.get('supports',[]):
@@ -49,6 +52,8 @@ def feature(f,docs,query,asof,disputed):
     overlap=len(tokens&query)/max(len(query),1)
     score=round(40*overlap);reasons=[]
     if overlap:reasons.append('命中主题词')
+    if any(p in text.casefold() for p in phrases):
+        score+=5;reasons.append('完整主题短语')
     if OUTCOME.search(f.get('action','')):score+=16;reasons.append('主要动作或结果')
     elif OUTCOME.search(text):score+=7;reasons.append('包含行动或结果')
     quantity=bool(QUANTITY.search(text) or (f.get('value') and f.get('unit')))
@@ -81,7 +86,7 @@ def feature(f,docs,query,asof,disputed):
     attributed=bool(ATTRIBUTED.search(text))
     if terms(f.get('subject',''))&query:score+=5;reasons.append('主体匹配')
     if attributed and not anonymous:
-        score+=6;reasons.append('保留报道归属')
+        score+=9;reasons.append('保留报道归属')
     if event and (asof-event).days>30:event=None
     return dict(id=fid,score=score,reasons=reasons or ['可定位正文'],source=next((h for h in hosts if h),''),
         day=event.isoformat() if event else '',reply=reply,quantity=quantity,attributed=attributed,
@@ -91,17 +96,29 @@ def feature(f,docs,query,asof,disputed):
 def similar(a,b):
     x,y=a['tokens'],b['tokens']
     if a['reply'] and b['reply']:
+        if a['action']==b['action'] and a['subject']!=b['subject']:return False
         if a['subject'] and a['subject'].casefold()==b['subject'].casefold():return True
+    if a['subject'] and b['subject'] and a['subject']!=b['subject'] and a['action']!=b['action'] and not (a['quantity'] and b['quantity']):
+        return len(x&y)/max(1,len(x|y))>=.65
     return bool(x and y) and (len(x&y)/min(len(x),len(y))>=.68 or
         (a['quantity'] and b['quantity'] and len(x&y)/min(len(x),len(y))>=.48))
 
 def organize(bundle):
     docs={v['version_id']:v for v in bundle.get('versions',[]) if v.get('body_state')=='正文'}
-    query=terms((bundle.get('queries') or [''])[0])
+    topic=(bundle.get('queries') or [''])[0]
+    query=terms(topic)
+    phrases=re.findall(r'[一-鿿]{4,}',topic.casefold())
     pairs=disagreements(bundle)
     disputed={i for p in pairs for i in p['ids']}
-    rows=[feature(f,docs,query,day(bundle.get('created')),disputed) for f in bundle['facts']]
-    ranked=sorted(rows,key=lambda x:-x['score'])
+    rows=[feature(f,docs,query,day(bundle.get('created')),disputed,phrases) for f in bundle['facts']]
+    gaps=list(dict.fromkeys((bundle.get('followup') or {}).get('after',[])+bundle.get('gaps',[])))
+    if '原始公告' in gaps:
+        for r in rows:
+            if r['attributed'] and r['eligible'] and r['kind']=='事实':
+                r['score']+=4
+                r['reasons'].append('缺原始公告，优先注明出处的表述')
+    # Break near ties by how much of the query the statement preserves.
+    ranked=sorted(rows,key=lambda x:(-x['score'],-len(x['tokens']&query)))
     def choose(pool,limit=3):
         picked=[]
         for r in pool:
@@ -119,9 +136,13 @@ def organize(bundle):
     replies=choose([r for r in candidates if r['reply']],4)
     by_id={r['id']:r for r in rows}
     issues=[p for p in pairs if all(i in by_id for i in p['ids'])]
-    gaps=list(dict.fromkeys((bundle.get('followup') or {}).get('after',[])+bundle.get('gaps',[])))
     if not core:gaps.append('缺少可直接展示的核心事实')
-    order=list(dict.fromkeys(r['id'] for r in core+ranked))
+    # Keep one representative of a near-duplicate family near the top of the full list.
+    front=list(core)
+    for r in ranked:
+        if len(front)>=5:break
+        if r['eligible'] and not any(similar(r,p) for p in front):front.append(r)
+    order=list(dict.fromkeys(r['id'] for r in front+ranked))
     return dict(order=order,core=[r['id'] for r in core],numbers=[r['id'] for r in numbers],
                 events=[r['id'] for r in events],replies=[r['id'] for r in replies],issues=issues,gaps=gaps,
                 info={i:{k:r[k] for k in ('source','reasons','day','attributed')} for i,r in by_id.items()})

@@ -93,6 +93,25 @@ def discover(p,scope,sid,call):
     if limit:
         other,meta=channels.gather(p,dict(scope,max_requests=limit),sid)
         records.extend(other)
+    # If model or feed discovery is thin, spend only the unused channel budget.
+    import search_engines
+    remaining=limit-meta['requests']
+    usable=[]
+    for item in records:
+        try:
+            if (not item.get('error') and (not timestamp(item['published']) or within(item['published'],p['window']))
+                    and search_engines.relevant(item,p['topic'],p)):
+                usable.append(item)
+        except (KeyError,TypeError,ValueError):
+            continue
+    if remaining>0 and len({research.identity(x) for x in usable})<3:
+        router=search_engines.Router(p,sid,min(remaining,6),usable)
+        phrases=list(dict.fromkeys([p['topic'],*p.get('variants',{}).values()]))[:3]
+        queries=[dict(name=q,query=q,role='首轮补搜') for q in phrases]
+        for hit in router.run(queries):
+            records.append(steps.adapt(hit,hit['engine']))
+        meta['engines']=router.audit
+        meta['requests']+=len(router.audit)
     meta.update(actual=actual,errors=errors)
     return records,meta
 
@@ -121,6 +140,9 @@ def read(item):
         if url.urlsplit(d['readUrl']).hostname!=url.urlsplit(item['url']).hostname:
             item.update(publisher=url.urlsplit(d['readUrl']).hostname,region='',region_basis='')
         item.update(text=d['text'],body_state='正文',read_url=d['readUrl'],format=d['kind'])
+        if d.get('article_author'):item['author']=d['article_author']
+        if d.get('date_basis'):item['date_basis']=d['date_basis']
+        if d.get('article_site'):item['site_name']=d['article_site']
         if timestamp(d.get('article_time')):item['published']=d['article_time']
         if d.get('article_language'):item['language']=d['article_language']
         if not item.get('language'):

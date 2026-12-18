@@ -93,15 +93,16 @@ export function SearchResult({ id, fromSearch, onResearch }: { id: string; fromS
   }
   const visible = ordered.filter(fact => filter === '全部' || fact.kind === filter || (filter === '全文新增' && fact.change === '全文新增候选'))
   const clues = filter === '全部' || filter === '待核线索' ? data?.clues || [] : []
-  async function reread() {
+  async function reread(trace=false) {
     if (rereading || !snapshot) return
+    setReadError('')
     setRereading(true)
     try {
       const res=await fetch('/api/v2/searches',{method:'POST',headers:{'Content-Type':'application/json','Idempotency-Key':crypto.randomUUID()},
-        body:JSON.stringify({q:job.data?.q,reread_snapshot:snapshot,max_model_requests:10})})
+        body:JSON.stringify({q:job.data?.q,[trace?'origin_snapshot':'reread_snapshot']:snapshot,max_model_requests:trace?7:10})})
       if (!res.ok) throw new Error()
       location.hash='#search-'+(await res.json()).id
-    } catch { setReadError('未能提交全文复核。') }
+    } catch { setReadError(trace?'未能提交原始信源追踪。':'未能提交全文复核。') }
     finally {setRereading(false)}
   }
   function toggle(fact: SearchFact) {
@@ -127,6 +128,11 @@ export function SearchResult({ id, fromSearch, onResearch }: { id: string; fromS
     }
   }
   const audit = data?.followup
+  const acquisition=data?.origins?.acquisition
+  const coverage=data?.origins?.coverage
+  const rate=(m:{covered:number;total:number})=>m.total ? m.covered+' / '+m.total+'（'+(100*m.covered/m.total).toFixed(1)+'%）' : '暂无可评估主张'
+  const matches=data?.origins?.matches || []
+  const pages=[...new Map(matches.map(m=>[m.version,m])).values()]
   const selectedFacts = (data?.facts || []).filter(fact => picked.includes(fact.id))
   return (
     <div className="search-layout">
@@ -137,6 +143,74 @@ export function SearchResult({ id, fromSearch, onResearch }: { id: string; fromS
         <p className="muted">{data?.as_of ? '截至 ' + data.as_of + '。' : ''}{data?.partial ? '这是首批可核验结果，其余仍在补齐。' : '境外参照默认是中国大陆。'}未知归属不计入境外。</p>
         {overview && <div className="row brief-nav"><a href="#all-facts" onClick={e=>{e.preventDefault();document.getElementById('all-facts')?.scrollIntoView()}}>查看全部 {data?.facts.length} 条 ↓</a><span>点选主张核对原文 · 排名不代表可信度</span></div>}
         {overview && !original && <FactOverview overview={overview} facts={data?.facts || []} active={active} open={openEvidence} />}
+        {!!data?.queries?.length && !data.partial && job.data.state==='done' && <details className="search-audit origins" open={!!data.origins}>
+          <summary>追踪原始信源{acquisition ? ' · 新获取 '+(coverage?.added.length ?? acquisition.retrieved.length)+' 份 · 存档补识别 '+(acquisition.reclassified?.length || 0)+' 份' : data.origins && ' · '+pages.length+' 份候选原文'}</summary>
+          {data.origins && <>
+            <p>{audit?.state} · {data.origins.state}。新增正文 {audit?.read || 0} 份，模型新关联原始页 {pages.filter(m=>m.fresh).length} 份。发布身份和独立性待核。</p>
+            {coverage && <section className="panel origin-coverage">
+              <b>原件覆盖率 · {rate(coverage.before)} → {rate(coverage.after)}</b>
+              <p>原件候选 {coverage.before.documents} → {coverage.after.documents} 份 · 新发布方 {coverage.new_publishers} 家 · 新增多方直接核验线索 {coverage.new_pairs} 对</p>
+              {coverage.added.map(a=><p key={a.version}>{a.issuer} · {a.reason}</p>)}
+              <small>按有原件引文关联的事实和数据主张计算。观点、未研读原稿不计入覆盖。多方核验线索仍需人工确认。</small>
+              <details><summary>查看已覆盖与缺少原件的主张</summary>
+                {data.facts.filter(f=>coverage.after.covered_ids.includes(f.id)||coverage.after.missing.includes(f.id)).map(f=><p key={f.id}>
+                  <button onClick={()=>openEvidence(f.id)}>{coverage.after.covered_ids.includes(f.id)?'已覆盖':'缺原件'}</button> {f.text}
+                </p>)}
+              </details>
+              <p>尝试链接 · {coverage.hops.map((n,i)=>'第 '+(i+1)+' 跳 '+n+' 个').join(' · ')}</p>
+            </section>}
+            {acquisition && <>
+              {(!!acquisition.actors?.length || !!acquisition.actor_attempts?.length) && <details><summary>参与方补搜 · {acquisition.actors?.length ?? 0} 次查询，读取 {acquisition.actor_attempts?.length ?? 0} 次</summary>
+                {acquisition.actors?.map((a,i)=><section key={i}>
+                  <p>{a.url ? <a href={a.url} target="_blank" rel="noreferrer">{a.name}</a> : a.name} · {a.role} · {a.engine} · {a.state} · {a.raw != null ? '返回 '+a.raw+' 条，新增 ' : ''}{a.hits} 条</p>
+                  {a.fallback && <small>切换原因　{a.fallback}</small>}
+                  <p>{a.context}</p><p>检索词　{a.query}</p>
+                </section>)}
+                {acquisition.actor_attempts?.map((d,i)=><section key={i}>
+                  <p>{d.engine && d.engine+' · '}{d.kind} · {d.actor} · {d.status} · <a href={d.detail?.resolved || d.url} target="_blank" rel="noreferrer">{d.label || d.url}</a></p>
+                  {d.detail?.method && <small>{[d.detail.method,(d.detail.characters ?? 0)+' 字符',d.detail.byline,d.detail.date_basis,d.detail.stamp].filter(Boolean).join(' · ')}</small>}
+                  {d.parent && d.parent!==d.url && <p><a href={d.parent} target="_blank" rel="noreferrer">查看提供此链接的页面</a></p>}
+                  {d.reference && <p><a href={d.reference.url} target="_blank" rel="noreferrer">同站页面于 {d.reference.date.slice(0,10)} 引用</a>，原件发布日期仍待核对。</p>}
+                </section>)}
+              </details>}
+              {[...(acquisition.reclassified || []),...acquisition.retrieved].map(d=><article key={d.version} className="panel retrieved">
+                <small>{d.kind} · {d.issuer} · {d.format} · {d.date.slice(0,10)}</small>
+                <p><a href={d.url} target="_blank" rel="noreferrer">{d.title}</a></p>
+                <p>{d.quote}</p>
+                {d.basis && <small>{acquisition.reclassified?.includes(d) ? '存档补识别' : '新获取'} · {d.basis}</small>}
+                {d.parent && <a href={d.parent} target="_blank" rel="noreferrer">查看引用此原件的页面 ↗</a>}
+              </article>)}
+              <details><summary>获取记录 · 检查 {acquisition.pages} 份存档网页，尝试 {acquisition.attempts.length} 个链接</summary>
+                {acquisition.channels.map(c=><p key={c.channel}>{c.channel} · {c.status} · {c.count} 条</p>)}
+                {acquisition.rooms.map(u=><p key={u}><a href={u} target="_blank" rel="noreferrer">发布中心 · {new URL(u).hostname}</a></p>)}
+                {acquisition.attempts.map(d=><p key={d.url}>
+                  {d.depth && '第 '+d.depth+' 跳 · '}{d.kind} · {d.status} · {d.path?.slice(0,-1).map((u,i)=><span key={i}><a href={u} target="_blank" rel="noreferrer">{new URL(u).hostname}</a> → </span>)}
+                  <a href={d.path?.at(-1) || d.url} target="_blank" rel="noreferrer">{d.label}</a>
+                </p>)}
+              </details>
+            </>}
+            <p>本轮新增 {audit?.added || 0} 条候选主张，为 {audit?.reinforced || 0} 条已有主张补充证据。新增证据可来自二手报道。</p>
+            {pages.map(m=><details key={m.version} className="panel">
+              <summary>{m.fresh?'新发现':'已有存档'} · {m.issuer} · {m.kind}</summary>
+              <p><a target="_blank" rel="noreferrer" href={m.url}>{m.title}</a></p>
+              {matches.filter(x=>x.version===m.version).map(x=><article key={x.fact}>
+                {x.target && <p>同一主张的报道 · <a href={x.target.url} target="_blank" rel="noreferrer">{x.target.quote}</a></p>}
+                <p>{x.quote}</p>
+                <button onClick={()=>openEvidence(x.fact)}>核对主张与证据</button>
+              </article>)}
+            </details>)}
+            {!pages.length && <p>尚无经引文核对的原件与主张关联。候选页仅供复核。</p>}
+          </>}
+          {!!audit?.targets?.length && <details>
+            <summary>查看追踪线索、检索词和网页读取结果</summary>
+            {audit.targets.map(t=><p key={t.name}><button onClick={()=>openEvidence(t.fact)}>{t.name}</button> {t.quote}</p>)}
+            {audit.queries?.map(q=><p key={q}>{q}</p>)}
+            {audit.candidates?.map(c=><p key={c.url}>{c.status} · <a target="_blank" rel="noreferrer" href={c.url}>{c.title || c.url}</a></p>)}
+          </details>}
+          <p className="muted">按原时间范围检索参与方和海外报道，重读候选页，沿正文外链、发布中心和附件最多追踪三跳，将存档片段交给模型核对。最多 7 次模型请求，可能产生费用。结果另存为新快照。</p>
+          <button disabled={rereading} onClick={()=>void reread(true)}>定向追踪原始信源</button>
+          {readError && <p role="status">{readError}</p>}
+        </details>}
         <details className="search-audit"><summary>检索过程、研读覆盖与费用</summary>
         <p className="muted">渠道请求 {job.data.channels?.requests || 0} · 已记录模型请求 {job.data.cost?.requests || 0} 次 · 输入 {job.data.cost?.input_tokens || 0} · 输出 {job.data.cost?.output_tokens || 0}</p>
         {data?.queries?.length && !data.partial && job.data.state==='done' ? <details>

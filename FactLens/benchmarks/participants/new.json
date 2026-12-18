@@ -1,0 +1,25 @@
+{
+ "version":"1.0-extension","reviewed":"2026-12-18",
+ "events":[
+  {"id":"climate","topic":"November 2026 global temperature record","scope":"11 月全球气温纪录，限定两家分析机构的月报及公报。不同基线和产品不能直接比较气温异常值。",
+   "window":["2026-12-03T00:00:00+00:00","2026-12-17T23:59:59+00:00"],"snapshots":{},
+   "documents":[
+    {"id":"climate-press","publisher":"Copernicus","date":"2026-12-09","type":"primary","title":"11 月全球气温新闻公报","upstream":"C3S/ERA5","basis":"发布方公报，使用再分析资料。","anchor":"first month on record with a global average temperature","url":"https://climate.copernicus.eu/copernicus-november-2026-first-month-record-exceed-2degc-above-pre-industrial-levels"},
+    {"id":"climate-data","publisher":"Copernicus","date":"2026-12-10","type":"primary","title":"11 月地表气温技术月报","upstream":"C3S/ERA5","basis":"公报关联的当月技术报告，按公报发布批次登记。","anchor":"average surface air temperature of 14.53","url":"https://climate.copernicus.eu/surface-air-temperature-november-2026"},
+    {"id":"climate-ncei","publisher":"NOAA NCEI","date":"2026-12-09","type":"primary","title":"11 月全球气温与降水监测","upstream":"NOAA NCEI","basis":"独立分析产品，未证实底层观测完全分离。","anchor":"global surface temperature departure in November 2026","url":"https://www.ncei.noaa.gov/news/global-climate-202611"}
+   ],"pairs":[{"left":"climate-press","right":"climate-data","label":"same","basis":"相同 ERA5 发布链。"},{"left":"climate-data","right":"climate-ncei","label":"distinct","basis":"机构和基准不同，可能共享观测。"}]},
+  {"id":"regulatory","topic":"Foundayo FDA approval type 2 diabetes December 2026","scope":"监管决定函、监管新闻与申请方公告。排除其他适应证及产品标签。",
+   "window":["2026-12-03T00:00:00+00:00","2026-12-17T23:59:59+00:00"],"snapshots":{},
+   "documents":[
+    {"id":"reg-release","publisher":"FDA","date":"2026-12-11","type":"primary","title":"监管新闻","upstream":"监管审批决定","basis":"监管机构的公告。","anchor":"Foundayo","url":"https://www.fda.gov/drugs/news-events-human-drugs/fda-approves-new-oral-glp-1-treatment-type-2-diabetes-mellitus"},
+    {"id":"reg-letter","publisher":"FDA","date":"2026-12-11","type":"primary","title":"审批函","upstream":"监管审批决定","basis":"决定函带签署时间。","anchor":"Prior Approval sNDA S-002","url":"https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2026/220934Orig1s002%2C%20s008ltr.pdf","aliases":["https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2026/220934Orig1s002,%20s008ltr.pdf"]},
+    {"id":"company-release","publisher":"Eli Lilly","date":"2026-12-11","type":"primary","title":"申请方新闻稿","upstream":"监管审批决定","basis":"申请方确认同一监管决定。","anchor":"approved Foundayo","url":"https://investor.lilly.com/news-releases/news-release-details/fda-approves-lillys-foundayo-orforglipron-once-daily-glp-1-pill","aliases":["https://investor.lilly.com/node/55426/pdf"]}
+   ],"pairs":[{"left":"reg-letter","right":"reg-release","label":"same","basis":"同一审批。"},{"left":"company-release","right":"reg-letter","label":"same","basis":"获批这一事实来自监管决定。"}]},
+  {"id":"tech","topic":"Gemini Live Duplex 1 launch December 2026","scope":"发布主体公告和技术模型卡，排除二次介绍及视频。",
+   "window":["2026-12-03T00:00:00+00:00","2026-12-17T23:59:59+00:00"],"snapshots":{},
+   "documents":[
+    {"id":"product-post","publisher":"Google","date":"2026-12-16","type":"primary","title":"产品发布公告","upstream":"Google 发布团队","basis":"产品方直接发布。","anchor":"low-latency audio-visual dialogue","url":"https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/"},
+    {"id":"model-card","publisher":"Google DeepMind","date":"2026-12-16","type":"primary","title":"技术模型卡","upstream":"Google 发布团队","basis":"研发团队技术披露。","anchor":"training data processing for Gemini Live Duplex 1","url":"https://deepmind.google/models/model-cards/gemini-live-duplex-1/"}
+   ],"pairs":[{"left":"product-post","right":"model-card","label":"same","basis":"同一研发发布链。"}]}
+ ]
+}

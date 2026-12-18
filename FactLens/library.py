@@ -509,7 +509,7 @@ def snapshot_facts(snapshot_id):
                           place=fact.get('place') or '',period=fact.get('period') or '',
                           provenance=fact.get('provenance'),members=len(fact.get('member_ids') or []) or 1,evidence=len(fact.get('supports') or [])))
     return dict(overview=ranking.organize(data),snapshot_id=snapshot_id,as_of=data.get('created') or '',partial=bool(data.get('partial')),
-                reading=reading.summary(data.get('versions',[])),recall=data.get('recall'),followup=data.get('followup'),sources=sources,queries=data.get('queries',[]),facts=facts,clues=data.get('clues') or [],failures=data.get('failures') or [],gaps=data.get('gaps') or [],
+                reading=reading.summary(data.get('versions',[])),recall=data.get('recall'),origins=data.get('origins'),followup=data.get('followup'),sources=sources,queries=data.get('queries',[]),facts=facts,clues=data.get('clues') or [],failures=data.get('failures') or [],gaps=data.get('gaps') or [],
                 stats=data.get('stats') or {},edges=data.get('fact_edges') or [],scope_hash=data.get('scope_hash') or '')
 
 

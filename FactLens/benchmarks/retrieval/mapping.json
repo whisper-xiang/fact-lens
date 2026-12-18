@@ -1,0 +1,34 @@
+{
+  "P0-6.5 存档": {
+    "climate": "8e1e3a292f15c77216d8fa2520a1eb82",
+    "regulatory": "d64b1b347e4ce4105c240cfd5a7ea7cb",
+    "tech": "b81e4833c039e29c9994331f1c98854c",
+    "rates": "85ab1832e271e8948c8c3994ee6b3da2",
+    "rights": "43fb989ac097f9a153b0a56b0396607d",
+    "launch": "2b9f5714e528d02e8f57644119e7e510"
+  },
+  "P0-6.6 存档": {
+    "climate": "4ec56bf8921ca8e5976ffe687c6b5ef9",
+    "regulatory": "68e585454f5e3b5e007ccc23c476bbd4",
+    "tech": "edd2dad97670bde070cec894bf38ac0e",
+    "rates": "964ac10db2d1ffcb4a18cccb8715cd5e",
+    "rights": "6496334946c622fc9fb409c0cd20c364",
+    "launch": "fcf752304051e14a0e13e4aca64fa382"
+  },
+  "P0-6.5 联网": {
+    "climate": "8e1e3a292f15c77216d8fa2520a1eb82",
+    "regulatory": "d64b1b347e4ce4105c240cfd5a7ea7cb",
+    "tech": "b81e4833c039e29c9994331f1c98854c",
+    "rates": "85ab1832e271e8948c8c3994ee6b3da2",
+    "rights": "43fb989ac097f9a153b0a56b0396607d",
+    "launch": "2b9f5714e528d02e8f57644119e7e510"
+  },
+  "P0-6.6 联网": {
+    "climate": "f86140ee0ef21afb0f0c12a18995b6cb",
+    "regulatory": "4e1f36a018fd0d85c5aa8f2d369d4f78",
+    "tech": "984e4fed126af918ba75dd46ed35fe53",
+    "rates": "30355f0c3e6664ff18653e249e017e3e",
+    "rights": "29049d352359f20d98ee26abe017ef6e",
+    "launch": "096a5951df9f612f35402d091581f970"
+  }
+}

@@ -1,5 +1,5 @@
 """Read public article URLs returned by discovery. No credentials, proxies, or private networks."""
-import http.client,ipaddress,re,socket,ssl
+import gzip,io,http.client,ipaddress,re,socket,ssl
 from urllib.parse import urlsplit,urljoin,quote
 from urllib.robotparser import RobotFileParser
 import fulltext
@@ -16,6 +16,12 @@ def public_address(host):
     if not addresses or any(not ip.is_global or ip.is_multicast for ip in addresses):raise ValueError()
     return str(addresses[0])
 
+def unpack(raw,limit):
+    if raw.startswith(b'\x1f\x8b'):
+        with gzip.GzipFile(fileobj=io.BytesIO(raw)) as f:raw=f.read(limit+1)
+    if len(raw)>limit:raise ValueError('size')
+    return raw
+
 def fetch(host,address,path,limit):
     connection=http.client.HTTPSConnection(host,timeout=7,context=ssl.create_default_context())
     # Connect to the checked address while keeping the original TLS name and Host header.
@@ -25,7 +31,7 @@ def fetch(host,address,path,limit):
         response=connection.getresponse()
         content=response.read(limit+1)
         if len(content)>limit:raise ValueError()
-        return response.status,response.headers,content
+        return response.status,response.headers,unpack(content,limit)
     finally:connection.close()
 
 def read(link):
@@ -38,11 +44,17 @@ def read(link):
             rules.parse(body.decode('utf-8','ignore').splitlines())
             if not rules.can_fetch('FactLens','https://'+host+path):raise PermissionError()
         elif code not in (404,410):raise PermissionError()
-        code,headers,raw=fetch(host,address,path,3000000)
+        code,headers,raw=fetch(host,address,path,12000000 if path.split('?')[0].lower().endswith('.pdf') else 3000000)
         if code in (301,302,303,307,308):
             link=urljoin('https://'+host+path,headers['Location'])
             continue
-        if code!=200 or headers.get_content_type()!='text/html':raise PermissionError()
+        if code!=200:
+            from urllib.error import HTTPError
+            raise HTTPError(link,code,'HTTP',headers,None)
+        kind=headers.get_content_type()
+        if kind=='application/pdf' and raw.startswith(b'%PDF-'):return raw,'https://'+host+path,kind
+        if kind in ('text/csv','text/tab-separated-values') and b'\x00' not in raw:return raw,'https://'+host+path,kind
+        if kind!='text/html':raise PermissionError()
         if re.search(rb'(?i)"isAccessibleForFree"\s*:\s*"?false',raw):raise PermissionError()
         return raw,'https://'+host+path,'text/html'
     raise ValueError()

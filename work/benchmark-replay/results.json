@@ -1,0 +1,795 @@
+{
+  "sha256": "f914b523a200e6c7d6b746206913282c7722485b28c1bab4edbfc0182b2da75f",
+  "groups": {
+    "P0-6.1": {
+      "events": [
+        {
+          "id": "launch",
+          "snapshot": "6242f68eb77d43a9908cfc1bb4fd1174",
+          "rows": [
+            {
+              "id": "launch-release",
+              "type": "primary",
+              "upstream": "火箭任务团队",
+              "status": "已识别",
+              "acquired": true,
+              "recognized": true,
+              "version": "fd331d62b331645d648a1c0bddf7cf4c",
+              "matched_url": "https://www.cas-space.com/article/641.html"
+            },
+            {
+              "id": "payload",
+              "type": "primary",
+              "upstream": "泰景六号研制团队",
+              "status": "本快照无原件记录",
+              "acquired": false,
+              "recognized": false,
+              "version": null,
+              "matched_url": null
+            },
+            {
+              "id": "licensing",
+              "type": "primary",
+              "upstream": "无线电管理局",
+              "status": "本快照无原件记录",
+              "acquired": false,
+              "recognized": false,
+              "version": null,
+              "matched_url": null
+            },
+            {
+              "id": "team-briefing",
+              "type": "report",
+              "upstream": "火箭任务团队",
+              "status": "本快照无原件记录",
+              "acquired": false,
+              "recognized": false,
+              "version": null,
+              "matched_url": null
+            },
+            {
+              "id": "team-interview",
+              "type": "report",
+              "upstream": "火箭任务团队",
+              "status": "有正文，未标原件",
+              "acquired": true,
+              "recognized": false,
+              "version": "53a749c31528aafc6757f8e7d81c0c10",
+              "matched_url": "https://www.globaltimes.cn/page/202612/1376351.shtml"
+            }
+          ],
+          "metrics": {
+            "total": 5,
+            "known": 3,
+            "acquired": {
+              "hits": 2,
+              "upstream": 1,
+              "anonymous": 0,
+              "shared": 1
+            },
+            "recognized": {
+              "hits": 1,
+              "upstream": 1,
+              "anonymous": 0,
+              "shared": 0
+            }
+          },
+          "pairs": [
+            {
+              "left": "launch-release",
+              "right": "team-interview",
+              "label": "same",
+              "basis": "同一运载火箭团队对海上发射的说明。",
+              "present": true,
+              "flagged": false
+            },
+            {
+              "left": "team-briefing",
+              "right": "team-interview",
+              "label": "same",
+              "basis": "两篇技术采访都引述豆旭安。",
+              "present": false,
+              "flagged": false
+            },
+            {
+              "left": "launch-release",
+              "right": "payload",
+              "label": "distinct",
+              "basis": "执行方与载荷研制方分别报告任务和设备状态，参与同一任务，未核实观测链是否分离。",
+              "present": false,
+              "flagged": false
+            },
+            {
+              "left": "licensing",
+              "right": "payload",
+              "label": "distinct",
+              "basis": "监管许可与载荷状态属于不同事项。",
+              "present": false,
+              "flagged": false
+            }
+          ],
+          "checks": 0
+        },
+        {
+          "id": "rights",
+          "snapshot": "47eeba6659864878a70a9768c096d8b5",
+          "rows": [
+            {
+              "id": "nab",
+              "type": "primary",
+              "upstream": "美国广播协会",
+              "status": "本快照无原件记录",
+              "acquired": false,
+              "recognized": false,
+              "version": null,
+              "matched_url": null
+            },
+            {
+              "id": "ap",
+              "type": "report",
+              "upstream": null,
+              "status": "本快照无原件记录",
+              "acquired": false,
+              "recognized": false,
+              "version": null,
+              "matched_url": null
+            },
+            {
+              "id": "post",
+              "type": "report",
+              "upstream": null,
+              "status": "已识别",
+              "acquired": true,
+              "recognized": true,
+              "version": "b3e7eac0c4a24d2ad53eae041c2db14a",
+              "matched_url": "https://nypost.com/2026/12/11/business/netflix-wins-rights-to-fifa-world-cup-as-rival-says-deal-puts-us-soccer-momentum-in-jeopardy/?utm_term=MANUAL&utm_medium=browser_notifications&utm_source=pushly&utm_content=Sports&utm_campaign=215000965"
+            },
+            {
+              "id": "cnn",
+              "type": "report",
+              "upstream": null,
+              "status": "尝试未命中 · 待核正文",
+              "acquired": false,
+              "recognized": false,
+              "version": null,
+              "matched_url": null
+            },
+            {
+              "id": "variety",
+              "type": "report",
+              "upstream": null,
+              "status": "有正文，未标原件",
+              "acquired": true,
+              "recognized": false,
+              "version": "c0ebec337e6eef9f2a34dd37423f297d",
+              "matched_url": "https://au.variety.com/2026/tv/news/netflix-fifa-world-cup-streaming-rights-2030-2034-43600/"
+            }
+          ],
+          "metrics": {
+            "total": 5,
+            "known": 1,
+            "acquired": {
+              "hits": 2,
+              "upstream": 0,
+              "anonymous": 2,
+              "shared": 0
+            },
+            "recognized": {
+              "hits": 1,
+              "upstream": 0,
+              "anonymous": 1,
+              "shared": 0
+            }
+          },
+          "pairs": [
+            {
+              "left": "post",
+              "right": "cnn",
+              "label": "unknown",
+              "basis": "两篇报道未披露足够的消息人士身份信息。",
+              "present": false,
+              "flagged": false
+            },
+            {
+              "left": "post",
+              "right": "variety",
+              "label": "unknown",
+              "basis": "两篇金额报道无法核实是否来自不同谈判人士。",
+              "present": true,
+              "flagged": false
+            },
+            {
+              "left": "cnn",
+              "right": "variety",
+              "label": "unknown",
+              "basis": "记者所在机构不同，消息提供者可能重叠。",
+              "present": false,
+              "flagged": false
+            },
+            {
+              "left": "ap",
+              "right": "post",
+              "label": "unknown",
+              "basis": "人数不能证明跨媒体互不重叠。",
+              "present": false,
+              "flagged": false
+            },
+            {
+              "left": "ap",
+              "right": "cnn",
+              "label": "unknown",
+              "basis": "不能验证被采访者身份。",
+              "present": false,
+              "flagged": false
+            },
+            {
+              "left": "ap",
+              "right": "variety",
+              "label": "unknown",
+              "basis": "匿名消息存在重叠可能。",
+              "present": false,
+              "flagged": false
+            }
+          ],
+          "checks": 0
+        },
+        {
+          "id": "rates",
+          "snapshot": "2058351f6c474ef6a0e21880b3ce033f",
+          "rows": [
+            {
+              "id": "decision",
+              "type": "primary",
+              "upstream": "美联储会议发布链",
+              "status": "已识别",
+              "acquired": true,
+              "recognized": true,
+              "version": "47745bd4f7c57a6866bc5ee1ec95486a",
+              "matched_url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm"
+            },
+            {
+              "id": "implementation",
+              "type": "primary",
+              "upstream": "美联储会议发布链",
+              "status": "有正文，未标原件",
+              "acquired": true,
+              "recognized": false,
+              "version": "a9c6b069606be394e7242d02076400ae",
+              "matched_url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a1.htm"
+            },
+            {
+              "id": "projections",
+              "type": "primary",
+              "upstream": "美联储会议发布链",
+              "status": "已识别",
+              "acquired": true,
+              "recognized": true,
+              "version": "2a972a8f0186729d6db275898761ebce",
+              "matched_url": "https://www.federalreserve.gov/monetarypolicy/fomcprojtabl20261209.htm"
+            },
+            {
+              "id": "transcript",
+              "type": "primary",
+              "upstream": "美联储会议发布链",
+              "status": "已识别",
+              "acquired": true,
+              "recognized": true,
+              "version": "47dd68f43f30353762bac8748883c23b",
+              "matched_url": "https://www.federalreserve.gov/mediacenter/files/FOMCpresconf20261209.pdf"
+            }
+          ],
+          "metrics": {
+            "total": 4,
+            "known": 1,
+            "acquired": {
+              "hits": 4,
+              "upstream": 1,
+              "anonymous": 0,
+              "shared": 3
+            },
+            "recognized": {
+              "hits": 3,
+              "upstream": 1,
+              "anonymous": 0,
+              "shared": 2
+            }
+          },
+          "pairs": [
+            {
+              "left": "decision",
+              "right": "implementation",
+              "label": "same",
+              "basis": "同一次政策决定的发布材料。",
+              "present": true,
+              "flagged": false
+            },
+            {
+              "left": "decision",
+              "right": "projections",
+              "label": "same",
+              "basis": "同一次政策决定的发布材料。",
+              "present": true,
+              "flagged": false
+            },
+            {
+              "left": "decision",
+              "right": "transcript",
+              "label": "same",
+              "basis": "同一次政策决定的发布材料。",
+              "present": true,
+              "flagged": false
+            },
+            {
+              "left": "implementation",
+              "right": "projections",
+              "label": "same",
+              "basis": "同一次政策决定的发布材料。",
+              "present": true,
+              "flagged": false
+            },
+            {
+              "left": "implementation",
+              "right": "transcript",
+              "label": "same",
+              "basis": "同一次政策决定的发布材料。",
+              "present": true,
+              "flagged": false
+            },
+            {
+              "left": "projections",
+              "right": "transcript",
+              "label": "same",
+              "basis": "同一次政策决定的发布材料。",
+              "present": true,
+              "flagged": false
+            }
+          ],
+          "checks": 0
+        }
+      ],
+      "overall": {
+        "total": 14,
+        "known": 5,
+        "acquired": {
+          "hits": 8,
+          "upstream": 2,
+          "anonymous": 2,
+          "shared": 4
+        },
+        "recognized": {
+          "hits": 5,
+          "upstream": 2,
+          "anonymous": 1,
+          "shared": 2
+        }
+      },
+      "primary": {
+        "total": 8,
+        "known": 5,
+        "acquired": {
+          "hits": 5,
+          "upstream": 2,
+          "anonymous": 0,
+          "shared": 3
+        },
+        "recognized": {
+          "hits": 4,
+          "upstream": 2,
+          "anonymous": 0,
+          "shared": 2
+        }
+      },
+      "report": {
+        "total": 6,
+        "known": 1,
+        "acquired": {
+          "hits": 3,
+          "upstream": 1,
+          "anonymous": 2,
+          "shared": 0
+        },
+        "recognized": {
+          "hits": 1,
+          "upstream": 0,
+          "anonymous": 1,
+          "shared": 0
+        }
+      }
+    },
+    "P0-6.2": {
+      "events": [
+        {
+          "id": "launch",
+          "snapshot": "bc1e7294a8f7432db93647e807a605a0",
+          "rows": [
+            {
+              "id": "launch-release",
+              "type": "primary",
+              "upstream": "火箭任务团队",
+              "status": "已识别",
+              "acquired": true,
+              "recognized": true,
+              "version": "fd331d62b331645d648a1c0bddf7cf4c",
+              "matched_url": "https://www.cas-space.com/article/641.html"
+            },
+            {
+              "id": "payload",
+              "type": "primary",
+              "upstream": "泰景六号研制团队",
+              "status": "本快照无原件记录",
+              "acquired": false,
+              "recognized": false,
+              "version": null,
+              "matched_url": null
+            },
+            {
+              "id": "licensing",
+              "type": "primary",
+              "upstream": "无线电管理局",
+              "status": "本快照无原件记录",
+              "acquired": false,
+              "recognized": false,
+              "version": null,
+              "matched_url": null
+            },
+            {
+              "id": "team-briefing",
+              "type": "report",
+              "upstream": "火箭任务团队",
+              "status": "本快照无原件记录",
+              "acquired": false,
+              "recognized": false,
+              "version": null,
+              "matched_url": null
+            },
+            {
+              "id": "team-interview",
+              "type": "report",
+              "upstream": "火箭任务团队",
+              "status": "有正文，未标原件",
+              "acquired": true,
+              "recognized": false,
+              "version": "53a749c31528aafc6757f8e7d81c0c10",
+              "matched_url": "https://www.globaltimes.cn/page/202612/1376351.shtml"
+            }
+          ],
+          "metrics": {
+            "total": 5,
+            "known": 3,
+            "acquired": {
+              "hits": 2,
+              "upstream": 1,
+              "anonymous": 0,
+              "shared": 1
+            },
+            "recognized": {
+              "hits": 1,
+              "upstream": 1,
+              "anonymous": 0,
+              "shared": 0
+            }
+          },
+          "pairs": [
+            {
+              "left": "launch-release",
+              "right": "team-interview",
+              "label": "same",
+              "basis": "同一运载火箭团队对海上发射的说明。",
+              "present": true,
+              "flagged": false
+            },
+            {
+              "left": "team-briefing",
+              "right": "team-interview",
+              "label": "same",
+              "basis": "两篇技术采访都引述豆旭安。",
+              "present": false,
+              "flagged": false
+            },
+            {
+              "left": "launch-release",
+              "right": "payload",
+              "label": "distinct",
+              "basis": "执行方与载荷研制方分别报告任务和设备状态，参与同一任务，未核实观测链是否分离。",
+              "present": false,
+              "flagged": false
+            },
+            {
+              "left": "licensing",
+              "right": "payload",
+              "label": "distinct",
+              "basis": "监管许可与载荷状态属于不同事项。",
+              "present": false,
+              "flagged": false
+            }
+          ],
+          "checks": 0
+        },
+        {
+          "id": "rights",
+          "snapshot": "9842e7ccdf644c7f90b176673920467d",
+          "rows": [
+            {
+              "id": "nab",
+              "type": "primary",
+              "upstream": "美国广播协会",
+              "status": "本快照无原件记录",
+              "acquired": false,
+              "recognized": false,
+              "version": null,
+              "matched_url": null
+            },
+            {
+              "id": "ap",
+              "type": "report",
+              "upstream": null,
+              "status": "本快照无原件记录",
+              "acquired": false,
+              "recognized": false,
+              "version": null,
+              "matched_url": null
+            },
+            {
+              "id": "post",
+              "type": "report",
+              "upstream": null,
+              "status": "已识别",
+              "acquired": true,
+              "recognized": true,
+              "version": "b3e7eac0c4a24d2ad53eae041c2db14a",
+              "matched_url": "https://nypost.com/2026/12/11/business/netflix-wins-rights-to-fifa-world-cup-as-rival-says-deal-puts-us-soccer-momentum-in-jeopardy/?utm_term=MANUAL&utm_medium=browser_notifications&utm_source=pushly&utm_content=Sports&utm_campaign=215000965"
+            },
+            {
+              "id": "cnn",
+              "type": "report",
+              "upstream": null,
+              "status": "已识别",
+              "acquired": true,
+              "recognized": true,
+              "version": "24e389324246245652cdbcfb971ef536",
+              "matched_url": "https://www.cnn.com/2026/12/11/media/netflix-world-cup-fox-tv-us-rights"
+            },
+            {
+              "id": "variety",
+              "type": "report",
+              "upstream": null,
+              "status": "有正文，未标原件",
+              "acquired": true,
+              "recognized": false,
+              "version": "c0ebec337e6eef9f2a34dd37423f297d",
+              "matched_url": "https://au.variety.com/2026/tv/news/netflix-fifa-world-cup-streaming-rights-2030-2034-43600/"
+            }
+          ],
+          "metrics": {
+            "total": 5,
+            "known": 1,
+            "acquired": {
+              "hits": 3,
+              "upstream": 0,
+              "anonymous": 3,
+              "shared": 0
+            },
+            "recognized": {
+              "hits": 2,
+              "upstream": 0,
+              "anonymous": 2,
+              "shared": 0
+            }
+          },
+          "pairs": [
+            {
+              "left": "post",
+              "right": "cnn",
+              "label": "unknown",
+              "basis": "两篇报道未披露足够的消息人士身份信息。",
+              "present": true,
+              "flagged": false
+            },
+            {
+              "left": "post",
+              "right": "variety",
+              "label": "unknown",
+              "basis": "两篇金额报道无法核实是否来自不同谈判人士。",
+              "present": true,
+              "flagged": false
+            },
+            {
+              "left": "cnn",
+              "right": "variety",
+              "label": "unknown",
+              "basis": "记者所在机构不同，消息提供者可能重叠。",
+              "present": true,
+              "flagged": false
+            },
+            {
+              "left": "ap",
+              "right": "post",
+              "label": "unknown",
+              "basis": "人数不能证明跨媒体互不重叠。",
+              "present": false,
+              "flagged": false
+            },
+            {
+              "left": "ap",
+              "right": "cnn",
+              "label": "unknown",
+              "basis": "不能验证被采访者身份。",
+              "present": false,
+              "flagged": false
+            },
+            {
+              "left": "ap",
+              "right": "variety",
+              "label": "unknown",
+              "basis": "匿名消息存在重叠可能。",
+              "present": false,
+              "flagged": false
+            }
+          ],
+          "checks": 0
+        },
+        {
+          "id": "rates",
+          "snapshot": "683d654e89b54240ac7a4da6063563b7",
+          "rows": [
+            {
+              "id": "decision",
+              "type": "primary",
+              "upstream": "美联储会议发布链",
+              "status": "已识别",
+              "acquired": true,
+              "recognized": true,
+              "version": "47745bd4f7c57a6866bc5ee1ec95486a",
+              "matched_url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm"
+            },
+            {
+              "id": "implementation",
+              "type": "primary",
+              "upstream": "美联储会议发布链",
+              "status": "有正文，未标原件",
+              "acquired": true,
+              "recognized": false,
+              "version": "a9c6b069606be394e7242d02076400ae",
+              "matched_url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a1.htm"
+            },
+            {
+              "id": "projections",
+              "type": "primary",
+              "upstream": "美联储会议发布链",
+              "status": "已识别",
+              "acquired": true,
+              "recognized": true,
+              "version": "2a972a8f0186729d6db275898761ebce",
+              "matched_url": "https://www.federalreserve.gov/monetarypolicy/fomcprojtabl20261209.htm"
+            },
+            {
+              "id": "transcript",
+              "type": "primary",
+              "upstream": "美联储会议发布链",
+              "status": "已识别",
+              "acquired": true,
+              "recognized": true,
+              "version": "47dd68f43f30353762bac8748883c23b",
+              "matched_url": "https://www.federalreserve.gov/mediacenter/files/FOMCpresconf20261209.pdf"
+            }
+          ],
+          "metrics": {
+            "total": 4,
+            "known": 1,
+            "acquired": {
+              "hits": 4,
+              "upstream": 1,
+              "anonymous": 0,
+              "shared": 3
+            },
+            "recognized": {
+              "hits": 3,
+              "upstream": 1,
+              "anonymous": 0,
+              "shared": 2
+            }
+          },
+          "pairs": [
+            {
+              "left": "decision",
+              "right": "implementation",
+              "label": "same",
+              "basis": "同一次政策决定的发布材料。",
+              "present": true,
+              "flagged": false
+            },
+            {
+              "left": "decision",
+              "right": "projections",
+              "label": "same",
+              "basis": "同一次政策决定的发布材料。",
+              "present": true,
+              "flagged": false
+            },
+            {
+              "left": "decision",
+              "right": "transcript",
+              "label": "same",
+              "basis": "同一次政策决定的发布材料。",
+              "present": true,
+              "flagged": false
+            },
+            {
+              "left": "implementation",
+              "right": "projections",
+              "label": "same",
+              "basis": "同一次政策决定的发布材料。",
+              "present": true,
+              "flagged": false
+            },
+            {
+              "left": "implementation",
+              "right": "transcript",
+              "label": "same",
+              "basis": "同一次政策决定的发布材料。",
+              "present": true,
+              "flagged": false
+            },
+            {
+              "left": "projections",
+              "right": "transcript",
+              "label": "same",
+              "basis": "同一次政策决定的发布材料。",
+              "present": true,
+              "flagged": false
+            }
+          ],
+          "checks": 0
+        }
+      ],
+      "overall": {
+        "total": 14,
+        "known": 5,
+        "acquired": {
+          "hits": 9,
+          "upstream": 2,
+          "anonymous": 3,
+          "shared": 4
+        },
+        "recognized": {
+          "hits": 6,
+          "upstream": 2,
+          "anonymous": 2,
+          "shared": 2
+        }
+      },
+      "primary": {
+        "total": 8,
+        "known": 5,
+        "acquired": {
+          "hits": 5,
+          "upstream": 2,
+          "anonymous": 0,
+          "shared": 3
+        },
+        "recognized": {
+          "hits": 4,
+          "upstream": 2,
+          "anonymous": 0,
+          "shared": 2
+        }
+      },
+      "report": {
+        "total": 6,
+        "known": 1,
+        "acquired": {
+          "hits": 4,
+          "upstream": 1,
+          "anonymous": 3,
+          "shared": 0
+        },
+        "recognized": {
+          "hits": 2,
+          "upstream": 0,
+          "anonymous": 2,
+          "shared": 0
+        }
+      }
+    }
+  }
+}

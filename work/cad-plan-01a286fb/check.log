@@ -1,0 +1,9 @@
+test [
+  [ '云平台前端', 1, 0, 0, 1, 0, 2, 0.5, 3.5, 3, -0.5 ],
+  [ '云服务', 0, 1, 1, '', '', '', '', '', null, '' ]
+] [ [ '', '待补人月', '唯一' ] ]
+duplicate [ [ '组内重复', '核对牵头组' ] ] [ [ '' ] ]
+{"kind":"table","sheet":"组别汇总","address":"A4:K6","rows":3,"cols":11,"values":[["组别（可改）","牵头项数","协作项数","待补人月行","Q1 人月","Q2 人月","Q3 人月","Q4 人月","全年需求人月","可用人月","剩余人月"],["云平台前端",0,0,0,"","","","","",null,""],["云服务",0,0,0,"","","","","",null,""]]}
+{"kind":"notice","message":"Cell search matched 0 entries."}
+MONO_WASM: WebAssembly resource does not have the expected content type "application/wasm", so falling back to slower ArrayBuffer instantiation.
+Inspect result written to file: ../../outputs/01a286fb-29ef-7e60-b19d-2e3cbbe2392d/浩辰CAD云平台2027年研发计划征集表.xlsx.inspect.ndjson

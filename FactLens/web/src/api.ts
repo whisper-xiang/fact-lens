@@ -90,7 +90,23 @@ export type Overview = {
   issues: {ids:string[]; reason:string}[]; gaps:string[]
   info: Record<string,{source:string; reasons:string[]; day:string; attributed:boolean}>
 }
+type OriginMetrics = {documents:number; publishers:number; total:number; covered:number; covered_ids:string[]; missing:string[]; pairs:{fact:string; versions:string[]}[]}
+type TraceLead = {name:string; quote:string; fact:string; url:string; start:number}
+type OriginalPage = {url:string; parent:string; version:string; kind:string; issuer:string; format:string; date:string; title:string; quote:string; basis?:string}
 export type SnapshotFacts = {
+  origins?: {state:string; coverage?: {
+    before:OriginMetrics; after:OriginMetrics; hops:number[]; new_pairs:number; new_publishers:number
+    added:{version:string; issuer:string; reason:string; depth?:number}[]
+  }; acquisition?: {
+    pages:number; rooms:string[]
+    channels:{channel:string; status:string; count:number}[]
+    attempts:{url:string; label:string; status:string; kind:string; depth?:number; path?:string[]}[]
+    retrieved:OriginalPage[]
+    reclassified?:OriginalPage[]
+    actors?:{engine?:string; fallback?:string; raw?:number; name:string; role:string; query:string; state:string; hits:number; url:string; context:string}[]
+    actor_attempts?:{detail?:{method?:string; byline?:string; date_basis?:string; stamp?:string; characters?:number; resolved?:string}
+      reference?:{url:string; date:string}; parent?:string; engine?:string; url:string; label:string; status:string; kind:string; actor:string}[]
+  }; matches:{kind:string; issuer:string; fact:string; url:string; title:string; version:string; quote:string; fresh:boolean; target?:TraceLead}[]}
   overview?: Overview
   snapshot_id: string
   reading?: {documents:number; complete:number; unread:number}
@@ -99,7 +115,7 @@ export type SnapshotFacts = {
   queries?: string[]
   as_of?: string
   partial?: boolean
-  followup?: {state:string; initial:number; before:string[]; after:string[]; queries?:string[]; hits?:number; read?:number; selected?:number; revisited?:number; added?:number; reinforced?:number; evidence?:number}
+  followup?: {targets?:TraceLead[]; candidates?:{url:string; title:string; status:string}[]; state:string; initial:number; before:string[]; after:string[]; queries?:string[]; hits?:number; read?:number; selected?:number; revisited?:number; added?:number; reinforced?:number; evidence?:number}
   facts: SearchFact[]
   clues: { title: string; url?: string; reason: string; channel?: string }[]
   failures: string[]

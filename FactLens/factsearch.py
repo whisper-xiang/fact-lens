@@ -23,7 +23,15 @@ def execute(search_id):
                 token=jobs._charge(search_id,'fact_search')
                 try:return ark.model(*args,**kwargs)
                 finally:jobs._uncharge(token)
-            if scope.get('reread_snapshot'):
+            parent=scope.get('reread_snapshot') or scope.get('origin_snapshot')
+            if scope.get('origin_snapshot'):
+                base=library.load_snapshot(parent)
+                plan=source_plan(base)
+                checkpoint['plan']=plan
+                progress('追踪原始信源')
+                bundle=followup.run(base,plan,scope,search_id,call,progress,lambda:row['budget_limit']-_spent(search_id))
+                meta=dict(extraction=bundle['followup'].get('extraction',dict(hits=0,misses=0)))
+            elif scope.get('reread_snapshot'):
                 base=library.load_snapshot(scope['reread_snapshot'])
                 docs=[dict(d) for d in base['versions'] if d.get('body_state')=='正文']
                 plan=dict(topic=row['q'],queries=base['queries'],known=[f['proposition'] for f in base['facts']])
@@ -59,8 +67,8 @@ def execute(search_id):
                 # Preserve the last request for semantic merging.
                 split=decomposition.run(records,call if _spent(search_id)+1<row['budget_limit'] else None)
                 if checkpoint.get('warning'):meta['extraction']['errors'].append(checkpoint['warning'])
-            if not scope.get('reread_snapshot'):bundle=relate.analyze(records,scope)
-            if 'extraction' in meta and not scope.get('reread_snapshot'):
+            if not parent:bundle=relate.analyze(records,scope)
+            if 'extraction' in meta and not parent:
                 bundle['failures'].extend(meta.get('errors',[])+meta['extraction']['errors'])
                 bundle['failures']=list(dict.fromkeys(bundle['failures']))
                 bundle['stats']['independent']=None
@@ -83,6 +91,8 @@ def execute(search_id):
                     bundle=followup.run(bundle,planned,scope,search_id,call,progress,remaining)
                     supplement=bundle['followup'].get('extraction',{})
                     for k in ('hits','misses'):meta['extraction'][k]+=supplement.get(k,0)
+                import sourcehunt
+                bundle=sourcehunt.reviewed(bundle,bundle,planned)
             checkpoint=dict(plan=checkpoint.get('plan') or steps.plan(scope),bundle=bundle,channel=meta,started=started,cached=[])
             _touch(search_id,'提取',checkpoint)
         bundle=checkpoint['bundle']
@@ -139,3 +149,20 @@ def spend(search_id):
         if row['budget_used']>=row['budget_limit']:raise RuntimeError('已达搜索预算')
         db.execute('UPDATE searches SET budget_used=budget_used+1 WHERE search_id=?',(search_id,))
     jobs.transaction(tx)
+
+
+def source_plan(base):
+    # A reread may have only the query list. Follow its parent to the fixed time window.
+    seen=set()
+    while base and base['search_id'] not in seen:
+        seen.add(base['search_id'])
+        rows=jobs.query('SELECT checkpoint,parent_snapshot,scope FROM searches WHERE search_id=?',(base['search_id'],))
+        if not rows:break
+        row=rows[0]
+        plan=json.loads(row['checkpoint'] or '{}').get('plan',{})
+        if 'window' in plan and plan.get('languages'):return plan
+        if not row['parent_snapshot']:
+            scope=json.loads(row['scope'])
+            return dict(steps.plan(scope),queries=base['queries'],window=news.window(scope))
+        base=library.load_snapshot(row['parent_snapshot'])
+    raise ValueError('无法恢复原搜索范围')

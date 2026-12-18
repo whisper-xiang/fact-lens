@@ -594,7 +594,7 @@ def search_view(search_id):
     return dict(id=row['search_id'],q=row['q'],created=row['created'],state=row['state'],stage=row['stage'],
                 snapshot_id=result.get('snapshot_id') or '',budget=dict(limit=row['budget_limit'],spent=row['budget_used']),
                 cost=cost_summary(search_id),channels=dict(requests=len(logs),hits=sum(item['hits'] or 0 for item in logs),
-                failed=sum(item['status']!='ok' for item in logs)),parent_snapshot=row['parent_snapshot'] or '')
+                failed=sum(item['status'] not in ('ok','成功','候选不足','仅重复','无相关结果','无结果','无候选') for item in logs)),parent_snapshot=row['parent_snapshot'] or '')
 
 def start_search(body,key):
     key=(key or '').strip()
@@ -604,7 +604,8 @@ def start_search(body,key):
     import news
     news.window(body)
     if not 0<=int(body.get('max_model_requests') or 0)<=12:raise ValueError('搜索模型请求上限应在 0 到 12 之间')
-    parent=body.get('reread_snapshot')
+    if body.get('origin_snapshot') and body.get('reread_snapshot'):raise ValueError('请选择一种复核方式')
+    parent=body.get('reread_snapshot') or body.get('origin_snapshot')
     if parent:
         import library
         base=library.load_snapshot(parent) if isinstance(parent,str) else None

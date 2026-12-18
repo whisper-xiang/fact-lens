@@ -1,0 +1,3753 @@
+{
+  "P0-6.5 存档": {
+    "climate": {
+      "queries": [
+        {
+          "engine": "Yahoo JP",
+          "query": "Copernicus November 2026 global temperature record official statement",
+          "role": "署名网站",
+          "state": "成功",
+          "raw": 10,
+          "fallback": "",
+          "hits": 7
+        },
+        {
+          "engine": "Yahoo JP",
+          "query": "NCEI November 2026 global temperature record official statement",
+          "role": "署名网站",
+          "state": "成功",
+          "raw": 10,
+          "fallback": "",
+          "hits": 4
+        },
+        {
+          "engine": "Yahoo JP",
+          "query": "Copernicus Climate Change Service November 2026 global temperature record official statement",
+          "role": "报道归因",
+          "state": "限流",
+          "raw": 0,
+          "fallback": "",
+          "hits": 0
+        },
+        {
+          "engine": "360",
+          "query": "Copernicus Climate Change Service November 2026 global temperature record official statement",
+          "role": "报道归因",
+          "state": "候选不足",
+          "raw": 7,
+          "fallback": "Yahoo JP · 限流",
+          "hits": 1
+        },
+        {
+          "engine": "Bing Web",
+          "query": "Copernicus Climate Change Service November 2026 global temperature record official statement",
+          "role": "报道归因",
+          "state": "无相关结果",
+          "raw": 10,
+          "fallback": "360 · 候选不足",
+          "hits": 0
+        },
+        {
+          "engine": "360",
+          "query": "site:climate.copernicus.eu November 2026 global temperature 2026",
+          "role": "官网限定",
+          "state": "无相关结果",
+          "raw": 2,
+          "fallback": "",
+          "hits": 0
+        },
+        {
+          "engine": "Bing Web",
+          "query": "site:climate.copernicus.eu November 2026 global temperature 2026",
+          "role": "官网限定",
+          "state": "无相关结果",
+          "raw": 10,
+          "fallback": "360 · 无相关结果",
+          "hits": 0
+        }
+      ],
+      "pages": [
+        {
+          "kind": "首轮地址重读",
+          "url": "https://climate.copernicus.eu/surface-air-temperature-november-2026",
+          "status": "日期未知或超出范围",
+          "engine": "",
+          "parent": ""
+        },
+        {
+          "kind": "首轮地址重读",
+          "url": "https://climate.copernicus.eu/copernicus-november-2026-first-month-record-exceed-2degc-above-pre-industrial-levels",
+          "status": "机构原件候选",
+          "engine": "",
+          "parent": ""
+        },
+        {
+          "kind": "首轮地址重读",
+          "url": "https://climate.copernicus.eu/november-2026-first-month-over-2degc-above-pre-industrial-levels",
+          "status": "待核正文",
+          "engine": "",
+          "parent": ""
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://www.facebook.com/NOAA/posts/our-monthly-global-temperature-and-precipitation-report-for-november-2026-is-out/1594421666064311/",
+          "status": "无法读取或解析",
+          "engine": "Yahoo JP",
+          "parent": ""
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://english.news.cn/europe/20261210/3c8946831b764494a132cec89c37e14f/c.html",
+          "status": "待核正文",
+          "engine": "360",
+          "parent": ""
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://www.facebook.com/CopernicusEU/posts/november-2026-sets-another-global-temperature-record-the-copernicus-climate-chan/1618239077011731/",
+          "status": "无法读取或解析",
+          "engine": "Yahoo JP",
+          "parent": ""
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://www.facebook.com/MichaelMannScientist/posts/my-comments-on-the-record-november-2026-global-temperature-anomaly/1724560429037155/",
+          "status": "无法读取或解析",
+          "engine": "Yahoo JP",
+          "parent": ""
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://defence-industry-space.ec.europa.eu/copernicus-november-2026-first-month-record-exceed-2degc-above-pre-industrial-levels-2026-12-10_en",
+          "status": "重复文件或其他格式",
+          "engine": "Yahoo JP",
+          "parent": ""
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://www.instagram.com/p/DgxGknUjxWH/",
+          "status": "无法读取或解析",
+          "engine": "Yahoo JP",
+          "parent": ""
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://wmo.int/media/news/temperature-records-smashed-november",
+          "status": "待核正文",
+          "engine": "Yahoo JP",
+          "parent": ""
+        }
+      ]
+    },
+    "regulatory": {
+      "queries": [
+        {
+          "engine": "Yahoo JP",
+          "query": "Foundayo FDA approval type 2 diabetes December 2026 official statement",
+          "role": "署名网站",
+          "state": "成功",
+          "raw": 10,
+          "fallback": "",
+          "hits": 5
+        },
+        {
+          "engine": "Yahoo JP",
+          "query": "Lilly Foundayo FDA approval type 2 diabetes December 2026 official statement",
+          "role": "署名网站",
+          "state": "成功",
+          "raw": 10,
+          "fallback": "",
+          "hits": 3
+        },
+        {
+          "engine": "Yahoo JP",
+          "query": "Drugs Foundayo FDA approval type 2 diabetes December 2026 official statement",
+          "role": "署名网站",
+          "state": "限流",
+          "raw": 0,
+          "fallback": "",
+          "hits": 0
+        },
+        {
+          "engine": "360",
+          "query": "Drugs Foundayo FDA approval type 2 diabetes December 2026 official statement",
+          "role": "署名网站",
+          "state": "候选不足",
+          "raw": 6,
+          "fallback": "Yahoo JP · 限流",
+          "hits": 1
+        },
+        {
+          "engine": "Bing Web",
+          "query": "Drugs Foundayo FDA approval type 2 diabetes December 2026 official statement",
+          "role": "署名网站",
+          "state": "无相关结果",
+          "raw": 10,
+          "fallback": "360 · 候选不足",
+          "hits": 0
+        }
+      ],
+      "pages": [
+        {
+          "kind": "首轮地址重读",
+          "url": "https://investor.lilly.com/news-releases/news-release-details/fda-approves-lillys-foundayo-orforglipron-once-daily-glp-1-pill",
+          "status": "无法读取或解析",
+          "engine": "",
+          "parent": ""
+        },
+        {
+          "kind": "首轮地址重读",
+          "url": "https://www.drugs.com/news/fda-clears-foundayo-type-2-diabetes-adding-second-glp-1-pill-option-132269.html",
+          "status": "无法读取或解析",
+          "engine": "",
+          "parent": ""
+        },
+        {
+          "kind": "首轮地址重读",
+          "url": "https://investor.lilly.com/node/55426/pdf",
+          "status": "无法读取或解析",
+          "engine": "",
+          "parent": ""
+        },
+        {
+          "kind": "首轮地址重读",
+          "url": "https://www.fda.gov/drugs/news-events-human-drugs/fda-approves-new-oral-glp-1-treatment-type-2-diabetes-mellitus",
+          "status": "无法读取或解析",
+          "engine": "",
+          "parent": ""
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://www.wsj.com/health/pharma/eli-lillys-glp-1-pill-wins-approval-for-type-2-diabetes-22c14117",
+          "status": "无法读取或解析",
+          "engine": "Yahoo JP",
+          "parent": ""
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://pharmacally.com/foundayo-fda-approval-type-2-diabetes-orforglipron/",
+          "status": "待核正文",
+          "engine": "Yahoo JP",
+          "parent": ""
+        },
+        {
+          "kind": "首轮地址重读",
+          "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/220934s008lbl.pdf",
+          "status": "日期未知或超出范围",
+          "engine": "",
+          "parent": ""
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://www.instagram.com/p/Dg4E99YDZXT/",
+          "status": "无法读取或解析",
+          "engine": "Yahoo JP",
+          "parent": ""
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://www.webmd.com/drugs/updates/foundayo-type-2-diabetes",
+          "status": "待核正文",
+          "engine": "Yahoo JP",
+          "parent": ""
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://english.pudong.gov.cn/2025-02/11/c_1075969.htm",
+          "status": "日期未知或超出范围",
+          "engine": "360",
+          "parent": ""
+        }
+      ]
+    },
+    "tech": {
+      "queries": [
+        {
+          "engine": "Yahoo JP",
+          "query": "Google Gemini Live Duplex 1 launch December 2026 official statement",
+          "role": "署名网站",
+          "state": "限流",
+          "raw": 0,
+          "fallback": "",
+          "hits": 0
+        },
+        {
+          "engine": "360",
+          "query": "YouTube Gemini Live Duplex 1 launch December 2026 official statement",
+          "role": "署名网站",
+          "state": "成功",
+          "raw": 7,
+          "fallback": "",
+          "hits": 5
+        },
+        {
+          "engine": "360",
+          "query": "DeepMind Gemini Live Duplex 1 launch December 2026 official statement",
+          "role": "署名网站",
+          "state": "仅重复",
+          "raw": 7,
+          "fallback": "",
+          "hits": 0
+        },
+        {
+          "engine": "360",
+          "query": "Google Gemini Live Duplex 1 launch December 2026 official statement",
+          "role": "署名网站",
+          "state": "成功",
+          "raw": 7,
+          "fallback": "Yahoo JP · 限流",
+          "hits": 4
+        },
+        {
+          "engine": "Bing Web",
+          "query": "DeepMind Gemini Live Duplex 1 launch December 2026 official statement",
+          "role": "署名网站",
+          "state": "无相关结果",
+          "raw": 10,
+          "fallback": "360 · 仅重复",
+          "hits": 0
+        }
+      ],
+      "pages": [
+        {
+          "kind": "首轮地址重读",
+          "url": "https://www.youtube.com/watch?v=fUG4HaMqnek",
+          "status": "正文不足",
+          "engine": "",
+          "parent": ""
+        },
+        {
+          "kind": "首轮地址重读",
+          "url": "https://deepmind.google/models/model-cards/gemini-live-duplex-1/",
+          "status": "机构原件候选",
+          "engine": "",
+          "parent": ""
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://www.sohu.com/a/1115889369_114760?scm=10001.325_13-325_13.0.0-0-0-0-0.5_1334",
+          "status": "无法读取或解析",
+          "engine": "360",
+          "parent": ""
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://www.yicai.com/news/103494126.html",
+          "status": "边界日期缺少时刻",
+          "engine": "360",
+          "parent": ""
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://finance.sina.com.cn/stock/t/2026-12-17/doc-inkekntx1669552.shtml",
+          "status": "待核正文",
+          "engine": "360",
+          "parent": ""
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://www.cls.cn/detail/2559126",
+          "status": "无法读取或解析",
+          "engine": "360",
+          "parent": ""
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://news.iresearch.cn/content/202612/576632.shtml",
+          "status": "待核正文",
+          "engine": "360",
+          "parent": ""
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://www.ennews.com/news-96637.html",
+          "status": "日期未知或超出范围",
+          "engine": "360",
+          "parent": ""
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://www.163.com/dy/article/LDR3UDGL05198CJN.html?spss=dy_author",
+          "status": "待核正文",
+          "engine": "360",
+          "parent": ""
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://finance.sina.com.cn/stock/t/2026-12-11/doc-inkcstwc5188265.shtml",
+          "status": "待核正文",
+          "engine": "360",
+          "parent": ""
+        }
+      ]
+    },
+    "rates": {
+      "queries": [
+        {
+          "engine": "Yahoo JP",
+          "query": "Federal Open Market Committee Federal Reserve December interest rate decision 2026 official statement",
+          "role": "机构",
+          "state": "成功",
+          "raw": 10,
+          "fallback": "",
+          "hits": 7
+        },
+        {
+          "engine": "Yahoo JP",
+          "query": "Federal Reserve Bank of New York Federal Reserve December interest rate decision 2026 official statement",
+          "role": "机构",
+          "state": "成功",
+          "raw": 10,
+          "fallback": "",
+          "hits": 3
+        },
+        {
+          "engine": "Yahoo JP",
+          "query": "FRASER Federal Reserve December interest rate decision 2026 official statement",
+          "role": "署名网站",
+          "state": "成功",
+          "raw": 10,
+          "fallback": "",
+          "hits": 2
+        }
+      ],
+      "pages": [
+        {
+          "kind": "首轮地址重读",
+          "url": "https://fraser.stlouisfed.org/title/677/item/743873/content/pdf/monetary20261209a1",
+          "status": "无法读取或解析",
+          "engine": "",
+          "parent": ""
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://www.aljazeera.com/economy/2026/12/9/us-federal-reserve-raises-interest-rates-in-final-meeting-of-the-year",
+          "status": "媒体自采线索",
+          "engine": "Yahoo JP",
+          "parent": ""
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://www.cnbc.com/2026/12/09/fed-rate-decision-december-2026-live-updates.html",
+          "status": "日期未知或超出范围",
+          "engine": "Yahoo JP",
+          "parent": ""
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+          "status": "日期未知或超出范围",
+          "engine": "Yahoo JP",
+          "parent": ""
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://www.usbank.com/investing/financial-perspectives/market-news/federal-reserve-interest-rate.html",
+          "status": "待核正文",
+          "engine": "Yahoo JP",
+          "parent": ""
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://www.newyorkfed.org/newsevents/speeches/2026/wil260112",
+          "status": "日期未知或超出范围",
+          "engine": "Yahoo JP",
+          "parent": ""
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://www.federalreserve.gov/monetarypolicy/fomcpresconf20261209.htm",
+          "status": "日期未知或超出范围",
+          "engine": "Yahoo JP",
+          "parent": ""
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://www.bbc.com/news/live/cwrkg185vgx5t",
+          "status": "待核正文",
+          "engine": "Yahoo JP",
+          "parent": ""
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://www.chase.com/personal/investments/learning-and-insights/article/will-the-federal-reserve-hike-rates-at-december-2026-fomc-meeting",
+          "status": "日期未知或超出范围",
+          "engine": "Yahoo JP",
+          "parent": ""
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://www.youtube.com/watch?v=9-jyUdtJiUA",
+          "status": "日期未知或超出范围",
+          "engine": "Yahoo JP",
+          "parent": ""
+        }
+      ]
+    },
+    "rights": {
+      "queries": [
+        {
+          "engine": "Yahoo JP",
+          "query": "National Association of Broadcasters Netflix FIFA World Cup US broadcasting rights 2026 official statement",
+          "role": "机构",
+          "state": "成功",
+          "raw": 10,
+          "fallback": "",
+          "hits": 10
+        },
+        {
+          "engine": "Yahoo JP",
+          "query": "ESPN Netflix FIFA World Cup US broadcasting rights 2026 official statement",
+          "role": "署名网站",
+          "state": "成功",
+          "raw": 10,
+          "fallback": "",
+          "hits": 7
+        },
+        {
+          "engine": "Yahoo JP",
+          "query": "New York Post Netflix FIFA World Cup US broadcasting rights 2026 official statement",
+          "role": "报道归因",
+          "state": "成功",
+          "raw": 10,
+          "fallback": "",
+          "hits": 5
+        },
+        {
+          "engine": "Yahoo JP",
+          "query": "site:nab.org Netflix FIFA World Cup 2026",
+          "role": "官网限定",
+          "state": "无相关结果",
+          "raw": 4,
+          "fallback": "",
+          "hits": 0
+        },
+        {
+          "engine": "Yahoo JP",
+          "query": "site:www.espn.com Netflix FIFA World Cup 2026",
+          "role": "官网限定",
+          "state": "成功",
+          "raw": 10,
+          "fallback": "",
+          "hits": 5
+        },
+        {
+          "engine": "360",
+          "query": "site:nab.org Netflix FIFA World Cup 2026",
+          "role": "官网限定",
+          "state": "无结果",
+          "raw": 0,
+          "fallback": "Yahoo JP · 无相关结果",
+          "hits": 0
+        },
+        {
+          "engine": "Bing Web",
+          "query": "site:nab.org Netflix FIFA World Cup 2026",
+          "role": "官网限定",
+          "state": "无相关结果",
+          "raw": 5,
+          "fallback": "360 · 无结果",
+          "hits": 0
+        }
+      ],
+      "pages": [
+        {
+          "kind": "首轮地址重读",
+          "url": "http://www.espn.com/soccer/story/_/id/50752979/netflix-wins-us-world-cup-broadcast-rights-2030-2034-ap-sources",
+          "status": "正文不足",
+          "engine": "",
+          "parent": ""
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://www.espn.com/soccer/story/_/id/50173561/netflix-buys-2030-world-cup-broadcast-rights-cohost-defending-champion-spain",
+          "status": "正文不足",
+          "engine": "Yahoo JP",
+          "parent": ""
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://www.espn.com/soccer/story/_/id/43075385/netflix-fifa-agree-deal-women-world-cup-2027-2031",
+          "status": "正文不足",
+          "engine": "Yahoo JP",
+          "parent": ""
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://www.facebook.com/61582869292209/posts/the-national-association-of-broadcasters-has-slammed-fifa-over-its-decision-to-r/122150435697095643/",
+          "status": "无法读取或解析",
+          "engine": "Yahoo JP",
+          "parent": ""
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://sports.yahoo.com/sports-business/articles/netflix-reportedly-wins-world-cup-233450240.html",
+          "status": "日期未知或超出范围",
+          "engine": "Yahoo JP",
+          "parent": ""
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://www.enca.com/business/netflix-wins-us-broadcasting-rights-world-cup",
+          "status": "待核正文",
+          "engine": "Yahoo JP",
+          "parent": ""
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://www.facebook.com/cnbc/videos/cnbcs-alex-sherman-reports-that-netflix-has-won-exclusive-broadcast-rights-in-th/2074216806621663/",
+          "status": "无法读取或解析",
+          "engine": "Yahoo JP",
+          "parent": ""
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://www.nytimes.com/2026/12/11/business/netflix-fifa-world-cup-media-rights.html",
+          "status": "无法读取或解析",
+          "engine": "Yahoo JP",
+          "parent": ""
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://sports.yahoo.com/nfl/article/netflixs-world-cup-deal-should-get-the-attention-of-every-nfl-fan-155044618.html",
+          "status": "正文不足",
+          "engine": "Yahoo JP",
+          "parent": ""
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://www.theguardian.com/football/2026/dec/14/world-cup-broadcast-rights-us-netflix-fox",
+          "status": "待核正文",
+          "engine": "Yahoo JP",
+          "parent": ""
+        }
+      ]
+    },
+    "launch": {
+      "queries": [
+        {
+          "engine": "360",
+          "query": "北京微纳星空科技股份有限公司 力箭一号遥十六海上发射 2026 官方 发布",
+          "role": "合作及研制机构",
+          "state": "成功",
+          "raw": 7,
+          "fallback": "",
+          "hits": 6
+        },
+        {
+          "engine": "Yahoo JP",
+          "query": "Ministry of Industry Kinetica-1 Y16 sea launch 2026 official statement",
+          "role": "机构",
+          "state": "成功",
+          "raw": 10,
+          "fallback": "",
+          "hits": 4
+        },
+        {
+          "engine": "Yahoo JP",
+          "query": "CAS Space Kinetica-1 Y16 sea launch 2026 official statement",
+          "role": "关联主体",
+          "state": "候选不足",
+          "raw": 10,
+          "fallback": "",
+          "hits": 1
+        },
+        {
+          "engine": "360",
+          "query": "CAS Space Kinetica-1 Y16 sea launch 2026 official statement",
+          "role": "关联主体",
+          "state": "无相关结果",
+          "raw": 7,
+          "fallback": "Yahoo JP · 候选不足",
+          "hits": 0
+        },
+        {
+          "engine": "360",
+          "query": "site:gov.cn \"中国移动03星\" 2026-12",
+          "role": "公共记录",
+          "state": "成功",
+          "raw": 7,
+          "fallback": "",
+          "hits": 2
+        },
+        {
+          "engine": "Bing Web",
+          "query": "CAS Space Kinetica-1 Y16 sea launch 2026 official statement",
+          "role": "关联主体",
+          "state": "无相关结果",
+          "raw": 10,
+          "fallback": "360 · 无相关结果",
+          "hits": 0
+        }
+      ],
+      "pages": [
+        {
+          "kind": "参与方补搜",
+          "url": "https://www.miit.gov.cn/xwfb/gxdt/sjdt/art/2026/art_346a63c7f2ce478395394e2dcb288157.html",
+          "status": "机构原件候选",
+          "engine": "360",
+          "parent": ""
+        },
+        {
+          "kind": "首轮地址重读",
+          "url": "http://www.mod.gov.cn/gfbw/qwfb/yw_214049/16506238.html",
+          "status": "无法读取或解析",
+          "engine": "",
+          "parent": ""
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "http://kjj.gnzrmzf.gov.cn/info/1116/23212.htm",
+          "status": "无法读取或解析",
+          "engine": "360",
+          "parent": ""
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://www.bbtnews.com.cn/2026/1216/614260.shtml",
+          "status": "待核正文",
+          "engine": "360",
+          "parent": ""
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://xinzhou.sxgov.cn/content/2026-12/17/content_13729094.htm",
+          "status": "边界日期缺少时刻",
+          "engine": "360",
+          "parent": ""
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "http://k.sina.com.cn/article_1887344341_707e96d502001yzfd.html",
+          "status": "待核正文",
+          "engine": "360",
+          "parent": ""
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://news.pedaily.cn/202612/573296.shtml",
+          "status": "重复文件或其他格式",
+          "engine": "360",
+          "parent": ""
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://spacenews.com/china-conducts-kinetica-1-sea-launch-kz-11-lofts-orbital-testbed-spacecraft/",
+          "status": "无法读取或解析",
+          "engine": "Yahoo JP",
+          "parent": ""
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://www.spacelaunchschedule.com/launch/kinetica-1-unknown-payload/",
+          "status": "日期未知或超出范围",
+          "engine": "Yahoo JP",
+          "parent": ""
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "http://k.sina.com.cn/article_1651428902_v626ece2602001mqz2.html",
+          "status": "待核正文",
+          "engine": "360",
+          "parent": ""
+        }
+      ]
+    }
+  },
+  "P0-6.6 存档": {
+    "climate": {
+      "queries": [
+        {
+          "engine": "Yahoo JP",
+          "query": "Copernicus November 2026 global temperature record official statement",
+          "role": "署名网站",
+          "state": "成功",
+          "raw": 10,
+          "fallback": "",
+          "hits": 7
+        },
+        {
+          "engine": "Yahoo JP",
+          "query": "NCEI November 2026 global temperature record official statement",
+          "role": "署名网站",
+          "state": "成功",
+          "raw": 10,
+          "fallback": "",
+          "hits": 4
+        },
+        {
+          "engine": "Yahoo JP",
+          "query": "Copernicus Climate Change Service November 2026 global temperature record official statement",
+          "role": "报道归因",
+          "state": "限流",
+          "raw": 0,
+          "fallback": "",
+          "hits": 0
+        },
+        {
+          "engine": "360",
+          "query": "Copernicus Climate Change Service November 2026 global temperature record official statement",
+          "role": "报道归因",
+          "state": "候选不足",
+          "raw": 7,
+          "fallback": "Yahoo JP · 限流",
+          "hits": 1
+        },
+        {
+          "engine": "Bing Web",
+          "query": "Copernicus Climate Change Service November 2026 global temperature record official statement",
+          "role": "报道归因",
+          "state": "无相关结果",
+          "raw": 10,
+          "fallback": "360 · 候选不足",
+          "hits": 0
+        },
+        {
+          "engine": "360",
+          "query": "site:climate.copernicus.eu November 2026 global temperature 2026",
+          "role": "官网限定",
+          "state": "无相关结果",
+          "raw": 2,
+          "fallback": "",
+          "hits": 0
+        },
+        {
+          "engine": "Bing Web",
+          "query": "site:climate.copernicus.eu November 2026 global temperature 2026",
+          "role": "官网限定",
+          "state": "无相关结果",
+          "raw": 10,
+          "fallback": "360 · 无相关结果",
+          "hits": 0
+        }
+      ],
+      "pages": [
+        {
+          "kind": "首轮地址重读",
+          "url": "https://climate.copernicus.eu/surface-air-temperature-november-2026",
+          "status": "发布日期不明",
+          "engine": "",
+          "detail": {
+            "resolved": "https://climate.copernicus.eu/surface-air-temperature-november-2026",
+            "byline": "",
+            "method": "HTML",
+            "stamp": "",
+            "characters": 17059
+          },
+          "reference": {
+            "url": "https://climate.copernicus.eu/november-2026-first-month-over-2degc-above-pre-industrial-levels",
+            "date": "2026-12-11"
+          },
+          "parent": ""
+        },
+        {
+          "kind": "首轮地址重读",
+          "url": "https://climate.copernicus.eu/copernicus-november-2026-first-month-record-exceed-2degc-above-pre-industrial-levels",
+          "status": "机构原件候选",
+          "engine": "",
+          "detail": {
+            "resolved": "https://climate.copernicus.eu/copernicus-november-2026-first-month-record-exceed-2degc-above-pre-industrial-levels",
+            "date_basis": "正文发布标记",
+            "byline": "",
+            "method": "HTML",
+            "stamp": "2026-12-09",
+            "characters": 14238
+          },
+          "parent": ""
+        },
+        {
+          "kind": "首轮地址重读",
+          "url": "https://climate.copernicus.eu/november-2026-first-month-over-2degc-above-pre-industrial-levels",
+          "status": "待核正文",
+          "engine": "",
+          "detail": {
+            "resolved": "https://climate.copernicus.eu/november-2026-first-month-over-2degc-above-pre-industrial-levels",
+            "date_basis": "正文发布标记",
+            "byline": "",
+            "method": "HTML",
+            "stamp": "2026-12-11",
+            "characters": 7828
+          },
+          "parent": ""
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://www.facebook.com/NOAA/posts/our-monthly-global-temperature-and-precipitation-report-for-november-2026-is-out/1594421666064311/",
+          "status": "读取失败",
+          "engine": "Yahoo JP",
+          "parent": ""
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://english.news.cn/europe/20261210/3c8946831b764494a132cec89c37e14f/c.html",
+          "status": "待核正文",
+          "engine": "360",
+          "detail": {
+            "resolved": "https://english.news.cn/europe/20261210/3c8946831b764494a132cec89c37e14f/c.html",
+            "date_basis": "publishdate",
+            "byline": "",
+            "method": "HTML",
+            "stamp": "2026-12-10",
+            "characters": 694
+          },
+          "parent": ""
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://www.facebook.com/CopernicusEU/posts/november-2026-sets-another-global-temperature-record-the-copernicus-climate-chan/1618239077011731/",
+          "status": "读取失败",
+          "engine": "Yahoo JP",
+          "parent": ""
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://www.facebook.com/MichaelMannScientist/posts/my-comments-on-the-record-november-2026-global-temperature-anomaly/1724560429037155/",
+          "status": "读取失败",
+          "engine": "Yahoo JP",
+          "parent": ""
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://defence-industry-space.ec.europa.eu/copernicus-november-2026-first-month-record-exceed-2degc-above-pre-industrial-levels-2026-12-10_en",
+          "status": "发布日期不明",
+          "engine": "Yahoo JP",
+          "detail": {
+            "resolved": "https://defence-industry-space.ec.europa.eu/copernicus-november-2026-first-month-record-exceed-2degc-above-pre-industrial-levels-2026-12-10_en",
+            "byline": "",
+            "method": "HTML",
+            "stamp": "",
+            "characters": 3358
+          },
+          "parent": ""
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://www.instagram.com/p/DgxGknUjxWH/",
+          "status": "读取失败",
+          "engine": "Yahoo JP",
+          "parent": ""
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://wmo.int/media/news/temperature-records-smashed-november",
+          "status": "待核正文",
+          "engine": "Yahoo JP",
+          "detail": {
+            "resolved": "https://wmo.int/media/news/temperature-records-smashed-november",
+            "date_basis": "article:published_time",
+            "byline": "",
+            "method": "HTML",
+            "stamp": "2026-12-11T14:07:58+01:00",
+            "characters": 231
+          },
+          "parent": ""
+        },
+        {
+          "kind": "站内 PDF 附件",
+          "url": "https://climate.copernicus.eu/sites/default/files/2026-12/C3S_Bulletin_temp_202611_FigH1_timeseries_annual_global_surface_temperature_anomalies_ref1850-1900_prediction.pdf",
+          "status": "读取失败",
+          "engine": "",
+          "detail": {},
+          "parent": "https://climate.copernicus.eu/surface-air-temperature-november-2026"
+        },
+        {
+          "kind": "站内 PDF 附件",
+          "url": "https://climate.copernicus.eu/sites/default/files/2026-12/C3S_Bulletin_temp_202611_Fig3a_map_temperature_anomalies_global.pdf",
+          "status": "读取失败",
+          "engine": "",
+          "detail": {},
+          "parent": "https://climate.copernicus.eu/surface-air-temperature-november-2026"
+        }
+      ]
+    },
+    "regulatory": {
+      "queries": [
+        {
+          "engine": "Yahoo JP",
+          "query": "Foundayo FDA approval type 2 diabetes December 2026 official statement",
+          "role": "署名网站",
+          "state": "成功",
+          "raw": 10,
+          "fallback": "",
+          "hits": 5
+        },
+        {
+          "engine": "Yahoo JP",
+          "query": "Lilly Foundayo FDA approval type 2 diabetes December 2026 official statement",
+          "role": "署名网站",
+          "state": "成功",
+          "raw": 10,
+          "fallback": "",
+          "hits": 3
+        },
+        {
+          "engine": "Yahoo JP",
+          "query": "Drugs Foundayo FDA approval type 2 diabetes December 2026 official statement",
+          "role": "署名网站",
+          "state": "限流",
+          "raw": 0,
+          "fallback": "",
+          "hits": 0
+        },
+        {
+          "engine": "360",
+          "query": "Drugs Foundayo FDA approval type 2 diabetes December 2026 official statement",
+          "role": "署名网站",
+          "state": "候选不足",
+          "raw": 6,
+          "fallback": "Yahoo JP · 限流",
+          "hits": 1
+        },
+        {
+          "engine": "Bing Web",
+          "query": "Drugs Foundayo FDA approval type 2 diabetes December 2026 official statement",
+          "role": "署名网站",
+          "state": "无相关结果",
+          "raw": 10,
+          "fallback": "360 · 候选不足",
+          "hits": 0
+        }
+      ],
+      "pages": [
+        {
+          "kind": "首轮地址重读",
+          "url": "https://investor.lilly.com/news-releases/news-release-details/fda-approves-lillys-foundayo-orforglipron-once-daily-glp-1-pill",
+          "status": "读取失败",
+          "engine": "",
+          "parent": ""
+        },
+        {
+          "kind": "首轮地址重读",
+          "url": "https://www.drugs.com/news/fda-clears-foundayo-type-2-diabetes-adding-second-glp-1-pill-option-132269.html",
+          "status": "读取失败",
+          "engine": "",
+          "parent": ""
+        },
+        {
+          "kind": "首轮地址重读",
+          "url": "https://investor.lilly.com/node/55426/pdf",
+          "status": "读取失败",
+          "engine": "",
+          "parent": ""
+        },
+        {
+          "kind": "首轮地址重读",
+          "url": "https://www.fda.gov/drugs/news-events-human-drugs/fda-approves-new-oral-glp-1-treatment-type-2-diabetes-mellitus",
+          "status": "读取失败",
+          "engine": "",
+          "parent": ""
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://www.wsj.com/health/pharma/eli-lillys-glp-1-pill-wins-approval-for-type-2-diabetes-22c14117",
+          "status": "读取失败",
+          "engine": "Yahoo JP",
+          "parent": ""
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://pharmacally.com/foundayo-fda-approval-type-2-diabetes-orforglipron/",
+          "status": "待核正文",
+          "engine": "Yahoo JP",
+          "detail": {
+            "resolved": "https://pharmacally.com/foundayo-fda-approval-type-2-diabetes-orforglipron/",
+            "date_basis": "article:published_time",
+            "byline": "Pharmacally",
+            "method": "HTML",
+            "stamp": "2026-12-12T12:25:28+00:00",
+            "characters": 5859
+          },
+          "parent": ""
+        },
+        {
+          "kind": "首轮地址重读",
+          "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/220934s008lbl.pdf",
+          "status": "发布日期不明",
+          "engine": "",
+          "detail": {
+            "resolved": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/220934s008lbl.pdf",
+            "stamp": "",
+            "characters": 116093,
+            "method": "PDF"
+          },
+          "parent": ""
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://www.instagram.com/p/Dg4E99YDZXT/",
+          "status": "读取失败",
+          "engine": "Yahoo JP",
+          "parent": ""
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://www.webmd.com/drugs/updates/foundayo-type-2-diabetes",
+          "status": "待核正文",
+          "engine": "Yahoo JP",
+          "detail": {
+            "resolved": "https://www.webmd.com/drugs/updates/foundayo-type-2-diabetes",
+            "byline": "Mary Windle, PharmD",
+            "method": "HTML",
+            "date_basis": "正文日期线索",
+            "stamp": "2026-12-14",
+            "characters": 4477
+          },
+          "parent": ""
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://english.pudong.gov.cn/2025-02/11/c_1075969.htm",
+          "status": "超出时间范围",
+          "engine": "360",
+          "detail": {
+            "resolved": "https://english.pudong.gov.cn/2025-02/11/c_1075969.htm",
+            "byline": "",
+            "method": "HTML",
+            "date_basis": "正文日期线索",
+            "stamp": "2025-02-11",
+            "characters": 6274
+          },
+          "parent": ""
+        }
+      ]
+    },
+    "tech": {
+      "queries": [
+        {
+          "engine": "Yahoo JP",
+          "query": "Google Gemini Live Duplex 1 launch December 2026 official statement",
+          "role": "署名网站",
+          "state": "限流",
+          "raw": 0,
+          "fallback": "",
+          "hits": 0
+        },
+        {
+          "engine": "360",
+          "query": "YouTube Gemini Live Duplex 1 launch December 2026 official statement",
+          "role": "署名网站",
+          "state": "成功",
+          "raw": 7,
+          "fallback": "",
+          "hits": 5
+        },
+        {
+          "engine": "360",
+          "query": "DeepMind Gemini Live Duplex 1 launch December 2026 official statement",
+          "role": "署名网站",
+          "state": "仅重复",
+          "raw": 7,
+          "fallback": "",
+          "hits": 0
+        },
+        {
+          "engine": "360",
+          "query": "Google Gemini Live Duplex 1 launch December 2026 official statement",
+          "role": "署名网站",
+          "state": "成功",
+          "raw": 7,
+          "fallback": "Yahoo JP · 限流",
+          "hits": 4
+        },
+        {
+          "engine": "Bing Web",
+          "query": "DeepMind Gemini Live Duplex 1 launch December 2026 official statement",
+          "role": "署名网站",
+          "state": "无相关结果",
+          "raw": 10,
+          "fallback": "360 · 仅重复",
+          "hits": 0
+        }
+      ],
+      "pages": [
+        {
+          "kind": "首轮地址重读",
+          "url": "https://www.youtube.com/watch?v=fUG4HaMqnek",
+          "status": "正文不足",
+          "engine": "",
+          "detail": {
+            "resolved": "https://www.youtube.com/watch?v=fUG4HaMqnek",
+            "date_basis": "datepublished",
+            "byline": "",
+            "method": "HTML",
+            "stamp": "2026-12-16T12:02:35-08:00",
+            "characters": 0
+          },
+          "parent": ""
+        },
+        {
+          "kind": "首轮地址重读",
+          "url": "https://deepmind.google/models/model-cards/gemini-live-duplex-1/",
+          "status": "机构原件候选",
+          "engine": "",
+          "detail": {
+            "resolved": "https://deepmind.google/models/model-cards/gemini-live-duplex-1/",
+            "date_basis": "正文发布标记",
+            "byline": "",
+            "method": "HTML",
+            "stamp": "2026-12-16",
+            "characters": 6516
+          },
+          "parent": ""
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://www.sohu.com/a/1115889369_114760?scm=10001.325_13-325_13.0.0-0-0-0-0.5_1334",
+          "status": "读取失败",
+          "engine": "360",
+          "parent": ""
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://www.yicai.com/news/103494126.html",
+          "status": "边界日期缺少时刻",
+          "engine": "360",
+          "detail": {
+            "resolved": "https://www.yicai.com/news/103494126.html",
+            "byline": "",
+            "method": "HTML",
+            "date_basis": "正文日期线索",
+            "stamp": "2026-12-17",
+            "characters": 809
+          },
+          "parent": ""
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://finance.sina.com.cn/stock/t/2026-12-17/doc-inkekntx1669552.shtml",
+          "status": "待核正文",
+          "engine": "360",
+          "detail": {
+            "resolved": "https://finance.sina.com.cn/stock/t/2026-12-17/doc-inkekntx1669552.shtml",
+            "date_basis": "article:published_time",
+            "byline": "",
+            "method": "HTML",
+            "stamp": "2026-12-17T04:34:04+08:00",
+            "characters": 2482
+          },
+          "parent": ""
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://www.cls.cn/detail/2559126",
+          "status": "读取失败",
+          "engine": "360",
+          "parent": ""
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://news.iresearch.cn/content/202612/576632.shtml",
+          "status": "待核正文",
+          "engine": "360",
+          "detail": {
+            "resolved": "https://news.iresearch.cn/content/202612/576632.shtml",
+            "date_basis": "article:published_time",
+            "byline": "",
+            "method": "HTML",
+            "stamp": "2026-12-11T18:09:56+08:00",
+            "characters": 1683
+          },
+          "parent": ""
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://www.ennews.com/news-96637.html",
+          "status": "超出时间范围",
+          "engine": "360",
+          "detail": {
+            "resolved": "https://www.ennews.com/news-96637.html",
+            "date_basis": "article:published_time",
+            "byline": "高艺娜",
+            "method": "HTML",
+            "stamp": "2025-04-17 14:16:57",
+            "characters": 1507
+          },
+          "parent": ""
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://www.163.com/dy/article/LDR3UDGL05198CJN.html?spss=dy_author",
+          "status": "待核正文",
+          "engine": "360",
+          "detail": {
+            "resolved": "https://www.163.com/dy/article/LDR3UDGL05198CJN.html?spss=dy_author",
+            "date_basis": "article:published_time",
+            "byline": "网易",
+            "method": "HTML",
+            "stamp": "2026-12-11T01:21:01+08:00",
+            "characters": 5812
+          },
+          "parent": ""
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://finance.sina.com.cn/stock/t/2026-12-11/doc-inkcstwc5188265.shtml",
+          "status": "待核正文",
+          "engine": "360",
+          "detail": {
+            "resolved": "https://finance.sina.com.cn/stock/t/2026-12-11/doc-inkcstwc5188265.shtml",
+            "date_basis": "article:published_time",
+            "byline": "",
+            "method": "HTML",
+            "stamp": "2026-12-11T01:24:37+08:00",
+            "characters": 2759
+          },
+          "parent": ""
+        }
+      ]
+    },
+    "rates": {
+      "queries": [
+        {
+          "engine": "Yahoo JP",
+          "query": "Federal Open Market Committee Federal Reserve December interest rate decision 2026 official statement",
+          "role": "机构",
+          "state": "成功",
+          "raw": 10,
+          "fallback": "",
+          "hits": 7
+        },
+        {
+          "engine": "Yahoo JP",
+          "query": "Federal Reserve Bank of New York Federal Reserve December interest rate decision 2026 official statement",
+          "role": "机构",
+          "state": "成功",
+          "raw": 10,
+          "fallback": "",
+          "hits": 3
+        },
+        {
+          "engine": "Yahoo JP",
+          "query": "FRASER Federal Reserve December interest rate decision 2026 official statement",
+          "role": "署名网站",
+          "state": "成功",
+          "raw": 10,
+          "fallback": "",
+          "hits": 2
+        }
+      ],
+      "pages": [
+        {
+          "kind": "首轮地址重读",
+          "url": "https://fraser.stlouisfed.org/title/677/item/743873/content/pdf/monetary20261209a1",
+          "status": "读取失败",
+          "engine": "",
+          "parent": ""
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://www.aljazeera.com/economy/2026/12/9/us-federal-reserve-raises-interest-rates-in-final-meeting-of-the-year",
+          "status": "媒体自采线索",
+          "engine": "Yahoo JP",
+          "detail": {
+            "resolved": "https://www.aljazeera.com/economy/2026/12/9/us-federal-reserve-raises-interest-rates-in-final-meeting-of-the-year",
+            "date_basis": "json-ld · 发布日期",
+            "byline": "Andy Hirschfeld",
+            "method": "HTML",
+            "stamp": "2026-12-09T19:07:51Z",
+            "characters": 5263
+          },
+          "parent": ""
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://www.cnbc.com/2026/12/09/fed-rate-decision-december-2026-live-updates.html",
+          "status": "待核正文",
+          "engine": "Yahoo JP",
+          "detail": {
+            "resolved": "https://www.cnbc.com/2026/12/09/fed-rate-decision-december-2026-live-updates.html",
+            "date_basis": "article:published_time",
+            "byline": "Jeff Cox",
+            "method": "HTML",
+            "stamp": "2026-12-09T12:03:40+0000",
+            "characters": 43930
+          },
+          "parent": ""
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+          "status": "发布日期不明",
+          "engine": "Yahoo JP",
+          "detail": {
+            "resolved": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+            "byline": "",
+            "method": "HTML",
+            "stamp": "",
+            "characters": 3838
+          },
+          "parent": ""
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://www.usbank.com/investing/financial-perspectives/market-news/federal-reserve-interest-rate.html",
+          "status": "待核正文",
+          "engine": "Yahoo JP",
+          "detail": {
+            "resolved": "https://www.usbank.com/investing/financial-perspectives/market-news/federal-reserve-interest-rate.html",
+            "date_basis": "article:published_time",
+            "byline": "",
+            "method": "HTML",
+            "stamp": "2026-12-09T22:35:00.000Z",
+            "characters": 13047
+          },
+          "parent": ""
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://www.newyorkfed.org/newsevents/speeches/2026/wil260112",
+          "status": "超出时间范围",
+          "engine": "Yahoo JP",
+          "detail": {
+            "resolved": "https://www.newyorkfed.org/newsevents/speeches/2026/wil260112",
+            "byline": "",
+            "method": "HTML",
+            "date_basis": "正文日期线索",
+            "stamp": "2026-01-12",
+            "characters": 10607
+          },
+          "parent": ""
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://www.federalreserve.gov/monetarypolicy/fomcpresconf20261209.htm",
+          "status": "发布日期不明",
+          "engine": "Yahoo JP",
+          "detail": {
+            "resolved": "https://www.federalreserve.gov/monetarypolicy/fomcpresconf20261209.htm",
+            "byline": "",
+            "method": "HTML",
+            "stamp": "",
+            "characters": 1707
+          },
+          "parent": ""
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://www.bbc.com/news/live/cwrkg185vgx5t",
+          "status": "待核正文",
+          "engine": "Yahoo JP",
+          "detail": {
+            "resolved": "https://www.bbc.com/news/live/cwrkg185vgx5t",
+            "date_basis": "json-ld · 发布日期",
+            "byline": "BBC News",
+            "method": "HTML",
+            "stamp": "2026-12-09T18:02:49.393Z",
+            "characters": 1269
+          },
+          "parent": ""
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://www.chase.com/personal/investments/learning-and-insights/article/will-the-federal-reserve-hike-rates-at-december-2026-fomc-meeting",
+          "status": "超出时间范围",
+          "engine": "Yahoo JP",
+          "detail": {
+            "resolved": "https://www.chase.com/personal/investments/learning-and-insights/article/will-the-federal-reserve-hike-rates-at-december-2026-fomc-meeting",
+            "date_basis": "json-ld · 发布日期",
+            "byline": "Sergei Klebnikov",
+            "method": "HTML",
+            "stamp": "2026-12-02",
+            "characters": 10553
+          },
+          "parent": ""
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://www.youtube.com/watch?v=9-jyUdtJiUA",
+          "status": "正文不足",
+          "engine": "Yahoo JP",
+          "detail": {
+            "resolved": "https://www.youtube.com/watch?v=9-jyUdtJiUA",
+            "date_basis": "datepublished",
+            "byline": "",
+            "method": "HTML",
+            "stamp": "2026-12-09T05:29:10-08:00",
+            "characters": 0
+          },
+          "parent": ""
+        }
+      ]
+    },
+    "rights": {
+      "queries": [
+        {
+          "engine": "Yahoo JP",
+          "query": "National Association of Broadcasters Netflix FIFA World Cup US broadcasting rights 2026 official statement",
+          "role": "机构",
+          "state": "成功",
+          "raw": 10,
+          "fallback": "",
+          "hits": 10
+        },
+        {
+          "engine": "Yahoo JP",
+          "query": "ESPN Netflix FIFA World Cup US broadcasting rights 2026 official statement",
+          "role": "署名网站",
+          "state": "成功",
+          "raw": 10,
+          "fallback": "",
+          "hits": 7
+        },
+        {
+          "engine": "Yahoo JP",
+          "query": "New York Post Netflix FIFA World Cup US broadcasting rights 2026 official statement",
+          "role": "报道归因",
+          "state": "成功",
+          "raw": 10,
+          "fallback": "",
+          "hits": 5
+        },
+        {
+          "engine": "Yahoo JP",
+          "query": "site:nab.org Netflix FIFA World Cup 2026",
+          "role": "官网限定",
+          "state": "无相关结果",
+          "raw": 4,
+          "fallback": "",
+          "hits": 0
+        },
+        {
+          "engine": "Yahoo JP",
+          "query": "site:www.espn.com Netflix FIFA World Cup 2026",
+          "role": "官网限定",
+          "state": "成功",
+          "raw": 10,
+          "fallback": "",
+          "hits": 5
+        },
+        {
+          "engine": "360",
+          "query": "site:nab.org Netflix FIFA World Cup 2026",
+          "role": "官网限定",
+          "state": "无结果",
+          "raw": 0,
+          "fallback": "Yahoo JP · 无相关结果",
+          "hits": 0
+        },
+        {
+          "engine": "Bing Web",
+          "query": "site:nab.org Netflix FIFA World Cup 2026",
+          "role": "官网限定",
+          "state": "无相关结果",
+          "raw": 5,
+          "fallback": "360 · 无结果",
+          "hits": 0
+        }
+      ],
+      "pages": [
+        {
+          "kind": "首轮地址重读",
+          "url": "http://www.espn.com/soccer/story/_/id/50752979/netflix-wins-us-world-cup-broadcast-rights-2030-2034-ap-sources",
+          "status": "空响应",
+          "engine": "",
+          "parent": ""
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://www.espn.com/soccer/story/_/id/50173561/netflix-buys-2030-world-cup-broadcast-rights-cohost-defending-champion-spain",
+          "status": "空响应",
+          "engine": "Yahoo JP",
+          "parent": ""
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://www.espn.com/soccer/story/_/id/43075385/netflix-fifa-agree-deal-women-world-cup-2027-2031",
+          "status": "空响应",
+          "engine": "Yahoo JP",
+          "parent": ""
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://www.facebook.com/61582869292209/posts/the-national-association-of-broadcasters-has-slammed-fifa-over-its-decision-to-r/122150435697095643/",
+          "status": "读取失败",
+          "engine": "Yahoo JP",
+          "parent": ""
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://sports.yahoo.com/sports-business/articles/netflix-reportedly-wins-world-cup-233450240.html",
+          "status": "超出时间范围",
+          "engine": "Yahoo JP",
+          "detail": {
+            "resolved": "https://sports.yahoo.com/sports-business/articles/netflix-reportedly-wins-world-cup-233450240.html",
+            "date_basis": "json-ld · 发布日期",
+            "byline": "Kyle Bonn",
+            "method": "HTML",
+            "stamp": "2026-12-17T21:22:00Z",
+            "characters": 187
+          },
+          "parent": ""
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://www.enca.com/business/netflix-wins-us-broadcasting-rights-world-cup",
+          "status": "待核正文",
+          "engine": "Yahoo JP",
+          "detail": {
+            "resolved": "https://www.enca.com/business/netflix-wins-us-broadcasting-rights-world-cup",
+            "date_basis": "json-ld · 发布日期",
+            "byline": "eNCA",
+            "method": "HTML",
+            "stamp": "2026-12-12",
+            "characters": 2607
+          },
+          "parent": ""
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://www.facebook.com/cnbc/videos/cnbcs-alex-sherman-reports-that-netflix-has-won-exclusive-broadcast-rights-in-th/2074216806621663/",
+          "status": "读取失败",
+          "engine": "Yahoo JP",
+          "parent": ""
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://www.nytimes.com/2026/12/11/business/netflix-fifa-world-cup-media-rights.html",
+          "status": "读取失败",
+          "engine": "Yahoo JP",
+          "parent": ""
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://sports.yahoo.com/nfl/article/netflixs-world-cup-deal-should-get-the-attention-of-every-nfl-fan-155044618.html",
+          "status": "正文不足",
+          "engine": "Yahoo JP",
+          "detail": {
+            "resolved": "https://sports.yahoo.com/nfl/article/netflixs-world-cup-deal-should-get-the-attention-of-every-nfl-fan-155044618.html",
+            "date_basis": "json-ld · 发布日期",
+            "byline": "Jay Busbee",
+            "method": "HTML",
+            "stamp": "2026-12-15T16:02:50Z",
+            "characters": 73
+          },
+          "parent": ""
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://www.theguardian.com/football/2026/dec/14/world-cup-broadcast-rights-us-netflix-fox",
+          "status": "待核正文",
+          "engine": "Yahoo JP",
+          "detail": {
+            "resolved": "https://www.theguardian.com/football/2026/dec/14/world-cup-broadcast-rights-us-netflix-fox",
+            "date_basis": "json-ld · 发布日期",
+            "byline": "Leander Schaerlaeckens",
+            "method": "HTML",
+            "stamp": "2026-12-14T12:17:33.000Z",
+            "characters": 5451
+          },
+          "parent": ""
+        },
+        {
+          "kind": "暂时失败重试",
+          "url": "http://www.espn.com/soccer/story/_/id/50752979/netflix-wins-us-world-cup-broadcast-rights-2030-2034-ap-sources",
+          "status": "空响应",
+          "engine": "",
+          "detail": {},
+          "parent": "http://www.espn.com/soccer/story/_/id/50752979/netflix-wins-us-world-cup-broadcast-rights-2030-2034-ap-sources"
+        },
+        {
+          "kind": "暂时失败重试",
+          "url": "https://www.espn.com/soccer/story/_/id/50173561/netflix-buys-2030-world-cup-broadcast-rights-cohost-defending-champion-spain",
+          "status": "空响应",
+          "engine": "Yahoo JP",
+          "detail": {},
+          "parent": "https://www.espn.com/soccer/story/_/id/50173561/netflix-buys-2030-world-cup-broadcast-rights-cohost-defending-champion-spain"
+        },
+        {
+          "kind": "暂时失败重试",
+          "url": "https://www.espn.com/soccer/story/_/id/43075385/netflix-fifa-agree-deal-women-world-cup-2027-2031",
+          "status": "空响应",
+          "engine": "Yahoo JP",
+          "detail": {},
+          "parent": "https://www.espn.com/soccer/story/_/id/43075385/netflix-fifa-agree-deal-women-world-cup-2027-2031"
+        }
+      ]
+    },
+    "launch": {
+      "queries": [
+        {
+          "engine": "360",
+          "query": "北京微纳星空科技股份有限公司 力箭一号遥十六海上发射 2026 官方 发布",
+          "role": "合作及研制机构",
+          "state": "成功",
+          "raw": 7,
+          "fallback": "",
+          "hits": 6
+        },
+        {
+          "engine": "Yahoo JP",
+          "query": "Ministry of Industry Kinetica-1 Y16 sea launch 2026 official statement",
+          "role": "机构",
+          "state": "成功",
+          "raw": 10,
+          "fallback": "",
+          "hits": 4
+        },
+        {
+          "engine": "Yahoo JP",
+          "query": "CAS Space Kinetica-1 Y16 sea launch 2026 official statement",
+          "role": "关联主体",
+          "state": "候选不足",
+          "raw": 10,
+          "fallback": "",
+          "hits": 1
+        },
+        {
+          "engine": "360",
+          "query": "CAS Space Kinetica-1 Y16 sea launch 2026 official statement",
+          "role": "关联主体",
+          "state": "无相关结果",
+          "raw": 7,
+          "fallback": "Yahoo JP · 候选不足",
+          "hits": 0
+        },
+        {
+          "engine": "360",
+          "query": "site:gov.cn \"中国移动03星\" 2026-12",
+          "role": "公共记录",
+          "state": "成功",
+          "raw": 7,
+          "fallback": "",
+          "hits": 2
+        },
+        {
+          "engine": "Bing Web",
+          "query": "CAS Space Kinetica-1 Y16 sea launch 2026 official statement",
+          "role": "关联主体",
+          "state": "无相关结果",
+          "raw": 10,
+          "fallback": "360 · 无相关结果",
+          "hits": 0
+        }
+      ],
+      "pages": [
+        {
+          "kind": "参与方补搜",
+          "url": "https://www.miit.gov.cn/xwfb/gxdt/sjdt/art/2026/art_346a63c7f2ce478395394e2dcb288157.html",
+          "status": "机构原件候选",
+          "engine": "360",
+          "detail": {
+            "resolved": "https://www.miit.gov.cn/xwfb/gxdt/sjdt/art/2026/art_346a63c7f2ce478395394e2dcb288157.html",
+            "date_basis": "正文发布标记",
+            "byline": "",
+            "method": "HTML",
+            "stamp": "2026-12-17T10:19+08:00",
+            "characters": 329
+          },
+          "parent": ""
+        },
+        {
+          "kind": "首轮地址重读",
+          "url": "http://www.mod.gov.cn/gfbw/qwfb/yw_214049/16506238.html",
+          "status": "读取失败",
+          "engine": "",
+          "parent": ""
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "http://kjj.gnzrmzf.gov.cn/info/1116/23212.htm",
+          "status": "读取失败",
+          "engine": "360",
+          "parent": ""
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://www.bbtnews.com.cn/2026/1216/614260.shtml",
+          "status": "待核正文",
+          "engine": "360",
+          "detail": {
+            "resolved": "https://www.bbtnews.com.cn/2026/1216/614260.shtml",
+            "byline": "",
+            "method": "HTML",
+            "date_basis": "正文日期线索",
+            "stamp": "2026-12-16",
+            "characters": 1126
+          },
+          "parent": ""
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://xinzhou.sxgov.cn/content/2026-12/17/content_13729094.htm",
+          "status": "边界日期缺少时刻",
+          "engine": "360",
+          "detail": {
+            "resolved": "https://xinzhou.sxgov.cn/content/2026-12/17/content_13729094.htm",
+            "date_basis": "正文发布标记",
+            "byline": "",
+            "method": "HTML",
+            "stamp": "2026-12-17",
+            "characters": 1317
+          },
+          "parent": ""
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "http://k.sina.com.cn/article_1887344341_707e96d502001yzfd.html",
+          "status": "待核正文",
+          "engine": "360",
+          "detail": {
+            "resolved": "https://k.sina.com.cn/article_1887344341_707e96d502001yzfd.html",
+            "date_basis": "article:published_time",
+            "byline": "观察者网",
+            "method": "HTML",
+            "stamp": "2026-12-16 14:24:47",
+            "characters": 1655
+          },
+          "parent": ""
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://news.pedaily.cn/202612/573296.shtml",
+          "status": "重复文件或其他格式",
+          "engine": "360",
+          "detail": {
+            "resolved": "https://news.pedaily.cn/202612/573296.shtml",
+            "date_basis": "article:published_time",
+            "byline": "",
+            "method": "HTML",
+            "stamp": "2026-12-16T17:27:00+08:00",
+            "characters": 1619
+          },
+          "parent": ""
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://spacenews.com/china-conducts-kinetica-1-sea-launch-kz-11-lofts-orbital-testbed-spacecraft/",
+          "status": "读取失败",
+          "engine": "Yahoo JP",
+          "parent": ""
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://www.spacelaunchschedule.com/launch/kinetica-1-unknown-payload/",
+          "status": "发布日期不明",
+          "engine": "Yahoo JP",
+          "detail": {
+            "resolved": "https://www.spacelaunchschedule.com/launch/kinetica-1-tiangang-group-01/",
+            "byline": "",
+            "method": "HTML",
+            "stamp": "",
+            "characters": 5679
+          },
+          "parent": ""
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "http://k.sina.com.cn/article_1651428902_v626ece2602001mqz2.html",
+          "status": "待核正文",
+          "engine": "360",
+          "detail": {
+            "resolved": "https://k.sina.com.cn/article_1651428902_v626ece2602001mqz2.html",
+            "date_basis": "article:published_time",
+            "byline": "21世纪经济报道",
+            "method": "HTML",
+            "stamp": "2026-12-16 16:44:00",
+            "characters": 2248
+          },
+          "parent": ""
+        },
+        {
+          "kind": "轻量原文",
+          "url": "https://www.spacelaunchschedule.com/launch/kinetica-1-tiangang-group-01/?amp",
+          "status": "读取失败",
+          "engine": "Yahoo JP",
+          "detail": {},
+          "parent": "https://www.spacelaunchschedule.com/launch/kinetica-1-tiangang-group-01/"
+        }
+      ]
+    }
+  },
+  "P0-6.5 联网": {
+    "climate": {
+      "queries": [
+        {
+          "engine": "Yahoo JP",
+          "query": "Copernicus November 2026 global temperature record official statement",
+          "role": "署名网站",
+          "state": "成功",
+          "raw": 10,
+          "fallback": "",
+          "hits": 7
+        },
+        {
+          "engine": "Yahoo JP",
+          "query": "NCEI November 2026 global temperature record official statement",
+          "role": "署名网站",
+          "state": "成功",
+          "raw": 10,
+          "fallback": "",
+          "hits": 4
+        },
+        {
+          "engine": "Yahoo JP",
+          "query": "Copernicus Climate Change Service November 2026 global temperature record official statement",
+          "role": "报道归因",
+          "state": "限流",
+          "raw": 0,
+          "fallback": "",
+          "hits": 0
+        },
+        {
+          "engine": "360",
+          "query": "Copernicus Climate Change Service November 2026 global temperature record official statement",
+          "role": "报道归因",
+          "state": "候选不足",
+          "raw": 7,
+          "fallback": "Yahoo JP · 限流",
+          "hits": 1
+        },
+        {
+          "engine": "Bing Web",
+          "query": "Copernicus Climate Change Service November 2026 global temperature record official statement",
+          "role": "报道归因",
+          "state": "无相关结果",
+          "raw": 10,
+          "fallback": "360 · 候选不足",
+          "hits": 0
+        },
+        {
+          "engine": "360",
+          "query": "site:climate.copernicus.eu November 2026 global temperature 2026",
+          "role": "官网限定",
+          "state": "无相关结果",
+          "raw": 2,
+          "fallback": "",
+          "hits": 0
+        },
+        {
+          "engine": "Bing Web",
+          "query": "site:climate.copernicus.eu November 2026 global temperature 2026",
+          "role": "官网限定",
+          "state": "无相关结果",
+          "raw": 10,
+          "fallback": "360 · 无相关结果",
+          "hits": 0
+        }
+      ],
+      "pages": [
+        {
+          "kind": "首轮地址重读",
+          "url": "https://climate.copernicus.eu/surface-air-temperature-november-2026",
+          "status": "日期未知或超出范围",
+          "engine": "",
+          "parent": ""
+        },
+        {
+          "kind": "首轮地址重读",
+          "url": "https://climate.copernicus.eu/copernicus-november-2026-first-month-record-exceed-2degc-above-pre-industrial-levels",
+          "status": "机构原件候选",
+          "engine": "",
+          "parent": ""
+        },
+        {
+          "kind": "首轮地址重读",
+          "url": "https://climate.copernicus.eu/november-2026-first-month-over-2degc-above-pre-industrial-levels",
+          "status": "待核正文",
+          "engine": "",
+          "parent": ""
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://www.facebook.com/NOAA/posts/our-monthly-global-temperature-and-precipitation-report-for-november-2026-is-out/1594421666064311/",
+          "status": "无法读取或解析",
+          "engine": "Yahoo JP",
+          "parent": ""
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://english.news.cn/europe/20261210/3c8946831b764494a132cec89c37e14f/c.html",
+          "status": "待核正文",
+          "engine": "360",
+          "parent": ""
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://www.facebook.com/CopernicusEU/posts/november-2026-sets-another-global-temperature-record-the-copernicus-climate-chan/1618239077011731/",
+          "status": "无法读取或解析",
+          "engine": "Yahoo JP",
+          "parent": ""
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://www.facebook.com/MichaelMannScientist/posts/my-comments-on-the-record-november-2026-global-temperature-anomaly/1724560429037155/",
+          "status": "无法读取或解析",
+          "engine": "Yahoo JP",
+          "parent": ""
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://defence-industry-space.ec.europa.eu/copernicus-november-2026-first-month-record-exceed-2degc-above-pre-industrial-levels-2026-12-10_en",
+          "status": "重复文件或其他格式",
+          "engine": "Yahoo JP",
+          "parent": ""
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://www.instagram.com/p/DgxGknUjxWH/",
+          "status": "无法读取或解析",
+          "engine": "Yahoo JP",
+          "parent": ""
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://wmo.int/media/news/temperature-records-smashed-november",
+          "status": "待核正文",
+          "engine": "Yahoo JP",
+          "parent": ""
+        }
+      ]
+    },
+    "regulatory": {
+      "queries": [
+        {
+          "engine": "Yahoo JP",
+          "query": "Foundayo FDA approval type 2 diabetes December 2026 official statement",
+          "role": "署名网站",
+          "state": "成功",
+          "raw": 10,
+          "fallback": "",
+          "hits": 5
+        },
+        {
+          "engine": "Yahoo JP",
+          "query": "Lilly Foundayo FDA approval type 2 diabetes December 2026 official statement",
+          "role": "署名网站",
+          "state": "成功",
+          "raw": 10,
+          "fallback": "",
+          "hits": 3
+        },
+        {
+          "engine": "Yahoo JP",
+          "query": "Drugs Foundayo FDA approval type 2 diabetes December 2026 official statement",
+          "role": "署名网站",
+          "state": "限流",
+          "raw": 0,
+          "fallback": "",
+          "hits": 0
+        },
+        {
+          "engine": "360",
+          "query": "Drugs Foundayo FDA approval type 2 diabetes December 2026 official statement",
+          "role": "署名网站",
+          "state": "候选不足",
+          "raw": 6,
+          "fallback": "Yahoo JP · 限流",
+          "hits": 1
+        },
+        {
+          "engine": "Bing Web",
+          "query": "Drugs Foundayo FDA approval type 2 diabetes December 2026 official statement",
+          "role": "署名网站",
+          "state": "无相关结果",
+          "raw": 10,
+          "fallback": "360 · 候选不足",
+          "hits": 0
+        }
+      ],
+      "pages": [
+        {
+          "kind": "首轮地址重读",
+          "url": "https://investor.lilly.com/news-releases/news-release-details/fda-approves-lillys-foundayo-orforglipron-once-daily-glp-1-pill",
+          "status": "无法读取或解析",
+          "engine": "",
+          "parent": ""
+        },
+        {
+          "kind": "首轮地址重读",
+          "url": "https://www.drugs.com/news/fda-clears-foundayo-type-2-diabetes-adding-second-glp-1-pill-option-132269.html",
+          "status": "无法读取或解析",
+          "engine": "",
+          "parent": ""
+        },
+        {
+          "kind": "首轮地址重读",
+          "url": "https://investor.lilly.com/node/55426/pdf",
+          "status": "无法读取或解析",
+          "engine": "",
+          "parent": ""
+        },
+        {
+          "kind": "首轮地址重读",
+          "url": "https://www.fda.gov/drugs/news-events-human-drugs/fda-approves-new-oral-glp-1-treatment-type-2-diabetes-mellitus",
+          "status": "无法读取或解析",
+          "engine": "",
+          "parent": ""
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://www.wsj.com/health/pharma/eli-lillys-glp-1-pill-wins-approval-for-type-2-diabetes-22c14117",
+          "status": "无法读取或解析",
+          "engine": "Yahoo JP",
+          "parent": ""
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://pharmacally.com/foundayo-fda-approval-type-2-diabetes-orforglipron/",
+          "status": "待核正文",
+          "engine": "Yahoo JP",
+          "parent": ""
+        },
+        {
+          "kind": "首轮地址重读",
+          "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/220934s008lbl.pdf",
+          "status": "日期未知或超出范围",
+          "engine": "",
+          "parent": ""
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://www.instagram.com/p/Dg4E99YDZXT/",
+          "status": "无法读取或解析",
+          "engine": "Yahoo JP",
+          "parent": ""
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://www.webmd.com/drugs/updates/foundayo-type-2-diabetes",
+          "status": "待核正文",
+          "engine": "Yahoo JP",
+          "parent": ""
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://english.pudong.gov.cn/2025-02/11/c_1075969.htm",
+          "status": "日期未知或超出范围",
+          "engine": "360",
+          "parent": ""
+        }
+      ]
+    },
+    "tech": {
+      "queries": [
+        {
+          "engine": "Yahoo JP",
+          "query": "Google Gemini Live Duplex 1 launch December 2026 official statement",
+          "role": "署名网站",
+          "state": "限流",
+          "raw": 0,
+          "fallback": "",
+          "hits": 0
+        },
+        {
+          "engine": "360",
+          "query": "YouTube Gemini Live Duplex 1 launch December 2026 official statement",
+          "role": "署名网站",
+          "state": "成功",
+          "raw": 7,
+          "fallback": "",
+          "hits": 5
+        },
+        {
+          "engine": "360",
+          "query": "DeepMind Gemini Live Duplex 1 launch December 2026 official statement",
+          "role": "署名网站",
+          "state": "仅重复",
+          "raw": 7,
+          "fallback": "",
+          "hits": 0
+        },
+        {
+          "engine": "360",
+          "query": "Google Gemini Live Duplex 1 launch December 2026 official statement",
+          "role": "署名网站",
+          "state": "成功",
+          "raw": 7,
+          "fallback": "Yahoo JP · 限流",
+          "hits": 4
+        },
+        {
+          "engine": "Bing Web",
+          "query": "DeepMind Gemini Live Duplex 1 launch December 2026 official statement",
+          "role": "署名网站",
+          "state": "无相关结果",
+          "raw": 10,
+          "fallback": "360 · 仅重复",
+          "hits": 0
+        }
+      ],
+      "pages": [
+        {
+          "kind": "首轮地址重读",
+          "url": "https://www.youtube.com/watch?v=fUG4HaMqnek",
+          "status": "正文不足",
+          "engine": "",
+          "parent": ""
+        },
+        {
+          "kind": "首轮地址重读",
+          "url": "https://deepmind.google/models/model-cards/gemini-live-duplex-1/",
+          "status": "机构原件候选",
+          "engine": "",
+          "parent": ""
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://www.sohu.com/a/1115889369_114760?scm=10001.325_13-325_13.0.0-0-0-0-0.5_1334",
+          "status": "无法读取或解析",
+          "engine": "360",
+          "parent": ""
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://www.yicai.com/news/103494126.html",
+          "status": "边界日期缺少时刻",
+          "engine": "360",
+          "parent": ""
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://finance.sina.com.cn/stock/t/2026-12-17/doc-inkekntx1669552.shtml",
+          "status": "待核正文",
+          "engine": "360",
+          "parent": ""
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://www.cls.cn/detail/2559126",
+          "status": "无法读取或解析",
+          "engine": "360",
+          "parent": ""
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://news.iresearch.cn/content/202612/576632.shtml",
+          "status": "待核正文",
+          "engine": "360",
+          "parent": ""
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://www.ennews.com/news-96637.html",
+          "status": "日期未知或超出范围",
+          "engine": "360",
+          "parent": ""
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://www.163.com/dy/article/LDR3UDGL05198CJN.html?spss=dy_author",
+          "status": "待核正文",
+          "engine": "360",
+          "parent": ""
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://finance.sina.com.cn/stock/t/2026-12-11/doc-inkcstwc5188265.shtml",
+          "status": "待核正文",
+          "engine": "360",
+          "parent": ""
+        }
+      ]
+    },
+    "rates": {
+      "queries": [
+        {
+          "engine": "Yahoo JP",
+          "query": "Federal Open Market Committee Federal Reserve December interest rate decision 2026 official statement",
+          "role": "机构",
+          "state": "成功",
+          "raw": 10,
+          "fallback": "",
+          "hits": 7
+        },
+        {
+          "engine": "Yahoo JP",
+          "query": "Federal Reserve Bank of New York Federal Reserve December interest rate decision 2026 official statement",
+          "role": "机构",
+          "state": "成功",
+          "raw": 10,
+          "fallback": "",
+          "hits": 3
+        },
+        {
+          "engine": "Yahoo JP",
+          "query": "FRASER Federal Reserve December interest rate decision 2026 official statement",
+          "role": "署名网站",
+          "state": "成功",
+          "raw": 10,
+          "fallback": "",
+          "hits": 2
+        }
+      ],
+      "pages": [
+        {
+          "kind": "首轮地址重读",
+          "url": "https://fraser.stlouisfed.org/title/677/item/743873/content/pdf/monetary20261209a1",
+          "status": "无法读取或解析",
+          "engine": "",
+          "parent": ""
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://www.aljazeera.com/economy/2026/12/9/us-federal-reserve-raises-interest-rates-in-final-meeting-of-the-year",
+          "status": "媒体自采线索",
+          "engine": "Yahoo JP",
+          "parent": ""
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://www.cnbc.com/2026/12/09/fed-rate-decision-december-2026-live-updates.html",
+          "status": "日期未知或超出范围",
+          "engine": "Yahoo JP",
+          "parent": ""
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+          "status": "日期未知或超出范围",
+          "engine": "Yahoo JP",
+          "parent": ""
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://www.usbank.com/investing/financial-perspectives/market-news/federal-reserve-interest-rate.html",
+          "status": "待核正文",
+          "engine": "Yahoo JP",
+          "parent": ""
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://www.newyorkfed.org/newsevents/speeches/2026/wil260112",
+          "status": "日期未知或超出范围",
+          "engine": "Yahoo JP",
+          "parent": ""
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://www.federalreserve.gov/monetarypolicy/fomcpresconf20261209.htm",
+          "status": "日期未知或超出范围",
+          "engine": "Yahoo JP",
+          "parent": ""
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://www.bbc.com/news/live/cwrkg185vgx5t",
+          "status": "待核正文",
+          "engine": "Yahoo JP",
+          "parent": ""
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://www.chase.com/personal/investments/learning-and-insights/article/will-the-federal-reserve-hike-rates-at-december-2026-fomc-meeting",
+          "status": "日期未知或超出范围",
+          "engine": "Yahoo JP",
+          "parent": ""
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://www.youtube.com/watch?v=9-jyUdtJiUA",
+          "status": "日期未知或超出范围",
+          "engine": "Yahoo JP",
+          "parent": ""
+        }
+      ]
+    },
+    "rights": {
+      "queries": [
+        {
+          "engine": "Yahoo JP",
+          "query": "National Association of Broadcasters Netflix FIFA World Cup US broadcasting rights 2026 official statement",
+          "role": "机构",
+          "state": "成功",
+          "raw": 10,
+          "fallback": "",
+          "hits": 10
+        },
+        {
+          "engine": "Yahoo JP",
+          "query": "ESPN Netflix FIFA World Cup US broadcasting rights 2026 official statement",
+          "role": "署名网站",
+          "state": "成功",
+          "raw": 10,
+          "fallback": "",
+          "hits": 7
+        },
+        {
+          "engine": "Yahoo JP",
+          "query": "New York Post Netflix FIFA World Cup US broadcasting rights 2026 official statement",
+          "role": "报道归因",
+          "state": "成功",
+          "raw": 10,
+          "fallback": "",
+          "hits": 5
+        },
+        {
+          "engine": "Yahoo JP",
+          "query": "site:nab.org Netflix FIFA World Cup 2026",
+          "role": "官网限定",
+          "state": "无相关结果",
+          "raw": 4,
+          "fallback": "",
+          "hits": 0
+        },
+        {
+          "engine": "Yahoo JP",
+          "query": "site:www.espn.com Netflix FIFA World Cup 2026",
+          "role": "官网限定",
+          "state": "成功",
+          "raw": 10,
+          "fallback": "",
+          "hits": 5
+        },
+        {
+          "engine": "360",
+          "query": "site:nab.org Netflix FIFA World Cup 2026",
+          "role": "官网限定",
+          "state": "无结果",
+          "raw": 0,
+          "fallback": "Yahoo JP · 无相关结果",
+          "hits": 0
+        },
+        {
+          "engine": "Bing Web",
+          "query": "site:nab.org Netflix FIFA World Cup 2026",
+          "role": "官网限定",
+          "state": "无相关结果",
+          "raw": 5,
+          "fallback": "360 · 无结果",
+          "hits": 0
+        }
+      ],
+      "pages": [
+        {
+          "kind": "首轮地址重读",
+          "url": "http://www.espn.com/soccer/story/_/id/50752979/netflix-wins-us-world-cup-broadcast-rights-2030-2034-ap-sources",
+          "status": "正文不足",
+          "engine": "",
+          "parent": ""
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://www.espn.com/soccer/story/_/id/50173561/netflix-buys-2030-world-cup-broadcast-rights-cohost-defending-champion-spain",
+          "status": "正文不足",
+          "engine": "Yahoo JP",
+          "parent": ""
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://www.espn.com/soccer/story/_/id/43075385/netflix-fifa-agree-deal-women-world-cup-2027-2031",
+          "status": "正文不足",
+          "engine": "Yahoo JP",
+          "parent": ""
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://www.facebook.com/61582869292209/posts/the-national-association-of-broadcasters-has-slammed-fifa-over-its-decision-to-r/122150435697095643/",
+          "status": "无法读取或解析",
+          "engine": "Yahoo JP",
+          "parent": ""
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://sports.yahoo.com/sports-business/articles/netflix-reportedly-wins-world-cup-233450240.html",
+          "status": "日期未知或超出范围",
+          "engine": "Yahoo JP",
+          "parent": ""
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://www.enca.com/business/netflix-wins-us-broadcasting-rights-world-cup",
+          "status": "待核正文",
+          "engine": "Yahoo JP",
+          "parent": ""
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://www.facebook.com/cnbc/videos/cnbcs-alex-sherman-reports-that-netflix-has-won-exclusive-broadcast-rights-in-th/2074216806621663/",
+          "status": "无法读取或解析",
+          "engine": "Yahoo JP",
+          "parent": ""
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://www.nytimes.com/2026/12/11/business/netflix-fifa-world-cup-media-rights.html",
+          "status": "无法读取或解析",
+          "engine": "Yahoo JP",
+          "parent": ""
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://sports.yahoo.com/nfl/article/netflixs-world-cup-deal-should-get-the-attention-of-every-nfl-fan-155044618.html",
+          "status": "正文不足",
+          "engine": "Yahoo JP",
+          "parent": ""
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://www.theguardian.com/football/2026/dec/14/world-cup-broadcast-rights-us-netflix-fox",
+          "status": "待核正文",
+          "engine": "Yahoo JP",
+          "parent": ""
+        }
+      ]
+    },
+    "launch": {
+      "queries": [
+        {
+          "engine": "360",
+          "query": "北京微纳星空科技股份有限公司 力箭一号遥十六海上发射 2026 官方 发布",
+          "role": "合作及研制机构",
+          "state": "成功",
+          "raw": 7,
+          "fallback": "",
+          "hits": 6
+        },
+        {
+          "engine": "Yahoo JP",
+          "query": "Ministry of Industry Kinetica-1 Y16 sea launch 2026 official statement",
+          "role": "机构",
+          "state": "成功",
+          "raw": 10,
+          "fallback": "",
+          "hits": 4
+        },
+        {
+          "engine": "Yahoo JP",
+          "query": "CAS Space Kinetica-1 Y16 sea launch 2026 official statement",
+          "role": "关联主体",
+          "state": "候选不足",
+          "raw": 10,
+          "fallback": "",
+          "hits": 1
+        },
+        {
+          "engine": "360",
+          "query": "CAS Space Kinetica-1 Y16 sea launch 2026 official statement",
+          "role": "关联主体",
+          "state": "无相关结果",
+          "raw": 7,
+          "fallback": "Yahoo JP · 候选不足",
+          "hits": 0
+        },
+        {
+          "engine": "360",
+          "query": "site:gov.cn \"中国移动03星\" 2026-12",
+          "role": "公共记录",
+          "state": "成功",
+          "raw": 7,
+          "fallback": "",
+          "hits": 2
+        },
+        {
+          "engine": "Bing Web",
+          "query": "CAS Space Kinetica-1 Y16 sea launch 2026 official statement",
+          "role": "关联主体",
+          "state": "无相关结果",
+          "raw": 10,
+          "fallback": "360 · 无相关结果",
+          "hits": 0
+        }
+      ],
+      "pages": [
+        {
+          "kind": "参与方补搜",
+          "url": "https://www.miit.gov.cn/xwfb/gxdt/sjdt/art/2026/art_346a63c7f2ce478395394e2dcb288157.html",
+          "status": "机构原件候选",
+          "engine": "360",
+          "parent": ""
+        },
+        {
+          "kind": "首轮地址重读",
+          "url": "http://www.mod.gov.cn/gfbw/qwfb/yw_214049/16506238.html",
+          "status": "无法读取或解析",
+          "engine": "",
+          "parent": ""
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "http://kjj.gnzrmzf.gov.cn/info/1116/23212.htm",
+          "status": "无法读取或解析",
+          "engine": "360",
+          "parent": ""
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://www.bbtnews.com.cn/2026/1216/614260.shtml",
+          "status": "待核正文",
+          "engine": "360",
+          "parent": ""
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://xinzhou.sxgov.cn/content/2026-12/17/content_13729094.htm",
+          "status": "边界日期缺少时刻",
+          "engine": "360",
+          "parent": ""
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "http://k.sina.com.cn/article_1887344341_707e96d502001yzfd.html",
+          "status": "待核正文",
+          "engine": "360",
+          "parent": ""
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://news.pedaily.cn/202612/573296.shtml",
+          "status": "重复文件或其他格式",
+          "engine": "360",
+          "parent": ""
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://spacenews.com/china-conducts-kinetica-1-sea-launch-kz-11-lofts-orbital-testbed-spacecraft/",
+          "status": "无法读取或解析",
+          "engine": "Yahoo JP",
+          "parent": ""
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://www.spacelaunchschedule.com/launch/kinetica-1-unknown-payload/",
+          "status": "日期未知或超出范围",
+          "engine": "Yahoo JP",
+          "parent": ""
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "http://k.sina.com.cn/article_1651428902_v626ece2602001mqz2.html",
+          "status": "待核正文",
+          "engine": "360",
+          "parent": ""
+        }
+      ]
+    }
+  },
+  "P0-6.6 联网": {
+    "climate": {
+      "queries": [
+        {
+          "engine": "Yahoo JP",
+          "query": "Copernicus November 2026 global temperature record official statement",
+          "role": "署名网站",
+          "state": "成功",
+          "raw": 10,
+          "fallback": "",
+          "hits": 7
+        },
+        {
+          "engine": "Yahoo JP",
+          "query": "NCEI November 2026 global temperature record official statement",
+          "role": "署名网站",
+          "state": "成功",
+          "raw": 10,
+          "fallback": "",
+          "hits": 4
+        },
+        {
+          "engine": "Yahoo JP",
+          "query": "Copernicus Climate Change Service November 2026 global temperature record official statement",
+          "role": "报道归因",
+          "state": "限流",
+          "raw": 0,
+          "fallback": "",
+          "hits": 0
+        },
+        {
+          "engine": "360",
+          "query": "Copernicus Climate Change Service November 2026 global temperature record official statement",
+          "role": "报道归因",
+          "state": "候选不足",
+          "raw": 7,
+          "fallback": "Yahoo JP · 限流",
+          "hits": 1
+        },
+        {
+          "engine": "Bing Web",
+          "query": "Copernicus Climate Change Service November 2026 global temperature record official statement",
+          "role": "报道归因",
+          "state": "无相关结果",
+          "raw": 10,
+          "fallback": "360 · 候选不足",
+          "hits": 0
+        },
+        {
+          "engine": "360",
+          "query": "site:climate.copernicus.eu November 2026 global temperature 2026",
+          "role": "官网限定",
+          "state": "无相关结果",
+          "raw": 2,
+          "fallback": "",
+          "hits": 0
+        },
+        {
+          "engine": "Bing Web",
+          "query": "site:climate.copernicus.eu November 2026 global temperature 2026",
+          "role": "官网限定",
+          "state": "无相关结果",
+          "raw": 10,
+          "fallback": "360 · 无相关结果",
+          "hits": 0
+        }
+      ],
+      "pages": [
+        {
+          "kind": "首轮地址重读",
+          "url": "https://climate.copernicus.eu/surface-air-temperature-november-2026",
+          "status": "发布日期不明",
+          "engine": "",
+          "detail": {
+            "resolved": "https://climate.copernicus.eu/surface-air-temperature-november-2026",
+            "byline": "",
+            "method": "HTML",
+            "stamp": "",
+            "characters": 17059
+          },
+          "reference": {
+            "url": "https://climate.copernicus.eu/november-2026-first-month-over-2degc-above-pre-industrial-levels",
+            "date": "2026-12-11"
+          },
+          "parent": ""
+        },
+        {
+          "kind": "首轮地址重读",
+          "url": "https://climate.copernicus.eu/copernicus-november-2026-first-month-record-exceed-2degc-above-pre-industrial-levels",
+          "status": "机构原件候选",
+          "engine": "",
+          "detail": {
+            "resolved": "https://climate.copernicus.eu/copernicus-november-2026-first-month-record-exceed-2degc-above-pre-industrial-levels",
+            "date_basis": "正文发布标记",
+            "byline": "",
+            "method": "HTML",
+            "stamp": "2026-12-09",
+            "characters": 14238
+          },
+          "parent": ""
+        },
+        {
+          "kind": "首轮地址重读",
+          "url": "https://climate.copernicus.eu/november-2026-first-month-over-2degc-above-pre-industrial-levels",
+          "status": "待核正文",
+          "engine": "",
+          "detail": {
+            "resolved": "https://climate.copernicus.eu/november-2026-first-month-over-2degc-above-pre-industrial-levels",
+            "date_basis": "正文发布标记",
+            "byline": "",
+            "method": "HTML",
+            "stamp": "2026-12-11",
+            "characters": 7828
+          },
+          "parent": ""
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://www.facebook.com/NOAA/posts/our-monthly-global-temperature-and-precipitation-report-for-november-2026-is-out/1594421666064311/",
+          "status": "访问受限",
+          "engine": "Yahoo JP",
+          "parent": ""
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://english.news.cn/europe/20261210/3c8946831b764494a132cec89c37e14f/c.html",
+          "status": "待核正文",
+          "engine": "360",
+          "detail": {
+            "resolved": "https://english.news.cn/europe/20261210/3c8946831b764494a132cec89c37e14f/c.html",
+            "date_basis": "publishdate",
+            "byline": "",
+            "method": "HTML",
+            "stamp": "2026-12-10",
+            "characters": 694
+          },
+          "parent": ""
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://www.facebook.com/CopernicusEU/posts/november-2026-sets-another-global-temperature-record-the-copernicus-climate-chan/1618239077011731/",
+          "status": "访问受限",
+          "engine": "Yahoo JP",
+          "parent": ""
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://www.facebook.com/MichaelMannScientist/posts/my-comments-on-the-record-november-2026-global-temperature-anomaly/1724560429037155/",
+          "status": "访问受限",
+          "engine": "Yahoo JP",
+          "parent": ""
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://defence-industry-space.ec.europa.eu/copernicus-november-2026-first-month-record-exceed-2degc-above-pre-industrial-levels-2026-12-10_en",
+          "status": "发布日期不明",
+          "engine": "Yahoo JP",
+          "detail": {
+            "resolved": "https://defence-industry-space.ec.europa.eu/copernicus-november-2026-first-month-record-exceed-2degc-above-pre-industrial-levels-2026-12-10_en",
+            "byline": "",
+            "method": "HTML",
+            "stamp": "",
+            "characters": 3358
+          },
+          "parent": ""
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://www.instagram.com/p/DgxGknUjxWH/",
+          "status": "访问受限",
+          "engine": "Yahoo JP",
+          "parent": ""
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://wmo.int/media/news/temperature-records-smashed-november",
+          "status": "待核正文",
+          "engine": "Yahoo JP",
+          "detail": {
+            "resolved": "https://wmo.int/media/news/temperature-records-smashed-november",
+            "date_basis": "article:published_time",
+            "byline": "",
+            "method": "HTML",
+            "stamp": "2026-12-11T14:07:58+01:00",
+            "characters": 231
+          },
+          "parent": ""
+        },
+        {
+          "kind": "站内 PDF 附件",
+          "url": "https://climate.copernicus.eu/sites/default/files/2026-12/C3S_Bulletin_temp_202611_FigH1_timeseries_annual_global_surface_temperature_anomalies_ref1850-1900_prediction.pdf",
+          "status": "发布日期不明",
+          "engine": "",
+          "detail": {
+            "resolved": "https://climate.copernicus.eu/sites/default/files/2026-12/C3S_Bulletin_temp_202611_FigH1_timeseries_annual_global_surface_temperature_anomalies_ref1850-1900_prediction.pdf",
+            "stamp": "",
+            "characters": 293,
+            "method": "PDF"
+          },
+          "parent": "https://climate.copernicus.eu/surface-air-temperature-november-2026"
+        },
+        {
+          "kind": "站内 PDF 附件",
+          "url": "https://climate.copernicus.eu/sites/default/files/2026-12/C3S_Bulletin_temp_202611_Fig3a_map_temperature_anomalies_global.pdf",
+          "status": "发布日期不明",
+          "engine": "",
+          "detail": {
+            "resolved": "https://climate.copernicus.eu/sites/default/files/2026-12/C3S_Bulletin_temp_202611_Fig3a_map_temperature_anomalies_global.pdf",
+            "stamp": "",
+            "characters": 200,
+            "method": "PDF"
+          },
+          "parent": "https://climate.copernicus.eu/surface-air-temperature-november-2026"
+        }
+      ]
+    },
+    "regulatory": {
+      "queries": [
+        {
+          "engine": "Yahoo JP",
+          "query": "Foundayo FDA approval type 2 diabetes December 2026 official statement",
+          "role": "署名网站",
+          "state": "成功",
+          "raw": 10,
+          "fallback": "",
+          "hits": 5
+        },
+        {
+          "engine": "Yahoo JP",
+          "query": "Lilly Foundayo FDA approval type 2 diabetes December 2026 official statement",
+          "role": "署名网站",
+          "state": "成功",
+          "raw": 10,
+          "fallback": "",
+          "hits": 3
+        },
+        {
+          "engine": "Yahoo JP",
+          "query": "Drugs Foundayo FDA approval type 2 diabetes December 2026 official statement",
+          "role": "署名网站",
+          "state": "限流",
+          "raw": 0,
+          "fallback": "",
+          "hits": 0
+        },
+        {
+          "engine": "360",
+          "query": "Drugs Foundayo FDA approval type 2 diabetes December 2026 official statement",
+          "role": "署名网站",
+          "state": "候选不足",
+          "raw": 6,
+          "fallback": "Yahoo JP · 限流",
+          "hits": 1
+        },
+        {
+          "engine": "Bing Web",
+          "query": "Drugs Foundayo FDA approval type 2 diabetes December 2026 official statement",
+          "role": "署名网站",
+          "state": "无相关结果",
+          "raw": 10,
+          "fallback": "360 · 候选不足",
+          "hits": 0
+        }
+      ],
+      "pages": [
+        {
+          "kind": "首轮地址重读",
+          "url": "https://investor.lilly.com/news-releases/news-release-details/fda-approves-lillys-foundayo-orforglipron-once-daily-glp-1-pill",
+          "status": "访问受限",
+          "engine": "",
+          "parent": ""
+        },
+        {
+          "kind": "首轮地址重读",
+          "url": "https://www.drugs.com/news/fda-clears-foundayo-type-2-diabetes-adding-second-glp-1-pill-option-132269.html",
+          "status": "访问受限",
+          "engine": "",
+          "parent": ""
+        },
+        {
+          "kind": "首轮地址重读",
+          "url": "https://investor.lilly.com/node/55426/pdf",
+          "status": "访问受限",
+          "engine": "",
+          "parent": ""
+        },
+        {
+          "kind": "首轮地址重读",
+          "url": "https://www.fda.gov/drugs/news-events-human-drugs/fda-approves-new-oral-glp-1-treatment-type-2-diabetes-mellitus",
+          "status": "地址失效 · HTTP 404",
+          "engine": "",
+          "parent": ""
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://www.wsj.com/health/pharma/eli-lillys-glp-1-pill-wins-approval-for-type-2-diabetes-22c14117",
+          "status": "访问受限",
+          "engine": "Yahoo JP",
+          "parent": ""
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://pharmacally.com/foundayo-fda-approval-type-2-diabetes-orforglipron/",
+          "status": "待核正文",
+          "engine": "Yahoo JP",
+          "detail": {
+            "resolved": "https://pharmacally.com/foundayo-fda-approval-type-2-diabetes-orforglipron/",
+            "date_basis": "article:published_time",
+            "byline": "Pharmacally",
+            "method": "HTML",
+            "stamp": "2026-12-12T12:25:28+00:00",
+            "characters": 5859
+          },
+          "parent": ""
+        },
+        {
+          "kind": "首轮地址重读",
+          "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/220934s008lbl.pdf",
+          "status": "发布日期不明",
+          "engine": "",
+          "detail": {
+            "resolved": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/220934s008lbl.pdf",
+            "stamp": "",
+            "characters": 116093,
+            "method": "PDF"
+          },
+          "parent": ""
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://www.instagram.com/p/Dg4E99YDZXT/",
+          "status": "访问受限",
+          "engine": "Yahoo JP",
+          "parent": ""
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://www.webmd.com/drugs/updates/foundayo-type-2-diabetes",
+          "status": "待核正文",
+          "engine": "Yahoo JP",
+          "detail": {
+            "resolved": "https://www.webmd.com/drugs/updates/foundayo-type-2-diabetes",
+            "byline": "Mary Windle, PharmD",
+            "method": "HTML",
+            "date_basis": "正文日期线索",
+            "stamp": "2026-12-14",
+            "characters": 4477
+          },
+          "parent": ""
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://english.pudong.gov.cn/2025-02/11/c_1075969.htm",
+          "status": "超出时间范围",
+          "engine": "360",
+          "detail": {
+            "resolved": "https://english.pudong.gov.cn/2025-02/11/c_1075969.htm",
+            "byline": "",
+            "method": "HTML",
+            "date_basis": "正文日期线索",
+            "stamp": "2025-02-11",
+            "characters": 6274
+          },
+          "parent": ""
+        }
+      ]
+    },
+    "tech": {
+      "queries": [
+        {
+          "engine": "Yahoo JP",
+          "query": "Google Gemini Live Duplex 1 launch December 2026 official statement",
+          "role": "署名网站",
+          "state": "限流",
+          "raw": 0,
+          "fallback": "",
+          "hits": 0
+        },
+        {
+          "engine": "360",
+          "query": "YouTube Gemini Live Duplex 1 launch December 2026 official statement",
+          "role": "署名网站",
+          "state": "成功",
+          "raw": 7,
+          "fallback": "",
+          "hits": 5
+        },
+        {
+          "engine": "360",
+          "query": "DeepMind Gemini Live Duplex 1 launch December 2026 official statement",
+          "role": "署名网站",
+          "state": "仅重复",
+          "raw": 7,
+          "fallback": "",
+          "hits": 0
+        },
+        {
+          "engine": "360",
+          "query": "Google Gemini Live Duplex 1 launch December 2026 official statement",
+          "role": "署名网站",
+          "state": "成功",
+          "raw": 7,
+          "fallback": "Yahoo JP · 限流",
+          "hits": 4
+        },
+        {
+          "engine": "Bing Web",
+          "query": "DeepMind Gemini Live Duplex 1 launch December 2026 official statement",
+          "role": "署名网站",
+          "state": "无相关结果",
+          "raw": 10,
+          "fallback": "360 · 仅重复",
+          "hits": 0
+        }
+      ],
+      "pages": [
+        {
+          "kind": "首轮地址重读",
+          "url": "https://www.youtube.com/watch?v=fUG4HaMqnek",
+          "status": "正文不足",
+          "engine": "",
+          "detail": {
+            "resolved": "https://www.youtube.com/watch?v=fUG4HaMqnek",
+            "date_basis": "datepublished",
+            "byline": "",
+            "method": "HTML",
+            "stamp": "2026-12-16T12:02:35-08:00",
+            "characters": 0
+          },
+          "parent": ""
+        },
+        {
+          "kind": "首轮地址重读",
+          "url": "https://deepmind.google/models/model-cards/gemini-live-duplex-1/",
+          "status": "机构原件候选",
+          "engine": "",
+          "detail": {
+            "resolved": "https://deepmind.google/models/model-cards/gemini-live-duplex-1/",
+            "date_basis": "正文发布标记",
+            "byline": "",
+            "method": "HTML",
+            "stamp": "2026-12-16",
+            "characters": 6516
+          },
+          "parent": ""
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://www.sohu.com/a/1115889369_114760?scm=10001.325_13-325_13.0.0-0-0-0-0.5_1334",
+          "status": "访问受限",
+          "engine": "360",
+          "parent": ""
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://www.yicai.com/news/103494126.html",
+          "status": "边界日期缺少时刻",
+          "engine": "360",
+          "detail": {
+            "resolved": "https://www.yicai.com/news/103494126.html",
+            "byline": "",
+            "method": "HTML",
+            "date_basis": "正文日期线索",
+            "stamp": "2026-12-17",
+            "characters": 809
+          },
+          "parent": ""
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://finance.sina.com.cn/stock/t/2026-12-17/doc-inkekntx1669552.shtml",
+          "status": "待核正文",
+          "engine": "360",
+          "detail": {
+            "resolved": "https://finance.sina.com.cn/stock/t/2026-12-17/doc-inkekntx1669552.shtml",
+            "date_basis": "article:published_time",
+            "byline": "",
+            "method": "HTML",
+            "stamp": "2026-12-17T04:34:04+08:00",
+            "characters": 2482
+          },
+          "parent": ""
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://www.cls.cn/detail/2559126",
+          "status": "访问受限",
+          "engine": "360",
+          "parent": ""
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://news.iresearch.cn/content/202612/576632.shtml",
+          "status": "待核正文",
+          "engine": "360",
+          "detail": {
+            "resolved": "https://news.iresearch.cn/content/202612/576632.shtml",
+            "date_basis": "article:published_time",
+            "byline": "",
+            "method": "HTML",
+            "stamp": "2026-12-11T18:09:56+08:00",
+            "characters": 1683
+          },
+          "parent": ""
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://www.ennews.com/news-96637.html",
+          "status": "超出时间范围",
+          "engine": "360",
+          "detail": {
+            "resolved": "https://www.ennews.com/news-96637.html",
+            "date_basis": "article:published_time",
+            "byline": "高艺娜",
+            "method": "HTML",
+            "stamp": "2025-04-17 14:16:57",
+            "characters": 1510
+          },
+          "parent": ""
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://www.163.com/dy/article/LDR3UDGL05198CJN.html?spss=dy_author",
+          "status": "待核正文",
+          "engine": "360",
+          "detail": {
+            "resolved": "https://www.163.com/dy/article/LDR3UDGL05198CJN.html?spss=dy_author",
+            "date_basis": "article:published_time",
+            "byline": "网易",
+            "method": "HTML",
+            "stamp": "2026-12-11T01:21:01+08:00",
+            "characters": 5764
+          },
+          "parent": ""
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://finance.sina.com.cn/stock/t/2026-12-11/doc-inkcstwc5188265.shtml",
+          "status": "待核正文",
+          "engine": "360",
+          "detail": {
+            "resolved": "https://finance.sina.com.cn/stock/t/2026-12-11/doc-inkcstwc5188265.shtml",
+            "date_basis": "article:published_time",
+            "byline": "",
+            "method": "HTML",
+            "stamp": "2026-12-11T01:24:37+08:00",
+            "characters": 2759
+          },
+          "parent": ""
+        }
+      ]
+    },
+    "rates": {
+      "queries": [
+        {
+          "engine": "Yahoo JP",
+          "query": "Federal Open Market Committee Federal Reserve December interest rate decision 2026 official statement",
+          "role": "机构",
+          "state": "成功",
+          "raw": 10,
+          "fallback": "",
+          "hits": 7
+        },
+        {
+          "engine": "Yahoo JP",
+          "query": "Federal Reserve Bank of New York Federal Reserve December interest rate decision 2026 official statement",
+          "role": "机构",
+          "state": "成功",
+          "raw": 10,
+          "fallback": "",
+          "hits": 3
+        },
+        {
+          "engine": "Yahoo JP",
+          "query": "FRASER Federal Reserve December interest rate decision 2026 official statement",
+          "role": "署名网站",
+          "state": "成功",
+          "raw": 10,
+          "fallback": "",
+          "hits": 2
+        }
+      ],
+      "pages": [
+        {
+          "kind": "首轮地址重读",
+          "url": "https://fraser.stlouisfed.org/title/677/item/743873/content/pdf/monetary20261209a1",
+          "status": "连接或读取超时",
+          "engine": "",
+          "parent": ""
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://www.aljazeera.com/economy/2026/12/9/us-federal-reserve-raises-interest-rates-in-final-meeting-of-the-year",
+          "status": "媒体自采线索",
+          "engine": "Yahoo JP",
+          "detail": {
+            "resolved": "https://www.aljazeera.com/economy/2026/12/9/us-federal-reserve-raises-interest-rates-in-final-meeting-of-the-year",
+            "date_basis": "json-ld · 发布日期",
+            "byline": "Andy Hirschfeld",
+            "method": "HTML",
+            "stamp": "2026-12-09T19:07:51Z",
+            "characters": 5263
+          },
+          "parent": ""
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://www.cnbc.com/2026/12/09/fed-rate-decision-december-2026-live-updates.html",
+          "status": "待核正文",
+          "engine": "Yahoo JP",
+          "detail": {
+            "resolved": "https://www.cnbc.com/2026/12/09/fed-rate-decision-december-2026-live-updates.html",
+            "date_basis": "article:published_time",
+            "byline": "Jeff Cox",
+            "method": "HTML",
+            "stamp": "2026-12-09T12:03:40+0000",
+            "characters": 43930
+          },
+          "parent": ""
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+          "status": "发布日期不明",
+          "engine": "Yahoo JP",
+          "detail": {
+            "resolved": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+            "byline": "",
+            "method": "HTML",
+            "stamp": "",
+            "characters": 3838
+          },
+          "parent": ""
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://www.usbank.com/investing/financial-perspectives/market-news/federal-reserve-interest-rate.html",
+          "status": "待核正文",
+          "engine": "Yahoo JP",
+          "detail": {
+            "resolved": "https://www.usbank.com/investing/financial-perspectives/market-news/federal-reserve-interest-rate.html",
+            "date_basis": "article:published_time",
+            "byline": "",
+            "method": "HTML",
+            "stamp": "2026-12-09T22:35:00.000Z",
+            "characters": 13047
+          },
+          "parent": ""
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://www.newyorkfed.org/newsevents/speeches/2026/wil260112",
+          "status": "超出时间范围",
+          "engine": "Yahoo JP",
+          "detail": {
+            "resolved": "https://www.newyorkfed.org/newsevents/speeches/2026/wil260112",
+            "byline": "",
+            "method": "HTML",
+            "date_basis": "正文日期线索",
+            "stamp": "2026-01-12",
+            "characters": 10607
+          },
+          "parent": ""
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://www.federalreserve.gov/monetarypolicy/fomcpresconf20261209.htm",
+          "status": "发布日期不明",
+          "engine": "Yahoo JP",
+          "detail": {
+            "resolved": "https://www.federalreserve.gov/monetarypolicy/fomcpresconf20261209.htm",
+            "byline": "",
+            "method": "HTML",
+            "stamp": "",
+            "characters": 1707
+          },
+          "parent": ""
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://www.bbc.com/news/live/cwrkg185vgx5t",
+          "status": "待核正文",
+          "engine": "Yahoo JP",
+          "detail": {
+            "resolved": "https://www.bbc.com/news/live/cwrkg185vgx5t",
+            "date_basis": "json-ld · 发布日期",
+            "byline": "BBC News",
+            "method": "HTML",
+            "stamp": "2026-12-09T18:02:49.393Z",
+            "characters": 1269
+          },
+          "parent": ""
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://www.chase.com/personal/investments/learning-and-insights/article/will-the-federal-reserve-hike-rates-at-december-2026-fomc-meeting",
+          "status": "超出时间范围",
+          "engine": "Yahoo JP",
+          "detail": {
+            "resolved": "https://www.chase.com/personal/investments/learning-and-insights/article/will-the-federal-reserve-hike-rates-at-december-2026-fomc-meeting",
+            "date_basis": "json-ld · 发布日期",
+            "byline": "Sergei Klebnikov",
+            "method": "HTML",
+            "stamp": "2026-12-02",
+            "characters": 10553
+          },
+          "parent": ""
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://www.youtube.com/watch?v=9-jyUdtJiUA",
+          "status": "正文不足",
+          "engine": "Yahoo JP",
+          "detail": {
+            "resolved": "https://www.youtube.com/watch?v=9-jyUdtJiUA",
+            "date_basis": "datepublished",
+            "byline": "",
+            "method": "HTML",
+            "stamp": "2026-12-09T05:29:10-08:00",
+            "characters": 0
+          },
+          "parent": ""
+        },
+        {
+          "kind": "暂时失败重试",
+          "url": "https://fraser.stlouisfed.org/title/677/item/743873/content/pdf/monetary20261209a1",
+          "status": "连接或读取超时",
+          "engine": "",
+          "detail": {},
+          "parent": "https://fraser.stlouisfed.org/title/677/item/743873/content/pdf/monetary20261209a1"
+        }
+      ]
+    },
+    "rights": {
+      "queries": [
+        {
+          "engine": "Yahoo JP",
+          "query": "National Association of Broadcasters Netflix FIFA World Cup US broadcasting rights 2026 official statement",
+          "role": "机构",
+          "state": "成功",
+          "raw": 10,
+          "fallback": "",
+          "hits": 10
+        },
+        {
+          "engine": "Yahoo JP",
+          "query": "ESPN Netflix FIFA World Cup US broadcasting rights 2026 official statement",
+          "role": "署名网站",
+          "state": "成功",
+          "raw": 10,
+          "fallback": "",
+          "hits": 7
+        },
+        {
+          "engine": "Yahoo JP",
+          "query": "New York Post Netflix FIFA World Cup US broadcasting rights 2026 official statement",
+          "role": "报道归因",
+          "state": "成功",
+          "raw": 10,
+          "fallback": "",
+          "hits": 5
+        },
+        {
+          "engine": "Yahoo JP",
+          "query": "site:nab.org Netflix FIFA World Cup 2026",
+          "role": "官网限定",
+          "state": "无相关结果",
+          "raw": 4,
+          "fallback": "",
+          "hits": 0
+        },
+        {
+          "engine": "Yahoo JP",
+          "query": "site:www.espn.com Netflix FIFA World Cup 2026",
+          "role": "官网限定",
+          "state": "成功",
+          "raw": 10,
+          "fallback": "",
+          "hits": 5
+        },
+        {
+          "engine": "360",
+          "query": "site:nab.org Netflix FIFA World Cup 2026",
+          "role": "官网限定",
+          "state": "无结果",
+          "raw": 0,
+          "fallback": "Yahoo JP · 无相关结果",
+          "hits": 0
+        },
+        {
+          "engine": "Bing Web",
+          "query": "site:nab.org Netflix FIFA World Cup 2026",
+          "role": "官网限定",
+          "state": "无相关结果",
+          "raw": 5,
+          "fallback": "360 · 无结果",
+          "hits": 0
+        }
+      ],
+      "pages": [
+        {
+          "kind": "首轮地址重读",
+          "url": "http://www.espn.com/soccer/story/_/id/50752979/netflix-wins-us-world-cup-broadcast-rights-2030-2034-ap-sources",
+          "status": "空响应",
+          "engine": "",
+          "parent": ""
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://www.espn.com/soccer/story/_/id/50173561/netflix-buys-2030-world-cup-broadcast-rights-cohost-defending-champion-spain",
+          "status": "空响应",
+          "engine": "Yahoo JP",
+          "parent": ""
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://www.espn.com/soccer/story/_/id/43075385/netflix-fifa-agree-deal-women-world-cup-2027-2031",
+          "status": "空响应",
+          "engine": "Yahoo JP",
+          "parent": ""
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://www.facebook.com/61582869292209/posts/the-national-association-of-broadcasters-has-slammed-fifa-over-its-decision-to-r/122150435697095643/",
+          "status": "访问受限",
+          "engine": "Yahoo JP",
+          "parent": ""
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://sports.yahoo.com/sports-business/articles/netflix-reportedly-wins-world-cup-233450240.html",
+          "status": "超出时间范围",
+          "engine": "Yahoo JP",
+          "detail": {
+            "resolved": "https://sports.yahoo.com/sports-business/articles/netflix-reportedly-wins-world-cup-233450240.html",
+            "date_basis": "json-ld · 发布日期",
+            "byline": "Kyle Bonn",
+            "method": "HTML",
+            "stamp": "2026-12-17T21:22:00Z",
+            "characters": 187
+          },
+          "parent": ""
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://www.enca.com/business/netflix-wins-us-broadcasting-rights-world-cup",
+          "status": "待核正文",
+          "engine": "Yahoo JP",
+          "detail": {
+            "resolved": "https://www.enca.com/business/netflix-wins-us-broadcasting-rights-world-cup",
+            "date_basis": "json-ld · 发布日期",
+            "byline": "eNCA",
+            "method": "HTML",
+            "stamp": "2026-12-12",
+            "characters": 2607
+          },
+          "parent": ""
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://www.facebook.com/cnbc/videos/cnbcs-alex-sherman-reports-that-netflix-has-won-exclusive-broadcast-rights-in-th/2074216806621663/",
+          "status": "访问受限",
+          "engine": "Yahoo JP",
+          "parent": ""
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://www.nytimes.com/2026/12/11/business/netflix-fifa-world-cup-media-rights.html",
+          "status": "访问受限 · HTTP 403",
+          "engine": "Yahoo JP",
+          "parent": ""
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://sports.yahoo.com/nfl/article/netflixs-world-cup-deal-should-get-the-attention-of-every-nfl-fan-155044618.html",
+          "status": "正文不足",
+          "engine": "Yahoo JP",
+          "detail": {
+            "resolved": "https://sports.yahoo.com/nfl/article/netflixs-world-cup-deal-should-get-the-attention-of-every-nfl-fan-155044618.html",
+            "date_basis": "json-ld · 发布日期",
+            "byline": "Jay Busbee",
+            "method": "HTML",
+            "stamp": "2026-12-15T16:02:50Z",
+            "characters": 73
+          },
+          "parent": ""
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://www.theguardian.com/football/2026/dec/14/world-cup-broadcast-rights-us-netflix-fox",
+          "status": "待核正文",
+          "engine": "Yahoo JP",
+          "detail": {
+            "resolved": "https://www.theguardian.com/football/2026/dec/14/world-cup-broadcast-rights-us-netflix-fox",
+            "date_basis": "json-ld · 发布日期",
+            "byline": "Leander Schaerlaeckens",
+            "method": "HTML",
+            "stamp": "2026-12-14T12:17:33.000Z",
+            "characters": 5451
+          },
+          "parent": ""
+        },
+        {
+          "kind": "暂时失败重试",
+          "url": "http://www.espn.com/soccer/story/_/id/50752979/netflix-wins-us-world-cup-broadcast-rights-2030-2034-ap-sources",
+          "status": "空响应",
+          "engine": "",
+          "detail": {},
+          "parent": "http://www.espn.com/soccer/story/_/id/50752979/netflix-wins-us-world-cup-broadcast-rights-2030-2034-ap-sources"
+        },
+        {
+          "kind": "暂时失败重试",
+          "url": "https://www.espn.com/soccer/story/_/id/50173561/netflix-buys-2030-world-cup-broadcast-rights-cohost-defending-champion-spain",
+          "status": "空响应",
+          "engine": "Yahoo JP",
+          "detail": {},
+          "parent": "https://www.espn.com/soccer/story/_/id/50173561/netflix-buys-2030-world-cup-broadcast-rights-cohost-defending-champion-spain"
+        },
+        {
+          "kind": "暂时失败重试",
+          "url": "https://www.espn.com/soccer/story/_/id/43075385/netflix-fifa-agree-deal-women-world-cup-2027-2031",
+          "status": "空响应",
+          "engine": "Yahoo JP",
+          "detail": {},
+          "parent": "https://www.espn.com/soccer/story/_/id/43075385/netflix-fifa-agree-deal-women-world-cup-2027-2031"
+        }
+      ]
+    },
+    "launch": {
+      "queries": [
+        {
+          "engine": "360",
+          "query": "北京微纳星空科技股份有限公司 力箭一号遥十六海上发射 2026 官方 发布",
+          "role": "合作及研制机构",
+          "state": "成功",
+          "raw": 7,
+          "fallback": "",
+          "hits": 6
+        },
+        {
+          "engine": "Yahoo JP",
+          "query": "Ministry of Industry Kinetica-1 Y16 sea launch 2026 official statement",
+          "role": "机构",
+          "state": "成功",
+          "raw": 10,
+          "fallback": "",
+          "hits": 4
+        },
+        {
+          "engine": "Yahoo JP",
+          "query": "CAS Space Kinetica-1 Y16 sea launch 2026 official statement",
+          "role": "关联主体",
+          "state": "候选不足",
+          "raw": 10,
+          "fallback": "",
+          "hits": 1
+        },
+        {
+          "engine": "360",
+          "query": "CAS Space Kinetica-1 Y16 sea launch 2026 official statement",
+          "role": "关联主体",
+          "state": "无相关结果",
+          "raw": 7,
+          "fallback": "Yahoo JP · 候选不足",
+          "hits": 0
+        },
+        {
+          "engine": "360",
+          "query": "site:gov.cn \"中国移动03星\" 2026-12",
+          "role": "公共记录",
+          "state": "成功",
+          "raw": 7,
+          "fallback": "",
+          "hits": 2
+        },
+        {
+          "engine": "Bing Web",
+          "query": "CAS Space Kinetica-1 Y16 sea launch 2026 official statement",
+          "role": "关联主体",
+          "state": "无相关结果",
+          "raw": 10,
+          "fallback": "360 · 无相关结果",
+          "hits": 0
+        }
+      ],
+      "pages": [
+        {
+          "kind": "参与方补搜",
+          "url": "https://www.miit.gov.cn/xwfb/gxdt/sjdt/art/2026/art_346a63c7f2ce478395394e2dcb288157.html",
+          "status": "机构原件候选",
+          "engine": "360",
+          "detail": {
+            "resolved": "https://www.miit.gov.cn/xwfb/gxdt/sjdt/art/2026/art_346a63c7f2ce478395394e2dcb288157.html",
+            "date_basis": "正文发布标记",
+            "byline": "",
+            "method": "HTML",
+            "stamp": "2026-12-17T10:19+08:00",
+            "characters": 329
+          },
+          "parent": ""
+        },
+        {
+          "kind": "首轮地址重读",
+          "url": "http://www.mod.gov.cn/gfbw/qwfb/yw_214049/16506238.html",
+          "status": "证书校验失败",
+          "engine": "",
+          "parent": ""
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "http://kjj.gnzrmzf.gov.cn/info/1116/23212.htm",
+          "status": "证书校验失败",
+          "engine": "360",
+          "parent": ""
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://www.bbtnews.com.cn/2026/1216/614260.shtml",
+          "status": "待核正文",
+          "engine": "360",
+          "detail": {
+            "resolved": "https://www.bbtnews.com.cn/2026/1216/614260.shtml",
+            "byline": "",
+            "method": "HTML",
+            "date_basis": "正文日期线索",
+            "stamp": "2026-12-16",
+            "characters": 1126
+          },
+          "parent": ""
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://xinzhou.sxgov.cn/content/2026-12/17/content_13729094.htm",
+          "status": "边界日期缺少时刻",
+          "engine": "360",
+          "detail": {
+            "resolved": "https://xinzhou.sxgov.cn/content/2026-12/17/content_13729094.htm",
+            "date_basis": "正文发布标记",
+            "byline": "",
+            "method": "HTML",
+            "stamp": "2026-12-17",
+            "characters": 1317
+          },
+          "parent": ""
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "http://k.sina.com.cn/article_1887344341_707e96d502001yzfd.html",
+          "status": "待核正文",
+          "engine": "360",
+          "detail": {
+            "resolved": "https://k.sina.com.cn/article_1887344341_707e96d502001yzfd.html",
+            "date_basis": "article:published_time",
+            "byline": "观察者网",
+            "method": "HTML",
+            "stamp": "2026-12-16 14:24:47",
+            "characters": 1655
+          },
+          "parent": ""
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://news.pedaily.cn/202612/573296.shtml",
+          "status": "重复文件或其他格式",
+          "engine": "360",
+          "detail": {
+            "resolved": "https://news.pedaily.cn/202612/573296.shtml",
+            "date_basis": "article:published_time",
+            "byline": "",
+            "method": "HTML",
+            "stamp": "2026-12-16T17:27:00+08:00",
+            "characters": 1619
+          },
+          "parent": ""
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://spacenews.com/china-conducts-kinetica-1-sea-launch-kz-11-lofts-orbital-testbed-spacecraft/",
+          "status": "连接或读取超时",
+          "engine": "Yahoo JP",
+          "parent": ""
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://www.spacelaunchschedule.com/launch/kinetica-1-unknown-payload/",
+          "status": "发布日期不明",
+          "engine": "Yahoo JP",
+          "detail": {
+            "resolved": "https://www.spacelaunchschedule.com/launch/kinetica-1-tiangang-group-01/",
+            "byline": "",
+            "method": "HTML",
+            "stamp": "",
+            "characters": 5679
+          },
+          "parent": ""
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "http://k.sina.com.cn/article_1651428902_v626ece2602001mqz2.html",
+          "status": "待核正文",
+          "engine": "360",
+          "detail": {
+            "resolved": "https://k.sina.com.cn/article_1651428902_v626ece2602001mqz2.html",
+            "date_basis": "article:published_time",
+            "byline": "21世纪经济报道",
+            "method": "HTML",
+            "stamp": "2026-12-16 16:44:00",
+            "characters": 2248
+          },
+          "parent": ""
+        },
+        {
+          "kind": "轻量原文",
+          "url": "https://www.spacelaunchschedule.com/launch/kinetica-1-tiangang-group-01/?amp",
+          "status": "超出时间范围",
+          "engine": "Yahoo JP",
+          "detail": {
+            "resolved": "https://www.spacelaunchschedule.com/launch/kinetica-1-tiangang-group-01/?amp",
+            "date_basis": "article:published_time",
+            "byline": "Space Launch Schedule",
+            "method": "HTML",
+            "stamp": "2024-12-01T01:49:00-05:00",
+            "characters": 645
+          },
+          "parent": "https://www.spacelaunchschedule.com/launch/kinetica-1-tiangang-group-01/"
+        },
+        {
+          "kind": "暂时失败重试",
+          "url": "https://spacenews.com/china-conducts-kinetica-1-sea-launch-kz-11-lofts-orbital-testbed-spacecraft/",
+          "status": "访问受限",
+          "engine": "Yahoo JP",
+          "detail": {},
+          "parent": "https://spacenews.com/china-conducts-kinetica-1-sea-launch-kz-11-lofts-orbital-testbed-spacecraft/"
+        }
+      ]
+    }
+  }
+}

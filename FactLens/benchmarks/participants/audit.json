@@ -1,0 +1,842 @@
+{
+  "默认补搜": {
+    "rights": {
+      "queries": [
+        {
+          "query": "National Association of Broadcasters Netflix FIFA World Cup US broadcasting rights 2026 official statement",
+          "role": "机构",
+          "state": "成功",
+          "hits": 8
+        },
+        {
+          "query": "ESPN Netflix FIFA World Cup US broadcasting rights 2026 official statement",
+          "role": "署名网站",
+          "state": "成功",
+          "hits": 8
+        },
+        {
+          "query": "New York Post Netflix FIFA World Cup US broadcasting rights 2026 official statement",
+          "role": "报道归因",
+          "state": "成功",
+          "hits": 8
+        },
+        {
+          "query": "site:nab.org Netflix FIFA World Cup 2026",
+          "role": "官网限定",
+          "state": "无候选",
+          "hits": 0
+        },
+        {
+          "query": "site:www.espn.com Netflix FIFA World Cup 2026",
+          "role": "官网限定",
+          "state": "无候选",
+          "hits": 0
+        }
+      ],
+      "pages": [
+        {
+          "kind": "首轮地址重读",
+          "url": "http://www.espn.com/soccer/story/_/id/50752979/netflix-wins-us-world-cup-broadcast-rights-2030-2034-ap-sources",
+          "status": "正文不足"
+        }
+      ]
+    },
+    "launch": {
+      "queries": [
+        {
+          "query": "北京微纳星空科技股份有限公司 力箭一号遥十六海上发射 2026 官方 发布",
+          "role": "合作及研制机构",
+          "state": "成功",
+          "hits": 8
+        },
+        {
+          "query": "Ministry of Industry Kinetica-1 Y16 sea launch 2026 official statement",
+          "role": "机构",
+          "state": "成功",
+          "hits": 8
+        },
+        {
+          "query": "CAS Space Kinetica-1 Y16 sea launch 2026 official statement",
+          "role": "关联主体",
+          "state": "成功",
+          "hits": 8
+        },
+        {
+          "query": "site:gov.cn \"中国移动03星\" 2026-12",
+          "role": "公共记录",
+          "state": "成功",
+          "hits": 3
+        },
+        {
+          "query": "site:www.cas.org Kinetica-1 Y16 sea launch 2026",
+          "role": "官网限定",
+          "state": "无候选",
+          "hits": 0
+        }
+      ],
+      "pages": [
+        {
+          "kind": "首轮地址重读",
+          "url": "http://www.mod.gov.cn/gfbw/qwfb/yw_214049/16506238.html",
+          "status": "无法读取或解析"
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://www.gov.cn/",
+          "status": "日期未知或超出范围"
+        }
+      ]
+    },
+    "rates": {
+      "queries": [
+        {
+          "query": "Federal Open Market Committee Federal Reserve December interest rate decision 2026 official statement",
+          "role": "机构",
+          "state": "成功",
+          "hits": 8
+        },
+        {
+          "query": "Federal Reserve Bank of New York Federal Reserve December interest rate decision 2026 official statement",
+          "role": "机构",
+          "state": "成功",
+          "hits": 8
+        },
+        {
+          "query": "FRASER Federal Reserve December interest rate decision 2026 official statement",
+          "role": "署名网站",
+          "state": "成功",
+          "hits": 8
+        }
+      ],
+      "pages": [
+        {
+          "kind": "首轮地址重读",
+          "url": "https://fraser.stlouisfed.org/title/677/item/743873/content/pdf/monetary20261209a1",
+          "status": "无法读取或解析"
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://dictionary.cambridge.org/zhs/%E8%AF%8D%E5%85%B8/%E8%8B%B1%E8%AF%AD-%E6%B1%89%E8%AF%AD-%E7%AE%80%E4%BD%93/federal",
+          "status": "无法读取或解析"
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://baike.baidu.com/item/federal/9372392",
+          "status": "无法读取或解析"
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://www.iciba.com/word?w=federal",
+          "status": "日期未知或超出范围"
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://dictionary.cambridge.org/zhs/%E8%AF%8D%E5%85%B8/%E8%8B%B1%E8%AF%AD/federal",
+          "status": "无法读取或解析"
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://wenku.baidu.com/view/db5504e69f6648d7c1c708a1284ac850ac020456.html",
+          "status": "无法读取或解析"
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://www.collinsdictionary.com/zh/dictionary/english/federal",
+          "status": "无法读取或解析"
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://www.collinsdictionary.com/zh/%E8%8B%B1%E8%AF%AD%E5%AD%A6%E4%B9%A0/federal",
+          "status": "无法读取或解析"
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://www.merriam-webster.com/dictionary/federal",
+          "status": "无法读取或解析"
+        }
+      ]
+    },
+    "climate": {
+      "queries": [
+        {
+          "query": "Copernicus November 2026 global temperature record official statement",
+          "role": "署名网站",
+          "state": "成功",
+          "hits": 8
+        },
+        {
+          "query": "NCEI November 2026 global temperature record official statement",
+          "role": "署名网站",
+          "state": "成功",
+          "hits": 8
+        },
+        {
+          "query": "Copernicus Climate Change Service November 2026 global temperature record official statement",
+          "role": "报道归因",
+          "state": "成功",
+          "hits": 8
+        },
+        {
+          "query": "site:www.copernicus.eu November 2026 global temperature 2026",
+          "role": "官网限定",
+          "state": "无候选",
+          "hits": 0
+        },
+        {
+          "query": "site:www.ncei.noaa.gov November 2026 global temperature 2026",
+          "role": "官网限定",
+          "state": "无候选",
+          "hits": 0
+        }
+      ],
+      "pages": [
+        {
+          "kind": "首轮地址重读",
+          "url": "https://climate.copernicus.eu/surface-air-temperature-november-2026",
+          "status": "日期未知或超出范围"
+        },
+        {
+          "kind": "首轮地址重读",
+          "url": "https://climate.copernicus.eu/copernicus-november-2026-first-month-record-exceed-2degc-above-pre-industrial-levels",
+          "status": "机构原件候选"
+        },
+        {
+          "kind": "首轮地址重读",
+          "url": "https://climate.copernicus.eu/november-2026-first-month-over-2degc-above-pre-industrial-levels",
+          "status": "待核正文"
+        }
+      ]
+    },
+    "regulatory": {
+      "queries": [
+        {
+          "query": "Foundayo FDA approval type 2 diabetes December 2026 official statement",
+          "role": "署名网站",
+          "state": "成功",
+          "hits": 8
+        },
+        {
+          "query": "Lilly Foundayo FDA approval type 2 diabetes December 2026 official statement",
+          "role": "署名网站",
+          "state": "成功",
+          "hits": 8
+        },
+        {
+          "query": "Drugs Foundayo FDA approval type 2 diabetes December 2026 official statement",
+          "role": "署名网站",
+          "state": "成功",
+          "hits": 8
+        },
+        {
+          "query": "site:www.lilly.com Foundayo FDA approval type 2026",
+          "role": "官网限定",
+          "state": "无候选",
+          "hits": 0
+        },
+        {
+          "query": "site:www.drugs.com Foundayo FDA approval type 2026",
+          "role": "官网限定",
+          "state": "无候选",
+          "hits": 0
+        }
+      ],
+      "pages": [
+        {
+          "kind": "首轮地址重读",
+          "url": "https://investor.lilly.com/news-releases/news-release-details/fda-approves-lillys-foundayo-orforglipron-once-daily-glp-1-pill",
+          "status": "无法读取或解析"
+        },
+        {
+          "kind": "首轮地址重读",
+          "url": "https://www.drugs.com/news/fda-clears-foundayo-type-2-diabetes-adding-second-glp-1-pill-option-132269.html",
+          "status": "无法读取或解析"
+        },
+        {
+          "kind": "首轮地址重读",
+          "url": "https://investor.lilly.com/node/55426/pdf",
+          "status": "无法读取或解析"
+        },
+        {
+          "kind": "首轮地址重读",
+          "url": "https://www.fda.gov/drugs/news-events-human-drugs/fda-approves-new-oral-glp-1-treatment-type-2-diabetes-mellitus",
+          "status": "无法读取或解析"
+        },
+        {
+          "kind": "首轮地址重读",
+          "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/220934s008lbl.pdf",
+          "status": "日期未知或超出范围"
+        },
+        {
+          "kind": "首轮地址重读",
+          "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/220934s002lbl.pdf",
+          "status": "日期未知或超出范围"
+        }
+      ]
+    },
+    "tech": {
+      "queries": [
+        {
+          "query": "Google Gemini Live Duplex 1 launch December 2026 official statement",
+          "role": "署名网站",
+          "state": "成功",
+          "hits": 6
+        },
+        {
+          "query": "YouTube Gemini Live Duplex 1 launch December 2026 official statement",
+          "role": "署名网站",
+          "state": "成功",
+          "hits": 6
+        },
+        {
+          "query": "DeepMind Gemini Live Duplex 1 launch December 2026 official statement",
+          "role": "署名网站",
+          "state": "成功",
+          "hits": 8
+        },
+        {
+          "query": "site:www.google.com.hk Gemini Live Duplex 1 2026",
+          "role": "官网限定",
+          "state": "无候选",
+          "hits": 0
+        },
+        {
+          "query": "site:about.youtube Gemini Live Duplex 1 2026",
+          "role": "官网限定",
+          "state": "无候选",
+          "hits": 0
+        },
+        {
+          "query": "site:deepmind.google Gemini Live Duplex 1 2026",
+          "role": "官网限定",
+          "state": "成功",
+          "hits": 1
+        }
+      ],
+      "pages": [
+        {
+          "kind": "首轮地址重读",
+          "url": "https://www.youtube.com/watch?v=fUG4HaMqnek",
+          "status": "正文不足"
+        },
+        {
+          "kind": "首轮地址重读",
+          "url": "https://deepmind.google/models/model-cards/gemini-live-duplex-1/",
+          "status": "机构原件候选"
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://deepmind.google/models/gemini/",
+          "status": "正文不足"
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://news.qq.com/rain/a/20261130A0DMKK00",
+          "status": "日期未知或超出范围"
+        }
+      ]
+    }
+  },
+  "公开搜索回放": {
+    "rights": {
+      "queries": [
+        {
+          "query": "National Association of Broadcasters Netflix FIFA World Cup US broadcasting rights 2026 official statement",
+          "role": "机构",
+          "state": "成功",
+          "hits": 12
+        },
+        {
+          "query": "ESPN Netflix FIFA World Cup US broadcasting rights 2026 official statement",
+          "role": "署名网站",
+          "state": "成功",
+          "hits": 12
+        },
+        {
+          "query": "New York Post Netflix FIFA World Cup US broadcasting rights 2026 official statement",
+          "role": "报道归因",
+          "state": "成功",
+          "hits": 12
+        },
+        {
+          "query": "site:nab.org Netflix FIFA World Cup 2026",
+          "role": "官网限定",
+          "state": "成功",
+          "hits": 12
+        }
+      ],
+      "pages": [
+        {
+          "kind": "参与方补搜",
+          "url": "https://advocacy.nab.org/documents/newsroom/pressRelease.asp?id=7591",
+          "status": "机构原件候选"
+        },
+        {
+          "kind": "首轮地址重读",
+          "url": "http://www.espn.com/soccer/story/_/id/50752979/netflix-wins-us-world-cup-broadcast-rights-2030-2034-ap-sources",
+          "status": "正文不足"
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://www.blog.nab.org/2026/12/04/the-world-cup-should-not-be-the-next-sporting-event-behind-a-paywall/",
+          "status": "正文匹配不足"
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://apnews.com/article/c97c8978923a982ab7b4cce6052d41ef",
+          "status": "无法读取或解析"
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://www.axios.com/2026/12/11/netflix-mens-fifa-world-cup-rights-2030-2034",
+          "status": "无法读取或解析"
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://apnews.com/article/a6b8a97a87f50a16f09a32ae26b90735",
+          "status": "无法读取或解析"
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://apnews.com/article/47e9c55284763be646597b4b42e0cf0b",
+          "status": "无法读取或解析"
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://about.netflix.com/en/news/world-cup-on-netflix-new-chapter-for-soccer-fans",
+          "status": "日期未知或超出范围"
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://sports.yahoo.com/soccer/articles/netflix-wins-rights-fifa-world-162912987.html",
+          "status": "待核正文"
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://www.netflix.com/tudum/features/fifa-world-cup-netflix-2030-2034?inapp=true-65",
+          "status": "无法读取或解析"
+        }
+      ]
+    },
+    "launch": {
+      "queries": [
+        {
+          "query": "北京微纳星空科技股份有限公司 力箭一号遥十六海上发射 2026 官方 发布",
+          "role": "合作及研制机构",
+          "state": "成功",
+          "hits": 12
+        },
+        {
+          "query": "Ministry of Industry Kinetica-1 Y16 sea launch 2026 official statement",
+          "role": "机构",
+          "state": "成功",
+          "hits": 12
+        },
+        {
+          "query": "CAS Space Kinetica-1 Y16 sea launch 2026 official statement",
+          "role": "关联主体",
+          "state": "成功",
+          "hits": 12
+        },
+        {
+          "query": "site:gov.cn \"中国移动03星\" 2026-12",
+          "role": "公共记录",
+          "state": "成功",
+          "hits": 12
+        },
+        {
+          "query": "site:www.minospace.cn 力箭一号遥十六海上发射 2026",
+          "role": "官网限定",
+          "state": "成功",
+          "hits": 12
+        },
+        {
+          "query": "site:www.space.com Kinetica-1 Y16 sea launch 2026",
+          "role": "官网限定",
+          "state": "成功",
+          "hits": 12
+        }
+      ],
+      "pages": [
+        {
+          "kind": "参与方补搜",
+          "url": "https://www.guangzhou.gov.cn/content/a7b8281e-914d-4fdf-ae9d-736acf9ead79",
+          "status": "重复文件或其他格式"
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://www.miit.gov.cn/xwfb/gxdt/sjdt/art/2026/art_346a63c7f2ce478395394e2dcb288157.html",
+          "status": "机构原件候选"
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://www.minospace.cn/news_detail.html?id=265",
+          "status": "机构原件候选"
+        },
+        {
+          "kind": "首轮地址重读",
+          "url": "http://www.mod.gov.cn/gfbw/qwfb/yw_214049/16506238.html",
+          "status": "无法读取或解析"
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://www.minospace.cn/about_licheng.html",
+          "status": "日期未知或超出范围"
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://www.space.com/space-exploration/launches-spacecraft/a-new-rocket-sea-launches-and-more-chinese-company-cas-space-is-thinking-big",
+          "status": "日期未知或超出范围"
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://www.minospace.cn/news_detail.html?id=261",
+          "status": "日期未知或超出范围"
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://www.space.com/space-exploration/launches-spacecraft/chinese-private-rocket-launches-1st-satellite-for-international-customer",
+          "status": "日期未知或超出范围"
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://www.space.com/china-cas-space-fourth-rocket-launch-video",
+          "status": "日期未知或超出范围"
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://www.imech.ac.cn/casls/news/qydt/202612/t20261204_8320198.html",
+          "status": "日期未知或超出范围"
+        }
+      ]
+    },
+    "rates": {
+      "queries": [
+        {
+          "query": "Federal Open Market Committee Federal Reserve December interest rate decision 2026 official statement",
+          "role": "机构",
+          "state": "成功",
+          "hits": 12
+        },
+        {
+          "query": "Federal Reserve Bank of New York Federal Reserve December interest rate decision 2026 official statement",
+          "role": "机构",
+          "state": "成功",
+          "hits": 12
+        },
+        {
+          "query": "FRASER Federal Reserve December interest rate decision 2026 official statement",
+          "role": "署名网站",
+          "state": "成功",
+          "hits": 12
+        }
+      ],
+      "pages": [
+        {
+          "kind": "首轮地址重读",
+          "url": "https://fraser.stlouisfed.org/title/677/item/743873/content/pdf/monetary20261209a1",
+          "status": "无法读取或解析"
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://apnews.com/article/e3638d11b654800a09fd1bf4aa4395a5",
+          "status": "无法读取或解析"
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://apnews.com/article/e59bc5a2204dde2a0505c7ff15b7b144",
+          "status": "无法读取或解析"
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://www.federalreserve.gov/monetarypolicy/files/monetary20261209a1.pdf",
+          "status": "重复文件或其他格式"
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://theweek.com/money-file/1021751/personal-finance-us-interest-rate-forecast",
+          "status": "无法读取或解析"
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://www.federalreserve.gov/monetarypolicy/files/monetary20261209a1.pdf?ftag=YHFa5b931b",
+          "status": "重复文件或其他格式"
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://www.federalreserve.gov/monetarypolicy/files/monetary20261209a1.pdf?ftag=MSFd61514f",
+          "status": "重复文件或其他格式"
+        }
+      ]
+    },
+    "climate": {
+      "queries": [
+        {
+          "query": "Copernicus November 2026 global temperature record official statement",
+          "role": "署名网站",
+          "state": "成功",
+          "hits": 12
+        },
+        {
+          "query": "NCEI November 2026 global temperature record official statement",
+          "role": "署名网站",
+          "state": "成功",
+          "hits": 12
+        },
+        {
+          "query": "Copernicus Climate Change Service November 2026 global temperature record official statement",
+          "role": "报道归因",
+          "state": "成功",
+          "hits": 12
+        },
+        {
+          "query": "site:climate.copernicus.eu November 2026 global temperature 2026",
+          "role": "官网限定",
+          "state": "成功",
+          "hits": 12
+        },
+        {
+          "query": "site:www.ncei.noaa.gov November 2026 global temperature 2026",
+          "role": "官网限定",
+          "state": "成功",
+          "hits": 12
+        }
+      ],
+      "pages": [
+        {
+          "kind": "参与方补搜",
+          "url": "https://climate.copernicus.eu/surface-air-temperature-november-2026",
+          "status": "日期未知或超出范围"
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://climate.copernicus.eu/copernicus-november-2026-first-month-record-exceed-2degc-above-pre-industrial-levels",
+          "status": "机构原件候选"
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://www.ncei.noaa.gov/news/global-climate-202610",
+          "status": "日期未知或超出范围"
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://climate.copernicus.eu/surface-air-temperature-october-2026",
+          "status": "日期未知或超出范围"
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://www.ncei.noaa.gov/",
+          "status": "日期未知或超出范围"
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://www.ncei.noaa.gov/news/global-climate-202609",
+          "status": "日期未知或超出范围"
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://www.livescience.com/planet-earth/climate-change/nasa-map-shows-unprecedented-el-nino-fueling-californias-record-marine-heat-wave",
+          "status": "无法读取或解析"
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://wmo.int/media/news/temperature-records-smashed-november?book=21407",
+          "status": "待核正文"
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://defence-industry-space.ec.europa.eu/copernicus-november-2026-first-month-record-exceed-2degc-above-pre-industrial-levels-2026-12-10_en?prefLang=bg",
+          "status": "无法读取或解析"
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://defence-industry-space.ec.europa.eu/copernicus-november-2026-first-month-record-exceed-2degc-above-pre-industrial-levels-2026-12-10_en?prefLang=lv",
+          "status": "无法读取或解析"
+        }
+      ]
+    },
+    "regulatory": {
+      "queries": [
+        {
+          "query": "Foundayo FDA approval type 2 diabetes December 2026 official statement",
+          "role": "署名网站",
+          "state": "成功",
+          "hits": 12
+        },
+        {
+          "query": "Lilly Foundayo FDA approval type 2 diabetes December 2026 official statement",
+          "role": "署名网站",
+          "state": "成功",
+          "hits": 12
+        },
+        {
+          "query": "Drugs Foundayo FDA approval type 2 diabetes December 2026 official statement",
+          "role": "署名网站",
+          "state": "成功",
+          "hits": 12
+        },
+        {
+          "query": "site:www.fda.gov Foundayo FDA approval type 2026",
+          "role": "官网限定",
+          "state": "成功",
+          "hits": 12
+        },
+        {
+          "query": "site:investor.lilly.com Foundayo FDA approval type 2026",
+          "role": "官网限定",
+          "state": "成功",
+          "hits": 12
+        },
+        {
+          "query": "site:www.drugs.com Foundayo FDA approval type 2026",
+          "role": "官网限定",
+          "state": "成功",
+          "hits": 12
+        }
+      ],
+      "pages": [
+        {
+          "kind": "参与方补搜",
+          "url": "https://investor.lilly.com/news-releases/news-release-details/fda-approves-lillys-foundayo-orforglipron-once-daily-glp-1-pill",
+          "status": "无法读取或解析"
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://www.drugs.com/news/fda-clears-foundayo-type-2-diabetes-adding-second-glp-1-pill-option-132269.html",
+          "status": "无法读取或解析"
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://investor.lilly.com/node/55426/pdf",
+          "status": "无法读取或解析"
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://www.drugs.com/newdrugs/fda-approves-lilly-s-foundayo-orforglipron-once-daily-glp-1-pill-adults-type-2-diabetes-6959.html",
+          "status": "无法读取或解析"
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://www.fda.gov/drugs/news-events-human-drugs/fda-approves-new-oral-glp-1-treatment-type-2-diabetes-mellitus",
+          "status": "无法读取或解析"
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://www.fda.gov/news-events/press-announcements/fda-approves-first-new-molecular-entity-under-national-priority-voucher-program?source=tmtc",
+          "status": "无法读取或解析"
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://www.drugs.com/history/foundayo.html",
+          "status": "无法读取或解析"
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://investor.lilly.com/news-releases/news-release-details/foundayotm-orforglipron-lillys-new-oral-glp-1-pill-weight-loss",
+          "status": "无法读取或解析"
+        },
+        {
+          "kind": "首轮地址重读",
+          "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/220934s008lbl.pdf",
+          "status": "日期未知或超出范围"
+        },
+        {
+          "kind": "首轮地址重读",
+          "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/220934s002lbl.pdf",
+          "status": "日期未知或超出范围"
+        }
+      ]
+    },
+    "tech": {
+      "queries": [
+        {
+          "query": "Google Gemini Live Duplex 1 launch December 2026 official statement",
+          "role": "署名网站",
+          "state": "成功",
+          "hits": 12
+        },
+        {
+          "query": "YouTube Gemini Live Duplex 1 launch December 2026 official statement",
+          "role": "署名网站",
+          "state": "成功",
+          "hits": 12
+        },
+        {
+          "query": "DeepMind Gemini Live Duplex 1 launch December 2026 official statement",
+          "role": "署名网站",
+          "state": "成功",
+          "hits": 12
+        },
+        {
+          "query": "site:blog.google Gemini Live Duplex 1 2026",
+          "role": "官网限定",
+          "state": "成功",
+          "hits": 12
+        },
+        {
+          "query": "site:www.youtube.com Gemini Live Duplex 1 2026",
+          "role": "官网限定",
+          "state": "成功",
+          "hits": 6
+        },
+        {
+          "query": "site:deepmind.google Gemini Live Duplex 1 2026",
+          "role": "官网限定",
+          "state": "成功",
+          "hits": 12
+        }
+      ],
+      "pages": [
+        {
+          "kind": "参与方补搜",
+          "url": "https://deepmind.google/models/model-cards/gemini-live-duplex-1/",
+          "status": "机构原件候选"
+        },
+        {
+          "kind": "首轮地址重读",
+          "url": "https://www.youtube.com/watch?v=fUG4HaMqnek",
+          "status": "正文不足"
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-live-agent/",
+          "status": "待核正文"
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://deepmind.google/models/model-cards/gemini-live-1/",
+          "status": "重复文件或其他格式"
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/",
+          "status": "日期未知或超出范围"
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://www.youtube.com/myfamily/static/pdfs/parentguide_uk.pdf",
+          "status": "无法读取或解析"
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/?hl=en-GB",
+          "status": "日期未知或超出范围"
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://www.youtube.com/myfamily/static/pdfs/parentguide_jp.pdf",
+          "status": "无法读取或解析"
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://deepmind.google/models/gemini-audio/",
+          "status": "日期未知或超出范围"
+        },
+        {
+          "kind": "参与方补搜",
+          "url": "https://www.techradar.com/ai-platforms-assistants/google-geminis-new-ai-agent-can-make-phone-calls-shop-online-and-generally-keep-your-life-on-track-but-once-again-there-is-a-catch-for-uk-and-european-users",
+          "status": "正文匹配不足"
+        }
+      ]
+    }
+  }
+}

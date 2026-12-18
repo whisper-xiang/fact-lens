@@ -1,0 +1,18 @@
+{
+  "P0-6.4": {
+    "climate": "d8fbecd8cb399e50621d92a7f8fd464d",
+    "regulatory": "264307982527b5eeb653d24d44060d6e",
+    "tech": "573c10b532afb723da8eb272bb4de9fb",
+    "rates": "fc101b0944064ae00920ed8caf1254fb",
+    "rights": "a30583e1fd1b29c0f29953465513db7e",
+    "launch": "60887bba9d3dbbe1b05d63e7e6d8855d"
+  },
+  "P0-6.5": {
+    "climate": "8e1e3a292f15c77216d8fa2520a1eb82",
+    "regulatory": "d64b1b347e4ce4105c240cfd5a7ea7cb",
+    "tech": "b81e4833c039e29c9994331f1c98854c",
+    "rates": "85ab1832e271e8948c8c3994ee6b3da2",
+    "rights": "43fb989ac097f9a153b0a56b0396607d",
+    "launch": "2b9f5714e528d02e8f57644119e7e510"
+  }
+}

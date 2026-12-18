@@ -1,0 +1,34 @@
+{
+  "P0-6.2": {
+    "rights": "c4f6f241acfa6b2ce86b27365c5945e8",
+    "launch": "2a2f2f438e1524418ced9c710459009e",
+    "rates": "8f4d33718fa048370a71dd2ef0497fb0",
+    "climate": "a1c94e3470ee1b43d821874160103f99",
+    "regulatory": "782aa8a15848e2ed261140117e12d7e4",
+    "tech": "7189049409371650c393c1a0ba714e48"
+  },
+  "P0-6.3": {
+    "rights": "d7cb25d8fa7fed0369315e16e27892ee",
+    "launch": "3653b3e03f0a9983d98d588e0719afab",
+    "rates": "daeb6c343f258cf9838e4af193025397",
+    "climate": "9154314a36222129a3efef661b748043",
+    "regulatory": "782aa8a15848e2ed261140117e12d7e4",
+    "tech": "5717df953385a7159a670950ce1f2253"
+  },
+  "默认补搜": {
+    "rights": "d950052f7430f75bffe5234d53e3003d",
+    "launch": "61b8648e5c40cd7275f4eea0352e789b",
+    "rates": "56a40821440c30e4f3195b9568567b44",
+    "climate": "1adb52f5e6da27cf084b3febcaab3b36",
+    "regulatory": "f0046b46f87c8cb8a5e4c047713a2674",
+    "tech": "c82b19d3f0fe419de3c8ca3e474d7d33"
+  },
+  "公开搜索回放": {
+    "rights": "3fbfa493632a68b85b19cc240b9b46ab",
+    "launch": "5eec8965f09359d2ce65d573e7814f97",
+    "rates": "417b92c5ba8debc58e21e3790a6da69a",
+    "climate": "461665f4d4aac0bf37930d49044acc9b",
+    "regulatory": "2735c961c3b65e757bb72af3daf7c880",
+    "tech": "e77578d573527541974df8f14088427f"
+  }
+}

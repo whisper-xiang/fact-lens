@@ -1,4 +1,5 @@
 """Read public source text, retaining the original search record on failure."""
+import article_extract
 import html
 import io
 import re
@@ -76,7 +77,14 @@ def read_pdf(content):
     pages=[];used=0
     for i,page in enumerate(pdf.pages):
         if i>=80 or used>=160000:break
-        txt=pdf_lines((page.extract_text() or '').strip()[:12000])
+        try:original=(page.extract_text() or '').strip()[:12000]
+        except Exception:original=''
+        if len(original)<60 or pdf_noise(original):
+            try:
+                alt=(page.extract_text(extraction_mode='layout') or '').strip()[:12000]
+                if not pdf_noise(alt) and (pdf_noise(original) or len(alt)>len(original)):original=alt
+            except Exception:pass
+        txt=pdf_lines(original)
         if txt:pages.append(f'〔第 {i+1} 页〕\n'+txt)
         used+=len(txt)
     return '\n'.join(pages),len(pdf.pages)
@@ -86,14 +94,18 @@ def download(link):
     with http.build_opener(Redirect).open(req,timeout=10) as r:
         raw=r.read(12000001)
         if len(raw)>12000000:raise ValueError('size')
-        return raw,r.geturl(),r.headers.get_content_type()
+        import public_news
+        return public_news.unpack(raw,12000000),r.geturl(),r.headers.get_content_type()
 
 def expand(d,reader=None):
     choices=[d['url']] if reader else links(d)
     reasons=[]
+    tried=set()
     for _ in range(3):
         if not choices:break
         target=choices.pop(0)
+        if target in tried:continue
+        tried.add(target)
         try:
             raw,link,kind=(reader or download)(target)
             if raw.startswith(b'%PDF-'):
@@ -105,11 +117,12 @@ def expand(d,reader=None):
                 label='PDF 文本节选'
             elif 'html' in kind:
                 text,extra=article(raw)
+                text,info=article_extract.extract(raw,link,text)
+                if len(text)<220 and not extra and info.links:
+                    candidate=info.links[0][0]
+                    if candidate not in choices and (reader or permitted(candidate)):choices.insert(0,candidate)
                 head=raw[:130000].decode('utf-8','ignore')
                 lang=re.search(r"""<html[^>]*?\blang=["']([a-zA-Z-]{2,12})""",head,re.I)
-                stamp=re.search(r"""(?:article:published_time|datePublished|publishdate|pubdate)["'][^<>]{0,40}?["'](20\d\d-\d\d-\d\d[^"']{0,28})["']""",head,re.I)
-                if stamp:d['article_time']=stamp[1]
-                if lang:d['article_language']=lang[1].split('-')[0].lower()
                 if extra:
                     pdf=url.urljoin(link,extra)
                     if permitted(pdf) and pdf!=target and pdf not in choices:choices.insert(0,pdf)
@@ -124,6 +137,11 @@ def expand(d,reader=None):
                 reasons.append('格式未支持');continue
             if not match(d['title'],text):
                 reasons.append('标题与正文匹配不足');continue
+            if label=='网页正文节选':
+                if info.byline:d['article_author']=info.byline
+                if info.site:d['article_site']=info.site
+                if info.date:d.update(article_time=info.date,date_basis=info.basis)
+                if lang:d['article_language']=lang[1].split('-')[0].lower()
             if 'originalKind' not in d:
                 d.update(originalKind=d['kind'],originalText=d['text'])
             d.update(text=text,kind=label,readUrl=link,access='已读节选')
