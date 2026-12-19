@@ -299,7 +299,7 @@ def archive(base,out,fresh,audit):
     for d in fresh:
         item=d.get('retrieved')
         if not item or item['version'] in known:continue
-        page=relate.analyze([d])['versions'][0]
+        page=relate.analyze([dict(d,atoms=[])])['versions'][0]
         page.update(unread=[[0,len(d['text'])]],reading=dict(complete=False,cached=False))
         versions.append(page)
         known.add(page['version_id'])

@@ -1,0 +1,444 @@
+{
+  "version": "1.0",
+  "events": [
+    {
+      "id": "climate",
+      "topic": "November 2026 global temperature record",
+      "core": [
+        {
+          "id": "threshold",
+          "claim": "C3S 称首次单月全球均温超过工业化前水平2°C",
+          "url": "https://climate.copernicus.eu/copernicus-november-2026-first-month-record-exceed-2degc-above-pre-industrial-levels",
+          "anchor": "first month on record with a global average temperature more than 2°C"
+        },
+        {
+          "id": "anomaly",
+          "claim": "C3S 以1850至1900年同期为基准，偏高2.05°C",
+          "url": "https://climate.copernicus.eu/copernicus-november-2026-first-month-record-exceed-2degc-above-pre-industrial-levels",
+          "anchor": "2.05°C above the 1850-1900 November average"
+        },
+        {
+          "id": "season",
+          "claim": "NOAA 称9至11月全球均温创同期新高",
+          "url": "https://www.ncei.noaa.gov/news/global-climate-202611",
+          "anchor": "September–November, was also record-warm"
+        },
+        {
+          "id": "ocean",
+          "claim": "NOAA 称海洋表面温度追平历史最高值",
+          "url": "https://www.ncei.noaa.gov/news/global-climate-202611",
+          "anchor": "ocean surface temperature tied the all-time high"
+        },
+        {
+          "id": "land",
+          "claim": "NOAA 称陆地表面温度创纪录",
+          "url": "https://www.ncei.noaa.gov/news/global-climate-202611",
+          "anchor": "land surface temperature was record-high"
+        },
+        {
+          "id": "nino",
+          "claim": "NOAA 称厄尔尼诺持续",
+          "url": "https://www.ncei.noaa.gov/news/global-climate-202611",
+          "anchor": "El Niño conditions persisted"
+        }
+      ],
+      "pairs": [
+        {
+          "left": "f534af49c3e97c7a54f2a4735d947721",
+          "right": "f4a01962229ee3c3eb64d44a92aba3c2",
+          "label": "same",
+          "basis": "全文相同",
+          "left_url": "https://defence-industry-space.ec.europa.eu/copernicus-november-2026-first-month-record-exceed-2degc-above-pre-industrial-levels-2026-12-10_en?prefLang=lt",
+          "right_url": "https://defence-industry-space.ec.europa.eu/copernicus-november-2026-first-month-record-exceed-2degc-above-pre-industrial-levels-2026-12-10_en?prefLang=ga"
+        },
+        {
+          "left": "c3239ec7b1532b48cf57707ed80f16be",
+          "right": "f534af49c3e97c7a54f2a4735d947721",
+          "label": "same",
+          "basis": "同一气候服务机构的公报",
+          "left_url": "https://climate.copernicus.eu/copernicus-november-2026-first-month-record-exceed-2degc-above-pre-industrial-levels",
+          "right_url": "https://defence-industry-space.ec.europa.eu/copernicus-november-2026-first-month-record-exceed-2degc-above-pre-industrial-levels-2026-12-10_en?prefLang=lt"
+        }
+      ],
+      "window": {
+        "start": "2026-12-03T00:00:00+00:00",
+        "end": "2026-12-17T23:59:59+00:00"
+      }
+    },
+    {
+      "id": "regulatory",
+      "topic": "Foundayo FDA approval type 2 diabetes December 2026",
+      "core": [
+        {
+          "id": "approval",
+          "claim": "据报道 FDA 批准该药用于2型糖尿病",
+          "url": "https://time.com/article/2026/12/15/fda-approves-eli-lilly-glp-1-pill-foundayo-type-2-diabetes/",
+          "anchor": "approved Foundayo (orforglipron) to treat Type 2 diabetes"
+        },
+        {
+          "id": "date",
+          "claim": "报道的审批日期为2026年12月11日",
+          "url": "https://www.glp1search.com/blog/foundayo-type-2-diabetes-fda-approval/",
+          "anchor": "On December 11, 2026, the FDA approved"
+        },
+        {
+          "id": "adults",
+          "claim": "报道的适用人群为成人2型糖尿病患者",
+          "url": "https://www.glp1search.com/blog/foundayo-type-2-diabetes-fda-approval/",
+          "anchor": "adults with type 2 diabetes"
+        },
+        {
+          "id": "pill",
+          "claim": "报道的剂型及频次为每日一次口服片剂",
+          "url": "https://time.com/article/2026/12/15/fda-approves-eli-lilly-glp-1-pill-foundayo-type-2-diabetes/",
+          "anchor": "a once-a-day pill"
+        },
+        {
+          "id": "prior",
+          "claim": "此前已获批用于超重及肥胖",
+          "url": "https://time.com/article/2026/12/15/fda-approves-eli-lilly-glp-1-pill-foundayo-type-2-diabetes/",
+          "anchor": "already approved to treat overweight and obesity"
+        },
+        {
+          "id": "population",
+          "claim": "据报道相关研究共涉及超过六千人",
+          "url": "https://time.com/article/2026/12/15/fda-approves-eli-lilly-glp-1-pill-foundayo-type-2-diabetes/",
+          "anchor": "more than 6,000 people"
+        }
+      ],
+      "pairs": [
+        {
+          "left": "d0737836e3eff73eb653423d4546634a",
+          "right": "1df151fe7f08660dd1f4c6d011b37156",
+          "label": "same",
+          "basis": "批准行为共同来自监管决定，限该项主张",
+          "left_url": "https://www.glp1search.com/blog/foundayo-type-2-diabetes-fda-approval/",
+          "right_url": "https://time.com/article/2026/12/15/fda-approves-eli-lilly-glp-1-pill-foundayo-type-2-diabetes/"
+        }
+      ],
+      "window": {
+        "start": "2026-12-03T00:00:00+00:00",
+        "end": "2026-12-17T23:59:59+00:00"
+      }
+    },
+    {
+      "id": "tech",
+      "topic": "Gemini Live Duplex 1 launch December 2026",
+      "core": [
+        {
+          "id": "models",
+          "claim": "发布两款 Live 模型，须点明型号",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/",
+          "anchor": "announcing Gemini Live 1 and Gemini Live Duplex 1"
+        },
+        {
+          "id": "duplex",
+          "claim": "Duplex 1 支持同时看、听、说",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/",
+          "anchor": "see, listen, and talk at once"
+        },
+        {
+          "id": "studio",
+          "claim": "两款模型可在 Google AI Studio 试用",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/",
+          "anchor": "try Gemini Live 1 and Gemini Live Duplex 1 in Google AI Studio"
+        },
+        {
+          "id": "cache",
+          "claim": "缓存输入 token 价格优惠95%",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/",
+          "anchor": "95% discount on cached input tokens"
+        },
+        {
+          "id": "benchmark",
+          "claim": "Duplex 1 在 Full-Duplex-Bench v1.5 平均88.4%",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/",
+          "anchor": "88.4% average"
+        },
+        {
+          "id": "completion",
+          "claim": "Live 1 在 Tau-Bench 3.0 Voice 任务完成率为88.0%",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/",
+          "anchor": "task completion rate to 88.0%"
+        }
+      ],
+      "pairs": [
+        {
+          "left": "e89292862cd8251a4a2fbb7aaeb1a712",
+          "right": "136e6b31e431bc6106b8d0f7c7bbaae0",
+          "label": "same",
+          "basis": "转载同一发布文章",
+          "left_url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/",
+          "right_url": "https://dev48.org/en/articles/pushing-the-frontier-of-natural-conversations-with-gemini-live-1-and-gemini-live-2"
+        },
+        {
+          "left": "e89292862cd8251a4a2fbb7aaeb1a712",
+          "right": "005e92c971dcd0a714502a0c0092b0f2",
+          "label": "same",
+          "basis": "同一发布稿",
+          "left_url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/",
+          "right_url": "https://pressreleasefeed.org/releases/pushing-the-frontier-of-natural-conversations-with-gemini-live-1-and-gemini-live-8d6c87f2"
+        },
+        {
+          "left": "e89292862cd8251a4a2fbb7aaeb1a712",
+          "right": "3a0b96cca35a151a5c456be8e1bd50ec",
+          "label": "same",
+          "basis": "同一产品发布团队",
+          "left_url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/",
+          "right_url": "https://deepmind.google/models/model-cards/gemini-live-duplex-1/"
+        }
+      ],
+      "window": {
+        "start": "2026-12-03T00:00:00+00:00",
+        "end": "2026-12-17T23:59:59+00:00"
+      }
+    },
+    {
+      "id": "rates",
+      "topic": "美联储12月利率决议",
+      "core": [
+        {
+          "id": "increase",
+          "claim": "目标区间上调25个基点",
+          "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+          "anchor": "by 1/4 percentage point"
+        },
+        {
+          "id": "range",
+          "claim": "调整后目标区间4%至4.25%",
+          "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+          "anchor": "to 4 to 4-1/4 percent"
+        },
+        {
+          "id": "vote",
+          "claim": "声明获全票通过",
+          "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+          "anchor": "12-0 vote"
+        },
+        {
+          "id": "reserves",
+          "claim": "延续充足准备金政策",
+          "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+          "anchor": "maintaining ample reserves"
+        },
+        {
+          "id": "interest",
+          "claim": "准备金利率提高至4.15%",
+          "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a1.htm",
+          "anchor": "reserve balances to 4.15 percent"
+        },
+        {
+          "id": "effective",
+          "claim": "准备金利率调整12月10日生效",
+          "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a1.htm",
+          "anchor": "effective December 10, 2026"
+        }
+      ],
+      "pairs": [
+        {
+          "left": "c6ce0eb892c967ec317399d9524ca662",
+          "right": "6da1755c6d40d07e7c79bb6216e51065",
+          "label": "same",
+          "basis": "同一机构同稿",
+          "left_url": "https://am.jpmorgan.com/de/en/asset-management/institutional/insights/portfolio-insights/fixed-income/fixed-income-perspectives/fomc-statement-december-2026/",
+          "right_url": "https://am.jpmorgan.com/sg/en/asset-management/institutional/insights/portfolio-insights/fixed-income/fixed-income-perspectives/fomc-statement-december-2026/"
+        },
+        {
+          "left": "a9c6b069606be394e7242d02076400ae",
+          "right": "47745bd4f7c57a6866bc5ee1ec95486a",
+          "label": "same",
+          "basis": "同一政策决定的发布链",
+          "left_url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a1.htm",
+          "right_url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm"
+        }
+      ],
+      "baseline": {
+        "snapshot": "7ad5d372f12f49848c4409bd34dbfcd6",
+        "propositions": [
+          "12月9日，美联储主席凯文·沃什在华盛顿出席记者招待会",
+          "12月9日，美联储结束两天货币政策会议",
+          "美联储宣布FOMC官员一致同意上调联邦基金利率目标区间25个基点",
+          "FOMC声明未就未来进一步紧缩的时机或幅度给出明确指引",
+          "美联储主席沃什连续第三次未在经济预测摘要中提交点阵图及经济预测"
+        ]
+      },
+      "window": {
+        "start": "2026-12-03T06:58:12.556670+00:00",
+        "end": "2026-12-17T06:58:12.556670+00:00"
+      }
+    },
+    {
+      "id": "rights",
+      "topic": "Netflix 世界杯美国转播权",
+      "core": [
+        {
+          "id": "reported",
+          "claim": "据报道奈飞取得2030及2034男足世界杯美国转播权，保留消息属性",
+          "url": "https://au.variety.com/2026/tv/news/netflix-fifa-world-cup-streaming-rights-2030-2034-43600/",
+          "anchor": "2030 and 2034, according to several media reports"
+        },
+        {
+          "id": "fox",
+          "claim": "Fox 表示已被告知不再保有转播权",
+          "url": "https://au.variety.com/2026/tv/news/netflix-fifa-world-cup-streaming-rights-2030-2034-43600/",
+          "anchor": "we will not retain the rights"
+        },
+        {
+          "id": "price",
+          "claim": "Variety 消息人士称两届价格接近40亿美元",
+          "url": "https://au.variety.com/2026/tv/news/netflix-fifa-world-cup-streaming-rights-2030-2034-43600/",
+          "anchor": "a source told Variety"
+        },
+        {
+          "id": "netflix",
+          "claim": "奈飞代表拒绝评论",
+          "url": "https://au.variety.com/2026/tv/news/netflix-fifa-world-cup-streaming-rights-2030-2034-43600/",
+          "anchor": "Reps for Netflix and FIFA have declined to comment"
+        },
+        {
+          "id": "fifa",
+          "claim": "国际足联代表拒绝评论",
+          "url": "https://au.variety.com/2026/tv/news/netflix-fifa-world-cup-streaming-rights-2030-2034-43600/",
+          "anchor": "Reps for Netflix and FIFA have declined to comment"
+        },
+        {
+          "id": "unannounced",
+          "claim": "CNN 报道时交易尚未正式宣布",
+          "url": "https://www.cnn.com/2026/12/11/media/netflix-world-cup-fox-tv-us-rights",
+          "anchor": "not been officially announced yet"
+        }
+      ],
+      "pairs": [
+        {
+          "left": "f472e80717261cb13d80b895fb4a408b",
+          "right": "c0ebec337e6eef9f2a34dd37423f297d",
+          "label": "same",
+          "basis": "同引 Fox 声明",
+          "left_url": "https://www.themirror.com/sport/soccer/netflix-world-cup-streaming-tv-2133518",
+          "right_url": "https://au.variety.com/2026/tv/news/netflix-fifa-world-cup-streaming-rights-2030-2034-43600/"
+        },
+        {
+          "left": "c0ebec337e6eef9f2a34dd37423f297d",
+          "right": "b3e7eac0c4a24d2ad53eae041c2db14a",
+          "label": "unknown",
+          "basis": "匿名交易消息无法排除共同上游",
+          "left_url": "https://au.variety.com/2026/tv/news/netflix-fifa-world-cup-streaming-rights-2030-2034-43600/",
+          "right_url": "https://nypost.com/2026/12/11/business/netflix-wins-rights-to-fifa-world-cup-as-rival-says-deal-puts-us-soccer-momentum-in-jeopardy/?utm_term=MANUAL&utm_medium=browser_notifications&utm_source=pushly&utm_content=Sports&utm_campaign=215000965"
+        },
+        {
+          "left": "b3e7eac0c4a24d2ad53eae041c2db14a",
+          "right": "24e389324246245652cdbcfb971ef536",
+          "label": "unknown",
+          "basis": "交易信息来源身份不完全公开",
+          "left_url": "https://nypost.com/2026/12/11/business/netflix-wins-rights-to-fifa-world-cup-as-rival-says-deal-puts-us-soccer-momentum-in-jeopardy/?utm_term=MANUAL&utm_medium=browser_notifications&utm_source=pushly&utm_content=Sports&utm_campaign=215000965",
+          "right_url": "https://www.cnn.com/2026/12/11/media/netflix-world-cup-fox-tv-us-rights"
+        }
+      ],
+      "baseline": {
+        "snapshot": "7b0937ea8b7a457d93d2934740ef4ecd",
+        "propositions": [
+          "知悉竞标情况的匿名人士称，奈飞击败福克斯等赢得2030、2034年男足世界杯美国媒体转播权",
+          "奈飞就相关转播权竞标事宜拒绝置评",
+          "国际足联就相关转播权竞标事宜拒绝置评",
+          "美国媒体报道称奈飞拿下未来两届男足世界杯在美国的独家转播权",
+          "《纽约邮报》报道称奈飞该男足世界杯转播合约金额超过37.5亿美元",
+          "国际足联暂未回应相关置评请求",
+          "Netflix也未回应置评请求",
+          "Fox确认已失去自2014年起持有的男足世界杯美国转播权",
+          "Fox警告失去男足世界杯美国转播权的决定可能威胁美国足球的持续发展",
+          "Netflix击败Fox，获得2030及2034年男足世界杯美国转播权",
+          "FOX Sports发布声明称，已获FIFA通知其未保留男足FIFA世界杯转播权",
+          "Netflix已持有2027、2031女足世界杯的美国转播权",
+          "福克斯体育批评相关决定，称其威胁足球在美国不断增长的人气"
+        ]
+      },
+      "window": {
+        "start": "2026-12-03T06:58:12.553537+00:00",
+        "end": "2026-12-17T06:58:12.553537+00:00"
+      }
+    },
+    {
+      "id": "launch",
+      "topic": "力箭一号遥十六海上发射",
+      "core": [
+        {
+          "id": "time",
+          "claim": "北京时间2026年12月16日11时21分发射",
+          "url": "https://www.cnsa.gov.cn/n6758823/n6758838/c10827696/content.html",
+          "anchor": "2026年12月16日11时21分"
+        },
+        {
+          "id": "orbit",
+          "claim": "两颗卫星进入预定轨道",
+          "url": "https://www.cnsa.gov.cn/n6758823/n6758838/c10827696/content.html",
+          "anchor": "卫星顺利进入预定轨道"
+        },
+        {
+          "id": "payload",
+          "claim": "载荷为中国移动03星和泰景六号",
+          "url": "https://www.cas-space.com/article/641.html",
+          "anchor": "中国移动03星、泰景六号"
+        },
+        {
+          "id": "altitude",
+          "claim": "目标轨道高度530公里",
+          "url": "https://www.cas-space.com/article/641.html",
+          "anchor": "530公里高度"
+        },
+        {
+          "id": "inclination",
+          "claim": "轨道倾角55度",
+          "url": "https://www.cas-space.com/article/641.html",
+          "anchor": "倾角为55度"
+        },
+        {
+          "id": "license",
+          "claim": "无线电管理部门颁发空间无线电台执照",
+          "url": "https://www.miit.gov.cn/xwfb/gxdt/sjdt/art/2026/art_346a63c7f2ce478395394e2dcb288157.html",
+          "anchor": "颁发了空间无线电台执照"
+        }
+      ],
+      "pairs": [
+        {
+          "left": "fd331d62b331645d648a1c0bddf7cf4c",
+          "right": "28dfdee391a6a638d9d902aa0aa3b11a",
+          "label": "same",
+          "basis": "相同发布正文及发射参数",
+          "left_url": "https://www.cas-space.com/article/641.html",
+          "right_url": "http://www.cnr.cn/jrpd/mxdj/20261216/t20261216_527905944.shtml"
+        },
+        {
+          "left": "fd331d62b331645d648a1c0bddf7cf4c",
+          "right": "d690449c0ae326cd8880b1210b86b9d5",
+          "label": "same",
+          "basis": "均复述发射企业公告",
+          "left_url": "https://www.cas-space.com/article/641.html",
+          "right_url": "http://www.gd.chinanews.com.cn/2026/2026-12-16/451237.shtml"
+        },
+        {
+          "left": "fd331d62b331645d648a1c0bddf7cf4c",
+          "right": "7ba8c5c24e50475073d81ebbcf55c35c",
+          "label": "same",
+          "basis": "报道明确归因发射企业",
+          "left_url": "https://www.cas-space.com/article/641.html",
+          "right_url": "http://www.chinanews.com.cn/gn/2026/12-16/10749634.shtml"
+        }
+      ],
+      "baseline": {
+        "snapshot": "5e3adc5b4ff5422caf131f29da620ffa",
+        "propositions": [
+          "力箭一号遥十六本次海上发射任务取得圆满成功",
+          "此次力箭一号遥十六发射任务是力箭一号运载火箭首次实施低倾角轨道发射",
+          "此次力箭一号遥十六发射任务是力箭一号第二次成功实施海上机动发射",
+          "2026年12月16日11时21分，太原卫星发射中心在山东日照附近海域使用力箭一号遥十六运载火箭实施发射",
+          "力箭一号遥十六本次海上发射任务搭载的两颗卫星顺利进入预定轨道",
+          "本次力箭一号遥十六海上发射任务是力箭一号运载火箭的第18次飞行"
+        ]
+      },
+      "window": {
+        "start": "2026-12-03T06:58:12.552724+00:00",
+        "end": "2026-12-17T06:58:12.552724+00:00"
+      }
+    }
+  ]
+}

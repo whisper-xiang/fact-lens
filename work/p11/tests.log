@@ -1,0 +1,233 @@
+..............E.EEEEEEE.......127.0.0.1 - - [18/Dec/2026 21:21:20] "POST /api/v2/runs/ffffffffffffffffffffffffffffffff/cancel HTTP/1.1" 202 -
+127.0.0.1 - - [18/Dec/2026 21:21:20] "POST /api/v2/runs/ffffffffffffffffffffffffffffffff/cancel HTTP/1.1" 202 -
+............................127.0.0.1 - - [18/Dec/2026 21:21:22] "GET /api/v2/searches/77841b9a1e2f4a94bcf809ea221fed35 HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 21:21:22] "GET /api/v2/snapshots/eb29fba0a55944188f540f229c50fef1/facts HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 21:21:22] "POST /api/v2/research/from-snapshot HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 21:21:22] "POST /api/v2/research/from-snapshot HTTP/1.1" 202 -
+127.0.0.1 - - [18/Dec/2026 21:21:22] "POST /api/v2/research/from-snapshot HTTP/1.1" 202 -
+127.0.0.1 - - [18/Dec/2026 21:21:22] "POST /api/v2/research/from-snapshot HTTP/1.1" 409 -
+127.0.0.1 - - [18/Dec/2026 21:21:22] code 404, message Not Found
+127.0.0.1 - - [18/Dec/2026 21:21:22] "POST /api/v2/research/from-snapshot HTTP/1.1" 404 -
+127.0.0.1 - - [18/Dec/2026 21:21:22] "POST /api/v2/research/from-snapshot HTTP/1.1" 422 -
+127.0.0.1 - - [18/Dec/2026 21:21:22] code 404, message Not Found
+127.0.0.1 - - [18/Dec/2026 21:21:22] "POST /api/v2/searches HTTP/1.1" 404 -
+127.0.0.1 - - [18/Dec/2026 21:21:22] "GET /api/v2/searches/77841b9a1e2f4a94bcf809ea221fed35 HTTP/1.1" 200 -
+..................127.0.0.1 - - [18/Dec/2026 21:21:24] "GET /api/v2/library?q=141.2 HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 21:21:24] "GET /api/v2/passages/04d0b3c34893c601307025cd8d75d5af HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 21:21:24] code 403, message Forbidden
+127.0.0.1 - - [18/Dec/2026 21:21:24] "GET /api/v2/library?q=x HTTP/1.1" 403 -
+/opt/homebrew/Cellar/python@3.13/3.13.2/Frameworks/Python.framework/Versions/3.13/lib/python3.13/unittest/case.py:606: ResourceWarning: unclosed <socket.socket fd=3, family=2, type=1, proto=0, laddr=('127.0.0.1', 64670)>
+  if method() is not None:
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+............./opt/homebrew/Cellar/python@3.13/3.13.2/Frameworks/Python.framework/Versions/3.13/lib/python3.13/unittest/mock.py:2245: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x1070cbb50>
+  def __init__(self, name, parent):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+..................127.0.0.1 - - [18/Dec/2026 21:21:25] "POST /api/v2/outlines HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 21:21:25] "POST /api/v2/outlines HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 21:21:25] code 400, message Bad Request
+127.0.0.1 - - [18/Dec/2026 21:21:25] "POST /api/v2/outlines HTTP/1.1" 400 -
+127.0.0.1 - - [18/Dec/2026 21:21:25] code 400, message Bad Request
+127.0.0.1 - - [18/Dec/2026 21:21:25] "POST /api/v2/outlines HTTP/1.1" 400 -
+.........................................................127.0.0.1 - - [18/Dec/2026 21:21:27] "POST /api/v2/runs/cccccccccccccccccccccccccccccccc/resume HTTP/1.1" 202 -
+127.0.0.1 - - [18/Dec/2026 21:21:27] "POST /api/v2/runs/cccccccccccccccccccccccccccccccc/resume HTTP/1.1" 202 -
+.....................127.0.0.1 - - [18/Dec/2026 21:21:28] "POST /api/v2/runs HTTP/1.1" 202 -
+127.0.0.1 - - [18/Dec/2026 21:21:28] "POST /api/v2/runs HTTP/1.1" 202 -
+127.0.0.1 - - [18/Dec/2026 21:21:28] "POST /api/v2/runs HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 21:21:28] code 400, message Bad Request
+127.0.0.1 - - [18/Dec/2026 21:21:28] "POST /api/v2/runs HTTP/1.1" 400 -
+127.0.0.1 - - [18/Dec/2026 21:21:28] code 400, message Bad Request
+127.0.0.1 - - [18/Dec/2026 21:21:28] "POST /api/v2/runs HTTP/1.1" 400 -
+.............127.0.0.1 - - [18/Dec/2026 21:21:29] "POST /api/v2/runs/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/revisions HTTP/1.1" 202 -
+127.0.0.1 - - [18/Dec/2026 21:21:29] "POST /api/v2/runs/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/revisions HTTP/1.1" 202 -
+..127.0.0.1 - - [18/Dec/2026 21:21:30] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 21:21:30] "GET /legacy HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 21:21:30] "GET /sample HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 21:21:30] "GET /app HTTP/1.1" 302 -
+127.0.0.1 - - [18/Dec/2026 21:21:30] "GET /app/ HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 21:21:30] "GET /app/assets/index-CIAEQ-rT.js HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 21:21:30] code 404, message Not Found
+127.0.0.1 - - [18/Dec/2026 21:21:30] "GET /app/../.env HTTP/1.1" 404 -
+127.0.0.1 - - [18/Dec/2026 21:21:30] code 404, message Not Found
+127.0.0.1 - - [18/Dec/2026 21:21:30] "GET /app/%2e%2e/%2e%2e/.env HTTP/1.1" 404 -
+./opt/homebrew/Cellar/python@3.13/3.13.2/Frameworks/Python.framework/Versions/3.13/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed <socket.socket fd=3, family=2, type=1, proto=0, laddr=('127.0.0.1', 64724)>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+127.0.0.1 - - [18/Dec/2026 21:21:30] "GET /api/v2/runs/dddddddddddddddddddddddddddddddd HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 21:21:30] "GET /api/v2/runs/dddddddddddddddddddddddddddddddd/events HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 21:21:30] code 403, message Forbidden
+127.0.0.1 - - [18/Dec/2026 21:21:30] "GET /api/v2/runs/dddddddddddddddddddddddddddddddd HTTP/1.1" 403 -
+./opt/homebrew/Cellar/python@3.13/3.13.2/Frameworks/Python.framework/Versions/3.13/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed <socket.socket fd=3, family=2, type=1, proto=0, laddr=('127.0.0.1', 64734)>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+127.0.0.1 - - [18/Dec/2026 21:21:31] "GET /api/v2/reports/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 21:21:31] code 403, message Forbidden
+127.0.0.1 - - [18/Dec/2026 21:21:31] "GET /api/v2/reports/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb HTTP/1.1" 403 -
+127.0.0.1 - - [18/Dec/2026 21:21:31] code 404, message Not Found
+127.0.0.1 - - [18/Dec/2026 21:21:31] "GET /api/v2/reports/not-an-id HTTP/1.1" 404 -
+127.0.0.1 - - [18/Dec/2026 21:21:31] "GET /api/v2/reports/cccccccccccccccccccccccccccccccc HTTP/1.1" 200 -
+./opt/homebrew/Cellar/python@3.13/3.13.2/Frameworks/Python.framework/Versions/3.13/lib/python3.13/unittest/suite.py:84: ResourceWarning: unclosed <socket.socket fd=3, family=2, type=1, proto=0, laddr=('127.0.0.1', 64742)>
+  return self.run(*args, **kwds)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+
+======================================================================
+ERROR: test_empty_output_is_not_a_pass (tests.test_benchmark_facts.FactQualityTest.test_empty_output_is_not_a_pass)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/yun/Documents/ChatGPT/AI/FactLens/tests/test_benchmark_facts.py", line 20, in test_empty_output_is_not_a_pass
+    result=bench.evaluate(self.e,self.b,[])['counts']
+           ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/Users/yun/Documents/ChatGPT/AI/FactLens/scripts/benchmark_facts.py", line 172, in evaluate
+    return dict(id=e['id'],topic=e['topic'],counts=dict(m),rows=rows,pairs=pairs,
+                   ~^^^^^^
+KeyError: 'id'
+
+======================================================================
+ERROR: test_missing_anchor_and_stale_assessment (tests.test_benchmark_facts.FactQualityTest.test_missing_anchor_and_stale_assessment)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/yun/Documents/ChatGPT/AI/FactLens/tests/test_benchmark_facts.py", line 32, in test_missing_anchor_and_stale_assessment
+    self.score()
+    ~~~~~~~~~~^^
+  File "/Users/yun/Documents/ChatGPT/AI/FactLens/tests/test_benchmark_facts.py", line 16, in score
+    return bench.evaluate(self.e,self.b,[self.r],stage)['counts']
+           ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/yun/Documents/ChatGPT/AI/FactLens/scripts/benchmark_facts.py", line 165, in evaluate
+    pairs = provenance_pairs(b,e['pairs'])
+  File "/Users/yun/Documents/ChatGPT/AI/FactLens/scripts/benchmark_facts.py", line 49, in provenance_pairs
+    positive = {frozenset(p['versions']) for p in origincoverage.measure(b)['pairs']}
+                                                  ~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/Users/yun/Documents/ChatGPT/AI/FactLens/factlens/search/origincoverage.py", line 24, in measure
+    facts={f['fact_id'] for f in bundle.get('facts',[]) if f['kind'] in ('事实','数据')}
+           ~^^^^^^^^^^^
+KeyError: 'fact_id'
+
+======================================================================
+ERROR: test_new_id_same_fact (tests.test_benchmark_facts.FactQualityTest.test_new_id_same_fact)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/yun/Documents/ChatGPT/AI/FactLens/tests/test_benchmark_facts.py", line 66, in test_new_id_same_fact
+    m=bench.evaluate(self.e,self.b,labels)['counts']
+      ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/yun/Documents/ChatGPT/AI/FactLens/scripts/benchmark_facts.py", line 165, in evaluate
+    pairs = provenance_pairs(b,e['pairs'])
+  File "/Users/yun/Documents/ChatGPT/AI/FactLens/scripts/benchmark_facts.py", line 49, in provenance_pairs
+    positive = {frozenset(p['versions']) for p in origincoverage.measure(b)['pairs']}
+                                                  ~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/Users/yun/Documents/ChatGPT/AI/FactLens/factlens/search/origincoverage.py", line 24, in measure
+    facts={f['fact_id'] for f in bundle.get('facts',[]) if f['kind'] in ('事实','数据')}
+           ~^^^^^^^^^^^
+KeyError: 'fact_id'
+
+======================================================================
+ERROR: test_pair_unknown_and_revocation (tests.test_benchmark_facts.FactQualityTest.test_pair_unknown_and_revocation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/yun/Documents/ChatGPT/AI/FactLens/tests/test_benchmark_facts.py", line 72, in test_pair_unknown_and_revocation
+    self.assertEqual(bench.provenance_pairs(self.b,[pair])[0]['result'],'unknown')
+                     ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/Users/yun/Documents/ChatGPT/AI/FactLens/scripts/benchmark_facts.py", line 49, in provenance_pairs
+    positive = {frozenset(p['versions']) for p in origincoverage.measure(b)['pairs']}
+                                                  ~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/Users/yun/Documents/ChatGPT/AI/FactLens/factlens/search/origincoverage.py", line 24, in measure
+    facts={f['fact_id'] for f in bundle.get('facts',[]) if f['kind'] in ('事实','数据')}
+           ~^^^^^^^^^^^
+KeyError: 'fact_id'
+
+======================================================================
+ERROR: test_repeated_core_is_one_hit (tests.test_benchmark_facts.FactQualityTest.test_repeated_core_is_one_hit)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/yun/Documents/ChatGPT/AI/FactLens/tests/test_benchmark_facts.py", line 43, in test_repeated_core_is_one_hit
+    m=bench.evaluate(self.e,self.b,labels)['counts']
+      ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/yun/Documents/ChatGPT/AI/FactLens/scripts/benchmark_facts.py", line 165, in evaluate
+    pairs = provenance_pairs(b,e['pairs'])
+  File "/Users/yun/Documents/ChatGPT/AI/FactLens/scripts/benchmark_facts.py", line 49, in provenance_pairs
+    positive = {frozenset(p['versions']) for p in origincoverage.measure(b)['pairs']}
+                                                  ~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/Users/yun/Documents/ChatGPT/AI/FactLens/factlens/search/origincoverage.py", line 24, in measure
+    facts={f['fact_id'] for f in bundle.get('facts',[]) if f['kind'] in ('事实','数据')}
+           ~^^^^^^^^^^^
+KeyError: 'fact_id'
+
+======================================================================
+ERROR: test_stage_flag_loss (tests.test_benchmark_facts.FactQualityTest.test_stage_flag_loss)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/yun/Documents/ChatGPT/AI/FactLens/tests/test_benchmark_facts.py", line 57, in test_stage_flag_loss
+    m=self.score(dict(labels={'blue sky':'补检新增'}))
+      ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/yun/Documents/ChatGPT/AI/FactLens/tests/test_benchmark_facts.py", line 16, in score
+    return bench.evaluate(self.e,self.b,[self.r],stage)['counts']
+           ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/yun/Documents/ChatGPT/AI/FactLens/scripts/benchmark_facts.py", line 165, in evaluate
+    pairs = provenance_pairs(b,e['pairs'])
+  File "/Users/yun/Documents/ChatGPT/AI/FactLens/scripts/benchmark_facts.py", line 49, in provenance_pairs
+    positive = {frozenset(p['versions']) for p in origincoverage.measure(b)['pairs']}
+                                                  ~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/Users/yun/Documents/ChatGPT/AI/FactLens/factlens/search/origincoverage.py", line 24, in measure
+    facts={f['fact_id'] for f in bundle.get('facts',[]) if f['kind'] in ('事实','数据')}
+           ~^^^^^^^^^^^
+KeyError: 'fact_id'
+
+======================================================================
+ERROR: test_unqualified_data (tests.test_benchmark_facts.FactQualityTest.test_unqualified_data)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/yun/Documents/ChatGPT/AI/FactLens/tests/test_benchmark_facts.py", line 48, in test_unqualified_data
+    m=self.score()
+  File "/Users/yun/Documents/ChatGPT/AI/FactLens/tests/test_benchmark_facts.py", line 16, in score
+    return bench.evaluate(self.e,self.b,[self.r],stage)['counts']
+           ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/yun/Documents/ChatGPT/AI/FactLens/scripts/benchmark_facts.py", line 165, in evaluate
+    pairs = provenance_pairs(b,e['pairs'])
+  File "/Users/yun/Documents/ChatGPT/AI/FactLens/scripts/benchmark_facts.py", line 49, in provenance_pairs
+    positive = {frozenset(p['versions']) for p in origincoverage.measure(b)['pairs']}
+                                                  ~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/Users/yun/Documents/ChatGPT/AI/FactLens/factlens/search/origincoverage.py", line 24, in measure
+    facts={f['fact_id'] for f in bundle.get('facts',[]) if f['kind'] in ('事实','数据')}
+           ~^^^^^^^^^^^
+KeyError: 'fact_id'
+
+======================================================================
+ERROR: test_unsupported_cannot_count (tests.test_benchmark_facts.FactQualityTest.test_unsupported_cannot_count)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/yun/Documents/ChatGPT/AI/FactLens/tests/test_benchmark_facts.py", line 26, in test_unsupported_cannot_count
+    self.assertEqual(self.score()['hits'],1)
+                     ~~~~~~~~~~^^
+  File "/Users/yun/Documents/ChatGPT/AI/FactLens/tests/test_benchmark_facts.py", line 16, in score
+    return bench.evaluate(self.e,self.b,[self.r],stage)['counts']
+           ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/yun/Documents/ChatGPT/AI/FactLens/scripts/benchmark_facts.py", line 165, in evaluate
+    pairs = provenance_pairs(b,e['pairs'])
+  File "/Users/yun/Documents/ChatGPT/AI/FactLens/scripts/benchmark_facts.py", line 49, in provenance_pairs
+    positive = {frozenset(p['versions']) for p in origincoverage.measure(b)['pairs']}
+                                                  ~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/Users/yun/Documents/ChatGPT/AI/FactLens/factlens/search/origincoverage.py", line 24, in measure
+    facts={f['fact_id'] for f in bundle.get('facts',[]) if f['kind'] in ('事实','数据')}
+           ~^^^^^^^^^^^
+KeyError: 'fact_id'
+
+----------------------------------------------------------------------
+Ran 203 tests in 11.303s
+
+FAILED (errors=8)
+research 1
+run_sources 1
+documents 1
+document_versions 1
+passages 1
+passage_fts 1
+citations 1
+research 1
+run_sources 1
+documents 1
+document_versions 1
+passages 1
+passage_fts 1
+citations 1
+逐章检索 · 1 个未完成章节
+逐章检索 2/2 · 未检索章 · 命中 0 份
+分章撰写 · 根据原文和核对结果展开
+分章撰写 2/2 · 未检索章 · 1 段

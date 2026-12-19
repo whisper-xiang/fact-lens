@@ -161,6 +161,21 @@ def analyze(records,scope=None):
         return vid
     for item in versions:item['chain']=root_of(item['version_id'])
     claims=[];failures=[];clues=[]
+    from factlens.search import local_atoms
+    raw=[v for v in versions if 'atoms' not in v and v.get('body_state')=='正文'
+         and not v.get('error') and (re.search(r'\d[%％]',v['text']) or
+         (not re.search('[一-鿿]',v['text']) and re.search(r'[A-Za-z]{2,} [a-z]+ ',v['text'])))]
+    if raw:
+        for v in raw:v['atoms']=[]
+        try:
+            if local_atoms.recover(raw,dict(topic=scope.get('q',''))):
+                failures.append('本地原文候选，未经模型核验')
+        except (ImportError,OSError):
+            failures.append('未安装本地句法模型')
+        for v in raw:
+            if not v['atoms']:
+                clues.append(dict(title=v.get('title',''),url=v.get('url',''),channel=v.get('channel','材料'),
+                                  version_id=v['version_id'],reason='未提取到结构完整的原文陈述'))
     for item in versions:
         if item.get('error'):
             failures.append(_failure(item))
@@ -175,7 +190,7 @@ def analyze(records,scope=None):
         if 'atoms' in item:
             for atom in item['atoms']:
                 claims.append(dict(atom,version_id=item['version_id'],url=item['url'],chain=item['chain'],
-                                   publisher=item['publisher'],published=item['published'],language=item['language']))
+                                   publisher=item.get('publisher',''),published=item.get('published',''),language=item.get('language','')))
         else:claims.extend(claims_from(item))
     facts={};supports=[]
     for claim in claims:

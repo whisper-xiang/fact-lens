@@ -1,5 +1,7 @@
 # FactLens
 
+FactLens —— 帮你从海量重复信息中，找到真正新增、可信、值得关注的事实。
+
 **2.0 开发入口**　[双模式产品决策](docs/DUAL-MODE.md) → [事实搜索设计](docs/FACT-SEARCH.md) → [逐项实施与验收](docs/FACT-SEARCH-TODO.md)
 
 事实搜索和 AI 深度研究均为核心入口。新功能按主清单推进，先从 B01 备份与恢复演练开始。下文保留现有运行说明。[技术栈升级历史方案](docs/TECH-UPGRADE.md)
@@ -158,3 +160,19 @@ originals.py 的 CATALOG 是人工维护的专题入口，目前覆盖工农剪�
 网页提取支持公开 JSON-LD、Next.js 内嵌文章、署名及发布时间标记。PDF 按页提取，文本过少、乱码或提取异常时尝试布局模式。「参与方补搜」显示逐页状态和日期依据，最多在首批十页后补读四次，优先同站显式替代链接，暂时故障最多重试一次。未核实日期的同站引用单独列出。
 
 [六事件验收](benchmarks/retrieval/README.md) · [逐件结果](benchmarks/retrieval/results.md) · [页面记录](benchmarks/retrieval/audit.json)
+
+### P1-1 事实质量评测
+
+[评测方法与复现](benchmarks/facts/README.md) · [六事件逐项验收](benchmarks/facts/results.md)。运行 `.venv/bin/python -m scripts.benchmark_facts` 只读评估冻结快照。核心事实、观察到的输出、增量基线和来源关系分开保存，合成样本不混入真实事件得分。
+
+### P1-2 原子事实与结构完整性
+
+在线抽取要求保留主体、动作、数值口径、消息属性和可定位引文。可选的本地中英文句法模型用于补读未成功处理的正文，生成保留原文语言的待核候选。安装方式为 `.venv/bin/python -m pip install -r requirements-local.txt`。对历史搜索使用「全文重读」生成新快照。
+
+[提取边界与复现方式](benchmarks/atomic/README.md) · [六事件前后对照](benchmarks/atomic/results.md) · [逐条结构检查与证据位置](benchmarks/atomic/results.json)
+
+### P1-3 事实语义完整性与上下文补全
+
+事实搜索和全文重读在保存最终快照前检查指代、范围、来源与复合谓词。证据面板可展开处理前的主张，并单独核对同文上下文和字符位置。旧快照维持原样。需要重新处理时可发起全文重读。
+
+[评测说明](benchmarks/context/README.md) · [六事件对照](benchmarks/context/results.md) · [证据及变更记录](benchmarks/context/results.json)

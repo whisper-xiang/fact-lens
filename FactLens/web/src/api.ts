@@ -123,7 +123,7 @@ export type SnapshotFacts = {
   stats?: { split_count?:number; split_added?:number; split_state?:string; source_links?:number; traced?:number; passages?:number; evidence_links?:number; direct_publishers?:number; before_merge?: number; merged_groups?: number; merge_state?: string; foreign?: number; local?: number; languages?: Record<string, number>; chains?: number; readable?: number; independent?: number; publishers?: number; unknown_region?: number }
   edges?: { edge_id: string; from_fact?: string; to_fact?: string; kind: string }[]
 }
-export type FactEvidence = { fact_id: string; items: { quantities?:{raw:string; display:string}[]; recalled?:boolean; round?:number; revisited?:boolean; parent?:string; span?:string; trace?:{publisher:string; byline:string; kind:string; origin:string; basis:string; links:{kind:string;basis:string;peer:string;url:string}[]}; statement?: string; quote: string; translation?: string; url: string; time: string; role: string; speaker?: string; language?: string }[] }
+export type FactEvidence = { fact_id: string; items: { quantities?:{raw:string; display:string}[]; recalled?:boolean; round?:number; revisited?:boolean; context?:{start:number;end:number;quote:string}; parent?:string; span?:string; trace?:{publisher:string; byline:string; kind:string; origin:string; basis:string; links:{kind:string;basis:string;peer:string;url:string}[]}; statement?: string; quote: string; translation?: string; url: string; time: string; role: string; speaker?: string; language?: string }[] }
 
 export const jobs = () => read<Job[]>('/jobs')
 export const progress = (id: string) => read<Progress>('/api/v2/runs/' + id)

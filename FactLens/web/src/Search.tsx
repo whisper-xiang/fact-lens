@@ -315,7 +315,11 @@ function Evidence({ items, narrow }: { items: FactEvidence['items']; narrow: boo
           {/^https?:[/][/]/.test(link.url) && <a href={link.url} target="_blank" rel="noreferrer">对照报道</a>}
         </details>)}
       </div>}
-      {item.parent && <details><summary>拆分前的主张</summary><p>{item.parent}</p></details>}
+      {item.parent && <details><summary>处理前的主张</summary><p>{item.parent}</p></details>}
+      {item.context && <details open>
+        <summary>同文上下文 · 字符 {item.context.start}–{item.context.end}</summary>
+        <blockquote>{item.context.quote}</blockquote>
+      </details>}
       {item.statement && <p>提取表述 · {item.statement}</p>}
       <blockquote>{item.span && item.quote.includes(item.span) && item.quote !== item.span
         ? <>{item.quote.slice(0,item.quote.indexOf(item.span))}<mark>{item.span}</mark>{item.quote.slice(item.quote.indexOf(item.span)+item.span.length)}</>

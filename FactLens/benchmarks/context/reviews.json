@@ -1,0 +1,637 @@
+{
+  "climate": [
+    {
+      "key": "ab4fa863dd6a855ac0ed786c06e9c57c984a09d0e520e99d0a3688cdc847aaa4",
+      "signature": "d3589d427f6d4a1cc59ee0c5974fa44512f18036b3e9d0060507e226d75c8418",
+      "text": "El Niño conditions persisted during November.",
+      "kind": "事实",
+      "grade": "supported",
+      "issue": "",
+      "atoms": [
+        "nino"
+      ],
+      "groups": [
+        "nino"
+      ],
+      "note": "原文段落与标题均指向该月，归因从状态中分离",
+      "context": {
+        "version_id": "5e334c532f47f9a258a5bb251233b321",
+        "start": 276,
+        "end": 284,
+        "quote": "November"
+      },
+      "links": 1
+    },
+    {
+      "key": "8b199ed4d09738cb19cae737c8409a8aa7a413fd49ecc296ee546234b8c1cb87",
+      "signature": "793a358bfa02766271ff564dec67ceadedc8cfcacdf125e171a777b924df96b6",
+      "text": "November 2026 also capped the warmest boreal autumn (September-November) on record globally, according to data from the Copernicus Climate Change Service (C3S), implemented by the European Centre for Medium-Range Weather Forecasts (ECMWF).",
+      "kind": "事实",
+      "grade": "supported",
+      "issue": "",
+      "atoms": [
+        "autumn"
+      ],
+      "groups": [
+        "autumn"
+      ],
+      "note": "",
+      "context": {
+        "version_id": "c3239ec7b1532b48cf57707ed80f16be",
+        "start": 555,
+        "end": 568,
+        "quote": "November 2026"
+      },
+      "links": 1
+    }
+  ],
+  "regulatory": [
+    {
+      "key": "caacc767b061d6119320142c060abce1f73df52cf767692e65ab6d5e733416d8",
+      "signature": "15c351814e7e72b7e30ee874f03e7b29a74f28fd03cf4fab4f9eac1c8c567933",
+      "text": "【原文主题：Foundayo】The FDA says effectiveness was shown in five clinical trials in adults whose type 2 diabetes wasn’t controlled.",
+      "kind": "事实",
+      "grade": "supported",
+      "issue": "",
+      "atoms": [
+        "studies"
+      ],
+      "groups": [
+        "studies"
+      ],
+      "note": "同文引句明确产品，但未单独复核试验效果",
+      "context": {
+        "version_id": "d0737836e3eff73eb653423d4546634a",
+        "start": 50,
+        "end": 214,
+        "quote": "On December 11, 2026, the FDA approved Foundayo (orforglipron) tablets, along with diet and exercise, to improve blood sugar control in adults with type 2 diabetes."
+      },
+      "links": 1
+    },
+    {
+      "key": "59f2a77d5279b38692ab5f76d971869e2a9907c21f5b16bdc27f81dbe4781dd0",
+      "signature": "c312d18bca141923918720e49dfb49b8f5c80d8979dade4bdb60c978b0b5e65e",
+      "text": "【原文主题：Foundayo】The latest approval is based on a series of studies conducted by Lilly that involves more than 6,000 people with Type 2 diabetes.",
+      "kind": "事实",
+      "grade": "incomplete",
+      "issue": "前文不止一次审批，主题标签不能唯一定位所指审批",
+      "atoms": [],
+      "groups": [],
+      "note": "前文不止一次审批，主题标签不能唯一定位所指审批",
+      "context": {
+        "version_id": "1df151fe7f08660dd1f4c6d011b37156",
+        "start": 21,
+        "end": 114,
+        "quote": "Food and Drug Administration (FDA) approved Foundayo (orforglipron) to treat Type 2 diabetes."
+      },
+      "links": 1
+    },
+    {
+      "key": "119018d38b3a99bd9599dda2fe2371f1bcdd6e0fe1bde28dd2250179bbd21bfc",
+      "signature": "28bfb6695da341ad8cd92f13faa19ceed63f5602f35f43dc4c4d1c9e4f045bec",
+      "text": "When compared to other pill-based diabetes treatments, Foundayo lowered A1C by 1.6% vs. 0.7% among people taking the highest dose of dapagliflozin, which helps the body excrete more sugar.",
+      "kind": "数据",
+      "grade": "supported",
+      "issue": "保留第一组比较，仍夹带对照药物作用说明",
+      "atoms": [
+        "compare1"
+      ],
+      "groups": [
+        "compare1"
+      ],
+      "note": "保留第一组比较，仍夹带对照药物作用说明",
+      "context": null,
+      "links": 1
+    },
+    {
+      "key": "2aa13aa2a9419d22b29e90950852c44aa0453f6cbc7c9940c9f557c5f21336f7",
+      "signature": "48a617ed36b6896a86d713f2cb7fd57287c9914134a7223d7c9140500d4099c6",
+      "text": "When compared to other pill-based diabetes treatments, Foundayo lowered A1C by 1.9% vs. 1.5% among people taking the highest dose of Ozempic pill.",
+      "kind": "数据",
+      "grade": "supported",
+      "issue": "",
+      "atoms": [
+        "compare2"
+      ],
+      "groups": [
+        "compare2"
+      ],
+      "note": "",
+      "context": null,
+      "links": 1
+    }
+  ],
+  "tech": [
+    {
+      "key": "9c9fd905d5bd573e19cf9e544daac2d90c6ac9dc76af1a458177c97ec1507567",
+      "signature": "d567f78498f920132d614de1914bedba8bc26bb30a5098ece3d66c5128e82db1",
+      "text": "Gemini Live 1 and Gemini Live Duplex 1 share an upgraded foundation from our Gemini 4 Live model — with warmer, more natural, expressive voices and real-time video and screen understanding.",
+      "kind": "事实",
+      "grade": "supported",
+      "issue": "补全两个型号，基础架构和多种体验描述仍混写",
+      "atoms": [
+        "foundation"
+      ],
+      "groups": [
+        "foundation"
+      ],
+      "note": "补全两个型号，基础架构和多种体验描述仍混写",
+      "context": {
+        "version_id": "e89292862cd8251a4a2fbb7aaeb1a712",
+        "start": 1438,
+        "end": 1476,
+        "quote": "Gemini Live 1 and Gemini Live Duplex 1"
+      },
+      "links": 1
+    },
+    {
+      "key": "bd8c20e0dd6bc8a1906c557c66a6bffc5b441fe005de3989faf258dfd3d08ad5",
+      "signature": "a8d31c1da0584e977955e74900969ed128cc80424976cab12aa342398da212d3",
+      "text": "Starting today, you can try Gemini Live 1 and Gemini Live Duplex 1 in Google AI Studio.",
+      "kind": "事实",
+      "grade": "supported",
+      "issue": "",
+      "atoms": [
+        "studio"
+      ],
+      "groups": [
+        "studio"
+      ],
+      "note": "",
+      "context": null,
+      "links": 1
+    },
+    {
+      "key": "9ac5f8205d178abcba586ca62a6280a2656e30b94b51d077f5d8a1d22bacaf2a",
+      "signature": "5496833503a857a2ce2047ab7c14438936bb61517f9296d991fe2c0c006c3fa3",
+      "text": "Starting today, you can build with Gemini Live 1 and Gemini Live Duplex 1 via the Live Interactions API.",
+      "kind": "事实",
+      "grade": "supported",
+      "issue": "",
+      "atoms": [
+        "api"
+      ],
+      "groups": [
+        "api"
+      ],
+      "note": "",
+      "context": null,
+      "links": 1
+    },
+    {
+      "key": "6ec1daa199c2d99b61af285dc01c4f383cb178f0d0a631591f8e8c9ff3edda9d",
+      "signature": "67c4d836b53863e9cea0dc77024b65e70150076b03fada768c20662d9f2dc7f3",
+      "text": "Implicit context caching is now supported on Gemini Live 1 and Gemini Live Duplex 1 with a 95% discount on cached input tokens, helping lower costs for long, multi-turn voice agent sessions.",
+      "kind": "数据",
+      "grade": "supported",
+      "issue": "",
+      "atoms": [
+        "cache"
+      ],
+      "groups": [
+        "cache"
+      ],
+      "note": "正文同一对型号与折扣均可定位",
+      "context": {
+        "version_id": "e89292862cd8251a4a2fbb7aaeb1a712",
+        "start": 2462,
+        "end": 2500,
+        "quote": "Gemini Live 1 and Gemini Live Duplex 1"
+      },
+      "links": 1
+    }
+  ],
+  "rates": [
+    {
+      "key": "779780fa511d6e00c17c74a49ca2fa0e68abe1ffddf9b203705d236d89ba9a9a",
+      "signature": "cb0a323e843fe15d10d17405f7169f62c6e2c89cb3d7e2c80dfb698c754964c0",
+      "text": "联邦公开市场委员会称通胀仍处于高位",
+      "kind": "事实",
+      "grade": "supported",
+      "issue": "",
+      "atoms": [
+        "inflation"
+      ],
+      "groups": [
+        "inflation"
+      ],
+      "note": "",
+      "context": null,
+      "links": 1
+    },
+    {
+      "key": "ae8ac82aa6866be8f441e513c892cbad1df99bb1ece923708835d2e89a6307cd",
+      "signature": "25fee09ae20c716b9f096be3f6aa072bcfc6e3478c814c5fb0ce86afeff0ced9",
+      "text": "联邦公开市场委员会称本次政策行动有助于推动通胀及时回到2%目标",
+      "kind": "观点",
+      "grade": "opinion",
+      "issue": "",
+      "atoms": [],
+      "groups": [],
+      "note": "政策目标保留在观点区",
+      "context": null,
+      "links": 1
+    },
+    {
+      "key": "d3d814f0fc689ab12944a790ec57d5efce00f269269c2fed3e556f74aaf4e932",
+      "signature": "5c2439e51d61c99a3456e36fec19a62706333fd3e0cd8dba912f2584edb11f13",
+      "text": "In taking this action, the Board approved requests to establish the primary credit rate (4.25 percent) submitted by the Board of Directors of the Federal Reserve Banks of Boston, New York, Philadelphia, Cleveland, Richmond, Atlanta, Chicago, St. Louis, Kansas City, Dallas, and San Francisco.",
+      "kind": "事实",
+      "grade": "supported",
+      "issue": "同文前句明确指标和数值，机构简称仍依赖上下文",
+      "atoms": [
+        "credit_requests"
+      ],
+      "groups": [
+        "credit_requests"
+      ],
+      "note": "同文前句明确指标和数值，机构简称仍依赖上下文",
+      "context": {
+        "version_id": "a9c6b069606be394e7242d02076400ae",
+        "start": 2613,
+        "end": 2820,
+        "quote": "In a related action, the Board of Governors of the Federal Reserve System voted unanimously to approve a 1/4 percentage point increase in the primary credit rate to 4.25 percent, effective December 10, 2026."
+      },
+      "links": 1
+    },
+    {
+      "key": "9c878b576a9d70380367d4ceed7c9607550bf2b24286be170355751717b54b57",
+      "signature": "c735a06a87c1c71c0db9ec1fe3b3a574d9713e5697d9676e98d162704faefe71",
+      "text": "Last Friday’s report shows a jobless rate that remains around 4 percent.",
+      "kind": "数据",
+      "grade": "supported",
+      "issue": "",
+      "atoms": [
+        "jobless"
+      ],
+      "groups": [
+        "jobless"
+      ],
+      "note": "",
+      "context": null,
+      "links": 1
+    },
+    {
+      "key": "fff29b6de56eee7f603e12ec526b7cdc84747062b2ed3f8a3e99b92aa26c5ab8",
+      "signature": "5e5058e2f41de0e9fff23bd27b2ae190bf1b3a605648090d96782afd85be1958",
+      "text": "【前文范围：If I were to look at the 199 individual components of PCE price measures over the past 12 months, what do we find?】Fifty-two percent of those goods and services showed price increases above 3 percent.",
+      "kind": "数据",
+      "grade": "supported",
+      "issue": "",
+      "atoms": [
+        "servicePrices"
+      ],
+      "groups": [
+        "servicePrices"
+      ],
+      "note": "补回统计对象、比例及时期",
+      "context": {
+        "version_id": "47dd68f43f30353762bac8748883c23b",
+        "start": 4500,
+        "end": 4700,
+        "quote": "If I were to look at the 199 individual components of PCE price measures over the past 12 months, what do we find? Fifty-two percent of those goods and\nservices showed price increases above 3 percent."
+      },
+      "links": 1
+    }
+  ],
+  "rights": [
+    {
+      "key": "ace0a07556f403cfd08be2dac83b28bca8be2e03c62895920c5e40664dc4a0c0",
+      "signature": "54235a9dd8d4d076d01bed44c323886e86e90c86da52c339db1c50fefa284679",
+      "text": "据www.forbes.com.au报道，Netflix击败Fox，获得2030及2034年男足世界杯美国转播权",
+      "kind": "事实",
+      "grade": "supported",
+      "issue": "",
+      "atoms": [
+        "reported"
+      ],
+      "groups": [
+        "reported"
+      ],
+      "note": "只认可报道层面，不能据此确认签约",
+      "context": null,
+      "links": 1
+    },
+    {
+      "key": "065da6326c0dadb58dcc76a798e6369218bec98968cad9e81c9ce8f2eddf50d3",
+      "signature": "ae1836a8fa4260edb7548c8fbe49eb0328d950f8865f61d9bec82f6fa98844a8",
+      "text": "Netflix股价周五下午涨超3%",
+      "kind": "数据",
+      "grade": "supported",
+      "issue": "",
+      "atoms": [
+        "stock"
+      ],
+      "groups": [
+        "stock"
+      ],
+      "note": "",
+      "context": null,
+      "links": 1
+    },
+    {
+      "key": "4f7c1295ccaedb0843f38ad5461b4260a0a32375e97318665aa94937aec7c8a5",
+      "signature": "de64307e2762147b5cb123af1065b7fc6bd42bf60b8875c5c92a692a1e01e856",
+      "text": "预计美国用户可通过奈飞全部订阅档位观看2030、2034年男足世界杯赛事",
+      "kind": "观点",
+      "grade": "opinion",
+      "issue": "",
+      "atoms": [],
+      "groups": [],
+      "note": "预期可用性单列观点",
+      "context": null,
+      "links": 1
+    },
+    {
+      "key": "c5945791a8dae471bb1bc952650ce8b41cc2536d0a8230270b945255680beae5",
+      "signature": "a9f11c1b0d0b798f75d735d75a1573d78222a9c17f0f6fef1a02e56dba28eb58",
+      "text": "Netflix has won the rights to stream the FIFA World Cup, sources told The Post.",
+      "kind": "事实",
+      "grade": "supported",
+      "issue": "",
+      "atoms": [
+        "bid"
+      ],
+      "groups": [
+        "bid"
+      ],
+      "note": "",
+      "context": null,
+      "links": 1
+    },
+    {
+      "key": "24cb89ae3ab5fd7983afbc47eda9017ade7e4d9f4e2faa9b1f9e204d6331e1a3",
+      "signature": "95ac153c4309021a28a3c2959d25b0cc6ce1e39a923ed839e22f1becd64da507",
+      "text": "Netflix did not immediately respond to The Post’s requests for comment.",
+      "kind": "事实",
+      "grade": "supported",
+      "issue": "",
+      "atoms": [
+        "unanswered_platform"
+      ],
+      "groups": [
+        "unanswered_platform"
+      ],
+      "note": "",
+      "context": null,
+      "links": 1
+    },
+    {
+      "key": "6bcee75a907b975190e3e6263a41619caa2cd6463b335d15fd11b868e958f65f",
+      "signature": "6fc6d1e7e33eb363255f6a3fc6782f8a932a335b8cb68e05463eaa2f2f6aae22",
+      "text": "FIFA did not immediately respond to The Post’s requests for comment.",
+      "kind": "事实",
+      "grade": "supported",
+      "issue": "",
+      "atoms": [
+        "unanswered_organizer"
+      ],
+      "groups": [
+        "unanswered_organizer"
+      ],
+      "note": "",
+      "context": null,
+      "links": 1
+    },
+    {
+      "key": "a68b3cd255ac3b8e1a11186fa94f3f41df1696f4f6d25da24cca63dc158c6594",
+      "signature": "c5be977a38d8ff7b0df3088f4f30cc9c0fd1c00a71667603c3ee68b8ba41b611",
+      "text": "据nypost.com报道，【原文主题：Netflix】The streamer also secured the rights to the 2027 and 2031 FIFA Women’s World Cup tournaments in December 2024.",
+      "kind": "事实",
+      "grade": "incomplete",
+      "issue": "主题标签指向平台，但角色名仍未被同句或直接先行词确认",
+      "atoms": [],
+      "groups": [],
+      "note": "主题标签指向平台，但角色名仍未被同句或直接先行词确认",
+      "context": {
+        "version_id": "b3e7eac0c4a24d2ad53eae041c2db14a",
+        "start": 0,
+        "end": 158,
+        "quote": "Netflix has won the rights to stream the FIFA World Cup, sources told The Post – in a deal that rival Fox said puts soccer’s momentum in the US in “jeopardy.”"
+      },
+      "links": 1
+    },
+    {
+      "key": "8fea7e10f785c748e42c74196c585b2df2268f65271b541d09670da169119253",
+      "signature": "c5ef35c99d622a2a95b43e1b1192e4813946ffb21f4db95742d320124ee5a8ce",
+      "text": "据cnn.com报道，Netflix has landed the US television rights to the 2030 and 2034 men’s World Cup tournaments.",
+      "kind": "事实",
+      "grade": "supported",
+      "issue": "",
+      "atoms": [
+        "reported"
+      ],
+      "groups": [
+        "reported"
+      ],
+      "note": "保留报道限定，去掉评价",
+      "context": null,
+      "links": 1
+    },
+    {
+      "key": "ac2b534b01cb731a2057175829b2e176a70082c9882034a983d7da8cca5f73ad",
+      "signature": "241bc62d8e94d5b99999f1cf93cdb49885ca68ef37ac1580abc9f9f697924795",
+      "text": "【前文报道：Netflix has landed the US television rights to the 2030 and 2034 men’s World Cup tournaments】The deal has not been officially announced yet.",
+      "kind": "事实",
+      "grade": "supported",
+      "issue": "",
+      "atoms": [
+        "unannounced"
+      ],
+      "groups": [
+        "unannounced"
+      ],
+      "note": "前文定位到同一交易，保留尚未宣布",
+      "context": {
+        "version_id": "24e389324246245652cdbcfb971ef536",
+        "start": 283,
+        "end": 375,
+        "quote": "Netflix has landed the US television rights to the 2030 and 2034 men’s World Cup tournaments"
+      },
+      "links": 1
+    }
+  ],
+  "launch": [
+    {
+      "key": "f655d6547516df685b813c54eef46a57419017523d1e4693ca78208e4c5242eb",
+      "signature": "b63630360500109a0a88fe8c166130e5457c2c843624a13fcf7b95cb011d0f17",
+      "text": "据中科宇航消息，力箭一号遥十六运载火箭12月16日在山东日照附近海域一箭双星升空",
+      "kind": "事实",
+      "grade": "supported",
+      "issue": "",
+      "atoms": [
+        "location"
+      ],
+      "groups": [
+        "location"
+      ],
+      "note": "",
+      "context": null,
+      "links": 1
+    },
+    {
+      "key": "12e14d7c26de124fd9c5b0a5fc5401c706d0897291ac02de444277d9c79802e1",
+      "signature": "159e440e9f36fbeb047d096c45b75910004fac7a4d2497f28bfbd5cabb28f05c",
+      "text": "据中科宇航消息，力箭一号遥十六运载火箭将两颗卫星送入预定轨道",
+      "kind": "事实",
+      "grade": "supported",
+      "issue": "",
+      "atoms": [
+        "orbit"
+      ],
+      "groups": [
+        "orbit"
+      ],
+      "note": "",
+      "context": null,
+      "links": 1
+    },
+    {
+      "key": "6c3e808541622a335b52fef361ac36e8609142d89a429d853530299c1d647174",
+      "signature": "950de6e6b6a1f111d9428e325340f93a471f3e003eefc98543e62fff74eb844c",
+      "text": "力箭一号首次海上机动发射于12月1日在广东阳江附近海域实施",
+      "kind": "事实",
+      "grade": "supported",
+      "issue": "",
+      "atoms": [
+        "first"
+      ],
+      "groups": [
+        "first_interval",
+        "first_location",
+        "first_interval"
+      ],
+      "note": "地点由第二条证据支持",
+      "context": {
+        "version_id": "fd331d62b331645d648a1c0bddf7cf4c",
+        "start": 310,
+        "end": 314,
+        "quote": "力箭一号"
+      },
+      "links": 3
+    },
+    {
+      "key": "f985e1d37d902314cce98a4b4ee4db877a08e7251f487119a4261294056e1059",
+      "signature": "9ab0da32079e4820c775eb565afde916e6b05f8a09d039d1f388a4ea335ec9d6",
+      "text": "力箭一号遥十六于11时21分在山东近海发射船上升空",
+      "kind": "事实",
+      "grade": "supported",
+      "issue": "",
+      "atoms": [
+        "ship"
+      ],
+      "groups": [
+        "ship"
+      ],
+      "note": "",
+      "context": null,
+      "links": 1
+    },
+    {
+      "key": "22711cabcdb658984f96adebdb112474706e07eb890cf0409a943f249ae78d6a",
+      "signature": "a8c25eaa656901273e1dacbb0ffbb76d1bf31eda32e065192c162033b87647b9",
+      "text": "力箭一号遥十六将中国移动03星和泰景六号送入预定轨道",
+      "kind": "事实",
+      "grade": "supported",
+      "issue": "",
+      "atoms": [
+        "payload",
+        "orbit"
+      ],
+      "groups": [
+        "payload+orbit"
+      ],
+      "note": "",
+      "context": null,
+      "links": 1
+    },
+    {
+      "key": "9d257713bca561be5c7d2c3d225da0851eec990fb82d806a07d99365af0cbb4f",
+      "signature": "f9e84c68aa9686dd68074cbacaeecc8ea26bab85a357d4fa2080e0140d5ec856",
+      "text": "12月16日11时21分的发射是力箭一号首次低倾角轨道发射",
+      "kind": "事实",
+      "grade": "supported",
+      "issue": "",
+      "atoms": [
+        "low"
+      ],
+      "groups": [
+        "low"
+      ],
+      "note": "相邻正文明确给出时间与主体，未推断年份",
+      "context": {
+        "version_id": "d690449c0ae326cd8880b1210b86b9d5",
+        "start": 180,
+        "end": 278,
+        "quote": "中科宇航力箭一号遥十六运载火箭12月16日11时21分在山东日照附近海域点火升空，采用“一箭双星”的方式，将中国移动03星、泰景六号卫星精准送入530公里高度、倾角为55度的轨道，发射任务取得成功"
+      },
+      "links": 1
+    },
+    {
+      "key": "bdc4b98dd9d24c3ca43dec1d139402271e7d75eee35caadf4ba68fe54bebccaf",
+      "signature": "a94b1a37564d4bf1d40931f851515e19556ea14851a877d3a0583ffc0880dc5d",
+      "text": "12月16日11时21分的发射是力箭一号第二次成功海上机动发射",
+      "kind": "事实",
+      "grade": "supported",
+      "issue": "",
+      "atoms": [
+        "second"
+      ],
+      "groups": [
+        "second"
+      ],
+      "note": "相邻正文明确给出时间与主体，未推断年份",
+      "context": {
+        "version_id": "d690449c0ae326cd8880b1210b86b9d5",
+        "start": 180,
+        "end": 278,
+        "quote": "中科宇航力箭一号遥十六运载火箭12月16日11时21分在山东日照附近海域点火升空，采用“一箭双星”的方式，将中国移动03星、泰景六号卫星精准送入530公里高度、倾角为55度的轨道，发射任务取得成功"
+      },
+      "links": 1
+    },
+    {
+      "key": "addafd7879623f9b2d5cf2bfd4df9c09514d3e717f257f93c110c0d89c7d3596",
+      "signature": "6b8833a339644da36437e3404e52b6a21769b2347b0def5b4a997716785fb300",
+      "text": "【原文主题：中国移动03星、泰景六号卫星】前期，工业和信息化部指导完成了相关卫星的国内频率协调。",
+      "kind": "事实",
+      "grade": "supported",
+      "issue": "",
+      "atoms": [
+        "coordination"
+      ],
+      "groups": [
+        "coordination"
+      ],
+      "note": "",
+      "context": {
+        "version_id": "0684eaf787a62be500cae18d3d3ef089",
+        "start": 115,
+        "end": 129,
+        "quote": "中国移动03星、泰景六号卫星"
+      },
+      "links": 1
+    },
+    {
+      "key": "e3f934ce6765b4f151039376fe782097a9004702c046ce3c200b77f6ade21059",
+      "signature": "c2a4063308e3150e861dba486b60d380d937bc0f2775bbaec569ca1d3a5e574d",
+      "text": "【原文主题：中国移动03星、泰景六号卫星】前期，工业和信息化部颁发了空间无线电台执照和无线电频率使用许可证。",
+      "kind": "事实",
+      "grade": "supported",
+      "issue": "",
+      "atoms": [
+        "license"
+      ],
+      "groups": [
+        "license"
+      ],
+      "note": "发证动作明确，两项许可证共用一个谓词",
+      "context": {
+        "version_id": "0684eaf787a62be500cae18d3d3ef089",
+        "start": 115,
+        "end": 129,
+        "quote": "中国移动03星、泰景六号卫星"
+      },
+      "links": 1
+    }
+  ]
+}

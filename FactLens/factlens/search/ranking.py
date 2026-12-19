@@ -78,6 +78,8 @@ def feature(f,docs,query,asof,disputed,phrases=()):
     uncertain=bool(UNCERTAIN.search(text))
     if kind=='观点' or uncertain:score-=16;reasons.append('观点或预期')
     if anonymous:score-=15;reasons.append('匿名消息')
+    if f.get('background_only'):
+        score-=15;reasons.append('主题关联较弱，保留在全部结果')
     if BACKGROUND.search(text):score-=10;reasons.append('背景信息')
     if not supports:score-=100;reasons.append('缺少可定位正文')
     if fid in disputed or f.get('status') in BLOCKED:score-=40;reasons.append('存在分歧或修订')
@@ -90,7 +92,7 @@ def feature(f,docs,query,asof,disputed,phrases=()):
     if event and (asof-event).days>30:event=None
     return dict(id=fid,score=score,reasons=reasons or ['可定位正文'],source=next((h for h in hosts if h),''),
         day=event.isoformat() if event else '',reply=reply,quantity=quantity,attributed=attributed,
-        eligible=bool(supports) and not anonymous and not uncertain and fid not in disputed and f.get('status') not in BLOCKED,
+        eligible=bool(supports) and not f.get('background_only') and not anonymous and not uncertain and fid not in disputed and f.get('status') not in BLOCKED,
         tokens=tokens,text=text,kind=kind,subject=f.get('subject',''),action=f.get('action',''))
 
 def similar(a,b):

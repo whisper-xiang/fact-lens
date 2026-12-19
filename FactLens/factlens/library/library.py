@@ -508,7 +508,15 @@ def snapshot_facts(snapshot_id):
                   count=len({s['fact_id'] for s in data.get('supports',[]) if s['claim']['version_id']==d['version_id']}))
              for d in data.get('versions',[]) if d.get('body_state')=='正文']
     for fact in data.get('facts') or []:
-        facts.append(dict(id=fact['fact_id'],change=fact.get('change',''),text=fact['proposition'],status=fact.get('status') or '',kind=fact.get('kind') or '事实',
+        claims=[s['claim'] for s in fact.get('supports',[])]
+        local=bool(claims) and all(c.get('extraction')=='local' for c in claims)
+        status=fact.get('status') or ''
+        if local:
+            warning='原文候选，需结合上下文' if any(c.get('needs_context') for c in claims) else '本地原文候选，待核'
+            status=' · '.join(filter(None,(warning,status)))
+        facts.append(dict(id=fact['fact_id'],change=fact.get('change',''),text=fact['proposition'],status=status,kind=fact.get('kind') or '事实',
+                          local=local,subject=fact.get('subject',''),action=fact.get('action',''),scope=fact.get('scope',''),
+                          value=fact.get('value',''),unit=fact.get('unit',''),polarity=fact.get('polarity',''),
                           place=fact.get('place') or '',period=fact.get('period') or '',
                           provenance=fact.get('provenance'),members=len(fact.get('member_ids') or []) or 1,evidence=len(fact.get('supports') or [])))
     return dict(overview=ranking.organize(data),snapshot_id=snapshot_id,as_of=data.get('created') or '',partial=bool(data.get('partial')),
@@ -527,7 +535,10 @@ def fact_evidence(fact_id,snapshot_id=None):
             c=support['claim']
             d=docs.get(c['version_id'])
             if not d or d['text'][c['start']:c['end']]!=c['quote']:continue
-            items.append(dict(quantities=c.get('quantities',[]),recalled=c.get('recalled',False),round=d.get('round',1),revisited=d.get('revisited',False),trace=support.get('trace'),parent=c.get('parent_statement',''),span=c.get('span',''),statement=c.get('statement',''),quote=c['quote'],translation=c.get('translation',''),url=d.get('read_url') or d['url'],
+            context=c.get('context')
+            if context and (context['version_id']!=c['version_id'] or d['text'][context['start']:context['end']]!=context['quote']):
+                context=None
+            items.append(dict(context=context,quantities=c.get('quantities',[]),recalled=c.get('recalled',False),round=d.get('round',1),revisited=d.get('revisited',False),trace=support.get('trace'),parent=c.get('parent_statement',''),span=c.get('span',''),statement=c.get('statement',''),quote=c['quote'],translation=c.get('translation',''),url=d.get('read_url') or d['url'],
                               time=d.get('published',''),role=c.get('role',''),speaker=c.get('speaker',''),
                               language=d.get('language',''),start=c['start'],end=c['end'],title=d.get('title','')))
         return dict(fact_id=fact_id,items=items) if items else None

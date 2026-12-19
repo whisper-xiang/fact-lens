@@ -1,0 +1,3843 @@
+{
+  "events": [
+    {
+      "topic": "November 2026 global temperature record",
+      "snapshot": "f86140ee0ef21afb0f0c12a18995b6cb",
+      "core": {
+        "threshold": "C3S 称首次单月全球均温超过工业化前水平2°C",
+        "anomaly": "C3S 以1850至1900年同期为基准，偏高2.05°C",
+        "season": "NOAA 称9至11月全球均温创同期新高",
+        "ocean": "NOAA 称海洋表面温度追平历史最高值",
+        "land": "NOAA 称陆地表面温度创纪录",
+        "nino": "NOAA 称厄尔尼诺持续"
+      },
+      "before": {
+        "counts": {
+          "outputs": 12,
+          "correct": 12,
+          "core": 6,
+          "hits": 6,
+          "opinions": 0,
+          "located": 12,
+          "citations": 12,
+          "whole_doc": 0,
+          "fields": 12,
+          "structured": 10,
+          "local": 12,
+          "local_ok": 12
+        },
+        "missing": [],
+        "rows": [
+          {
+            "key": "2ea4ff7cfd76da6c13267f36a6b931bfb76ac0f184a16a83cd793fd2be5fa539",
+            "subject": "The November global ocean surface temperature",
+            "action": "tied",
+            "period": "",
+            "value": "",
+            "unit": "",
+            "issues": [],
+            "url": "https://www.ncei.noaa.gov/news/global-climate-202611",
+            "start": 272,
+            "end": 361,
+            "local": true,
+            "grade": "supported"
+          },
+          {
+            "key": "e10d61b644d1262a0c159cb57c8cd48a1103d1f71b4aadb0e0acf29a6573ff09",
+            "subject": "The November global land surface temperature",
+            "action": "was",
+            "period": "",
+            "value": "",
+            "unit": "",
+            "issues": [],
+            "url": "https://www.ncei.noaa.gov/news/global-climate-202611",
+            "start": 450,
+            "end": 511,
+            "local": true,
+            "grade": "supported"
+          },
+          {
+            "key": "6e554bcd2198a7f08965a0cd26ed432894d2a4640b1d6fdf1318176c58fbe1b9",
+            "subject": "The three-month season",
+            "action": "was",
+            "period": "",
+            "value": "",
+            "unit": "",
+            "issues": [],
+            "url": "https://www.ncei.noaa.gov/news/global-climate-202611",
+            "start": 206,
+            "end": 271,
+            "local": true,
+            "grade": "supported"
+          },
+          {
+            "key": "1aa8671209a30d77474355b31aa1dcdf30213061584a346f267271a88a7733f0",
+            "subject": "Global sea ice extent",
+            "action": "was",
+            "period": "",
+            "value": "",
+            "unit": "",
+            "issues": [],
+            "url": "https://www.ncei.noaa.gov/news/global-climate-202611",
+            "start": 4170,
+            "end": 4328,
+            "local": true,
+            "grade": "supported"
+          },
+          {
+            "key": "b88e0adbbd629f656997afb3aad369c89b17b28016abc1dfa9b271df3132aa59",
+            "subject": "The global surface temperature departure in November 2026",
+            "action": "set",
+            "period": "",
+            "value": "",
+            "unit": "",
+            "issues": [],
+            "url": "https://www.ncei.noaa.gov/news/global-climate-202611",
+            "start": 1013,
+            "end": 1208,
+            "local": true,
+            "grade": "supported"
+          },
+          {
+            "key": "51c0f476349f3dbd3a8ecc63780fc6bc140535693c8fecb51e9103420fe16cfa",
+            "subject": "El Niño conditions",
+            "action": "persisted",
+            "period": "",
+            "value": "",
+            "unit": "",
+            "issues": [
+              "持续状态与归因并列"
+            ],
+            "url": "https://www.ncei.noaa.gov/news/global-climate-202611",
+            "start": 362,
+            "end": 449,
+            "local": true,
+            "grade": "supported"
+          },
+          {
+            "key": "4966d69a5159383404eb8033c14c5d73a1227fa401556aa02a78dbac104e8a91",
+            "subject": "November 2026",
+            "action": "was",
+            "period": "",
+            "value": "",
+            "unit": "",
+            "issues": [],
+            "url": "https://climate.copernicus.eu/copernicus-november-2026-first-month-record-exceed-2degc-above-pre-industrial-levels",
+            "start": 555,
+            "end": 724,
+            "local": true,
+            "grade": "supported"
+          },
+          {
+            "key": "d4a28f396f7f0573aaced99686f458960b018a895e7472730afc455b29e83122",
+            "subject": "Arctic sea ice extent",
+            "action": "was",
+            "period": "",
+            "value": "10",
+            "unit": "%",
+            "issues": [],
+            "url": "https://climate.copernicus.eu/copernicus-november-2026-first-month-record-exceed-2degc-above-pre-industrial-levels",
+            "start": 9471,
+            "end": 9623,
+            "local": true,
+            "grade": "supported"
+          },
+          {
+            "key": "e0337608e67aa4d68ab091c76d583eb9d708ecd507e54e3821cd4a66593b1890",
+            "subject": "Antarctic sea ice extent",
+            "action": "was",
+            "period": "",
+            "value": "7",
+            "unit": "%",
+            "issues": [],
+            "url": "https://climate.copernicus.eu/copernicus-november-2026-first-month-record-exceed-2degc-above-pre-industrial-levels",
+            "start": 9815,
+            "end": 10013,
+            "local": true,
+            "grade": "supported"
+          },
+          {
+            "key": "7e5e230bb880e0968fa445dc48417a19411ec5458995f25bc0915a17230888a8",
+            "subject": "The record daily global temperature observed in November",
+            "action": "correspond",
+            "period": "",
+            "value": "",
+            "unit": "",
+            "issues": [],
+            "url": "https://climate.copernicus.eu/copernicus-november-2026-first-month-record-exceed-2degc-above-pre-industrial-levels",
+            "start": 5074,
+            "end": 5180,
+            "local": true,
+            "grade": "supported"
+          },
+          {
+            "key": "0adc3be8a40ba8fe627e06983a2af5682f3e8afa337f9a19da404977df50a718",
+            "subject": "Daily global surface air temperatures",
+            "action": "reached",
+            "period": "",
+            "value": "",
+            "unit": "",
+            "issues": [],
+            "url": "https://climate.copernicus.eu/copernicus-november-2026-first-month-record-exceed-2degc-above-pre-industrial-levels",
+            "start": 1048,
+            "end": 1224,
+            "local": true,
+            "grade": "supported"
+          },
+          {
+            "key": "8dee2bfd26f0ac52a8ca9f7834e66c022c504dd648a73a504b4a524e001f7519",
+            "subject": "The month",
+            "action": "capped",
+            "period": "",
+            "value": "",
+            "unit": "",
+            "issues": [
+              "月份指代依赖前文"
+            ],
+            "url": "https://climate.copernicus.eu/copernicus-november-2026-first-month-record-exceed-2degc-above-pre-industrial-levels",
+            "start": 725,
+            "end": 960,
+            "local": true,
+            "grade": "supported"
+          }
+        ]
+      },
+      "after": {
+        "counts": {
+          "outputs": 12,
+          "correct": 12,
+          "core": 6,
+          "hits": 6,
+          "opinions": 0,
+          "located": 12,
+          "citations": 12,
+          "whole_doc": 0,
+          "fields": 12,
+          "structured": 12,
+          "local": 12,
+          "local_ok": 12
+        },
+        "missing": [],
+        "rows": [
+          {
+            "key": "2ea4ff7cfd76da6c13267f36a6b931bfb76ac0f184a16a83cd793fd2be5fa539",
+            "subject": "The November global ocean surface temperature",
+            "action": "tied",
+            "period": "",
+            "value": "",
+            "unit": "",
+            "issues": [],
+            "url": "https://www.ncei.noaa.gov/news/global-climate-202611",
+            "start": 272,
+            "end": 361,
+            "local": true,
+            "grade": "supported"
+          },
+          {
+            "key": "e10d61b644d1262a0c159cb57c8cd48a1103d1f71b4aadb0e0acf29a6573ff09",
+            "subject": "The November global land surface temperature",
+            "action": "was",
+            "period": "",
+            "value": "",
+            "unit": "",
+            "issues": [],
+            "url": "https://www.ncei.noaa.gov/news/global-climate-202611",
+            "start": 450,
+            "end": 511,
+            "local": true,
+            "grade": "supported"
+          },
+          {
+            "key": "6e554bcd2198a7f08965a0cd26ed432894d2a4640b1d6fdf1318176c58fbe1b9",
+            "subject": "The three-month season",
+            "action": "was",
+            "period": "",
+            "value": "",
+            "unit": "",
+            "issues": [],
+            "url": "https://www.ncei.noaa.gov/news/global-climate-202611",
+            "start": 206,
+            "end": 271,
+            "local": true,
+            "grade": "supported"
+          },
+          {
+            "key": "1aa8671209a30d77474355b31aa1dcdf30213061584a346f267271a88a7733f0",
+            "subject": "Global sea ice extent",
+            "action": "was",
+            "period": "",
+            "value": "",
+            "unit": "",
+            "issues": [],
+            "url": "https://www.ncei.noaa.gov/news/global-climate-202611",
+            "start": 4170,
+            "end": 4328,
+            "local": true,
+            "grade": "supported"
+          },
+          {
+            "key": "b88e0adbbd629f656997afb3aad369c89b17b28016abc1dfa9b271df3132aa59",
+            "subject": "The global surface temperature departure in November 2026",
+            "action": "set",
+            "period": "",
+            "value": "",
+            "unit": "",
+            "issues": [],
+            "url": "https://www.ncei.noaa.gov/news/global-climate-202611",
+            "start": 1013,
+            "end": 1208,
+            "local": true,
+            "grade": "supported"
+          },
+          {
+            "key": "ab4fa863dd6a855ac0ed786c06e9c57c984a09d0e520e99d0a3688cdc847aaa4",
+            "subject": "El Niño conditions",
+            "action": "persisted",
+            "period": "",
+            "value": "",
+            "unit": "",
+            "issues": [],
+            "url": "https://www.ncei.noaa.gov/news/global-climate-202611",
+            "start": 362,
+            "end": 449,
+            "local": true,
+            "grade": "supported"
+          },
+          {
+            "key": "4966d69a5159383404eb8033c14c5d73a1227fa401556aa02a78dbac104e8a91",
+            "subject": "November 2026",
+            "action": "was",
+            "period": "",
+            "value": "",
+            "unit": "",
+            "issues": [],
+            "url": "https://climate.copernicus.eu/copernicus-november-2026-first-month-record-exceed-2degc-above-pre-industrial-levels",
+            "start": 555,
+            "end": 724,
+            "local": true,
+            "grade": "supported"
+          },
+          {
+            "key": "d4a28f396f7f0573aaced99686f458960b018a895e7472730afc455b29e83122",
+            "subject": "Arctic sea ice extent",
+            "action": "was",
+            "period": "",
+            "value": "10",
+            "unit": "%",
+            "issues": [],
+            "url": "https://climate.copernicus.eu/copernicus-november-2026-first-month-record-exceed-2degc-above-pre-industrial-levels",
+            "start": 9471,
+            "end": 9623,
+            "local": true,
+            "grade": "supported"
+          },
+          {
+            "key": "e0337608e67aa4d68ab091c76d583eb9d708ecd507e54e3821cd4a66593b1890",
+            "subject": "Antarctic sea ice extent",
+            "action": "was",
+            "period": "",
+            "value": "7",
+            "unit": "%",
+            "issues": [],
+            "url": "https://climate.copernicus.eu/copernicus-november-2026-first-month-record-exceed-2degc-above-pre-industrial-levels",
+            "start": 9815,
+            "end": 10013,
+            "local": true,
+            "grade": "supported"
+          },
+          {
+            "key": "7e5e230bb880e0968fa445dc48417a19411ec5458995f25bc0915a17230888a8",
+            "subject": "The record daily global temperature observed in November",
+            "action": "correspond",
+            "period": "",
+            "value": "",
+            "unit": "",
+            "issues": [],
+            "url": "https://climate.copernicus.eu/copernicus-november-2026-first-month-record-exceed-2degc-above-pre-industrial-levels",
+            "start": 5074,
+            "end": 5180,
+            "local": true,
+            "grade": "supported"
+          },
+          {
+            "key": "0adc3be8a40ba8fe627e06983a2af5682f3e8afa337f9a19da404977df50a718",
+            "subject": "Daily global surface air temperatures",
+            "action": "reached",
+            "period": "",
+            "value": "",
+            "unit": "",
+            "issues": [],
+            "url": "https://climate.copernicus.eu/copernicus-november-2026-first-month-record-exceed-2degc-above-pre-industrial-levels",
+            "start": 1048,
+            "end": 1224,
+            "local": true,
+            "grade": "supported"
+          },
+          {
+            "key": "8b199ed4d09738cb19cae737c8409a8aa7a413fd49ecc296ee546234b8c1cb87",
+            "subject": "November 2026",
+            "action": "capped",
+            "period": "",
+            "value": "",
+            "unit": "",
+            "issues": [],
+            "url": "https://climate.copernicus.eu/copernicus-november-2026-first-month-record-exceed-2degc-above-pre-industrial-levels",
+            "start": 725,
+            "end": 960,
+            "local": true,
+            "grade": "supported"
+          }
+        ]
+      },
+      "changes": [
+        {
+          "parent": "e91f91d4171677f2e70f89f7f22a68ba",
+          "original": "El Niño conditions persisted during the month, driving record-high global temperatures.",
+          "reasons": [
+            "同文补全",
+            "分离评价"
+          ],
+          "children": [
+            "8bf76c13e754e61ae8a7e4542b8516e6"
+          ]
+        },
+        {
+          "parent": "3973b227c17f95458c8098b4d586e2fd",
+          "original": "The month also capped the warmest boreal autumn (September-November) on record globally, according to data from the Copernicus Climate Change Service (C3S), implemented by the European Centre for Medium-Range Weather Forecasts (ECMWF).",
+          "reasons": [
+            "同文补全"
+          ],
+          "children": [
+            "1cf8ff53dd04f2c6f8aea396c3968a98"
+          ]
+        }
+      ]
+    },
+    {
+      "topic": "Foundayo FDA approval type 2 diabetes December 2026",
+      "snapshot": "4e1f36a018fd0d85c5aa8f2d369d4f78",
+      "core": {
+        "approval": "据报道 FDA 批准该药用于2型糖尿病",
+        "date": "报道的审批日期为2026年12月11日",
+        "adults": "报道的适用人群为成人2型糖尿病患者",
+        "pill": "报道的剂型及频次为每日一次口服片剂",
+        "prior": "此前已获批用于超重及肥胖",
+        "population": "据报道相关研究共涉及超过六千人"
+      },
+      "before": {
+        "counts": {
+          "outputs": 12,
+          "correct": 11,
+          "core": 6,
+          "hits": 6,
+          "opinions": 0,
+          "located": 12,
+          "citations": 12,
+          "whole_doc": 0,
+          "fields": 12,
+          "structured": 9,
+          "local": 12,
+          "local_ok": 11
+        },
+        "missing": [],
+        "rows": [
+          {
+            "key": "130e48a17ac0f57717704d6f917a050912693558d47b8c2a4e3eeb8cd2d762f2",
+            "subject": "the FDA",
+            "action": "approved",
+            "period": "2026-12-11",
+            "value": "",
+            "unit": "",
+            "issues": [],
+            "url": "https://www.glp1search.com/blog/foundayo-type-2-diabetes-fda-approval/",
+            "start": 50,
+            "end": 214,
+            "local": true,
+            "grade": "supported"
+          },
+          {
+            "key": "e84f59e3e8d2090a1a6fcff0f80ace1a11d8e12c7ff271d1b4e58427d8b778be",
+            "subject": "the type 2 diabetes supplement for NDA 220934",
+            "action": "posted",
+            "period": "2026-12-12",
+            "value": "",
+            "unit": "",
+            "issues": [],
+            "url": "https://www.glp1search.com/blog/foundayo-type-2-diabetes-fda-approval/",
+            "start": 2064,
+            "end": 2197,
+            "local": true,
+            "grade": "supported"
+          },
+          {
+            "key": "80438ab12921d76f6add004b4705559920d65228cafa776b47ee946b1ec82dd6",
+            "subject": "The FDA",
+            "action": "says",
+            "period": "",
+            "value": "",
+            "unit": "",
+            "issues": [],
+            "url": "https://www.glp1search.com/blog/foundayo-type-2-diabetes-fda-approval/",
+            "start": 558,
+            "end": 716,
+            "local": true,
+            "grade": "supported"
+          },
+          {
+            "key": "299cf0895fcca931dd928aba9a8d1f7be8bc50aae4299b65a14d159db220d414",
+            "subject": "The FDA",
+            "action": "says",
+            "period": "",
+            "value": "",
+            "unit": "",
+            "issues": [
+              "未点明药物"
+            ],
+            "url": "https://www.glp1search.com/blog/foundayo-type-2-diabetes-fda-approval/",
+            "start": 952,
+            "end": 1063,
+            "local": true,
+            "grade": "incomplete"
+          },
+          {
+            "key": "36cddda717ae0febc2c76ad2e911e086d82cf963614788a26829bb428972c17a",
+            "subject": "Lilly’s ACHIEVE program",
+            "action": "enrolled",
+            "period": "",
+            "value": "",
+            "unit": "",
+            "issues": [],
+            "url": "https://www.glp1search.com/blog/foundayo-type-2-diabetes-fda-approval/",
+            "start": 2299,
+            "end": 2406,
+            "local": true,
+            "grade": "supported"
+          },
+          {
+            "key": "026258668cb89e6949ebff1ee8db7b53cffaa3075bcb2ed225a95fdd865975d3",
+            "subject": "Foundayo",
+            "action": "is",
+            "period": "",
+            "value": "",
+            "unit": "",
+            "issues": [],
+            "url": "https://www.glp1search.com/blog/foundayo-type-2-diabetes-fda-approval/",
+            "start": 215,
+            "end": 261,
+            "local": true,
+            "grade": "supported"
+          },
+          {
+            "key": "190a3426a2a5dba463bc6ba8a5e0c1151a994e7808ab5c98ff175023d53a9316",
+            "subject": "The latest approval",
+            "action": "based",
+            "period": "",
+            "value": "",
+            "unit": "",
+            "issues": [
+              "未点明审批对象"
+            ],
+            "url": "https://time.com/article/2026/12/15/fda-approves-eli-lilly-glp-1-pill-foundayo-type-2-diabetes/",
+            "start": 353,
+            "end": 482,
+            "local": true,
+            "grade": "supported"
+          },
+          {
+            "key": "ff366a55c595b6f2e3200a08f0b2822c2e063671549bc222226c545afaab119d",
+            "subject": "Foundayo",
+            "action": "lowered",
+            "period": "",
+            "value": "",
+            "unit": "",
+            "issues": [
+              "两组对照混在一句"
+            ],
+            "url": "https://time.com/article/2026/12/15/fda-approves-eli-lilly-glp-1-pill-foundayo-type-2-diabetes/",
+            "start": 712,
+            "end": 975,
+            "local": true,
+            "grade": "supported"
+          },
+          {
+            "key": "a01517ecfd248a87bb8db8069e1317f7233c66e40df1a76ccab1492472abc1d8",
+            "subject": "the U.S. Food and Drug Administration (FDA)",
+            "action": "approved",
+            "period": "",
+            "value": "",
+            "unit": "",
+            "issues": [],
+            "url": "https://time.com/article/2026/12/15/fda-approves-eli-lilly-glp-1-pill-foundayo-type-2-diabetes/",
+            "start": 0,
+            "end": 114,
+            "local": true,
+            "grade": "supported"
+          },
+          {
+            "key": "436dd34aacd2c7cd7f1cff485c7749e8a6eecc33303bdaa5d9ecd0af76c25ba3",
+            "subject": "Lilly",
+            "action": "conducted",
+            "period": "",
+            "value": "",
+            "unit": "",
+            "issues": [],
+            "url": "https://time.com/article/2026/12/15/fda-approves-eli-lilly-glp-1-pill-foundayo-type-2-diabetes/",
+            "start": 1510,
+            "end": 1693,
+            "local": true,
+            "grade": "supported"
+          },
+          {
+            "key": "f489d012da3ec65b0d97744dce6a9aab0501674e90b1065e71f0c01330d09732",
+            "subject": "previous studies",
+            "action": "show",
+            "period": "",
+            "value": "",
+            "unit": "",
+            "issues": [],
+            "url": "https://time.com/article/2026/12/15/fda-approves-eli-lilly-glp-1-pill-foundayo-type-2-diabetes/",
+            "start": 1694,
+            "end": 1798,
+            "local": true,
+            "grade": "supported"
+          },
+          {
+            "key": "d9f80b3cb20f462aefbe9c80e648a49cfcb325f3f2efc1c462df83a125646115",
+            "subject": "Foundayo, made by Eli Lilly",
+            "action": "is",
+            "period": "",
+            "value": "",
+            "unit": "",
+            "issues": [],
+            "url": "https://time.com/article/2026/12/15/fda-approves-eli-lilly-glp-1-pill-foundayo-type-2-diabetes/",
+            "start": 115,
+            "end": 222,
+            "local": true,
+            "grade": "supported"
+          }
+        ]
+      },
+      "after": {
+        "counts": {
+          "outputs": 13,
+          "correct": 12,
+          "core": 6,
+          "hits": 6,
+          "opinions": 0,
+          "located": 13,
+          "citations": 13,
+          "whole_doc": 0,
+          "fields": 13,
+          "structured": 11,
+          "local": 13,
+          "local_ok": 12
+        },
+        "missing": [],
+        "rows": [
+          {
+            "key": "130e48a17ac0f57717704d6f917a050912693558d47b8c2a4e3eeb8cd2d762f2",
+            "subject": "the FDA",
+            "action": "approved",
+            "period": "2026-12-11",
+            "value": "",
+            "unit": "",
+            "issues": [],
+            "url": "https://www.glp1search.com/blog/foundayo-type-2-diabetes-fda-approval/",
+            "start": 50,
+            "end": 214,
+            "local": true,
+            "grade": "supported"
+          },
+          {
+            "key": "e84f59e3e8d2090a1a6fcff0f80ace1a11d8e12c7ff271d1b4e58427d8b778be",
+            "subject": "the type 2 diabetes supplement for NDA 220934",
+            "action": "posted",
+            "period": "2026-12-12",
+            "value": "",
+            "unit": "",
+            "issues": [],
+            "url": "https://www.glp1search.com/blog/foundayo-type-2-diabetes-fda-approval/",
+            "start": 2064,
+            "end": 2197,
+            "local": true,
+            "grade": "supported"
+          },
+          {
+            "key": "80438ab12921d76f6add004b4705559920d65228cafa776b47ee946b1ec82dd6",
+            "subject": "The FDA",
+            "action": "says",
+            "period": "",
+            "value": "",
+            "unit": "",
+            "issues": [],
+            "url": "https://www.glp1search.com/blog/foundayo-type-2-diabetes-fda-approval/",
+            "start": 558,
+            "end": 716,
+            "local": true,
+            "grade": "supported"
+          },
+          {
+            "key": "caacc767b061d6119320142c060abce1f73df52cf767692e65ab6d5e733416d8",
+            "subject": "The FDA",
+            "action": "says",
+            "period": "",
+            "value": "",
+            "unit": "",
+            "issues": [],
+            "url": "https://www.glp1search.com/blog/foundayo-type-2-diabetes-fda-approval/",
+            "start": 952,
+            "end": 1063,
+            "local": true,
+            "grade": "supported"
+          },
+          {
+            "key": "36cddda717ae0febc2c76ad2e911e086d82cf963614788a26829bb428972c17a",
+            "subject": "Lilly’s ACHIEVE program",
+            "action": "enrolled",
+            "period": "",
+            "value": "",
+            "unit": "",
+            "issues": [],
+            "url": "https://www.glp1search.com/blog/foundayo-type-2-diabetes-fda-approval/",
+            "start": 2299,
+            "end": 2406,
+            "local": true,
+            "grade": "supported"
+          },
+          {
+            "key": "026258668cb89e6949ebff1ee8db7b53cffaa3075bcb2ed225a95fdd865975d3",
+            "subject": "Foundayo",
+            "action": "is",
+            "period": "",
+            "value": "",
+            "unit": "",
+            "issues": [],
+            "url": "https://www.glp1search.com/blog/foundayo-type-2-diabetes-fda-approval/",
+            "start": 215,
+            "end": 261,
+            "local": true,
+            "grade": "supported"
+          },
+          {
+            "key": "59f2a77d5279b38692ab5f76d971869e2a9907c21f5b16bdc27f81dbe4781dd0",
+            "subject": "The latest approval",
+            "action": "based",
+            "period": "",
+            "value": "",
+            "unit": "",
+            "issues": [
+              "前文不止一次审批，主题标签不能唯一定位所指审批"
+            ],
+            "url": "https://time.com/article/2026/12/15/fda-approves-eli-lilly-glp-1-pill-foundayo-type-2-diabetes/",
+            "start": 353,
+            "end": 482,
+            "local": true,
+            "grade": "incomplete"
+          },
+          {
+            "key": "119018d38b3a99bd9599dda2fe2371f1bcdd6e0fe1bde28dd2250179bbd21bfc",
+            "subject": "Foundayo",
+            "action": "lowered",
+            "period": "",
+            "value": "",
+            "unit": "",
+            "issues": [
+              "保留第一组比较，仍夹带对照药物作用说明"
+            ],
+            "url": "https://time.com/article/2026/12/15/fda-approves-eli-lilly-glp-1-pill-foundayo-type-2-diabetes/",
+            "start": 712,
+            "end": 975,
+            "local": true,
+            "grade": "supported"
+          },
+          {
+            "key": "2aa13aa2a9419d22b29e90950852c44aa0453f6cbc7c9940c9f557c5f21336f7",
+            "subject": "Foundayo",
+            "action": "lowered",
+            "period": "",
+            "value": "",
+            "unit": "",
+            "issues": [],
+            "url": "https://time.com/article/2026/12/15/fda-approves-eli-lilly-glp-1-pill-foundayo-type-2-diabetes/",
+            "start": 712,
+            "end": 975,
+            "local": true,
+            "grade": "supported"
+          },
+          {
+            "key": "a01517ecfd248a87bb8db8069e1317f7233c66e40df1a76ccab1492472abc1d8",
+            "subject": "the U.S. Food and Drug Administration (FDA)",
+            "action": "approved",
+            "period": "",
+            "value": "",
+            "unit": "",
+            "issues": [],
+            "url": "https://time.com/article/2026/12/15/fda-approves-eli-lilly-glp-1-pill-foundayo-type-2-diabetes/",
+            "start": 0,
+            "end": 114,
+            "local": true,
+            "grade": "supported"
+          },
+          {
+            "key": "436dd34aacd2c7cd7f1cff485c7749e8a6eecc33303bdaa5d9ecd0af76c25ba3",
+            "subject": "Lilly",
+            "action": "conducted",
+            "period": "",
+            "value": "",
+            "unit": "",
+            "issues": [],
+            "url": "https://time.com/article/2026/12/15/fda-approves-eli-lilly-glp-1-pill-foundayo-type-2-diabetes/",
+            "start": 1510,
+            "end": 1693,
+            "local": true,
+            "grade": "supported"
+          },
+          {
+            "key": "f489d012da3ec65b0d97744dce6a9aab0501674e90b1065e71f0c01330d09732",
+            "subject": "previous studies",
+            "action": "show",
+            "period": "",
+            "value": "",
+            "unit": "",
+            "issues": [],
+            "url": "https://time.com/article/2026/12/15/fda-approves-eli-lilly-glp-1-pill-foundayo-type-2-diabetes/",
+            "start": 1694,
+            "end": 1798,
+            "local": true,
+            "grade": "supported"
+          },
+          {
+            "key": "d9f80b3cb20f462aefbe9c80e648a49cfcb325f3f2efc1c462df83a125646115",
+            "subject": "Foundayo, made by Eli Lilly",
+            "action": "is",
+            "period": "",
+            "value": "",
+            "unit": "",
+            "issues": [],
+            "url": "https://time.com/article/2026/12/15/fda-approves-eli-lilly-glp-1-pill-foundayo-type-2-diabetes/",
+            "start": 115,
+            "end": 222,
+            "local": true,
+            "grade": "supported"
+          }
+        ]
+      },
+      "changes": [
+        {
+          "parent": "7e5baff6a64e2b22839907093259646f",
+          "original": "The FDA says effectiveness was shown in five clinical trials in adults whose type 2 diabetes wasn’t controlled.",
+          "reasons": [
+            "同文补全"
+          ],
+          "children": [
+            "7cd8d700bb8806cdd652a32957328c4a"
+          ]
+        },
+        {
+          "parent": "96c7a2bdecd25d20f312924620f8a49e",
+          "original": "The latest approval is based on a series of studies conducted by Lilly that involves more than 6,000 people with Type 2 diabetes.",
+          "reasons": [
+            "同文补全"
+          ],
+          "children": [
+            "30543ca4c361b2dcb7d85f1b9cc97388"
+          ]
+        },
+        {
+          "parent": "2683fc64bf8b1c0a74f9dd45ca78e466",
+          "original": "When compared to other pill-based diabetes treatments, Foundayo lowered A1C by 1.6% vs. 0.7% among people taking the highest dose of dapagliflozin, which helps the body excrete more sugar, and by 1.9% vs. 1.5% among people taking the highest dose of Ozempic pill.",
+          "reasons": [
+            "拆分独立主张"
+          ],
+          "children": [
+            "2afdc1b76c60fc50e25deb05a2008e63",
+            "0275486f0eba2ceaf6e5a426cc91cfb1"
+          ]
+        }
+      ]
+    },
+    {
+      "topic": "Gemini Live Duplex 1 launch December 2026",
+      "snapshot": "984e4fed126af918ba75dd46ed35fe53",
+      "core": {
+        "models": "发布两款 Live 模型，须点明型号",
+        "duplex": "Duplex 1 支持同时看、听、说",
+        "studio": "两款模型可在 Google AI Studio 试用",
+        "cache": "缓存输入 token 价格优惠95%",
+        "benchmark": "Duplex 1 在 Full-Duplex-Bench v1.5 平均88.4%",
+        "completion": "Live 1 在 Tau-Bench 3.0 Voice 任务完成率为88.0%"
+      },
+      "before": {
+        "counts": {
+          "outputs": 12,
+          "correct": 11,
+          "core": 6,
+          "hits": 5,
+          "opinions": 0,
+          "located": 12,
+          "citations": 12,
+          "whole_doc": 0,
+          "fields": 12,
+          "structured": 9,
+          "local": 12,
+          "local_ok": 11
+        },
+        "missing": [
+          "completion"
+        ],
+        "rows": [
+          {
+            "key": "52ceaa3479baec9c272213b19a7614106b66887fae4d83aeb2e3a446ff3f4484",
+            "subject": "Gemini Live Duplex 1",
+            "action": "leads",
+            "period": "",
+            "value": "88.4",
+            "unit": "%",
+            "issues": [],
+            "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/",
+            "start": 5596,
+            "end": 5757,
+            "local": true,
+            "grade": "supported"
+          },
+          {
+            "key": "3b7abedf5db3416746354ec6148391a7c10f86567da43df82c87a98ff7659999",
+            "subject": "Gemini Live Duplex 1",
+            "action": "see",
+            "period": "",
+            "value": "",
+            "unit": "",
+            "issues": [],
+            "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/",
+            "start": 647,
+            "end": 779,
+            "local": true,
+            "grade": "supported"
+          },
+          {
+            "key": "332e5fb8814f4125290d3d4d6cb75d23cd1a8565a9e379d742f61f928c459f2a",
+            "subject": "Gemini Live Duplex 1",
+            "action": "talk",
+            "period": "",
+            "value": "",
+            "unit": "",
+            "issues": [],
+            "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/",
+            "start": 1069,
+            "end": 1192,
+            "local": true,
+            "grade": "supported"
+          },
+          {
+            "key": "3fa538e6af10701a66fe77fcc2d1abe7570e65a20ccd6a4b76b3be8ea76ad52c",
+            "subject": "Gemini",
+            "action": "try",
+            "period": "",
+            "value": "",
+            "unit": "",
+            "issues": [],
+            "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/",
+            "start": 1308,
+            "end": 1358,
+            "local": true,
+            "grade": "supported"
+          },
+          {
+            "key": "4f192b082264c20887ca5276abb7b99c1194148e7dfc4e5dc9bfab8ea5afc52e",
+            "subject": "Both models",
+            "action": "share",
+            "period": "",
+            "value": "",
+            "unit": "",
+            "issues": [
+              "未指明两个型号"
+            ],
+            "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/",
+            "start": 1551,
+            "end": 1713,
+            "local": true,
+            "grade": "incomplete"
+          },
+          {
+            "key": "9d6c28f90aa425bf09b6272479ef0e278a720f9b6025206ea9e2809c56e1782e",
+            "subject": "Gemini Live 1 and Gemini Live Duplex 1",
+            "action": "try",
+            "period": "",
+            "value": "",
+            "unit": "",
+            "issues": [
+              "试用与开发两项并列"
+            ],
+            "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/",
+            "start": 2434,
+            "end": 2571,
+            "local": true,
+            "grade": "supported"
+          },
+          {
+            "key": "c4f71028378e88dcf693de7b51a145c118bf57e1d6a364436259a59356d4ca06",
+            "subject": "Implicit context caching",
+            "action": "supported",
+            "period": "",
+            "value": "95",
+            "unit": "%",
+            "issues": [
+              "优惠明确，但两款型号依赖前文"
+            ],
+            "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/",
+            "start": 3295,
+            "end": 3458,
+            "local": true,
+            "grade": "supported"
+          },
+          {
+            "key": "f3622cefd0b89dc910627707b97a8a821a8862788a352ecaffbc261bde668a5d",
+            "subject": "Google",
+            "action": "released",
+            "period": "",
+            "value": "",
+            "unit": "",
+            "issues": [],
+            "url": "https://www.testingcatalog.com/google-releases-gemini-live-duplex-1-and-gemini-live-1/",
+            "start": 0,
+            "end": 115,
+            "local": true,
+            "grade": "supported"
+          },
+          {
+            "key": "addfa8dfd115a47b8bc83d75bf6876bd4ab9911d34321224a7e4b9c2ff13a6cc",
+            "subject": "Google",
+            "action": "announced",
+            "period": "2026-12-16",
+            "value": "",
+            "unit": "",
+            "issues": [],
+            "url": "https://jetstream.blog/en/gemini-live-1-gemini-live-duplex-1/",
+            "start": 630,
+            "end": 840,
+            "local": true,
+            "grade": "supported"
+          },
+          {
+            "key": "3a6d39203b1212d58104060496bab3d0a6a7781315845f1f52f73fe11f7aee98",
+            "subject": "Gemini Live Duplex 1",
+            "action": "brings",
+            "period": "",
+            "value": "",
+            "unit": "",
+            "issues": [],
+            "url": "https://deepmind.google/models/model-cards/gemini-live-duplex-1/",
+            "start": 547,
+            "end": 668,
+            "local": true,
+            "grade": "supported"
+          },
+          {
+            "key": "8f59f7b04ec806319e4f37c58732b1eb6217367a4c311668ca33479c174c96d2",
+            "subject": "Gemini Live Duplex 1",
+            "action": "based",
+            "period": "",
+            "value": "",
+            "unit": "",
+            "issues": [],
+            "url": "https://deepmind.google/models/model-cards/gemini-live-duplex-1/",
+            "start": 1060,
+            "end": 1167,
+            "local": true,
+            "grade": "supported"
+          },
+          {
+            "key": "54402543503655078ec00cfacb3111ba875c8420f2376a3714cbc66805affa17",
+            "subject": "Gemini Live Duplex 1",
+            "action": "evaluated",
+            "period": "",
+            "value": "",
+            "unit": "",
+            "issues": [],
+            "url": "https://deepmind.google/models/model-cards/gemini-live-duplex-1/",
+            "start": 2918,
+            "end": 2982,
+            "local": true,
+            "grade": "supported"
+          }
+        ]
+      },
+      "after": {
+        "counts": {
+          "outputs": 13,
+          "correct": 13,
+          "core": 6,
+          "hits": 5,
+          "opinions": 0,
+          "located": 13,
+          "citations": 13,
+          "whole_doc": 0,
+          "fields": 13,
+          "structured": 12,
+          "local": 13,
+          "local_ok": 13
+        },
+        "missing": [
+          "completion"
+        ],
+        "rows": [
+          {
+            "key": "52ceaa3479baec9c272213b19a7614106b66887fae4d83aeb2e3a446ff3f4484",
+            "subject": "Gemini Live Duplex 1",
+            "action": "leads",
+            "period": "",
+            "value": "88.4",
+            "unit": "%",
+            "issues": [],
+            "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/",
+            "start": 5596,
+            "end": 5757,
+            "local": true,
+            "grade": "supported"
+          },
+          {
+            "key": "3b7abedf5db3416746354ec6148391a7c10f86567da43df82c87a98ff7659999",
+            "subject": "Gemini Live Duplex 1",
+            "action": "see",
+            "period": "",
+            "value": "",
+            "unit": "",
+            "issues": [],
+            "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/",
+            "start": 647,
+            "end": 779,
+            "local": true,
+            "grade": "supported"
+          },
+          {
+            "key": "332e5fb8814f4125290d3d4d6cb75d23cd1a8565a9e379d742f61f928c459f2a",
+            "subject": "Gemini Live Duplex 1",
+            "action": "talk",
+            "period": "",
+            "value": "",
+            "unit": "",
+            "issues": [],
+            "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/",
+            "start": 1069,
+            "end": 1192,
+            "local": true,
+            "grade": "supported"
+          },
+          {
+            "key": "3fa538e6af10701a66fe77fcc2d1abe7570e65a20ccd6a4b76b3be8ea76ad52c",
+            "subject": "Gemini",
+            "action": "try",
+            "period": "",
+            "value": "",
+            "unit": "",
+            "issues": [],
+            "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/",
+            "start": 1308,
+            "end": 1358,
+            "local": true,
+            "grade": "supported"
+          },
+          {
+            "key": "9c9fd905d5bd573e19cf9e544daac2d90c6ac9dc76af1a458177c97ec1507567",
+            "subject": "Gemini Live 1 and Gemini Live Duplex 1",
+            "action": "share",
+            "period": "",
+            "value": "",
+            "unit": "",
+            "issues": [
+              "补全两个型号，基础架构和多种体验描述仍混写"
+            ],
+            "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/",
+            "start": 1551,
+            "end": 1713,
+            "local": true,
+            "grade": "supported"
+          },
+          {
+            "key": "bd8c20e0dd6bc8a1906c557c66a6bffc5b441fe005de3989faf258dfd3d08ad5",
+            "subject": "Gemini Live 1 and Gemini Live Duplex 1",
+            "action": "try",
+            "period": "",
+            "value": "",
+            "unit": "",
+            "issues": [],
+            "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/",
+            "start": 2434,
+            "end": 2571,
+            "local": true,
+            "grade": "supported"
+          },
+          {
+            "key": "9ac5f8205d178abcba586ca62a6280a2656e30b94b51d077f5d8a1d22bacaf2a",
+            "subject": "Gemini Live 1 and Gemini Live Duplex 1",
+            "action": "build",
+            "period": "",
+            "value": "",
+            "unit": "",
+            "issues": [],
+            "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/",
+            "start": 2434,
+            "end": 2571,
+            "local": true,
+            "grade": "supported"
+          },
+          {
+            "key": "6ec1daa199c2d99b61af285dc01c4f383cb178f0d0a631591f8e8c9ff3edda9d",
+            "subject": "Implicit context caching",
+            "action": "supported",
+            "period": "",
+            "value": "95",
+            "unit": "%",
+            "issues": [],
+            "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/",
+            "start": 3295,
+            "end": 3458,
+            "local": true,
+            "grade": "supported"
+          },
+          {
+            "key": "f3622cefd0b89dc910627707b97a8a821a8862788a352ecaffbc261bde668a5d",
+            "subject": "Google",
+            "action": "released",
+            "period": "",
+            "value": "",
+            "unit": "",
+            "issues": [],
+            "url": "https://www.testingcatalog.com/google-releases-gemini-live-duplex-1-and-gemini-live-1/",
+            "start": 0,
+            "end": 115,
+            "local": true,
+            "grade": "supported"
+          },
+          {
+            "key": "addfa8dfd115a47b8bc83d75bf6876bd4ab9911d34321224a7e4b9c2ff13a6cc",
+            "subject": "Google",
+            "action": "announced",
+            "period": "2026-12-16",
+            "value": "",
+            "unit": "",
+            "issues": [],
+            "url": "https://jetstream.blog/en/gemini-live-1-gemini-live-duplex-1/",
+            "start": 630,
+            "end": 840,
+            "local": true,
+            "grade": "supported"
+          },
+          {
+            "key": "3a6d39203b1212d58104060496bab3d0a6a7781315845f1f52f73fe11f7aee98",
+            "subject": "Gemini Live Duplex 1",
+            "action": "brings",
+            "period": "",
+            "value": "",
+            "unit": "",
+            "issues": [],
+            "url": "https://deepmind.google/models/model-cards/gemini-live-duplex-1/",
+            "start": 547,
+            "end": 668,
+            "local": true,
+            "grade": "supported"
+          },
+          {
+            "key": "8f59f7b04ec806319e4f37c58732b1eb6217367a4c311668ca33479c174c96d2",
+            "subject": "Gemini Live Duplex 1",
+            "action": "based",
+            "period": "",
+            "value": "",
+            "unit": "",
+            "issues": [],
+            "url": "https://deepmind.google/models/model-cards/gemini-live-duplex-1/",
+            "start": 1060,
+            "end": 1167,
+            "local": true,
+            "grade": "supported"
+          },
+          {
+            "key": "54402543503655078ec00cfacb3111ba875c8420f2376a3714cbc66805affa17",
+            "subject": "Gemini Live Duplex 1",
+            "action": "evaluated",
+            "period": "",
+            "value": "",
+            "unit": "",
+            "issues": [],
+            "url": "https://deepmind.google/models/model-cards/gemini-live-duplex-1/",
+            "start": 2918,
+            "end": 2982,
+            "local": true,
+            "grade": "supported"
+          }
+        ]
+      },
+      "changes": [
+        {
+          "parent": "60b09edeedf69944d3e3786eca22bd50",
+          "original": "Both models share an upgraded foundation from our Gemini 4 Live model — with warmer, more natural, expressive voices and real-time video and screen understanding.",
+          "reasons": [
+            "同文补全"
+          ],
+          "children": [
+            "4e8bf4811bf9dce7b2133b2fde87dd6b"
+          ]
+        },
+        {
+          "parent": "32f63dd228415a58ebe6895e08f94a32",
+          "original": "Starting today, you can try Gemini Live 1 and Gemini Live Duplex 1 in Google AI Studio and build with them via the Live Interactions API.",
+          "reasons": [
+            "拆分独立主张"
+          ],
+          "children": [
+            "d31f04ba34a384970849e444b0139650",
+            "8d00a4cbfa4efb9c70f4221f14f089a5"
+          ]
+        },
+        {
+          "parent": "f4ad9d2d792dfbe2907bdc34db08fca9",
+          "original": "Implicit context caching is now supported on both models with a 95% discount on cached input tokens, helping lower costs for long, multi-turn voice agent sessions.",
+          "reasons": [
+            "同文补全"
+          ],
+          "children": [
+            "9bbb9cb705f71d998ad7e51aff6f9f81"
+          ]
+        }
+      ]
+    },
+    {
+      "topic": "美联储12月利率决议",
+      "snapshot": "30355f0c3e6664ff18653e249e017e3e",
+      "core": {
+        "increase": "目标区间上调25个基点",
+        "range": "调整后目标区间4%至4.25%",
+        "vote": "声明获全票通过",
+        "reserves": "延续充足准备金政策",
+        "interest": "准备金利率提高至4.15%",
+        "effective": "准备金利率调整12月10日生效"
+      },
+      "before": {
+        "counts": {
+          "outputs": 22,
+          "correct": 19,
+          "core": 6,
+          "hits": 6,
+          "opinions": 2,
+          "located": 25,
+          "citations": 25,
+          "whole_doc": 0,
+          "fields": 22,
+          "structured": 17,
+          "local": 11,
+          "local_ok": 8
+        },
+        "missing": [],
+        "rows": [
+          {
+            "key": "81c1f9e5baf6f5f33acee86054d7cee474307d9db5e10c1093bccb1419d93cb7",
+            "subject": "凯文·沃什",
+            "action": "出席",
+            "period": "",
+            "value": "",
+            "unit": "",
+            "issues": [],
+            "url": "http://world.people.com.cn/n1/2026/1210/c1002-40848952.html",
+            "start": 254,
+            "end": 293,
+            "local": false,
+            "grade": "supported"
+          },
+          {
+            "key": "37588e4949fd9a4627d983de4355c4414eafc459b9a4fed13c21a728a0dbbca5",
+            "subject": "美国联邦储备委员会",
+            "action": "结束",
+            "period": "",
+            "value": "",
+            "unit": "",
+            "issues": [],
+            "url": "http://world.people.com.cn/n1/2026/1210/c1002-40848952.html",
+            "start": 304,
+            "end": 379,
+            "local": false,
+            "grade": "supported"
+          },
+          {
+            "key": "7d40a9564883cc1b55dc5202fdbfc323c7235612f9e14792c721ca669a2d4d15",
+            "subject": "美国联邦储备委员会",
+            "action": "宣布上调",
+            "period": "",
+            "value": "25",
+            "unit": "个基点",
+            "issues": [],
+            "url": "http://world.people.com.cn/n1/2026/1210/c1002-40848952.html",
+            "start": 304,
+            "end": 379,
+            "local": false,
+            "grade": "supported"
+          },
+          {
+            "key": "9d08a0fcc6dbbab81e9cd20558e1b066adafdd3fb33db3a24db1653ea3ac9844",
+            "subject": "美国联邦公开市场委员会",
+            "action": "未提供明确指引",
+            "period": "",
+            "value": "",
+            "unit": "",
+            "issues": [],
+            "url": "https://am.jpmorgan.com/de/en/asset-management/institutional/insights/portfolio-insights/fixed-income/fixed-income-perspectives/fomc-statement-december-2026/",
+            "start": 1343,
+            "end": 1678,
+            "local": false,
+            "grade": "supported"
+          },
+          {
+            "key": "9ad2ddc99671cb85778588bec2085a66f841c17f9a402997d4e1bf7cb929c0f3",
+            "subject": "凯文·沃什",
+            "action": "未提交",
+            "period": "",
+            "value": "",
+            "unit": "",
+            "issues": [],
+            "url": "https://am.jpmorgan.com/de/en/asset-management/institutional/insights/portfolio-insights/fixed-income/fixed-income-perspectives/fomc-statement-december-2026/",
+            "start": 2352,
+            "end": 2484,
+            "local": false,
+            "grade": "supported"
+          },
+          {
+            "key": "3f5748d166183cb7230d0771da41c873c79c106a33173cd6af62a1f5963b0b01",
+            "subject": "FOMC会议与会者",
+            "action": "提交的预测基于",
+            "period": "",
+            "value": "",
+            "unit": "",
+            "issues": [],
+            "url": "https://www.federalreserve.gov/monetarypolicy/fomcprojtabl20261209.htm",
+            "start": 1494,
+            "end": 1796,
+            "local": false,
+            "grade": "supported"
+          },
+          {
+            "key": "f548040d0b66d254df251a4e735d7c37533d20e4263677b5b4a0e0510964f32b",
+            "subject": "Federal Reserve",
+            "action": "issues",
+            "period": "",
+            "value": "",
+            "unit": "",
+            "issues": [],
+            "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+            "start": 924,
+            "end": 961,
+            "local": false,
+            "grade": "supported"
+          },
+          {
+            "key": "a0a89cefebfe08a48cb100a6ba6503be95d96a139ef02175ca3685521d09362a",
+            "subject": "The Federal Open Market Committee",
+            "action": "is continuing",
+            "period": "",
+            "value": "",
+            "unit": "",
+            "issues": [],
+            "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+            "start": 1264,
+            "end": 1355,
+            "local": false,
+            "grade": "supported"
+          },
+          {
+            "key": "5b41b7432926f1de7e5841ef4275b0e4dee941f6a9ed140f59cb23b848a4ee5f",
+            "subject": "美国联邦储备委员会联邦公开市场委员会",
+            "action": "一致同意上调联邦基金利率目标区间25个基点至4%至4.25%",
+            "period": "",
+            "value": "25",
+            "unit": "个基点",
+            "issues": [],
+            "url": "http://world.people.com.cn/n1/2026/1210/c1002-40848952.html",
+            "start": 304,
+            "end": 379,
+            "local": false,
+            "grade": "supported"
+          },
+          {
+            "key": "0bf511a096c90d2212a90c83b595c4cbbbca6d5a1a459caac0492d5ea8e23305",
+            "subject": "The Federal Open Market Committee",
+            "action": "上调联邦基金利率目标区间",
+            "period": "",
+            "value": "0.25",
+            "unit": "个百分点",
+            "issues": [],
+            "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+            "start": 1092,
+            "end": 1263,
+            "local": false,
+            "grade": "supported"
+          },
+          {
+            "key": "c2e65166ebc8556725596fa3b381ebe1d5900ab9c2aabe1e0c81c1b0e6f48832",
+            "subject": "The Federal Open Market Committee",
+            "action": "说明政策作用",
+            "period": "",
+            "value": "2",
+            "unit": "%",
+            "issues": [
+              "现况与政策效果并列"
+            ],
+            "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+            "start": 1680,
+            "end": 1811,
+            "local": false,
+            "grade": "supported"
+          },
+          {
+            "key": "16078dcc7d952573ab869dee65826671b021da47891b006e971a10cda9ffb192",
+            "subject": "The Board of Governors of the Federal Reserve System",
+            "action": "voted",
+            "period": "2026-12-10",
+            "value": "4.15",
+            "unit": "%",
+            "issues": [],
+            "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a1.htm",
+            "start": 1241,
+            "end": 1409,
+            "local": true,
+            "grade": "supported"
+          },
+          {
+            "key": "1d80eabee698bd8776af2ef0e9e1b8d7590edcbc04bb8306bd4ca2f74ff39fd4",
+            "subject": "the Board of Governors of the Federal Reserve System",
+            "action": "voted",
+            "period": "2026-12-10",
+            "value": "",
+            "unit": "",
+            "issues": [],
+            "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a1.htm",
+            "start": 2613,
+            "end": 2820,
+            "local": true,
+            "grade": "supported"
+          },
+          {
+            "key": "1b49024d7c3e79a14909d7fdaa79da29e2dfe09592c4a4a1bbe0c6172ddc2701",
+            "subject": "the Board",
+            "action": "approved",
+            "period": "",
+            "value": "",
+            "unit": "",
+            "issues": [
+              "that rate 缺少利率名称"
+            ],
+            "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a1.htm",
+            "start": 2821,
+            "end": 3084,
+            "local": true,
+            "grade": "incomplete"
+          },
+          {
+            "key": "826f8b601adcf215722f7be80cd184778bea2b7f2ceb482d67ed3e28d14558d7",
+            "subject": "the FOMC",
+            "action": "decided",
+            "period": "",
+            "value": "",
+            "unit": "",
+            "issues": [],
+            "url": "https://www.federalreserve.gov/mediacenter/files/FOMCpresconf20261209.pdf",
+            "start": 228,
+            "end": 400,
+            "local": true,
+            "grade": "supported"
+          },
+          {
+            "key": "991c7dea291f1b9fb324b18b52f75a511c1f2f96e3616aabc598c0ab2d7a1160",
+            "subject": "the dollar",
+            "action": "appreciated",
+            "period": "",
+            "value": "5",
+            "unit": "%",
+            "issues": [],
+            "url": "https://www.federalreserve.gov/mediacenter/files/FOMCpresconf20261209.pdf",
+            "start": 7269,
+            "end": 7456,
+            "local": true,
+            "grade": "supported"
+          },
+          {
+            "key": "7a8c7f7d3009ea51746dc4976f3a008a901b4d7e1f3750f6f84a6e6cadc16dc4",
+            "subject": "Real GDP",
+            "action": "advanced",
+            "period": "",
+            "value": "4",
+            "unit": "%",
+            "issues": [],
+            "url": "https://www.federalreserve.gov/mediacenter/files/FOMCpresconf20261209.pdf",
+            "start": 2420,
+            "end": 2491,
+            "local": true,
+            "grade": "supported"
+          },
+          {
+            "key": "c62884ff488bf09bf174f5643f4b6dc1655f9d5df856a581a94c252a57c6d978",
+            "subject": "Last Friday’s report",
+            "action": "shows",
+            "period": "",
+            "value": "4",
+            "unit": "%",
+            "issues": [
+              "数字与价值判断混写"
+            ],
+            "url": "https://www.federalreserve.gov/mediacenter/files/FOMCpresconf20261209.pdf",
+            "start": 3553,
+            "end": 3659,
+            "local": true,
+            "grade": "supported"
+          },
+          {
+            "key": "7d1c0c6f285421822ddfa534015c8d8fc5b9e854df75a1fddde00e33438a9d4b",
+            "subject": "the unemployment rate",
+            "action": "changed",
+            "period": "",
+            "value": "",
+            "unit": "",
+            "issues": [
+              "缺少时期和比较基准"
+            ],
+            "url": "https://www.federalreserve.gov/mediacenter/files/FOMCpresconf20261209.pdf",
+            "start": 750,
+            "end": 791,
+            "local": true,
+            "grade": "incomplete"
+          },
+          {
+            "key": "80d46c0849837021ebc42ae7b76f656c14057a537a4825c6a383d293d29a4a09",
+            "subject": "The most recent headline numbers",
+            "action": "show",
+            "period": "",
+            "value": "",
+            "unit": "",
+            "issues": [],
+            "url": "https://www.federalreserve.gov/mediacenter/files/FOMCpresconf20261209.pdf",
+            "start": 4287,
+            "end": 4408,
+            "local": true,
+            "grade": "supported"
+          },
+          {
+            "key": "c7efd65ad65507c96c8bb298f077a47cb923d159c6590528cc20c3cee18c9d8b",
+            "subject": "services",
+            "action": "showed",
+            "period": "",
+            "value": "3",
+            "unit": "%",
+            "issues": [
+              "服务价格的范围与时期缺失"
+            ],
+            "url": "https://www.federalreserve.gov/mediacenter/files/FOMCpresconf20261209.pdf",
+            "start": 4652,
+            "end": 4700,
+            "local": true,
+            "grade": "incomplete"
+          },
+          {
+            "key": "163bd5a2ec5c040128c0108eb9497d007577f7b36b8eb41b8087d1522e20b112",
+            "subject": "the Fed",
+            "action": "said",
+            "period": "",
+            "value": "",
+            "unit": "",
+            "issues": [],
+            "url": "https://www.aljazeera.com/economy/2026/12/9/us-federal-reserve-raises-interest-rates-in-final-meeting-of-the-year",
+            "start": 763,
+            "end": 990,
+            "local": true,
+            "grade": "supported"
+          }
+        ]
+      },
+      "after": {
+        "counts": {
+          "outputs": 21,
+          "correct": 21,
+          "core": 6,
+          "hits": 6,
+          "opinions": 3,
+          "located": 25,
+          "citations": 25,
+          "whole_doc": 0,
+          "fields": 21,
+          "structured": 20,
+          "local": 10,
+          "local_ok": 10
+        },
+        "missing": [],
+        "rows": [
+          {
+            "key": "81c1f9e5baf6f5f33acee86054d7cee474307d9db5e10c1093bccb1419d93cb7",
+            "subject": "凯文·沃什",
+            "action": "出席",
+            "period": "",
+            "value": "",
+            "unit": "",
+            "issues": [],
+            "url": "http://world.people.com.cn/n1/2026/1210/c1002-40848952.html",
+            "start": 254,
+            "end": 293,
+            "local": false,
+            "grade": "supported"
+          },
+          {
+            "key": "37588e4949fd9a4627d983de4355c4414eafc459b9a4fed13c21a728a0dbbca5",
+            "subject": "美国联邦储备委员会",
+            "action": "结束",
+            "period": "",
+            "value": "",
+            "unit": "",
+            "issues": [],
+            "url": "http://world.people.com.cn/n1/2026/1210/c1002-40848952.html",
+            "start": 304,
+            "end": 379,
+            "local": false,
+            "grade": "supported"
+          },
+          {
+            "key": "7d40a9564883cc1b55dc5202fdbfc323c7235612f9e14792c721ca669a2d4d15",
+            "subject": "美国联邦储备委员会",
+            "action": "宣布上调",
+            "period": "",
+            "value": "25",
+            "unit": "个基点",
+            "issues": [],
+            "url": "http://world.people.com.cn/n1/2026/1210/c1002-40848952.html",
+            "start": 304,
+            "end": 379,
+            "local": false,
+            "grade": "supported"
+          },
+          {
+            "key": "9d08a0fcc6dbbab81e9cd20558e1b066adafdd3fb33db3a24db1653ea3ac9844",
+            "subject": "美国联邦公开市场委员会",
+            "action": "未提供明确指引",
+            "period": "",
+            "value": "",
+            "unit": "",
+            "issues": [],
+            "url": "https://am.jpmorgan.com/de/en/asset-management/institutional/insights/portfolio-insights/fixed-income/fixed-income-perspectives/fomc-statement-december-2026/",
+            "start": 1343,
+            "end": 1678,
+            "local": false,
+            "grade": "supported"
+          },
+          {
+            "key": "9ad2ddc99671cb85778588bec2085a66f841c17f9a402997d4e1bf7cb929c0f3",
+            "subject": "凯文·沃什",
+            "action": "未提交",
+            "period": "",
+            "value": "",
+            "unit": "",
+            "issues": [],
+            "url": "https://am.jpmorgan.com/de/en/asset-management/institutional/insights/portfolio-insights/fixed-income/fixed-income-perspectives/fomc-statement-december-2026/",
+            "start": 2352,
+            "end": 2484,
+            "local": false,
+            "grade": "supported"
+          },
+          {
+            "key": "3f5748d166183cb7230d0771da41c873c79c106a33173cd6af62a1f5963b0b01",
+            "subject": "FOMC会议与会者",
+            "action": "提交的预测基于",
+            "period": "",
+            "value": "",
+            "unit": "",
+            "issues": [],
+            "url": "https://www.federalreserve.gov/monetarypolicy/fomcprojtabl20261209.htm",
+            "start": 1494,
+            "end": 1796,
+            "local": false,
+            "grade": "supported"
+          },
+          {
+            "key": "f548040d0b66d254df251a4e735d7c37533d20e4263677b5b4a0e0510964f32b",
+            "subject": "Federal Reserve",
+            "action": "issues",
+            "period": "",
+            "value": "",
+            "unit": "",
+            "issues": [],
+            "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+            "start": 924,
+            "end": 961,
+            "local": false,
+            "grade": "supported"
+          },
+          {
+            "key": "a0a89cefebfe08a48cb100a6ba6503be95d96a139ef02175ca3685521d09362a",
+            "subject": "The Federal Open Market Committee",
+            "action": "is continuing",
+            "period": "",
+            "value": "",
+            "unit": "",
+            "issues": [],
+            "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+            "start": 1264,
+            "end": 1355,
+            "local": false,
+            "grade": "supported"
+          },
+          {
+            "key": "5b41b7432926f1de7e5841ef4275b0e4dee941f6a9ed140f59cb23b848a4ee5f",
+            "subject": "美国联邦储备委员会联邦公开市场委员会",
+            "action": "一致同意上调联邦基金利率目标区间25个基点至4%至4.25%",
+            "period": "",
+            "value": "25",
+            "unit": "个基点",
+            "issues": [],
+            "url": "http://world.people.com.cn/n1/2026/1210/c1002-40848952.html",
+            "start": 304,
+            "end": 379,
+            "local": false,
+            "grade": "supported"
+          },
+          {
+            "key": "0bf511a096c90d2212a90c83b595c4cbbbca6d5a1a459caac0492d5ea8e23305",
+            "subject": "The Federal Open Market Committee",
+            "action": "上调联邦基金利率目标区间",
+            "period": "",
+            "value": "0.25",
+            "unit": "个百分点",
+            "issues": [],
+            "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+            "start": 1092,
+            "end": 1263,
+            "local": false,
+            "grade": "supported"
+          },
+          {
+            "key": "779780fa511d6e00c17c74a49ca2fa0e68abe1ffddf9b203705d236d89ba9a9a",
+            "subject": "The Federal Open Market Committee",
+            "action": "陈述",
+            "period": "",
+            "value": "",
+            "unit": "",
+            "issues": [],
+            "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+            "start": 1680,
+            "end": 1811,
+            "local": false,
+            "grade": "supported"
+          },
+          {
+            "key": "16078dcc7d952573ab869dee65826671b021da47891b006e971a10cda9ffb192",
+            "subject": "The Board of Governors of the Federal Reserve System",
+            "action": "voted",
+            "period": "2026-12-10",
+            "value": "4.15",
+            "unit": "%",
+            "issues": [],
+            "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a1.htm",
+            "start": 1241,
+            "end": 1409,
+            "local": true,
+            "grade": "supported"
+          },
+          {
+            "key": "1d80eabee698bd8776af2ef0e9e1b8d7590edcbc04bb8306bd4ca2f74ff39fd4",
+            "subject": "the Board of Governors of the Federal Reserve System",
+            "action": "voted",
+            "period": "2026-12-10",
+            "value": "",
+            "unit": "",
+            "issues": [],
+            "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a1.htm",
+            "start": 2613,
+            "end": 2820,
+            "local": true,
+            "grade": "supported"
+          },
+          {
+            "key": "d3d814f0fc689ab12944a790ec57d5efce00f269269c2fed3e556f74aaf4e932",
+            "subject": "the Board",
+            "action": "approved",
+            "period": "",
+            "value": "",
+            "unit": "",
+            "issues": [
+              "同文前句明确指标和数值，机构简称仍依赖上下文"
+            ],
+            "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a1.htm",
+            "start": 2821,
+            "end": 3084,
+            "local": true,
+            "grade": "supported"
+          },
+          {
+            "key": "826f8b601adcf215722f7be80cd184778bea2b7f2ceb482d67ed3e28d14558d7",
+            "subject": "the FOMC",
+            "action": "decided",
+            "period": "",
+            "value": "",
+            "unit": "",
+            "issues": [],
+            "url": "https://www.federalreserve.gov/mediacenter/files/FOMCpresconf20261209.pdf",
+            "start": 228,
+            "end": 400,
+            "local": true,
+            "grade": "supported"
+          },
+          {
+            "key": "991c7dea291f1b9fb324b18b52f75a511c1f2f96e3616aabc598c0ab2d7a1160",
+            "subject": "the dollar",
+            "action": "appreciated",
+            "period": "",
+            "value": "5",
+            "unit": "%",
+            "issues": [],
+            "url": "https://www.federalreserve.gov/mediacenter/files/FOMCpresconf20261209.pdf",
+            "start": 7269,
+            "end": 7456,
+            "local": true,
+            "grade": "supported"
+          },
+          {
+            "key": "7a8c7f7d3009ea51746dc4976f3a008a901b4d7e1f3750f6f84a6e6cadc16dc4",
+            "subject": "Real GDP",
+            "action": "advanced",
+            "period": "",
+            "value": "4",
+            "unit": "%",
+            "issues": [],
+            "url": "https://www.federalreserve.gov/mediacenter/files/FOMCpresconf20261209.pdf",
+            "start": 2420,
+            "end": 2491,
+            "local": true,
+            "grade": "supported"
+          },
+          {
+            "key": "9c878b576a9d70380367d4ceed7c9607550bf2b24286be170355751717b54b57",
+            "subject": "Last Friday’s report",
+            "action": "shows",
+            "period": "",
+            "value": "4",
+            "unit": "%",
+            "issues": [],
+            "url": "https://www.federalreserve.gov/mediacenter/files/FOMCpresconf20261209.pdf",
+            "start": 3553,
+            "end": 3659,
+            "local": true,
+            "grade": "supported"
+          },
+          {
+            "key": "80d46c0849837021ebc42ae7b76f656c14057a537a4825c6a383d293d29a4a09",
+            "subject": "The most recent headline numbers",
+            "action": "show",
+            "period": "",
+            "value": "",
+            "unit": "",
+            "issues": [],
+            "url": "https://www.federalreserve.gov/mediacenter/files/FOMCpresconf20261209.pdf",
+            "start": 4287,
+            "end": 4408,
+            "local": true,
+            "grade": "supported"
+          },
+          {
+            "key": "fff29b6de56eee7f603e12ec526b7cdc84747062b2ed3f8a3e99b92aa26c5ab8",
+            "subject": "Fifty-two percent of those goods and services",
+            "action": "showed",
+            "period": "",
+            "value": "",
+            "unit": "",
+            "issues": [],
+            "url": "https://www.federalreserve.gov/mediacenter/files/FOMCpresconf20261209.pdf",
+            "start": 4652,
+            "end": 4700,
+            "local": true,
+            "grade": "supported"
+          },
+          {
+            "key": "163bd5a2ec5c040128c0108eb9497d007577f7b36b8eb41b8087d1522e20b112",
+            "subject": "the Fed",
+            "action": "said",
+            "period": "",
+            "value": "",
+            "unit": "",
+            "issues": [],
+            "url": "https://www.aljazeera.com/economy/2026/12/9/us-federal-reserve-raises-interest-rates-in-final-meeting-of-the-year",
+            "start": 763,
+            "end": 990,
+            "local": true,
+            "grade": "supported"
+          }
+        ]
+      },
+      "changes": [
+        {
+          "parent": "3302fa0af1d9022227381e8f7aa8867e",
+          "original": "联邦公开市场委员会称通胀仍处于高位，本次政策行动有助于推动通胀及时回到2%目标",
+          "reasons": [
+            "拆分独立主张"
+          ],
+          "children": [
+            "3302fa0af1d9022227381e8f7aa8867e",
+            "ec1aa8abdc82059a5fe2c3bed5926928"
+          ]
+        },
+        {
+          "parent": "bc2e13acd2f9b81f3c993705c9802653",
+          "original": "In taking this action, the Board approved requests to establish that rate submitted by the Board of Directors of the Federal Reserve Banks of Boston, New York, Philadelphia, Cleveland, Richmond, Atlanta, Chicago, St. Louis, Kansas City, Dallas, and San Francisco.",
+          "reasons": [
+            "同文补全"
+          ],
+          "children": [
+            "06cf7b2a8ab613f18c803ed888cc9c67"
+          ]
+        },
+        {
+          "parent": "d184f5702b953e9c3031f6d0b40933bc",
+          "original": "Last Friday’s report shows a jobless rate that remains around 4 percent, a testament to economic strength.",
+          "reasons": [
+            "分离评价"
+          ],
+          "children": [
+            "e272a3da3d983406045744e87ff9e1e1"
+          ]
+        },
+        {
+          "parent": "553e05b0444b241ff8ce9779ef35d832",
+          "original": "the unemployment rate has changed little.",
+          "reasons": [
+            "转待核线索"
+          ],
+          "children": []
+        },
+        {
+          "parent": "04e5e8238f52d8caf1117b477c3dcfec",
+          "original": "services showed price increases above 3 percent.",
+          "reasons": [
+            "还原统计范围"
+          ],
+          "children": [
+            "d18a8c661d0dd011736471e0e1847fc9"
+          ]
+        }
+      ]
+    },
+    {
+      "topic": "Netflix 世界杯美国转播权",
+      "snapshot": "29049d352359f20d98ee26abe017ef6e",
+      "core": {
+        "reported": "据报道奈飞取得2030及2034男足世界杯美国转播权，保留消息属性",
+        "fox": "Fox 表示已被告知不再保有转播权",
+        "price": "Variety 消息人士称两届价格接近40亿美元",
+        "netflix": "奈飞代表拒绝评论",
+        "fifa": "国际足联代表拒绝评论",
+        "unannounced": "CNN 报道时交易尚未正式宣布"
+      },
+      "before": {
+        "counts": {
+          "outputs": 35,
+          "correct": 30,
+          "core": 6,
+          "hits": 5,
+          "opinions": 9,
+          "located": 47,
+          "citations": 47,
+          "whole_doc": 0,
+          "fields": 35,
+          "structured": 27,
+          "local": 12,
+          "local_ok": 10
+        },
+        "missing": [
+          "price"
+        ],
+        "rows": [
+          {
+            "key": "a36334dd7c7b616a49a6c4d9da43164fe6512fed69a5b10ca36a0401893effde",
+            "subject": "奈飞",
+            "action": "拒绝置评",
+            "period": "",
+            "value": "",
+            "unit": "",
+            "issues": [],
+            "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-12/doc-inkcvccc6106412.shtml",
+            "start": 268,
+            "end": 287,
+            "local": false,
+            "grade": "supported"
+          },
+          {
+            "key": "56b022b4744e8182c8b205b32395210062869e140fb47497a8cde7ae979cc96f",
+            "subject": "国际足联",
+            "action": "拒绝置评",
+            "period": "",
+            "value": "",
+            "unit": "",
+            "issues": [],
+            "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-12/doc-inkcvccc6106412.shtml",
+            "start": 268,
+            "end": 287,
+            "local": false,
+            "grade": "supported"
+          },
+          {
+            "key": "c3d0e7846baaa5872d29afd686488401f765b68bb4206544031fc4ab636f1139",
+            "subject": "国际足联",
+            "action": "暂未回应",
+            "period": "",
+            "value": "",
+            "unit": "",
+            "issues": [],
+            "url": "https://news.cri.cn/2026-12-13/ca4a6246-87d5-4805-b394-1c3d10cbae83.html",
+            "start": 575,
+            "end": 598,
+            "local": false,
+            "grade": "supported"
+          },
+          {
+            "key": "2db68098928972ee4d59364a05d2bdde19a445d5fc6efc6779cdc0c49a92f715",
+            "subject": "Netflix",
+            "action": "未回应置评请求",
+            "period": "",
+            "value": "",
+            "unit": "",
+            "issues": [],
+            "url": "https://www.aa.com.tr/en/americas/netflix-reportedly-secures-exclusive-us-broadcasting-rights-to-2030-2034-fifa-world-cups/4156429",
+            "start": 834,
+            "end": 940,
+            "local": false,
+            "grade": "supported"
+          },
+          {
+            "key": "7de88cc70e38210868941295111e1cf7b198660a1c16d310ad3091aa73ac9e46",
+            "subject": "Fox",
+            "action": "确认已失去转播权",
+            "period": "",
+            "value": "",
+            "unit": "",
+            "issues": [],
+            "url": "https://www.aa.com.tr/en/americas/netflix-reportedly-secures-exclusive-us-broadcasting-rights-to-2030-2034-fifa-world-cups/4156429",
+            "start": 1060,
+            "end": 1215,
+            "local": false,
+            "grade": "supported"
+          },
+          {
+            "key": "a6dbd07bfac4d417df63cf28a58cbcf19c7cddd80de9403508cfd2167b24c545",
+            "subject": "Netflix",
+            "action": "击败Fox获得",
+            "period": "",
+            "value": "",
+            "unit": "",
+            "issues": [
+              "丢失消息属性"
+            ],
+            "url": "https://www.forbes.com.au/news/investing/netflix-outbids-fox-us-world-cup-rights-2030-2034/",
+            "start": 60,
+            "end": 224,
+            "local": false,
+            "grade": "overstated"
+          },
+          {
+            "key": "b91b24918d9eec5f77fd78611a2054bcf763d4af2fa0b8c14cdb023f63663396",
+            "subject": "FOX Sports",
+            "action": "发表声明表示",
+            "period": "",
+            "value": "",
+            "unit": "",
+            "issues": [],
+            "url": "https://www.themirror.com/sport/soccer/netflix-world-cup-streaming-tv-2133518",
+            "start": 1581,
+            "end": 1728,
+            "local": false,
+            "grade": "supported"
+          },
+          {
+            "key": "e67b1315fad034f987bc128d211a082744932908f293cfd8d2e41ba5cacf4ce8",
+            "subject": "Netflix",
+            "action": "holds U.S. rights",
+            "period": "",
+            "value": "",
+            "unit": "",
+            "issues": [],
+            "url": "https://www.complex.com/sports/a/markelibert/netflix-world-cup-streaming-rights",
+            "start": 744,
+            "end": 823,
+            "local": false,
+            "grade": "supported"
+          },
+          {
+            "key": "f0ccc2a8fa6ddeebecf8c5b5949f72e297156ac9c18893ec64439690f0c0f951",
+            "subject": "Netflix",
+            "action": "据媒体报道获得",
+            "period": "",
+            "value": "",
+            "unit": "",
+            "issues": [],
+            "url": "https://www.livenowfox.com/news/netflix-acquires-us-rights-2030-2034-fifa-world-cups-4b-deal-putting-games-behind-paywall",
+            "start": 0,
+            "end": 186,
+            "local": false,
+            "grade": "supported"
+          },
+          {
+            "key": "6156ce429da2b10b612c2a648009091c57ffde0eb4a18a0daaf5885d6c0ab63c",
+            "subject": "Netflix",
+            "action": "未公开评论协议或确认合同细节",
+            "period": "",
+            "value": "",
+            "unit": "",
+            "issues": [],
+            "url": "https://www.livenowfox.com/news/netflix-acquires-us-rights-2030-2034-fifa-world-cups-4b-deal-putting-games-behind-paywall",
+            "start": 1814,
+            "end": 1970,
+            "local": false,
+            "grade": "supported"
+          },
+          {
+            "key": "e87984afa8b04a7819297881d75c36c6605cdec9cff6b1a7583200b48933b438",
+            "subject": "FIFA",
+            "action": "未公开评论协议或确认合同细节",
+            "period": "",
+            "value": "",
+            "unit": "",
+            "issues": [],
+            "url": "https://www.livenowfox.com/news/netflix-acquires-us-rights-2030-2034-fifa-world-cups-4b-deal-putting-games-behind-paywall",
+            "start": 1814,
+            "end": 1970,
+            "local": false,
+            "grade": "supported"
+          },
+          {
+            "key": "9b3c03ca3bb871a9898757e780929ce1f3974fdd409dd33b03db2fe85d8f5ce2",
+            "subject": "Netflix",
+            "action": "据多家媒体报道击败竞标方获得",
+            "period": "",
+            "value": "",
+            "unit": "",
+            "issues": [],
+            "url": "https://au.variety.com/2026/tv/news/netflix-fifa-world-cup-streaming-rights-2030-2034-43600/",
+            "start": 129,
+            "end": 346,
+            "local": false,
+            "grade": "supported"
+          },
+          {
+            "key": "d828cce9fa6f24c9d3fd210971debf044e4110180af299e36ecf17402669afb3",
+            "subject": "Netflix的代表",
+            "action": "拒绝就该转播权交易置评",
+            "period": "",
+            "value": "",
+            "unit": "",
+            "issues": [],
+            "url": "https://au.variety.com/2026/tv/news/netflix-fifa-world-cup-streaming-rights-2030-2034-43600/",
+            "start": 533,
+            "end": 584,
+            "local": false,
+            "grade": "supported"
+          },
+          {
+            "key": "bba4e5945cc29007d8b6c4ca89a257890e525915d548695cccd29ec86d2bbf55",
+            "subject": "FIFA的代表",
+            "action": "拒绝就该转播权交易置评",
+            "period": "",
+            "value": "",
+            "unit": "",
+            "issues": [],
+            "url": "https://au.variety.com/2026/tv/news/netflix-fifa-world-cup-streaming-rights-2030-2034-43600/",
+            "start": 533,
+            "end": 584,
+            "local": false,
+            "grade": "supported"
+          },
+          {
+            "key": "c9ee661b9c438f29c231a5d635f738372a0bf077e69538c0d333fa745121774e",
+            "subject": "福克斯、Telemundo",
+            "action": "支付",
+            "period": "",
+            "value": "11",
+            "unit": "亿美元",
+            "issues": [],
+            "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-12/doc-inkcvccc6106412.shtml",
+            "start": 288,
+            "end": 330,
+            "local": false,
+            "grade": "supported"
+          },
+          {
+            "key": "05736e7761e2c38ebe818228c74ec165ea80cf82cb83a32951e47b33294667ce",
+            "subject": "奈飞",
+            "action": "签订",
+            "period": "",
+            "value": "",
+            "unit": "",
+            "issues": [],
+            "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-12/doc-inkcvccc6106412.shtml",
+            "start": 495,
+            "end": 519,
+            "local": false,
+            "grade": "supported"
+          },
+          {
+            "key": "cd1b64e6c57d766bd8a54fea2fe1cc7a687ef9f5803cc23216a0f78ed713e61a",
+            "subject": "奈飞的世界杯转播合约",
+            "action": "宣告福克斯作为世界杯美国转播方的角色终结",
+            "period": "",
+            "value": "",
+            "unit": "",
+            "issues": [],
+            "url": "https://news.cri.cn/2026-12-13/ca4a6246-87d5-4805-b394-1c3d10cbae83.html",
+            "start": 333,
+            "end": 387,
+            "local": false,
+            "grade": "supported"
+          },
+          {
+            "key": "eae077f01faaf40209980a8070f8b045a0b58e54e2b140c72055075a0159488b",
+            "subject": "福克斯",
+            "action": "此前转播了三届美国地区的世界杯赛事",
+            "period": "",
+            "value": "",
+            "unit": "",
+            "issues": [],
+            "url": "https://news.cri.cn/2026-12-13/ca4a6246-87d5-4805-b394-1c3d10cbae83.html",
+            "start": 333,
+            "end": 387,
+            "local": false,
+            "grade": "supported"
+          },
+          {
+            "key": "177a39f2b81d6721d1973cc5cbb5ef991b467d767b31684214e0c354222c87de",
+            "subject": "Netflix",
+            "action": "据报道已拿下流媒体转播权",
+            "period": "",
+            "value": "",
+            "unit": "",
+            "issues": [],
+            "url": "https://www.dailymail.com/sport/football/article-16363163/netflix-fifa-world-cup-streaming-us.html",
+            "start": 4475,
+            "end": 4632,
+            "local": false,
+            "grade": "supported"
+          },
+          {
+            "key": "b7b78965d616d7eaed612358e6a787023044fd7526e1897a52e2432ec105db49",
+            "subject": "Fox",
+            "action": "证实已获通知不再保留相关英语转播权",
+            "period": "",
+            "value": "",
+            "unit": "",
+            "issues": [],
+            "url": "https://www.dailymail.com/sport/football/article-16363163/netflix-fifa-world-cup-streaming-us.html",
+            "start": 5084,
+            "end": 5321,
+            "local": false,
+            "grade": "supported"
+          },
+          {
+            "key": "41df428bcedc00afd52fb9b064bfd83eed33028ddc19b968856705b24bae19ed",
+            "subject": "Netflix",
+            "action": "股价涨幅超过3%",
+            "period": "",
+            "value": "3",
+            "unit": "%",
+            "issues": [
+              "交易确认和股价变化混写"
+            ],
+            "url": "https://www.forbes.com.au/news/investing/netflix-outbids-fox-us-world-cup-rights-2030-2034/",
+            "start": 0,
+            "end": 224,
+            "local": false,
+            "grade": "overstated"
+          },
+          {
+            "key": "2ad19255bf378d9849981902742b2395e4bd222820c186716df89071c096787e",
+            "subject": "Netflix美国用户",
+            "action": "预计可通过全部订阅档位观看",
+            "period": "",
+            "value": "",
+            "unit": "",
+            "issues": [
+              "把预测列为事实"
+            ],
+            "url": "https://www.forbes.com.au/news/investing/netflix-outbids-fox-us-world-cup-rights-2030-2034/",
+            "start": 1019,
+            "end": 1217,
+            "local": false,
+            "grade": "prediction"
+          },
+          {
+            "key": "918da6d74ff9e7c3023ac05b9d733311eaf646da40a81f15216efb0b44a0ceee",
+            "subject": "Netflix",
+            "action": "获得的转播权覆盖范围",
+            "period": "",
+            "value": "",
+            "unit": "",
+            "issues": [],
+            "url": "https://www.livenowfox.com/news/netflix-acquires-us-rights-2030-2034-fifa-world-cups-4b-deal-putting-games-behind-paywall",
+            "start": 1419,
+            "end": 1550,
+            "local": false,
+            "grade": "supported"
+          },
+          {
+            "key": "0712ee2d2c9b3d0556e13cbdca2306d78cbe5602cd4cdae28f4b968f01c42f8b",
+            "subject": "sources",
+            "action": "told",
+            "period": "",
+            "value": "",
+            "unit": "",
+            "issues": [
+              "匿名消息和第三方评价混写"
+            ],
+            "url": "https://nypost.com/2026/12/11/business/netflix-wins-rights-to-fifa-world-cup-as-rival-says-deal-puts-us-soccer-momentum-in-jeopardy/?utm_term=MANUAL&utm_medium=browser_notifications&utm_source=pushly&utm_content=Sports&utm_campaign=215000965",
+            "start": 0,
+            "end": 158,
+            "local": true,
+            "grade": "supported"
+          },
+          {
+            "key": "e941c6619f837e057d307bc1d48525219cd66a1a12b26653db6703d9e3af47b1",
+            "subject": "Rodri of Spain",
+            "action": "lifts",
+            "period": "2026-07-19",
+            "value": "",
+            "unit": "",
+            "issues": [],
+            "url": "https://nypost.com/2026/12/11/business/netflix-wins-rights-to-fifa-world-cup-as-rival-says-deal-puts-us-soccer-momentum-in-jeopardy/?utm_term=MANUAL&utm_medium=browser_notifications&utm_source=pushly&utm_content=Sports&utm_campaign=215000965",
+            "start": 416,
+            "end": 549,
+            "local": true,
+            "grade": "supported"
+          },
+          {
+            "key": "29bedcb9ad03eddbf269d3d419ef2eeac8ff5d43d12ebcdcc98fe368d2e8c7b5",
+            "subject": "Netflix and FIFA",
+            "action": "respond",
+            "period": "",
+            "value": "",
+            "unit": "",
+            "issues": [
+              "两方回应可独立核验"
+            ],
+            "url": "https://nypost.com/2026/12/11/business/netflix-wins-rights-to-fifa-world-cup-as-rival-says-deal-puts-us-soccer-momentum-in-jeopardy/?utm_term=MANUAL&utm_medium=browser_notifications&utm_source=pushly&utm_content=Sports&utm_campaign=215000965",
+            "start": 1389,
+            "end": 1469,
+            "local": true,
+            "grade": "supported"
+          },
+          {
+            "key": "d74e29068486579e7753e8a1e4730146346ce80b8f580f4bf37c4b77e1b942f2",
+            "subject": "The agreement to stream the next two World Cup tournaments",
+            "action": "valued",
+            "period": "",
+            "value": "",
+            "unit": "",
+            "issues": [],
+            "url": "https://nypost.com/2026/12/11/business/netflix-wins-rights-to-fifa-world-cup-as-rival-says-deal-puts-us-soccer-momentum-in-jeopardy/?utm_term=MANUAL&utm_medium=browser_notifications&utm_source=pushly&utm_content=Sports&utm_campaign=215000965",
+            "start": 258,
+            "end": 415,
+            "local": true,
+            "grade": "supported"
+          },
+          {
+            "key": "a1cc7127e59b224704a9d4fd26de6415304f1a5177a8476e7da7720f8955b465",
+            "subject": "Netflix",
+            "action": "beat",
+            "period": "",
+            "value": "",
+            "unit": "",
+            "issues": [],
+            "url": "https://nypost.com/2026/12/11/business/netflix-wins-rights-to-fifa-world-cup-as-rival-says-deal-puts-us-soccer-momentum-in-jeopardy/?utm_term=MANUAL&utm_medium=browser_notifications&utm_source=pushly&utm_content=Sports&utm_campaign=215000965",
+            "start": 577,
+            "end": 659,
+            "local": true,
+            "grade": "supported"
+          },
+          {
+            "key": "22a3ff8f6873a33386f932951f5817c92b308e22c0694062d3bee6606f3652bb",
+            "subject": "The streamer",
+            "action": "secured",
+            "period": "",
+            "value": "",
+            "unit": "",
+            "issues": [
+              "未指明平台"
+            ],
+            "url": "https://nypost.com/2026/12/11/business/netflix-wins-rights-to-fifa-world-cup-as-rival-says-deal-puts-us-soccer-momentum-in-jeopardy/?utm_term=MANUAL&utm_medium=browser_notifications&utm_source=pushly&utm_content=Sports&utm_campaign=215000965",
+            "start": 2777,
+            "end": 2887,
+            "local": true,
+            "grade": "incomplete"
+          },
+          {
+            "key": "c851533dfe5102cf1df2191df6b715fb9af1a03577490474432ba0bce39eb229",
+            "subject": "Netflix",
+            "action": "landed",
+            "period": "",
+            "value": "",
+            "unit": "",
+            "issues": [
+              "尚未官宣且混入评价"
+            ],
+            "url": "https://www.cnn.com/2026/12/11/media/netflix-world-cup-fox-tv-us-rights",
+            "start": 283,
+            "end": 453,
+            "local": true,
+            "grade": "overstated"
+          },
+          {
+            "key": "5d99a5ebf5d4c9decd52c3fb84c1f1d045bb127fdfe802885811ca5bf0c84ded",
+            "subject": "Netflix",
+            "action": "was",
+            "period": "",
+            "value": "",
+            "unit": "",
+            "issues": [],
+            "url": "https://www.cnn.com/2026/12/11/media/netflix-world-cup-fox-tv-us-rights",
+            "start": 789,
+            "end": 905,
+            "local": true,
+            "grade": "supported"
+          },
+          {
+            "key": "96226a57dc6817dc0eec7eeca8ccf0c4b091019ebabed2ce01616ccdab369155",
+            "subject": "The deal",
+            "action": "announced",
+            "period": "",
+            "value": "",
+            "unit": "",
+            "issues": [
+              "单独展示时未指明是哪笔交易"
+            ],
+            "url": "https://www.cnn.com/2026/12/11/media/netflix-world-cup-fox-tv-us-rights",
+            "start": 454,
+            "end": 501,
+            "local": true,
+            "grade": "supported"
+          },
+          {
+            "key": "cfc9ae08fbc2b1beb68816acaa5e69efcb0935b6a6f3c13c4c35f06c2e40cbd5",
+            "subject": "Bloomberg",
+            "action": "reported",
+            "period": "",
+            "value": "",
+            "unit": "",
+            "issues": [],
+            "url": "https://www.cnn.com/2026/12/11/media/netflix-world-cup-fox-tv-us-rights",
+            "start": 1396,
+            "end": 1526,
+            "local": true,
+            "grade": "supported"
+          },
+          {
+            "key": "8b7660ed6b4b782f626a631418287a658a49871b4d4f2640abffcb8e614414ec",
+            "subject": "Netflix, Fox Sports and Amazon",
+            "action": "were",
+            "period": "",
+            "value": "",
+            "unit": "",
+            "issues": [],
+            "url": "https://www.cnn.com/2026/12/11/media/netflix-world-cup-fox-tv-us-rights",
+            "start": 1527,
+            "end": 1616,
+            "local": true,
+            "grade": "supported"
+          },
+          {
+            "key": "97c88c1ecfead4b7d5ac4224b72b6263fae033cd93b4e7d0732508c05b84d570",
+            "subject": "Fox",
+            "action": "said",
+            "period": "",
+            "value": "",
+            "unit": "",
+            "issues": [],
+            "url": "https://www.cnn.com/2026/12/11/media/netflix-world-cup-fox-tv-us-rights",
+            "start": 502,
+            "end": 630,
+            "local": true,
+            "grade": "supported"
+          }
+        ]
+      },
+      "after": {
+        "counts": {
+          "outputs": 35,
+          "correct": 34,
+          "core": 6,
+          "hits": 5,
+          "opinions": 10,
+          "located": 48,
+          "citations": 48,
+          "whole_doc": 0,
+          "fields": 35,
+          "structured": 34,
+          "local": 13,
+          "local_ok": 12
+        },
+        "missing": [
+          "price"
+        ],
+        "rows": [
+          {
+            "key": "a36334dd7c7b616a49a6c4d9da43164fe6512fed69a5b10ca36a0401893effde",
+            "subject": "奈飞",
+            "action": "拒绝置评",
+            "period": "",
+            "value": "",
+            "unit": "",
+            "issues": [],
+            "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-12/doc-inkcvccc6106412.shtml",
+            "start": 268,
+            "end": 287,
+            "local": false,
+            "grade": "supported"
+          },
+          {
+            "key": "56b022b4744e8182c8b205b32395210062869e140fb47497a8cde7ae979cc96f",
+            "subject": "国际足联",
+            "action": "拒绝置评",
+            "period": "",
+            "value": "",
+            "unit": "",
+            "issues": [],
+            "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-12/doc-inkcvccc6106412.shtml",
+            "start": 268,
+            "end": 287,
+            "local": false,
+            "grade": "supported"
+          },
+          {
+            "key": "c3d0e7846baaa5872d29afd686488401f765b68bb4206544031fc4ab636f1139",
+            "subject": "国际足联",
+            "action": "暂未回应",
+            "period": "",
+            "value": "",
+            "unit": "",
+            "issues": [],
+            "url": "https://news.cri.cn/2026-12-13/ca4a6246-87d5-4805-b394-1c3d10cbae83.html",
+            "start": 575,
+            "end": 598,
+            "local": false,
+            "grade": "supported"
+          },
+          {
+            "key": "2db68098928972ee4d59364a05d2bdde19a445d5fc6efc6779cdc0c49a92f715",
+            "subject": "Netflix",
+            "action": "未回应置评请求",
+            "period": "",
+            "value": "",
+            "unit": "",
+            "issues": [],
+            "url": "https://www.aa.com.tr/en/americas/netflix-reportedly-secures-exclusive-us-broadcasting-rights-to-2030-2034-fifa-world-cups/4156429",
+            "start": 834,
+            "end": 940,
+            "local": false,
+            "grade": "supported"
+          },
+          {
+            "key": "7de88cc70e38210868941295111e1cf7b198660a1c16d310ad3091aa73ac9e46",
+            "subject": "Fox",
+            "action": "确认已失去转播权",
+            "period": "",
+            "value": "",
+            "unit": "",
+            "issues": [],
+            "url": "https://www.aa.com.tr/en/americas/netflix-reportedly-secures-exclusive-us-broadcasting-rights-to-2030-2034-fifa-world-cups/4156429",
+            "start": 1060,
+            "end": 1215,
+            "local": false,
+            "grade": "supported"
+          },
+          {
+            "key": "ace0a07556f403cfd08be2dac83b28bca8be2e03c62895920c5e40664dc4a0c0",
+            "subject": "Netflix",
+            "action": "击败Fox获得",
+            "period": "",
+            "value": "",
+            "unit": "",
+            "issues": [],
+            "url": "https://www.forbes.com.au/news/investing/netflix-outbids-fox-us-world-cup-rights-2030-2034/",
+            "start": 60,
+            "end": 224,
+            "local": false,
+            "grade": "supported"
+          },
+          {
+            "key": "b91b24918d9eec5f77fd78611a2054bcf763d4af2fa0b8c14cdb023f63663396",
+            "subject": "FOX Sports",
+            "action": "发表声明表示",
+            "period": "",
+            "value": "",
+            "unit": "",
+            "issues": [],
+            "url": "https://www.themirror.com/sport/soccer/netflix-world-cup-streaming-tv-2133518",
+            "start": 1581,
+            "end": 1728,
+            "local": false,
+            "grade": "supported"
+          },
+          {
+            "key": "e67b1315fad034f987bc128d211a082744932908f293cfd8d2e41ba5cacf4ce8",
+            "subject": "Netflix",
+            "action": "holds U.S. rights",
+            "period": "",
+            "value": "",
+            "unit": "",
+            "issues": [],
+            "url": "https://www.complex.com/sports/a/markelibert/netflix-world-cup-streaming-rights",
+            "start": 744,
+            "end": 823,
+            "local": false,
+            "grade": "supported"
+          },
+          {
+            "key": "f0ccc2a8fa6ddeebecf8c5b5949f72e297156ac9c18893ec64439690f0c0f951",
+            "subject": "Netflix",
+            "action": "据媒体报道获得",
+            "period": "",
+            "value": "",
+            "unit": "",
+            "issues": [],
+            "url": "https://www.livenowfox.com/news/netflix-acquires-us-rights-2030-2034-fifa-world-cups-4b-deal-putting-games-behind-paywall",
+            "start": 0,
+            "end": 186,
+            "local": false,
+            "grade": "supported"
+          },
+          {
+            "key": "6156ce429da2b10b612c2a648009091c57ffde0eb4a18a0daaf5885d6c0ab63c",
+            "subject": "Netflix",
+            "action": "未公开评论协议或确认合同细节",
+            "period": "",
+            "value": "",
+            "unit": "",
+            "issues": [],
+            "url": "https://www.livenowfox.com/news/netflix-acquires-us-rights-2030-2034-fifa-world-cups-4b-deal-putting-games-behind-paywall",
+            "start": 1814,
+            "end": 1970,
+            "local": false,
+            "grade": "supported"
+          },
+          {
+            "key": "e87984afa8b04a7819297881d75c36c6605cdec9cff6b1a7583200b48933b438",
+            "subject": "FIFA",
+            "action": "未公开评论协议或确认合同细节",
+            "period": "",
+            "value": "",
+            "unit": "",
+            "issues": [],
+            "url": "https://www.livenowfox.com/news/netflix-acquires-us-rights-2030-2034-fifa-world-cups-4b-deal-putting-games-behind-paywall",
+            "start": 1814,
+            "end": 1970,
+            "local": false,
+            "grade": "supported"
+          },
+          {
+            "key": "9b3c03ca3bb871a9898757e780929ce1f3974fdd409dd33b03db2fe85d8f5ce2",
+            "subject": "Netflix",
+            "action": "据多家媒体报道击败竞标方获得",
+            "period": "",
+            "value": "",
+            "unit": "",
+            "issues": [],
+            "url": "https://au.variety.com/2026/tv/news/netflix-fifa-world-cup-streaming-rights-2030-2034-43600/",
+            "start": 129,
+            "end": 346,
+            "local": false,
+            "grade": "supported"
+          },
+          {
+            "key": "d828cce9fa6f24c9d3fd210971debf044e4110180af299e36ecf17402669afb3",
+            "subject": "Netflix的代表",
+            "action": "拒绝就该转播权交易置评",
+            "period": "",
+            "value": "",
+            "unit": "",
+            "issues": [],
+            "url": "https://au.variety.com/2026/tv/news/netflix-fifa-world-cup-streaming-rights-2030-2034-43600/",
+            "start": 533,
+            "end": 584,
+            "local": false,
+            "grade": "supported"
+          },
+          {
+            "key": "bba4e5945cc29007d8b6c4ca89a257890e525915d548695cccd29ec86d2bbf55",
+            "subject": "FIFA的代表",
+            "action": "拒绝就该转播权交易置评",
+            "period": "",
+            "value": "",
+            "unit": "",
+            "issues": [],
+            "url": "https://au.variety.com/2026/tv/news/netflix-fifa-world-cup-streaming-rights-2030-2034-43600/",
+            "start": 533,
+            "end": 584,
+            "local": false,
+            "grade": "supported"
+          },
+          {
+            "key": "c9ee661b9c438f29c231a5d635f738372a0bf077e69538c0d333fa745121774e",
+            "subject": "福克斯、Telemundo",
+            "action": "支付",
+            "period": "",
+            "value": "11",
+            "unit": "亿美元",
+            "issues": [],
+            "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-12/doc-inkcvccc6106412.shtml",
+            "start": 288,
+            "end": 330,
+            "local": false,
+            "grade": "supported"
+          },
+          {
+            "key": "05736e7761e2c38ebe818228c74ec165ea80cf82cb83a32951e47b33294667ce",
+            "subject": "奈飞",
+            "action": "签订",
+            "period": "",
+            "value": "",
+            "unit": "",
+            "issues": [],
+            "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-12/doc-inkcvccc6106412.shtml",
+            "start": 495,
+            "end": 519,
+            "local": false,
+            "grade": "supported"
+          },
+          {
+            "key": "cd1b64e6c57d766bd8a54fea2fe1cc7a687ef9f5803cc23216a0f78ed713e61a",
+            "subject": "奈飞的世界杯转播合约",
+            "action": "宣告福克斯作为世界杯美国转播方的角色终结",
+            "period": "",
+            "value": "",
+            "unit": "",
+            "issues": [],
+            "url": "https://news.cri.cn/2026-12-13/ca4a6246-87d5-4805-b394-1c3d10cbae83.html",
+            "start": 333,
+            "end": 387,
+            "local": false,
+            "grade": "supported"
+          },
+          {
+            "key": "eae077f01faaf40209980a8070f8b045a0b58e54e2b140c72055075a0159488b",
+            "subject": "福克斯",
+            "action": "此前转播了三届美国地区的世界杯赛事",
+            "period": "",
+            "value": "",
+            "unit": "",
+            "issues": [],
+            "url": "https://news.cri.cn/2026-12-13/ca4a6246-87d5-4805-b394-1c3d10cbae83.html",
+            "start": 333,
+            "end": 387,
+            "local": false,
+            "grade": "supported"
+          },
+          {
+            "key": "177a39f2b81d6721d1973cc5cbb5ef991b467d767b31684214e0c354222c87de",
+            "subject": "Netflix",
+            "action": "据报道已拿下流媒体转播权",
+            "period": "",
+            "value": "",
+            "unit": "",
+            "issues": [],
+            "url": "https://www.dailymail.com/sport/football/article-16363163/netflix-fifa-world-cup-streaming-us.html",
+            "start": 4475,
+            "end": 4632,
+            "local": false,
+            "grade": "supported"
+          },
+          {
+            "key": "b7b78965d616d7eaed612358e6a787023044fd7526e1897a52e2432ec105db49",
+            "subject": "Fox",
+            "action": "证实已获通知不再保留相关英语转播权",
+            "period": "",
+            "value": "",
+            "unit": "",
+            "issues": [],
+            "url": "https://www.dailymail.com/sport/football/article-16363163/netflix-fifa-world-cup-streaming-us.html",
+            "start": 5084,
+            "end": 5321,
+            "local": false,
+            "grade": "supported"
+          },
+          {
+            "key": "065da6326c0dadb58dcc76a798e6369218bec98968cad9e81c9ce8f2eddf50d3",
+            "subject": "Netflix",
+            "action": "股价涨幅超过3%",
+            "period": "",
+            "value": "3",
+            "unit": "%",
+            "issues": [],
+            "url": "https://www.forbes.com.au/news/investing/netflix-outbids-fox-us-world-cup-rights-2030-2034/",
+            "start": 0,
+            "end": 224,
+            "local": false,
+            "grade": "supported"
+          },
+          {
+            "key": "918da6d74ff9e7c3023ac05b9d733311eaf646da40a81f15216efb0b44a0ceee",
+            "subject": "Netflix",
+            "action": "获得的转播权覆盖范围",
+            "period": "",
+            "value": "",
+            "unit": "",
+            "issues": [],
+            "url": "https://www.livenowfox.com/news/netflix-acquires-us-rights-2030-2034-fifa-world-cups-4b-deal-putting-games-behind-paywall",
+            "start": 1419,
+            "end": 1550,
+            "local": false,
+            "grade": "supported"
+          },
+          {
+            "key": "c5945791a8dae471bb1bc952650ce8b41cc2536d0a8230270b945255680beae5",
+            "subject": "sources",
+            "action": "told",
+            "period": "",
+            "value": "",
+            "unit": "",
+            "issues": [],
+            "url": "https://nypost.com/2026/12/11/business/netflix-wins-rights-to-fifa-world-cup-as-rival-says-deal-puts-us-soccer-momentum-in-jeopardy/?utm_term=MANUAL&utm_medium=browser_notifications&utm_source=pushly&utm_content=Sports&utm_campaign=215000965",
+            "start": 0,
+            "end": 158,
+            "local": true,
+            "grade": "supported"
+          },
+          {
+            "key": "e941c6619f837e057d307bc1d48525219cd66a1a12b26653db6703d9e3af47b1",
+            "subject": "Rodri of Spain",
+            "action": "lifts",
+            "period": "2026-07-19",
+            "value": "",
+            "unit": "",
+            "issues": [],
+            "url": "https://nypost.com/2026/12/11/business/netflix-wins-rights-to-fifa-world-cup-as-rival-says-deal-puts-us-soccer-momentum-in-jeopardy/?utm_term=MANUAL&utm_medium=browser_notifications&utm_source=pushly&utm_content=Sports&utm_campaign=215000965",
+            "start": 416,
+            "end": 549,
+            "local": true,
+            "grade": "supported"
+          },
+          {
+            "key": "24cb89ae3ab5fd7983afbc47eda9017ade7e4d9f4e2faa9b1f9e204d6331e1a3",
+            "subject": "Netflix",
+            "action": "respond",
+            "period": "",
+            "value": "",
+            "unit": "",
+            "issues": [],
+            "url": "https://nypost.com/2026/12/11/business/netflix-wins-rights-to-fifa-world-cup-as-rival-says-deal-puts-us-soccer-momentum-in-jeopardy/?utm_term=MANUAL&utm_medium=browser_notifications&utm_source=pushly&utm_content=Sports&utm_campaign=215000965",
+            "start": 1389,
+            "end": 1469,
+            "local": true,
+            "grade": "supported"
+          },
+          {
+            "key": "6bcee75a907b975190e3e6263a41619caa2cd6463b335d15fd11b868e958f65f",
+            "subject": "FIFA",
+            "action": "respond",
+            "period": "",
+            "value": "",
+            "unit": "",
+            "issues": [],
+            "url": "https://nypost.com/2026/12/11/business/netflix-wins-rights-to-fifa-world-cup-as-rival-says-deal-puts-us-soccer-momentum-in-jeopardy/?utm_term=MANUAL&utm_medium=browser_notifications&utm_source=pushly&utm_content=Sports&utm_campaign=215000965",
+            "start": 1389,
+            "end": 1469,
+            "local": true,
+            "grade": "supported"
+          },
+          {
+            "key": "d74e29068486579e7753e8a1e4730146346ce80b8f580f4bf37c4b77e1b942f2",
+            "subject": "The agreement to stream the next two World Cup tournaments",
+            "action": "valued",
+            "period": "",
+            "value": "",
+            "unit": "",
+            "issues": [],
+            "url": "https://nypost.com/2026/12/11/business/netflix-wins-rights-to-fifa-world-cup-as-rival-says-deal-puts-us-soccer-momentum-in-jeopardy/?utm_term=MANUAL&utm_medium=browser_notifications&utm_source=pushly&utm_content=Sports&utm_campaign=215000965",
+            "start": 258,
+            "end": 415,
+            "local": true,
+            "grade": "supported"
+          },
+          {
+            "key": "a1cc7127e59b224704a9d4fd26de6415304f1a5177a8476e7da7720f8955b465",
+            "subject": "Netflix",
+            "action": "beat",
+            "period": "",
+            "value": "",
+            "unit": "",
+            "issues": [],
+            "url": "https://nypost.com/2026/12/11/business/netflix-wins-rights-to-fifa-world-cup-as-rival-says-deal-puts-us-soccer-momentum-in-jeopardy/?utm_term=MANUAL&utm_medium=browser_notifications&utm_source=pushly&utm_content=Sports&utm_campaign=215000965",
+            "start": 577,
+            "end": 659,
+            "local": true,
+            "grade": "supported"
+          },
+          {
+            "key": "a68b3cd255ac3b8e1a11186fa94f3f41df1696f4f6d25da24cca63dc158c6594",
+            "subject": "The streamer",
+            "action": "secured",
+            "period": "",
+            "value": "",
+            "unit": "",
+            "issues": [
+              "主题标签指向平台，但角色名仍未被同句或直接先行词确认"
+            ],
+            "url": "https://nypost.com/2026/12/11/business/netflix-wins-rights-to-fifa-world-cup-as-rival-says-deal-puts-us-soccer-momentum-in-jeopardy/?utm_term=MANUAL&utm_medium=browser_notifications&utm_source=pushly&utm_content=Sports&utm_campaign=215000965",
+            "start": 2777,
+            "end": 2887,
+            "local": true,
+            "grade": "incomplete"
+          },
+          {
+            "key": "8fea7e10f785c748e42c74196c585b2df2268f65271b541d09670da169119253",
+            "subject": "Netflix",
+            "action": "landed",
+            "period": "",
+            "value": "",
+            "unit": "",
+            "issues": [],
+            "url": "https://www.cnn.com/2026/12/11/media/netflix-world-cup-fox-tv-us-rights",
+            "start": 283,
+            "end": 453,
+            "local": true,
+            "grade": "supported"
+          },
+          {
+            "key": "5d99a5ebf5d4c9decd52c3fb84c1f1d045bb127fdfe802885811ca5bf0c84ded",
+            "subject": "Netflix",
+            "action": "was",
+            "period": "",
+            "value": "",
+            "unit": "",
+            "issues": [],
+            "url": "https://www.cnn.com/2026/12/11/media/netflix-world-cup-fox-tv-us-rights",
+            "start": 789,
+            "end": 905,
+            "local": true,
+            "grade": "supported"
+          },
+          {
+            "key": "ac2b534b01cb731a2057175829b2e176a70082c9882034a983d7da8cca5f73ad",
+            "subject": "The deal",
+            "action": "announced",
+            "period": "",
+            "value": "",
+            "unit": "",
+            "issues": [],
+            "url": "https://www.cnn.com/2026/12/11/media/netflix-world-cup-fox-tv-us-rights",
+            "start": 454,
+            "end": 501,
+            "local": true,
+            "grade": "supported"
+          },
+          {
+            "key": "cfc9ae08fbc2b1beb68816acaa5e69efcb0935b6a6f3c13c4c35f06c2e40cbd5",
+            "subject": "Bloomberg",
+            "action": "reported",
+            "period": "",
+            "value": "",
+            "unit": "",
+            "issues": [],
+            "url": "https://www.cnn.com/2026/12/11/media/netflix-world-cup-fox-tv-us-rights",
+            "start": 1396,
+            "end": 1526,
+            "local": true,
+            "grade": "supported"
+          },
+          {
+            "key": "8b7660ed6b4b782f626a631418287a658a49871b4d4f2640abffcb8e614414ec",
+            "subject": "Netflix, Fox Sports and Amazon",
+            "action": "were",
+            "period": "",
+            "value": "",
+            "unit": "",
+            "issues": [],
+            "url": "https://www.cnn.com/2026/12/11/media/netflix-world-cup-fox-tv-us-rights",
+            "start": 1527,
+            "end": 1616,
+            "local": true,
+            "grade": "supported"
+          },
+          {
+            "key": "97c88c1ecfead4b7d5ac4224b72b6263fae033cd93b4e7d0732508c05b84d570",
+            "subject": "Fox",
+            "action": "said",
+            "period": "",
+            "value": "",
+            "unit": "",
+            "issues": [],
+            "url": "https://www.cnn.com/2026/12/11/media/netflix-world-cup-fox-tv-us-rights",
+            "start": 502,
+            "end": 630,
+            "local": true,
+            "grade": "supported"
+          }
+        ]
+      },
+      "changes": [
+        {
+          "parent": "035f5e2e9225d8108be2be1b3a48fc3c",
+          "original": "Netflix击败Fox，获得2030及2034年男足世界杯美国转播权",
+          "reasons": [
+            "保留报道归属"
+          ],
+          "children": [
+            "c5dec6be9b84ae38069e1685b67c3e24"
+          ]
+        },
+        {
+          "parent": "cb5a7a0d7281d444178c86ffd375c875",
+          "original": "奈飞赢得2030、2034年男足世界杯美国转播权后，股价周五下午涨超3%",
+          "reasons": [
+            "分离时间从句"
+          ],
+          "children": [
+            "b6c85e8430f80b1cfc7a124472dad1c0"
+          ]
+        },
+        {
+          "parent": "9d4f2bb9f09118c39c9d305ecdcf32eb",
+          "original": "预计美国用户可通过奈飞全部订阅档位观看2030、2034年男足世界杯赛事",
+          "reasons": [
+            "预测单列"
+          ],
+          "children": [
+            "0310bc13d3c72a763d1faaf210f355d0"
+          ]
+        },
+        {
+          "parent": "3cccb5c04a051200b1f5ff403d0a8d52",
+          "original": "Netflix has won the rights to stream the FIFA World Cup, sources told The Post – in a deal that rival Fox said puts soccer’s momentum in the US in “jeopardy.”",
+          "reasons": [
+            "分离评价"
+          ],
+          "children": [
+            "fada3b32d3f30f106f9d997d9775e2bc"
+          ]
+        },
+        {
+          "parent": "e0e032504ffac237af08048b335904dc",
+          "original": "Netflix and FIFA did not immediately respond to The Post’s requests for comment.",
+          "reasons": [
+            "拆分独立主张"
+          ],
+          "children": [
+            "b1e4c2401046c20f6fa65b732ea14890",
+            "81e9af46f216c04ca18482798161a6e7"
+          ]
+        },
+        {
+          "parent": "f17a2d9c34ae3e3aa21bb33440b5fff4",
+          "original": "The streamer also secured the rights to the 2027 and 2031 FIFA Women’s World Cup tournaments in December 2024.",
+          "reasons": [
+            "同文补全",
+            "保留报道归属"
+          ],
+          "children": [
+            "1a66a5bfaa0b716eba3f05caf443d814"
+          ]
+        },
+        {
+          "parent": "357434822473dfaba711e17d3950ceb7",
+          "original": "Netflix has landed the US television rights to the 2030 and 2034 men’s World Cup tournaments — signaling a major distribution shift that is already proving controversial.",
+          "reasons": [
+            "分离评价",
+            "保留报道归属"
+          ],
+          "children": [
+            "c2c986b3211c80bc0b9e913ac94c019d"
+          ]
+        },
+        {
+          "parent": "ee2a9a81a9b3b2732f4e82f387562875",
+          "original": "The deal has not been officially announced yet.",
+          "reasons": [
+            "同文补全"
+          ],
+          "children": [
+            "d8a2f515e2de7dc03c20dfca0c387da4"
+          ]
+        }
+      ]
+    },
+    {
+      "topic": "力箭一号遥十六海上发射",
+      "snapshot": "096a5951df9f612f35402d091581f970",
+      "core": {
+        "time": "北京时间2026年12月16日11时21分发射",
+        "orbit": "两颗卫星进入预定轨道",
+        "payload": "载荷为中国移动03星和泰景六号",
+        "altitude": "目标轨道高度530公里",
+        "inclination": "轨道倾角55度",
+        "license": "无线电管理部门颁发空间无线电台执照"
+      },
+      "before": {
+        "counts": {
+          "outputs": 17,
+          "correct": 17,
+          "core": 6,
+          "hits": 6,
+          "opinions": 1,
+          "located": 27,
+          "citations": 27,
+          "whole_doc": 0,
+          "fields": 17,
+          "structured": 12,
+          "local": 2,
+          "local_ok": 2
+        },
+        "missing": [],
+        "rows": [
+          {
+            "key": "24293bed608c686dabcb1ccc423e7a4f67c2fc6c4d33cf3df2c7d7de50bbb986",
+            "subject": "力箭一号遥十六本次海上发射任务",
+            "action": "取得圆满成功",
+            "period": "",
+            "value": "",
+            "unit": "",
+            "issues": [],
+            "url": "https://www.cas-space.com/article/641.html",
+            "start": 200,
+            "end": 307,
+            "local": false,
+            "grade": "supported"
+          },
+          {
+            "key": "2ed322c4edf5e20b8d0b21da6fc66c4439f487ae52349d7aa6ea3660b0f7915b",
+            "subject": "此次力箭一号遥十六发射任务",
+            "action": "是力箭一号运载火箭首次实施低倾角轨道发射",
+            "period": "",
+            "value": "",
+            "unit": "",
+            "issues": [],
+            "url": "https://www.cas-space.com/article/641.html",
+            "start": 308,
+            "end": 346,
+            "local": false,
+            "grade": "supported"
+          },
+          {
+            "key": "402deb39239c025cfc3fca1cd4ee433e071d0593b37f89ca46fd477669ba7e47",
+            "subject": "此次力箭一号遥十六发射任务",
+            "action": "是力箭一号第二次成功实施海上机动发射",
+            "period": "",
+            "value": "",
+            "unit": "",
+            "issues": [],
+            "url": "https://www.cas-space.com/article/641.html",
+            "start": 308,
+            "end": 346,
+            "local": false,
+            "grade": "supported"
+          },
+          {
+            "key": "9494086865460b2e49bf470e1c01b07b78d58de6760c1b616be76cd39d9b49ff",
+            "subject": "太原卫星发射中心",
+            "action": "在山东日照附近海域使用力箭一号遥十六运载火箭实施发射",
+            "period": "2026-12-16",
+            "value": "",
+            "unit": "",
+            "issues": [],
+            "url": "https://www.cnsa.gov.cn/n6758823/n6758838/c10827696/content.html",
+            "start": 81,
+            "end": 180,
+            "local": false,
+            "grade": "supported"
+          },
+          {
+            "key": "cb19fc9bfe6d82b773031490d8270618d1b651c595d4a14de8a0b392cb4b5f8f",
+            "subject": "力箭一号遥十六本次海上发射任务搭载的两颗卫星",
+            "action": "顺利进入预定轨道",
+            "period": "",
+            "value": "",
+            "unit": "",
+            "issues": [],
+            "url": "https://www.cnsa.gov.cn/n6758823/n6758838/c10827696/content.html",
+            "start": 158,
+            "end": 180,
+            "local": false,
+            "grade": "supported"
+          },
+          {
+            "key": "8ad2e5d3127a284a95ca01c45ab05737fee51ab51341786a74b4de6f4455e632",
+            "subject": "力箭一号遥十六海上发射任务",
+            "action": "是力箭一号运载火箭的第18次飞行",
+            "period": "",
+            "value": "18",
+            "unit": "次",
+            "issues": [],
+            "url": "https://www.cnsa.gov.cn/n6758823/n6758838/c10827696/content.html",
+            "start": 181,
+            "end": 202,
+            "local": false,
+            "grade": "supported"
+          },
+          {
+            "key": "904c2de557cad67b368a01bb5575639d4dc89b50f64065d499d12c9baf273156",
+            "subject": "力箭一号遥十六运载火箭",
+            "action": "点火升空并送入卫星",
+            "period": "",
+            "value": "",
+            "unit": "",
+            "issues": [
+              "升空与入轨并列"
+            ],
+            "url": "http://www.chinanews.com.cn/gn/2026/12-16/10749634.shtml",
+            "start": 667,
+            "end": 749,
+            "local": false,
+            "grade": "supported"
+          },
+          {
+            "key": "e1ab392f06240d07f7d21c33d319c1ac9f36907baac9ec543755c8f489044eea",
+            "subject": "力箭一号运载火箭",
+            "action": "2026年度发射任务全部圆满成功",
+            "period": "",
+            "value": "7",
+            "unit": "次",
+            "issues": [],
+            "url": "http://www.chinanews.com.cn/gn/2026/12-16/10749634.shtml",
+            "start": 750,
+            "end": 782,
+            "local": false,
+            "grade": "supported"
+          },
+          {
+            "key": "174bec599d633a027109fd48011d31c974f99706b522dc6a34620adcd3701901",
+            "subject": "中科宇航力箭一号遥十六运载火箭",
+            "action": "送入轨道",
+            "period": "2026-12-16",
+            "value": "",
+            "unit": "",
+            "issues": [],
+            "url": "https://www.cas-space.com/article/641.html",
+            "start": 200,
+            "end": 307,
+            "local": false,
+            "grade": "supported"
+          },
+          {
+            "key": "b8311119dba86ae8515814b29c29a98c6162fb2b99a491640c896cef4a85c3be",
+            "subject": "力箭一号",
+            "action": "其首次海上机动发射于12月1日在广东阳江附近海域实施",
+            "period": "",
+            "value": "",
+            "unit": "",
+            "issues": [
+              "其指代不清"
+            ],
+            "url": "https://www.cas-space.com/article/641.html",
+            "start": 346,
+            "end": 391,
+            "local": false,
+            "grade": "supported"
+          },
+          {
+            "key": "e16f79689313d6bd9481738891579daa23d77c5d34e5bb96672d0cce7ecee289",
+            "subject": "力箭一号遥十六运载火箭",
+            "action": "发射升空并部署卫星",
+            "period": "",
+            "value": "",
+            "unit": "",
+            "issues": [
+              "发射和入轨并列"
+            ],
+            "url": "https://www.chinadailyasia.com/hk/article/644346",
+            "start": 510,
+            "end": 759,
+            "local": false,
+            "grade": "supported"
+          },
+          {
+            "key": "f74f9d0d7ee40611084a5cfa295a98b852f313218f077545c5a0f7289ce68269",
+            "subject": "中科宇航力箭一号遥十六运载火箭",
+            "action": "送入预定轨道",
+            "period": "",
+            "value": "530",
+            "unit": "公里",
+            "issues": [],
+            "url": "http://www.gd.chinanews.com.cn/2026/2026-12-16/451237.shtml",
+            "start": 180,
+            "end": 279,
+            "local": false,
+            "grade": "supported"
+          },
+          {
+            "key": "28cd1a8aca5e36cdbec675cd5877010733d7359f8ac2d0908597a63d86af7d72",
+            "subject": "力箭一号运载火箭",
+            "action": "完成首次低倾角轨道发射、第二次成功海上机动发射",
+            "period": "",
+            "value": "",
+            "unit": "",
+            "issues": [
+              "两项独立历史纪录"
+            ],
+            "url": "http://www.gd.chinanews.com.cn/2026/2026-12-16/451237.shtml",
+            "start": 280,
+            "end": 430,
+            "local": false,
+            "grade": "supported"
+          },
+          {
+            "key": "deb504898d96a9d65ab3aac9284d61ee7d346b5b9a0d50d030bf9c997319c5f9",
+            "subject": "力箭一号运载火箭",
+            "action": "完成年度发射",
+            "period": "",
+            "value": "7",
+            "unit": "次",
+            "issues": [],
+            "url": "http://www.gd.chinanews.com.cn/2026/2026-12-16/451237.shtml",
+            "start": 405,
+            "end": 430,
+            "local": false,
+            "grade": "supported"
+          },
+          {
+            "key": "41bc045fe1d30b52a8af0c15398ed2458275528497c49cea1adee712e460f2f3",
+            "subject": "太原卫星发射中心",
+            "action": "使用力箭一号遥十六执行发射任务",
+            "period": "",
+            "value": "",
+            "unit": "",
+            "issues": [],
+            "url": "http://finance.people.com.cn/n1/2026/1216/c1004-40852537.html",
+            "start": 331,
+            "end": 421,
+            "local": false,
+            "grade": "supported"
+          },
+          {
+            "key": "f7dff4f7a507b81992313c4fed8d763f6e662865320480c1f13165ff556367a3",
+            "subject": "工业和信息化部",
+            "action": "完成",
+            "period": "",
+            "value": "",
+            "unit": "",
+            "issues": [
+              "频率协调、发证和评价并列，未点明卫星"
+            ],
+            "url": "https://www.miit.gov.cn/xwfb/gxdt/sjdt/art/2026/art_346a63c7f2ce478395394e2dcb288157.html",
+            "start": 240,
+            "end": 308,
+            "local": true,
+            "grade": "supported"
+          },
+          {
+            "key": "d2f4ae7368594a5407e5b0ab65ad17faa5ed7d6bd6157a1a9aa3301641284a51",
+            "subject": "中国移动03星",
+            "action": "用于",
+            "period": "",
+            "value": "",
+            "unit": "",
+            "issues": [],
+            "url": "https://www.miit.gov.cn/xwfb/gxdt/sjdt/art/2026/art_346a63c7f2ce478395394e2dcb288157.html",
+            "start": 148,
+            "end": 188,
+            "local": true,
+            "grade": "supported"
+          }
+        ]
+      },
+      "after": {
+        "counts": {
+          "outputs": 21,
+          "correct": 21,
+          "core": 6,
+          "hits": 6,
+          "opinions": 1,
+          "located": 31,
+          "citations": 31,
+          "whole_doc": 0,
+          "fields": 21,
+          "structured": 21,
+          "local": 3,
+          "local_ok": 3
+        },
+        "missing": [],
+        "rows": [
+          {
+            "key": "24293bed608c686dabcb1ccc423e7a4f67c2fc6c4d33cf3df2c7d7de50bbb986",
+            "subject": "力箭一号遥十六本次海上发射任务",
+            "action": "取得圆满成功",
+            "period": "",
+            "value": "",
+            "unit": "",
+            "issues": [],
+            "url": "https://www.cas-space.com/article/641.html",
+            "start": 200,
+            "end": 307,
+            "local": false,
+            "grade": "supported"
+          },
+          {
+            "key": "2ed322c4edf5e20b8d0b21da6fc66c4439f487ae52349d7aa6ea3660b0f7915b",
+            "subject": "此次力箭一号遥十六发射任务",
+            "action": "是力箭一号运载火箭首次实施低倾角轨道发射",
+            "period": "",
+            "value": "",
+            "unit": "",
+            "issues": [],
+            "url": "https://www.cas-space.com/article/641.html",
+            "start": 308,
+            "end": 346,
+            "local": false,
+            "grade": "supported"
+          },
+          {
+            "key": "402deb39239c025cfc3fca1cd4ee433e071d0593b37f89ca46fd477669ba7e47",
+            "subject": "此次力箭一号遥十六发射任务",
+            "action": "是力箭一号第二次成功实施海上机动发射",
+            "period": "",
+            "value": "",
+            "unit": "",
+            "issues": [],
+            "url": "https://www.cas-space.com/article/641.html",
+            "start": 308,
+            "end": 346,
+            "local": false,
+            "grade": "supported"
+          },
+          {
+            "key": "9494086865460b2e49bf470e1c01b07b78d58de6760c1b616be76cd39d9b49ff",
+            "subject": "太原卫星发射中心",
+            "action": "在山东日照附近海域使用力箭一号遥十六运载火箭实施发射",
+            "period": "2026-12-16",
+            "value": "",
+            "unit": "",
+            "issues": [],
+            "url": "https://www.cnsa.gov.cn/n6758823/n6758838/c10827696/content.html",
+            "start": 81,
+            "end": 180,
+            "local": false,
+            "grade": "supported"
+          },
+          {
+            "key": "cb19fc9bfe6d82b773031490d8270618d1b651c595d4a14de8a0b392cb4b5f8f",
+            "subject": "力箭一号遥十六本次海上发射任务搭载的两颗卫星",
+            "action": "顺利进入预定轨道",
+            "period": "",
+            "value": "",
+            "unit": "",
+            "issues": [],
+            "url": "https://www.cnsa.gov.cn/n6758823/n6758838/c10827696/content.html",
+            "start": 158,
+            "end": 180,
+            "local": false,
+            "grade": "supported"
+          },
+          {
+            "key": "8ad2e5d3127a284a95ca01c45ab05737fee51ab51341786a74b4de6f4455e632",
+            "subject": "力箭一号遥十六海上发射任务",
+            "action": "是力箭一号运载火箭的第18次飞行",
+            "period": "",
+            "value": "18",
+            "unit": "次",
+            "issues": [],
+            "url": "https://www.cnsa.gov.cn/n6758823/n6758838/c10827696/content.html",
+            "start": 181,
+            "end": 202,
+            "local": false,
+            "grade": "supported"
+          },
+          {
+            "key": "f655d6547516df685b813c54eef46a57419017523d1e4693ca78208e4c5242eb",
+            "subject": "力箭一号遥十六运载火箭",
+            "action": "点火升空",
+            "period": "",
+            "value": "",
+            "unit": "",
+            "issues": [],
+            "url": "http://www.chinanews.com.cn/gn/2026/12-16/10749634.shtml",
+            "start": 667,
+            "end": 749,
+            "local": false,
+            "grade": "supported"
+          },
+          {
+            "key": "12e14d7c26de124fd9c5b0a5fc5401c706d0897291ac02de444277d9c79802e1",
+            "subject": "力箭一号遥十六运载火箭",
+            "action": "送入卫星",
+            "period": "",
+            "value": "",
+            "unit": "",
+            "issues": [],
+            "url": "http://www.chinanews.com.cn/gn/2026/12-16/10749634.shtml",
+            "start": 667,
+            "end": 749,
+            "local": false,
+            "grade": "supported"
+          },
+          {
+            "key": "e1ab392f06240d07f7d21c33d319c1ac9f36907baac9ec543755c8f489044eea",
+            "subject": "力箭一号运载火箭",
+            "action": "2026年度发射任务全部圆满成功",
+            "period": "",
+            "value": "7",
+            "unit": "次",
+            "issues": [],
+            "url": "http://www.chinanews.com.cn/gn/2026/12-16/10749634.shtml",
+            "start": 750,
+            "end": 782,
+            "local": false,
+            "grade": "supported"
+          },
+          {
+            "key": "174bec599d633a027109fd48011d31c974f99706b522dc6a34620adcd3701901",
+            "subject": "中科宇航力箭一号遥十六运载火箭",
+            "action": "送入轨道",
+            "period": "2026-12-16",
+            "value": "",
+            "unit": "",
+            "issues": [],
+            "url": "https://www.cas-space.com/article/641.html",
+            "start": 200,
+            "end": 307,
+            "local": false,
+            "grade": "supported"
+          },
+          {
+            "key": "6c3e808541622a335b52fef361ac36e8609142d89a429d853530299c1d647174",
+            "subject": "力箭一号",
+            "action": "其首次海上机动发射于12月1日在广东阳江附近海域实施",
+            "period": "",
+            "value": "",
+            "unit": "",
+            "issues": [],
+            "url": "https://www.cas-space.com/article/641.html",
+            "start": 346,
+            "end": 391,
+            "local": false,
+            "grade": "supported"
+          },
+          {
+            "key": "f985e1d37d902314cce98a4b4ee4db877a08e7251f487119a4261294056e1059",
+            "subject": "力箭一号遥十六运载火箭",
+            "action": "发射升空",
+            "period": "",
+            "value": "",
+            "unit": "",
+            "issues": [],
+            "url": "https://www.chinadailyasia.com/hk/article/644346",
+            "start": 510,
+            "end": 759,
+            "local": false,
+            "grade": "supported"
+          },
+          {
+            "key": "22711cabcdb658984f96adebdb112474706e07eb890cf0409a943f249ae78d6a",
+            "subject": "力箭一号遥十六运载火箭",
+            "action": "部署卫星",
+            "period": "",
+            "value": "",
+            "unit": "",
+            "issues": [],
+            "url": "https://www.chinadailyasia.com/hk/article/644346",
+            "start": 510,
+            "end": 759,
+            "local": false,
+            "grade": "supported"
+          },
+          {
+            "key": "f74f9d0d7ee40611084a5cfa295a98b852f313218f077545c5a0f7289ce68269",
+            "subject": "中科宇航力箭一号遥十六运载火箭",
+            "action": "送入预定轨道",
+            "period": "",
+            "value": "530",
+            "unit": "公里",
+            "issues": [],
+            "url": "http://www.gd.chinanews.com.cn/2026/2026-12-16/451237.shtml",
+            "start": 180,
+            "end": 279,
+            "local": false,
+            "grade": "supported"
+          },
+          {
+            "key": "9d257713bca561be5c7d2c3d225da0851eec990fb82d806a07d99365af0cbb4f",
+            "subject": "力箭一号",
+            "action": "是",
+            "period": "",
+            "value": "",
+            "unit": "",
+            "issues": [],
+            "url": "http://www.gd.chinanews.com.cn/2026/2026-12-16/451237.shtml",
+            "start": 280,
+            "end": 430,
+            "local": false,
+            "grade": "supported"
+          },
+          {
+            "key": "bdc4b98dd9d24c3ca43dec1d139402271e7d75eee35caadf4ba68fe54bebccaf",
+            "subject": "力箭一号",
+            "action": "是",
+            "period": "",
+            "value": "",
+            "unit": "",
+            "issues": [],
+            "url": "http://www.gd.chinanews.com.cn/2026/2026-12-16/451237.shtml",
+            "start": 280,
+            "end": 430,
+            "local": false,
+            "grade": "supported"
+          },
+          {
+            "key": "deb504898d96a9d65ab3aac9284d61ee7d346b5b9a0d50d030bf9c997319c5f9",
+            "subject": "力箭一号运载火箭",
+            "action": "完成年度发射",
+            "period": "",
+            "value": "7",
+            "unit": "次",
+            "issues": [],
+            "url": "http://www.gd.chinanews.com.cn/2026/2026-12-16/451237.shtml",
+            "start": 405,
+            "end": 430,
+            "local": false,
+            "grade": "supported"
+          },
+          {
+            "key": "41bc045fe1d30b52a8af0c15398ed2458275528497c49cea1adee712e460f2f3",
+            "subject": "太原卫星发射中心",
+            "action": "使用力箭一号遥十六执行发射任务",
+            "period": "",
+            "value": "",
+            "unit": "",
+            "issues": [],
+            "url": "http://finance.people.com.cn/n1/2026/1216/c1004-40852537.html",
+            "start": 331,
+            "end": 421,
+            "local": false,
+            "grade": "supported"
+          },
+          {
+            "key": "addafd7879623f9b2d5cf2bfd4df9c09514d3e717f257f93c110c0d89c7d3596",
+            "subject": "工业和信息化部",
+            "action": "完成",
+            "period": "",
+            "value": "",
+            "unit": "",
+            "issues": [],
+            "url": "https://www.miit.gov.cn/xwfb/gxdt/sjdt/art/2026/art_346a63c7f2ce478395394e2dcb288157.html",
+            "start": 240,
+            "end": 308,
+            "local": true,
+            "grade": "supported"
+          },
+          {
+            "key": "e3f934ce6765b4f151039376fe782097a9004702c046ce3c200b77f6ade21059",
+            "subject": "工业和信息化部",
+            "action": "颁发",
+            "period": "",
+            "value": "",
+            "unit": "",
+            "issues": [],
+            "url": "https://www.miit.gov.cn/xwfb/gxdt/sjdt/art/2026/art_346a63c7f2ce478395394e2dcb288157.html",
+            "start": 240,
+            "end": 308,
+            "local": true,
+            "grade": "supported"
+          },
+          {
+            "key": "d2f4ae7368594a5407e5b0ab65ad17faa5ed7d6bd6157a1a9aa3301641284a51",
+            "subject": "中国移动03星",
+            "action": "用于",
+            "period": "",
+            "value": "",
+            "unit": "",
+            "issues": [],
+            "url": "https://www.miit.gov.cn/xwfb/gxdt/sjdt/art/2026/art_346a63c7f2ce478395394e2dcb288157.html",
+            "start": 148,
+            "end": 188,
+            "local": true,
+            "grade": "supported"
+          }
+        ]
+      },
+      "changes": [
+        {
+          "parent": "3464d2e74e071ea9dbce143aff2c0e21",
+          "original": "据中科宇航消息，力箭一号遥十六运载火箭12月16日在山东日照附近海域一箭双星升空，将两颗卫星送入预定轨道",
+          "reasons": [
+            "拆分独立主张"
+          ],
+          "children": [
+            "3bed1540ccc2b1bafbbafc6ac7d60d62",
+            "f38688872eb1fe755920e6248e60adee"
+          ]
+        },
+        {
+          "parent": "902cfe186e4ce3fb1b2e88f779a02a72",
+          "original": "其首次海上机动发射于12月1日在广东阳江附近海域实施",
+          "reasons": [
+            "同文补全"
+          ],
+          "children": [
+            "902cfe186e4ce3fb1b2e88f779a02a72"
+          ]
+        },
+        {
+          "parent": "c32ab3cea9d656782701f18221ef6c67",
+          "original": "力箭一号遥十六于11时21分在山东近海发射船上升空，将中国移动03星和泰景六号送入预定轨道",
+          "reasons": [
+            "拆分独立主张"
+          ],
+          "children": [
+            "054238a53c6219b61754624d0c33ac5d",
+            "49904e00bd33edbb60dcf33637fa2738"
+          ]
+        },
+        {
+          "parent": "d2a37425296790f09b70aafc2bf13f9b",
+          "original": "该次发射是力箭一号首次低倾角轨道发射，也是第二次成功海上机动发射",
+          "reasons": [
+            "补充前句时间",
+            "拆分独立主张"
+          ],
+          "children": [
+            "8e2c0e157527a2d4dced8f3220e9247c",
+            "1cbe959d1445c402154f40ff96008c2d"
+          ]
+        },
+        {
+          "parent": "952005e7788d5d205049d1649fc11440",
+          "original": "前期，工业和信息化部指导完成了相关卫星的国内频率协调，颁发了空间无线电台执照和无线电频率使用许可证，为上述卫星的顺利发射提供了有力支撑。",
+          "reasons": [
+            "同文补全",
+            "拆分独立主张"
+          ],
+          "children": [
+            "67dce55ae28318e58885805dd98c9f60",
+            "184e9642f55a7e3e7d53df8936f923d5"
+          ]
+        }
+      ]
+    }
+  ],
+  "pipeline": true,
+  "total": {
+    "topic": "合计",
+    "before": {
+      "counts": {
+        "outputs": 110,
+        "correct": 100,
+        "core": 36,
+        "hits": 34,
+        "opinions": 12,
+        "located": 135,
+        "citations": 135,
+        "whole_doc": 0,
+        "fields": 110,
+        "structured": 84,
+        "local": 61,
+        "local_ok": 54
+      }
+    },
+    "after": {
+      "counts": {
+        "outputs": 115,
+        "correct": 113,
+        "core": 36,
+        "hits": 34,
+        "opinions": 14,
+        "located": 142,
+        "citations": 142,
+        "whole_doc": 0,
+        "fields": 115,
+        "structured": 110,
+        "local": 64,
+        "local_ok": 62
+      }
+    }
+  }
+}

@@ -93,10 +93,26 @@ def reconcile(base,docs,scope,call):
     import factlens.search.relate as relate
     import factlens.search.semantic as semantic
     previous=copy.deepcopy(base)
+    from factlens.search.local_atoms import bare_percentage
+    reread={d['version_id'] for d in docs}
+    retired=set()
+    for f in previous['facts']:
+        if bare_percentage(f) and all(s['claim']['version_id'] in reread for s in f['supports']):
+            retired.add(f['fact_id'])
+            for s in f['supports']:
+                c=s['claim']
+                previous['clues'].append(dict(title=f['proposition'],url=c.get('url',''),channel='归档',
+                    version_id=c['version_id'],reason='孤立百分数，缺少测量对象',start=c['start'],end=c['end']))
+    if retired:
+        previous['facts']=[f for f in previous['facts'] if f['fact_id'] not in retired]
+        previous['claims']=[s['claim'] for f in previous['facts'] for s in f['supports']]
+        previous['fact_edges']=[e for e in previous['fact_edges'] if not retired.intersection((e['from_fact'],e['to_fact']))]
+        previous['events']=relate._events(previous['facts'])
     prior={d['version_id']:d for d in previous['versions']}
     for d in docs:
         old=prior[d['version_id']]
-        old.update(reading=d['reading'],unread=d['unread'])
+        if not old.get('reading',{}).get('complete') or d['reading']['complete']:
+            old.update(reading=d['reading'],unread=d['unread'])
         seen=old.get('atoms',[])
         keep=[]
         for c in d['atoms']:
@@ -120,12 +136,12 @@ def reconcile(base,docs,scope,call):
         else:previous['facts'].append(f)
     previous['claims'].extend(delta['claims'])
     previous['supports']=[s for f in previous['facts'] for s in f['supports']]
-    if delta['facts']:semantic.merge(previous,call,protected=set(before))
+    if call and delta['facts']:semantic.merge(previous,call,protected=set(before))
     provenance.trace(previous)
     for f in previous['facts']:
         if f['fact_id'] not in before:f['change']='全文新增候选'
         elif len(f['supports'])>before[f['fact_id']]:f['change']='全文增证'
-    previous['recall']=dict(before=len(before),added=len(previous['facts'])-len(before),
+    previous['recall']=dict(retired=len(retired),before=len(before)+len(retired),added=len(previous['facts'])-len(before),
         reinforced=sum(f.get('change')=='全文增证' for f in previous['facts']),split=split)
     previous['clues']=[clue for clue in previous['clues'] if not any(
         clue.get('version_id')==c['version_id'] and c['quote'] in clue['title']
@@ -153,8 +169,8 @@ def focus(base,updated,call):
     removed={f['fact_id'] for i,f in enumerate(rows,1) if i not in keep}
     updated['facts']=[f for f in updated['facts'] if f['fact_id'] not in removed]
     updated['supports']=[s for f in updated['facts'] for s in f['supports']]
-    valid={(s['claim']['version_id'],s['claim']['statement'],s['claim']['start']) for s in updated['supports']}
-    updated['claims']=[c for c in updated['claims'] if (c['version_id'],c['statement'],c['start']) in valid]
+    valid={(s['claim']['version_id'],s['claim'].get('statement',''),s['claim']['start']) for s in updated['supports']}
+    updated['claims']=[c for c in updated['claims'] if (c['version_id'],c.get('statement',''),c['start']) in valid]
     for d in updated['versions']:
         if 'atoms' in d:d['atoms']=[a for a in d['atoms'] if (d['version_id'],a['statement'],a['start']) in valid]
     updated['recall'].update(added=len(rows)-len(removed),filtered=len(removed))

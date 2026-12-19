@@ -1,0 +1,840 @@
+{
+  "climate": [
+    {
+      "key": "2ea4ff7cfd76da6c13267f36a6b931bfb76ac0f184a16a83cd793fd2be5fa539",
+      "text": "The November global ocean surface temperature tied the all-time high set in October 2026.",
+      "grade": "supported",
+      "atoms": [
+        "ocean"
+      ],
+      "groups": [
+        "ocean"
+      ],
+      "note": "",
+      "issue": ""
+    },
+    {
+      "key": "e10d61b644d1262a0c159cb57c8cd48a1103d1f71b4aadb0e0acf29a6573ff09",
+      "text": "The November global land surface temperature was record-high.",
+      "grade": "supported",
+      "atoms": [
+        "land"
+      ],
+      "groups": [
+        "land"
+      ],
+      "note": "",
+      "issue": ""
+    },
+    {
+      "key": "6e554bcd2198a7f08965a0cd26ed432894d2a4640b1d6fdf1318176c58fbe1b9",
+      "text": "The three-month season, September–November, was also record-warm.",
+      "grade": "supported",
+      "atoms": [
+        "season"
+      ],
+      "groups": [
+        "season"
+      ],
+      "note": "",
+      "issue": ""
+    },
+    {
+      "key": "1aa8671209a30d77474355b31aa1dcdf30213061584a346f267271a88a7733f0",
+      "text": "Global sea ice extent was the fourth smallest for November in the 48-year record at 2.52 million square km (970,000 square miles) below the 1991–2020 average.",
+      "grade": "supported",
+      "atoms": [
+        "ice"
+      ],
+      "groups": [
+        "ice"
+      ],
+      "note": "",
+      "issue": ""
+    },
+    {
+      "key": "b88e0adbbd629f656997afb3aad369c89b17b28016abc1dfa9b271df3132aa59",
+      "text": "The global surface temperature departure in November 2026 set an all-time monthly record at 2.93°F (1.63°C) above the 20th-century average, exceeding the prior all-time record by 0.41°F (0.23°C).",
+      "grade": "supported",
+      "atoms": [
+        "anomaly20"
+      ],
+      "groups": [
+        "anomaly20"
+      ],
+      "note": "",
+      "issue": ""
+    },
+    {
+      "key": "51c0f476349f3dbd3a8ecc63780fc6bc140535693c8fecb51e9103420fe16cfa",
+      "text": "El Niño conditions persisted during the month, driving record-high global temperatures.",
+      "grade": "supported",
+      "atoms": [
+        "nino"
+      ],
+      "groups": [
+        "nino"
+      ],
+      "note": "持续状态与归因并列",
+      "issue": "持续状态与归因并列"
+    },
+    {
+      "key": "4966d69a5159383404eb8033c14c5d73a1227fa401556aa02a78dbac104e8a91",
+      "text": "November 2026 was the first month on record with a global average temperature more than 2°C above pre-industrial levels, at 2.05°C above the 1850-1900 November average*.",
+      "grade": "supported",
+      "atoms": [
+        "threshold",
+        "anomaly"
+      ],
+      "groups": [
+        "threshold+anomaly"
+      ],
+      "note": "",
+      "issue": ""
+    },
+    {
+      "key": "d4a28f396f7f0573aaced99686f458960b018a895e7472730afc455b29e83122",
+      "text": "Arctic sea ice extent was about 10% below average in November, ranking joint third lowest for the month in the 49-year satellite record, tied with 2020.",
+      "grade": "supported",
+      "atoms": [
+        "north"
+      ],
+      "groups": [
+        "north"
+      ],
+      "note": "",
+      "issue": ""
+    },
+    {
+      "key": "e0337608e67aa4d68ab091c76d583eb9d708ecd507e54e3821cd4a66593b1890",
+      "text": "Antarctic sea ice extent was about 7% below average in November, ranking fifth lowest for the month in the satellite record and continuing a series of relatively large negative anomalies since 2017.",
+      "grade": "supported",
+      "atoms": [
+        "south"
+      ],
+      "groups": [
+        "south"
+      ],
+      "note": "",
+      "issue": ""
+    },
+    {
+      "key": "7e5e230bb880e0968fa445dc48417a19411ec5458995f25bc0915a17230888a8",
+      "text": "The record daily global temperature observed in November did not correspond to the hottest days on record.",
+      "grade": "supported",
+      "atoms": [
+        "daily"
+      ],
+      "groups": [
+        "daily"
+      ],
+      "note": "",
+      "issue": ""
+    },
+    {
+      "key": "0adc3be8a40ba8fe627e06983a2af5682f3e8afa337f9a19da404977df50a718",
+      "text": "Daily global surface air temperatures reached or exceeded 2°C above pre-industrial levels on 15 days in November, including a record 12 consecutive days from 19 to 30 November.",
+      "grade": "supported",
+      "atoms": [
+        "days"
+      ],
+      "groups": [
+        "days"
+      ],
+      "note": "",
+      "issue": ""
+    },
+    {
+      "key": "8dee2bfd26f0ac52a8ca9f7834e66c022c504dd648a73a504b4a524e001f7519",
+      "text": "The month also capped the warmest boreal autumn (September-November) on record globally, according to data from the Copernicus Climate Change Service (C3S), implemented by the European Centre for Medium-Range Weather Forecasts (ECMWF).",
+      "grade": "supported",
+      "atoms": [
+        "autumn"
+      ],
+      "groups": [
+        "autumn"
+      ],
+      "note": "月份指代依赖前文",
+      "issue": "月份指代依赖前文"
+    }
+  ],
+  "regulatory": [
+    {
+      "key": "59fc642d9f274916c4a472495a6f3425d93a847be3173d7d99eed9c027e83508",
+      "issue": "未点明药物"
+    },
+    {
+      "key": "41d3fd28996c1c2dc2d647b4ef14562514dea62983b809bc1116aec97c00d47c",
+      "issue": "未点明审批对象"
+    },
+    {
+      "key": "fb6dd0e10f32b08ef6bdf28cb7ef970b74a8ea330a8141f31a22dc1547796d13",
+      "issue": "两组对照混在一句"
+    },
+    {
+      "key": "130e48a17ac0f57717704d6f917a050912693558d47b8c2a4e3eeb8cd2d762f2",
+      "text": "On December 11, 2026, the FDA approved Foundayo (orforglipron) tablets, along with diet and exercise, to improve blood sugar control in adults with type 2 diabetes.",
+      "grade": "supported",
+      "atoms": [
+        "approval",
+        "date",
+        "adults"
+      ],
+      "groups": [
+        "approval+date+adults"
+      ],
+      "note": "",
+      "issue": ""
+    },
+    {
+      "key": "299cf0895fcca931dd928aba9a8d1f7be8bc50aae4299b65a14d159db220d414",
+      "text": "The FDA says effectiveness was shown in five clinical trials in adults whose type 2 diabetes wasn’t controlled.",
+      "grade": "incomplete",
+      "atoms": [],
+      "groups": [],
+      "note": "未点明药物",
+      "issue": "未点明药物"
+    },
+    {
+      "key": "e84f59e3e8d2090a1a6fcff0f80ace1a11d8e12c7ff271d1b4e58427d8b778be",
+      "text": "When we checked Drugs@FDA through openFDA on December 12, 2026, the type 2 diabetes supplement for NDA 220934 hadn’t been posted yet.",
+      "grade": "supported",
+      "atoms": [
+        "posting"
+      ],
+      "groups": [
+        "posting"
+      ],
+      "note": "",
+      "issue": ""
+    },
+    {
+      "key": "80438ab12921d76f6add004b4705559920d65228cafa776b47ee946b1ec82dd6",
+      "text": "The FDA says Foundayo is now approved to improve glycemic control in adults with type 2 diabetes, used with a reduced-calorie diet and more physical activity.",
+      "grade": "supported",
+      "atoms": [
+        "approval",
+        "adults"
+      ],
+      "groups": [
+        "approval+adults"
+      ],
+      "note": "",
+      "issue": ""
+    },
+    {
+      "key": "36cddda717ae0febc2c76ad2e911e086d82cf963614788a26829bb428972c17a",
+      "text": "Lilly’s ACHIEVE program enrolled more than 6,000 adults with type 2 diabetes in five registrational trials.",
+      "grade": "supported",
+      "atoms": [
+        "population"
+      ],
+      "groups": [
+        "population"
+      ],
+      "note": "",
+      "issue": ""
+    },
+    {
+      "key": "026258668cb89e6949ebff1ee8db7b53cffaa3075bcb2ed225a95fdd865975d3",
+      "text": "Foundayo is Eli Lilly’s once-daily GLP-1 pill.",
+      "grade": "supported",
+      "atoms": [
+        "pill"
+      ],
+      "groups": [
+        "pill"
+      ],
+      "note": "",
+      "issue": ""
+    },
+    {
+      "key": "190a3426a2a5dba463bc6ba8a5e0c1151a994e7808ab5c98ff175023d53a9316",
+      "text": "The latest approval is based on a series of studies conducted by Lilly that involves more than 6,000 people with Type 2 diabetes.",
+      "grade": "supported",
+      "atoms": [
+        "population"
+      ],
+      "groups": [
+        "population"
+      ],
+      "note": "未点明审批对象",
+      "issue": "未点明审批对象"
+    },
+    {
+      "key": "ff366a55c595b6f2e3200a08f0b2822c2e063671549bc222226c545afaab119d",
+      "text": "When compared to other pill-based diabetes treatments, Foundayo lowered A1C by 1.6% vs. 0.7% among people taking the highest dose of dapagliflozin, which helps the body excrete more sugar, and by 1.9% vs. 1.5% among people taking the highest dose of Ozempic pill.",
+      "grade": "supported",
+      "atoms": [
+        "comparison"
+      ],
+      "groups": [
+        "comparison"
+      ],
+      "note": "两组对照混在一句",
+      "issue": "两组对照混在一句"
+    },
+    {
+      "key": "a01517ecfd248a87bb8db8069e1317f7233c66e40df1a76ccab1492472abc1d8",
+      "text": "On Dec. 11, the U.S. Food and Drug Administration (FDA) approved Foundayo (orforglipron) to treat Type 2 diabetes.",
+      "grade": "supported",
+      "atoms": [
+        "approval"
+      ],
+      "groups": [
+        "approval"
+      ],
+      "note": "",
+      "issue": ""
+    },
+    {
+      "key": "436dd34aacd2c7cd7f1cff485c7749e8a6eecc33303bdaa5d9ecd0af76c25ba3",
+      "text": "Lilly has not conducted head-to-head studies comparing Foundayo to metformin, another commonly prescribed diabetes pill that is often the first treatment for newly diagnosed patients.",
+      "grade": "supported",
+      "atoms": [
+        "headtohead"
+      ],
+      "groups": [
+        "headtohead"
+      ],
+      "note": "",
+      "issue": ""
+    },
+    {
+      "key": "f489d012da3ec65b0d97744dce6a9aab0501674e90b1065e71f0c01330d09732",
+      "text": "But previous studies show that metformin can lower A1C by anywhere from 1% to 1.5%, similar to Foundayo.",
+      "grade": "supported",
+      "atoms": [
+        "studies"
+      ],
+      "groups": [
+        "studies"
+      ],
+      "note": "",
+      "issue": ""
+    },
+    {
+      "key": "d9f80b3cb20f462aefbe9c80e648a49cfcb325f3f2efc1c462df83a125646115",
+      "text": "Foundayo, made by Eli Lilly, is a once-a-day pill that is already approved to treat overweight and obesity.",
+      "grade": "supported",
+      "atoms": [
+        "prior",
+        "pill"
+      ],
+      "groups": [
+        "prior+pill"
+      ],
+      "note": "",
+      "issue": ""
+    }
+  ],
+  "tech": [
+    {
+      "key": "3b7abedf5db3416746354ec6148391a7c10f86567da43df82c87a98ff7659999",
+      "text": "Gemini Live Duplex 1 can see, listen, and speak at the same time so you can collaborate naturally without waiting your turn to talk.",
+      "grade": "supported",
+      "atoms": [
+        "duplex"
+      ],
+      "groups": [
+        "duplex"
+      ],
+      "note": "",
+      "issue": ""
+    },
+    {
+      "key": "52ceaa3479baec9c272213b19a7614106b66887fae4d83aeb2e3a446ff3f4484",
+      "text": "Gemini Live Duplex 1 leads Full-Duplex-Bench v1.5 — which measures how models handle interruptions, listening cues, and background chatter—with an 88.4% average.",
+      "grade": "supported",
+      "atoms": [
+        "benchmark"
+      ],
+      "groups": [
+        "benchmark"
+      ],
+      "note": "",
+      "issue": ""
+    },
+    {
+      "key": "332e5fb8814f4125290d3d4d6cb75d23cd1a8565a9e379d742f61f928c459f2a",
+      "text": "Instead of waiting for awkward pauses, Gemini Live Duplex 1 can talk, listen, and see through your camera at the same time.",
+      "grade": "supported",
+      "atoms": [
+        "duplex"
+      ],
+      "groups": [
+        "duplex"
+      ],
+      "note": "",
+      "issue": ""
+    },
+    {
+      "key": "3fa538e6af10701a66fe77fcc2d1abe7570e65a20ccd6a4b76b3be8ea76ad52c",
+      "text": "You can try Gemini Live 1 today in the Gemini app.",
+      "grade": "supported",
+      "atoms": [
+        "app"
+      ],
+      "groups": [
+        "app"
+      ],
+      "note": "",
+      "issue": ""
+    },
+    {
+      "key": "4f192b082264c20887ca5276abb7b99c1194148e7dfc4e5dc9bfab8ea5afc52e",
+      "text": "Both models share an upgraded foundation from our Gemini 4 Live model — with warmer, more natural, expressive voices and real-time video and screen understanding.",
+      "grade": "incomplete",
+      "atoms": [],
+      "groups": [],
+      "note": "未指明两个型号",
+      "issue": "未指明两个型号"
+    },
+    {
+      "key": "9d6c28f90aa425bf09b6272479ef0e278a720f9b6025206ea9e2809c56e1782e",
+      "text": "Starting today, you can try Gemini Live 1 and Gemini Live Duplex 1 in Google AI Studio and build with them via the Live Interactions API.",
+      "grade": "supported",
+      "atoms": [
+        "studio"
+      ],
+      "groups": [
+        "studio"
+      ],
+      "note": "试用与开发两项并列",
+      "issue": "试用与开发两项并列"
+    },
+    {
+      "key": "c4f71028378e88dcf693de7b51a145c118bf57e1d6a364436259a59356d4ca06",
+      "text": "Implicit context caching is now supported on both models with a 95% discount on cached input tokens, helping lower costs for long, multi-turn voice agent sessions.",
+      "grade": "supported",
+      "atoms": [
+        "cache"
+      ],
+      "groups": [
+        "cache"
+      ],
+      "note": "优惠明确，但两款型号依赖前文",
+      "issue": "优惠明确，但两款型号依赖前文"
+    },
+    {
+      "key": "f3622cefd0b89dc910627707b97a8a821a8862788a352ecaffbc261bde668a5d",
+      "text": "Google has released Gemini Live 1 and Gemini Live Duplex 1, two models for real-time voice and video conversations.",
+      "grade": "supported",
+      "atoms": [
+        "models"
+      ],
+      "groups": [
+        "models"
+      ],
+      "note": "",
+      "issue": ""
+    },
+    {
+      "key": "addfa8dfd115a47b8bc83d75bf6876bd4ab9911d34321224a7e4b9c2ff13a6cc",
+      "text": "On Wednesday, December 16, 2026 (local time), Google officially announced “Gemini Live 1” and “Gemini Live Duplex 1,” next-generation AI models that push the boundaries of real-time audio and video interaction.",
+      "grade": "supported",
+      "atoms": [
+        "models"
+      ],
+      "groups": [
+        "models"
+      ],
+      "note": "",
+      "issue": ""
+    },
+    {
+      "key": "3a6d39203b1212d58104060496bab3d0a6a7781315845f1f52f73fe11f7aee98",
+      "text": "Gemini Live Duplex 1 brings real-time full-duplex audio and video conversational capabilities to the Gemini model family.",
+      "grade": "supported",
+      "atoms": [
+        "fullvoice"
+      ],
+      "groups": [
+        "fullvoice"
+      ],
+      "note": "",
+      "issue": ""
+    },
+    {
+      "key": "8f59f7b04ec806319e4f37c58732b1eb6217367a4c311668ca33479c174c96d2",
+      "text": "Gemini Live Duplex 1 is primarily based on Gemini 3 Pro, with extended capabilities from Gemini 4 Hydrogen.",
+      "grade": "supported",
+      "atoms": [
+        "architecture"
+      ],
+      "groups": [
+        "architecture"
+      ],
+      "note": "",
+      "issue": ""
+    },
+    {
+      "key": "54402543503655078ec00cfacb3111ba875c8420f2376a3714cbc66805affa17",
+      "text": "Gemini Live Duplex 1 was evaluated across a range of benchmarks.",
+      "grade": "supported",
+      "atoms": [
+        "tests"
+      ],
+      "groups": [
+        "tests"
+      ],
+      "note": "",
+      "issue": ""
+    }
+  ],
+  "rates": [
+    {
+      "key": "c2e65166ebc8556725596fa3b381ebe1d5900ab9c2aabe1e0c81c1b0e6f48832",
+      "issue": "现况与政策效果并列"
+    },
+    {
+      "key": "16078dcc7d952573ab869dee65826671b021da47891b006e971a10cda9ffb192",
+      "text": "The Board of Governors of the Federal Reserve System voted unanimously to raise the interest rate paid on reserve balances to 4.15 percent, effective December 10, 2026.",
+      "grade": "supported",
+      "atoms": [
+        "interest",
+        "effective"
+      ],
+      "groups": [
+        "interest+effective"
+      ],
+      "note": "",
+      "issue": ""
+    },
+    {
+      "key": "1d80eabee698bd8776af2ef0e9e1b8d7590edcbc04bb8306bd4ca2f74ff39fd4",
+      "text": "In a related action, the Board of Governors of the Federal Reserve System voted unanimously to approve a 1/4 percentage point increase in the primary credit rate to 4.25 percent, effective December 10, 2026.",
+      "grade": "supported",
+      "atoms": [
+        "credit"
+      ],
+      "groups": [
+        "credit"
+      ],
+      "note": "",
+      "issue": ""
+    },
+    {
+      "key": "1b49024d7c3e79a14909d7fdaa79da29e2dfe09592c4a4a1bbe0c6172ddc2701",
+      "text": "In taking this action, the Board approved requests to establish that rate submitted by the Board of Directors of the Federal Reserve Banks of Boston, New York, Philadelphia, Cleveland, Richmond, Atlanta, Chicago, St. Louis, Kansas City, Dallas, and San Francisco.",
+      "grade": "incomplete",
+      "atoms": [],
+      "groups": [],
+      "note": "that rate 缺少利率名称",
+      "issue": "that rate 缺少利率名称"
+    },
+    {
+      "key": "826f8b601adcf215722f7be80cd184778bea2b7f2ceb482d67ed3e28d14558d7",
+      "text": "This morning, by unanimous vote, the FOMC decided to raise the federal funds rate by¼ percentage point to 4 to 4¼ percent, in support of the Federal Reserve’s dual mandate.",
+      "grade": "supported",
+      "atoms": [
+        "increase",
+        "range",
+        "vote"
+      ],
+      "groups": [
+        "increase+range+vote"
+      ],
+      "note": "",
+      "issue": ""
+    },
+    {
+      "key": "991c7dea291f1b9fb324b18b52f75a511c1f2f96e3616aabc598c0ab2d7a1160",
+      "text": "Since our rate decision in September, the dollar has appreciated by nearly 5 percent on a trade-weighted basis, putting downward pressure on inflation largely through lower import prices.",
+      "grade": "supported",
+      "atoms": [
+        "currency"
+      ],
+      "groups": [
+        "currency"
+      ],
+      "note": "",
+      "issue": ""
+    },
+    {
+      "key": "7a8c7f7d3009ea51746dc4976f3a008a901b4d7e1f3750f6f84a6e6cadc16dc4",
+      "text": "Real GDP advanced in the third quarter at an annual rate over 4 percent",
+      "grade": "supported",
+      "atoms": [
+        "growth"
+      ],
+      "groups": [
+        "growth"
+      ],
+      "note": "",
+      "issue": ""
+    },
+    {
+      "key": "c62884ff488bf09bf174f5643f4b6dc1655f9d5df856a581a94c252a57c6d978",
+      "text": "Last Friday’s report shows a jobless rate that remains around 4 percent, a testament to economic strength.",
+      "grade": "supported",
+      "atoms": [
+        "unemployment"
+      ],
+      "groups": [
+        "unemployment"
+      ],
+      "note": "数字与价值判断混写",
+      "issue": "数字与价值判断混写"
+    },
+    {
+      "key": "7d1c0c6f285421822ddfa534015c8d8fc5b9e854df75a1fddde00e33438a9d4b",
+      "text": "the unemployment rate has changed little.",
+      "grade": "incomplete",
+      "atoms": [],
+      "groups": [],
+      "note": "缺少时期和比较基准",
+      "issue": "缺少时期和比较基准"
+    },
+    {
+      "key": "80d46c0849837021ebc42ae7b76f656c14057a537a4825c6a383d293d29a4a09",
+      "text": "The most recent headline numbers show the 12-month change in PCE prices rose at 3.8 percent, and core prices 3.3 percent.",
+      "grade": "supported",
+      "atoms": [
+        "pce"
+      ],
+      "groups": [
+        "pce"
+      ],
+      "note": "",
+      "issue": ""
+    },
+    {
+      "key": "c7efd65ad65507c96c8bb298f077a47cb923d159c6590528cc20c3cee18c9d8b",
+      "text": "services showed price increases above 3 percent.",
+      "grade": "incomplete",
+      "atoms": [],
+      "groups": [],
+      "note": "服务价格的范围与时期缺失",
+      "issue": "服务价格的范围与时期缺失"
+    },
+    {
+      "key": "e2a16795efd84a3f2ce23a2c427e6851127887b44fe44c54b635ae769911e26c",
+      "text": "The United States Federal Reserve is ending 2026 by raising interest rates by a quarter of a percentage to a range of 4 to 4.25 percent at the US central bank’s final policy meeting of the year, the second hike this year and one that was widely expected.",
+      "grade": "opinion",
+      "atoms": [],
+      "groups": [],
+      "note": "",
+      "issue": ""
+    },
+    {
+      "key": "163bd5a2ec5c040128c0108eb9497d007577f7b36b8eb41b8087d1522e20b112",
+      "text": "While uncertainty remains elevated owing, in part, to geopolitical developments, domestic spending has been resilient,” the Fed said in a statement accompanying Wednesday’s decision, which was released at 2:00pm ET (19:00 GMT).",
+      "grade": "supported",
+      "atoms": [
+        "demand"
+      ],
+      "groups": [
+        "demand"
+      ],
+      "note": "",
+      "issue": ""
+    }
+  ],
+  "rights": [
+    {
+      "key": "a6dbd07bfac4d417df63cf28a58cbcf19c7cddd80de9403508cfd2167b24c545",
+      "issue": "丢失消息属性"
+    },
+    {
+      "key": "41df428bcedc00afd52fb9b064bfd83eed33028ddc19b968856705b24bae19ed",
+      "issue": "交易确认和股价变化混写"
+    },
+    {
+      "key": "2ad19255bf378d9849981902742b2395e4bd222820c186716df89071c096787e",
+      "issue": "把预测列为事实"
+    },
+    {
+      "key": "0712ee2d2c9b3d0556e13cbdca2306d78cbe5602cd4cdae28f4b968f01c42f8b",
+      "text": "Netflix has won the rights to stream the FIFA World Cup, sources told The Post – in a deal that rival Fox said puts soccer’s momentum in the US in “jeopardy.”",
+      "grade": "supported",
+      "atoms": [
+        "bid"
+      ],
+      "groups": [
+        "bid"
+      ],
+      "note": "匿名消息和第三方评价混写",
+      "issue": "匿名消息和第三方评价混写"
+    },
+    {
+      "key": "e941c6619f837e057d307bc1d48525219cd66a1a12b26653db6703d9e3af47b1",
+      "text": "Rodri of Spain lifts the FIFA World Cup trophy after victory against Argentina in East Rutherford, New Jersey, Sunday, July 19, 2026.",
+      "grade": "supported",
+      "atoms": [
+        "trophy"
+      ],
+      "groups": [
+        "trophy"
+      ],
+      "note": "",
+      "issue": ""
+    },
+    {
+      "key": "29bedcb9ad03eddbf269d3d419ef2eeac8ff5d43d12ebcdcc98fe368d2e8c7b5",
+      "text": "Netflix and FIFA did not immediately respond to The Post’s requests for comment.",
+      "grade": "supported",
+      "atoms": [
+        "unanswered"
+      ],
+      "groups": [
+        "unanswered"
+      ],
+      "note": "两方回应可独立核验",
+      "issue": "两方回应可独立核验"
+    },
+    {
+      "key": "d74e29068486579e7753e8a1e4730146346ce80b8f580f4bf37c4b77e1b942f2",
+      "text": "The agreement to stream the next two World Cup tournaments is valued between $3.75 billion and $4 billion, according to a source briefed on the negotiations.",
+      "grade": "supported",
+      "atoms": [
+        "valuation"
+      ],
+      "groups": [
+        "valuation"
+      ],
+      "note": "",
+      "issue": ""
+    },
+    {
+      "key": "a1cc7127e59b224704a9d4fd26de6415304f1a5177a8476e7da7720f8955b465",
+      "text": "Netflix beat out the next highest bidder by $700 million, according to the source.",
+      "grade": "supported",
+      "atoms": [
+        "gap"
+      ],
+      "groups": [
+        "gap"
+      ],
+      "note": "",
+      "issue": ""
+    },
+    {
+      "key": "22a3ff8f6873a33386f932951f5817c92b308e22c0694062d3bee6606f3652bb",
+      "text": "The streamer also secured the rights to the 2027 and 2031 FIFA Women’s World Cup tournaments in December 2024.",
+      "grade": "incomplete",
+      "atoms": [],
+      "groups": [],
+      "note": "未指明平台",
+      "issue": "未指明平台"
+    },
+    {
+      "key": "c851533dfe5102cf1df2191df6b715fb9af1a03577490474432ba0bce39eb229",
+      "text": "Netflix has landed the US television rights to the 2030 and 2034 men’s World Cup tournaments — signaling a major distribution shift that is already proving controversial.",
+      "grade": "overstated",
+      "atoms": [],
+      "groups": [],
+      "note": "尚未官宣且混入评价",
+      "issue": "尚未官宣且混入评价"
+    },
+    {
+      "key": "5d99a5ebf5d4c9decd52c3fb84c1f1d045bb127fdfe802885811ca5bf0c84ded",
+      "text": "Netflix was in the midst of live-streaming the draw for the 2027 women’s World Cup when news of the TV rights broke.",
+      "grade": "supported",
+      "atoms": [
+        "draw"
+      ],
+      "groups": [
+        "draw"
+      ],
+      "note": "",
+      "issue": ""
+    },
+    {
+      "key": "96226a57dc6817dc0eec7eeca8ccf0c4b091019ebabed2ce01616ccdab369155",
+      "text": "The deal has not been officially announced yet.",
+      "grade": "supported",
+      "atoms": [
+        "unannounced"
+      ],
+      "groups": [
+        "unannounced"
+      ],
+      "note": "单独展示时未指明是哪笔交易",
+      "issue": "单独展示时未指明是哪笔交易"
+    },
+    {
+      "key": "cfc9ae08fbc2b1beb68816acaa5e69efcb0935b6a6f3c13c4c35f06c2e40cbd5",
+      "text": "The agreement calls for Netflix to pay between $3.5 billion and $4 billion for the US rights in 2030 and 2034, Bloomberg reported.",
+      "grade": "supported",
+      "atoms": [
+        "sum"
+      ],
+      "groups": [
+        "sum"
+      ],
+      "note": "",
+      "issue": ""
+    },
+    {
+      "key": "8b7660ed6b4b782f626a631418287a658a49871b4d4f2640abffcb8e614414ec",
+      "text": "Netflix, Fox Sports and Amazon were reportedly the chief bidders for the telecast rights.",
+      "grade": "supported",
+      "atoms": [
+        "bidders"
+      ],
+      "groups": [
+        "bidders"
+      ],
+      "note": "",
+      "issue": ""
+    },
+    {
+      "key": "97c88c1ecfead4b7d5ac4224b72b6263fae033cd93b4e7d0732508c05b84d570",
+      "text": "But details dribbled out on Friday after a runner-up in the bidding war, Fox, said it was informed by FIFA that it had lost out.",
+      "grade": "supported",
+      "atoms": [
+        "fox"
+      ],
+      "groups": [
+        "fox"
+      ],
+      "note": "",
+      "issue": ""
+    }
+  ],
+  "launch": [
+    {
+      "key": "904c2de557cad67b368a01bb5575639d4dc89b50f64065d499d12c9baf273156",
+      "issue": "升空与入轨并列"
+    },
+    {
+      "key": "b8311119dba86ae8515814b29c29a98c6162fb2b99a491640c896cef4a85c3be",
+      "issue": "其指代不清"
+    },
+    {
+      "key": "e16f79689313d6bd9481738891579daa23d77c5d34e5bb96672d0cce7ecee289",
+      "issue": "发射和入轨并列"
+    },
+    {
+      "key": "28cd1a8aca5e36cdbec675cd5877010733d7359f8ac2d0908597a63d86af7d72",
+      "issue": "两项独立历史纪录"
+    },
+    {
+      "key": "f7dff4f7a507b81992313c4fed8d763f6e662865320480c1f13165ff556367a3",
+      "text": "前期，工业和信息化部指导完成了相关卫星的国内频率协调，颁发了空间无线电台执照和无线电频率使用许可证，为上述卫星的顺利发射提供了有力支撑。",
+      "grade": "supported",
+      "atoms": [
+        "license"
+      ],
+      "groups": [
+        "license"
+      ],
+      "note": "频率协调、发证和评价并列，未点明卫星",
+      "issue": "频率协调、发证和评价并列，未点明卫星"
+    },
+    {
+      "key": "d2f4ae7368594a5407e5b0ab65ad17faa5ed7d6bd6157a1a9aa3301641284a51",
+      "text": "中国移动03星主要用于开展手机直连卫星、卫星物联网和天地网络融合等技术试验验证。",
+      "grade": "supported",
+      "atoms": [
+        "trials"
+      ],
+      "groups": [
+        "trials"
+      ],
+      "note": "",
+      "issue": ""
+    }
+  ]
+}

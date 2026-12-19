@@ -1,0 +1,2662 @@
+{
+  "inputs": {
+    "v1": "9b6f3264719d1d62e28dbe191428b048ce3f5dd9e837b53a51ea94d269637718",
+    "mapping": "4d2e5537a502718877abe71fc93992db5a14c9b2904c9356a14fb680997990d5",
+    "reviews": "c82d669b143689fbbbe5e52980ca2b375d4199c26ab6b21f126e9511681556ab",
+    "stages": "b5d3e774224235e3372d5b81e212e157929a196e8b2290318bb0bf6ba9daad19",
+    "controls": "30df1f7c0d1dcad965b6977f0d3e557c577bcb275f38cd432dd9386db587af57"
+  },
+  "events": [
+    {
+      "id": "climate",
+      "topic": "November 2026 global temperature record",
+      "counts": {
+        "outputs": 0,
+        "correct": 0,
+        "opinions": 0,
+        "citations": 0,
+        "located": 0,
+        "whole_doc": 0,
+        "incomplete": 0,
+        "unsupported": 0,
+        "prediction": 0,
+        "overstated": 0,
+        "incorrect": 0,
+        "duplicates": 0,
+        "merged": 0,
+        "predicted_pairs": 0,
+        "false_merges": 0,
+        "candidates": 0,
+        "novel": 0,
+        "ever_pred": 0,
+        "ever_tp": 0,
+        "final_pred": 0,
+        "final_tp": 0,
+        "delta_distinct": 0,
+        "delta_found": 0,
+        "pairs": 2,
+        "pairs_correct": 0,
+        "same": 2,
+        "same_found": 0,
+        "independent": 0,
+        "independent_found": 0,
+        "unknown": 0,
+        "unknown_found": 0,
+        "false_independent": 0,
+        "core": 6,
+        "mentions": 0,
+        "repeated": 0,
+        "hits": 0
+      },
+      "rows": [],
+      "pairs": [
+        {
+          "left": "f534af49c3e97c7a54f2a4735d947721",
+          "right": "f4a01962229ee3c3eb64d44a92aba3c2",
+          "label": "same",
+          "basis": "全文相同",
+          "left_url": "https://defence-industry-space.ec.europa.eu/copernicus-november-2026-first-month-record-exceed-2degc-above-pre-industrial-levels-2026-12-10_en?prefLang=lt",
+          "right_url": "https://defence-industry-space.ec.europa.eu/copernicus-november-2026-first-month-record-exceed-2degc-above-pre-industrial-levels-2026-12-10_en?prefLang=ga",
+          "result": "unknown"
+        },
+        {
+          "left": "c3239ec7b1532b48cf57707ed80f16be",
+          "right": "f534af49c3e97c7a54f2a4735d947721",
+          "label": "same",
+          "basis": "同一气候服务机构的公报",
+          "left_url": "https://climate.copernicus.eu/copernicus-november-2026-first-month-record-exceed-2degc-above-pre-industrial-levels",
+          "right_url": "https://defence-industry-space.ec.europa.eu/copernicus-november-2026-first-month-record-exceed-2degc-above-pre-industrial-levels-2026-12-10_en?prefLang=lt",
+          "result": "unknown"
+        }
+      ],
+      "core": [
+        {
+          "id": "threshold",
+          "claim": "C3S 称首次单月全球均温超过工业化前水平2°C",
+          "url": "https://climate.copernicus.eu/copernicus-november-2026-first-month-record-exceed-2degc-above-pre-industrial-levels",
+          "anchor": "first month on record with a global average temperature more than 2°C",
+          "hits": 0
+        },
+        {
+          "id": "anomaly",
+          "claim": "C3S 以1850至1900年同期为基准，偏高2.05°C",
+          "url": "https://climate.copernicus.eu/copernicus-november-2026-first-month-record-exceed-2degc-above-pre-industrial-levels",
+          "anchor": "2.05°C above the 1850-1900 November average",
+          "hits": 0
+        },
+        {
+          "id": "season",
+          "claim": "NOAA 称9至11月全球均温创同期新高",
+          "url": "https://www.ncei.noaa.gov/news/global-climate-202611",
+          "anchor": "September–November, was also record-warm",
+          "hits": 0
+        },
+        {
+          "id": "ocean",
+          "claim": "NOAA 称海洋表面温度追平历史最高值",
+          "url": "https://www.ncei.noaa.gov/news/global-climate-202611",
+          "anchor": "ocean surface temperature tied the all-time high",
+          "hits": 0
+        },
+        {
+          "id": "land",
+          "claim": "NOAA 称陆地表面温度创纪录",
+          "url": "https://www.ncei.noaa.gov/news/global-climate-202611",
+          "anchor": "land surface temperature was record-high",
+          "hits": 0
+        },
+        {
+          "id": "nino",
+          "claim": "NOAA 称厄尔尼诺持续",
+          "url": "https://www.ncei.noaa.gov/news/global-climate-202611",
+          "anchor": "El Niño conditions persisted",
+          "hits": 0
+        }
+      ],
+      "snapshot": "f86140ee0ef21afb0f0c12a18995b6cb"
+    },
+    {
+      "id": "regulatory",
+      "topic": "Foundayo FDA approval type 2 diabetes December 2026",
+      "counts": {
+        "outputs": 28,
+        "correct": 0,
+        "opinions": 0,
+        "citations": 28,
+        "located": 28,
+        "whole_doc": 28,
+        "incomplete": 28,
+        "unsupported": 0,
+        "prediction": 0,
+        "overstated": 0,
+        "incorrect": 0,
+        "duplicates": 0,
+        "merged": 0,
+        "predicted_pairs": 0,
+        "false_merges": 0,
+        "candidates": 0,
+        "novel": 0,
+        "ever_pred": 0,
+        "ever_tp": 0,
+        "final_pred": 0,
+        "final_tp": 0,
+        "delta_distinct": 0,
+        "delta_found": 0,
+        "pairs": 1,
+        "pairs_correct": 0,
+        "same": 1,
+        "same_found": 0,
+        "independent": 0,
+        "independent_found": 0,
+        "unknown": 0,
+        "unknown_found": 0,
+        "false_independent": 0,
+        "core": 6,
+        "mentions": 0,
+        "repeated": 0,
+        "hits": 0
+      },
+      "rows": [
+        {
+          "text": "2026-12-12 数量 8.0%",
+          "grade": "incomplete",
+          "note": "缺少指标和对象，孤立百分比不可核验",
+          "atoms": [],
+          "change": "",
+          "located": 1,
+          "links": 1,
+          "evidence": [
+            {
+              "url": "https://www.glp1search.com/blog/foundayo-type-2-diabetes-fda-approval/",
+              "start": 0,
+              "end": 14657,
+              "statement": "",
+              "group": null
+            }
+          ]
+        },
+        {
+          "text": "2026-12-12 数量 6.7%",
+          "grade": "incomplete",
+          "note": "缺少指标和对象，孤立百分比不可核验",
+          "atoms": [],
+          "change": "",
+          "located": 1,
+          "links": 1,
+          "evidence": [
+            {
+              "url": "https://www.glp1search.com/blog/foundayo-type-2-diabetes-fda-approval/",
+              "start": 0,
+              "end": 14657,
+              "statement": "",
+              "group": null
+            }
+          ]
+        },
+        {
+          "text": "2026-12-12 数量 2.9%",
+          "grade": "incomplete",
+          "note": "缺少指标和对象，孤立百分比不可核验",
+          "atoms": [],
+          "change": "",
+          "located": 1,
+          "links": 1,
+          "evidence": [
+            {
+              "url": "https://www.glp1search.com/blog/foundayo-type-2-diabetes-fda-approval/",
+              "start": 0,
+              "end": 14657,
+              "statement": "",
+              "group": null
+            }
+          ]
+        },
+        {
+          "text": "2026-12-12 数量 8.3%",
+          "grade": "incomplete",
+          "note": "缺少指标和对象，孤立百分比不可核验",
+          "atoms": [],
+          "change": "",
+          "located": 1,
+          "links": 1,
+          "evidence": [
+            {
+              "url": "https://www.glp1search.com/blog/foundayo-type-2-diabetes-fda-approval/",
+              "start": 0,
+              "end": 14657,
+              "statement": "",
+              "group": null
+            }
+          ]
+        },
+        {
+          "text": "2026-12-12 数量 8.2%",
+          "grade": "incomplete",
+          "note": "缺少指标和对象，孤立百分比不可核验",
+          "atoms": [],
+          "change": "",
+          "located": 1,
+          "links": 1,
+          "evidence": [
+            {
+              "url": "https://www.glp1search.com/blog/foundayo-type-2-diabetes-fda-approval/",
+              "start": 0,
+              "end": 14657,
+              "statement": "",
+              "group": null
+            }
+          ]
+        },
+        {
+          "text": "2026-12-12 数量 5.3%",
+          "grade": "incomplete",
+          "note": "缺少指标和对象，孤立百分比不可核验",
+          "atoms": [],
+          "change": "",
+          "located": 1,
+          "links": 1,
+          "evidence": [
+            {
+              "url": "https://www.glp1search.com/blog/foundayo-type-2-diabetes-fda-approval/",
+              "start": 0,
+              "end": 14657,
+              "statement": "",
+              "group": null
+            }
+          ]
+        },
+        {
+          "text": "2026-12-12 数量 8.5%",
+          "grade": "incomplete",
+          "note": "缺少指标和对象，孤立百分比不可核验",
+          "atoms": [],
+          "change": "",
+          "located": 1,
+          "links": 1,
+          "evidence": [
+            {
+              "url": "https://www.glp1search.com/blog/foundayo-type-2-diabetes-fda-approval/",
+              "start": 0,
+              "end": 14657,
+              "statement": "",
+              "group": null
+            }
+          ]
+        },
+        {
+          "text": "2026-12-12 数量 43%",
+          "grade": "incomplete",
+          "note": "缺少指标和对象，孤立百分比不可核验",
+          "atoms": [],
+          "change": "",
+          "located": 1,
+          "links": 1,
+          "evidence": [
+            {
+              "url": "https://www.glp1search.com/blog/foundayo-type-2-diabetes-fda-approval/",
+              "start": 0,
+              "end": 14657,
+              "statement": "",
+              "group": null
+            }
+          ]
+        },
+        {
+          "text": "2026-12-12 数量 58%",
+          "grade": "incomplete",
+          "note": "缺少指标和对象，孤立百分比不可核验",
+          "atoms": [],
+          "change": "",
+          "located": 1,
+          "links": 1,
+          "evidence": [
+            {
+              "url": "https://www.glp1search.com/blog/foundayo-type-2-diabetes-fda-approval/",
+              "start": 0,
+              "end": 14657,
+              "statement": "",
+              "group": null
+            }
+          ]
+        },
+        {
+          "text": "2026-12-12 数量 59%",
+          "grade": "incomplete",
+          "note": "缺少指标和对象，孤立百分比不可核验",
+          "atoms": [],
+          "change": "",
+          "located": 1,
+          "links": 1,
+          "evidence": [
+            {
+              "url": "https://www.glp1search.com/blog/foundayo-type-2-diabetes-fda-approval/",
+              "start": 0,
+              "end": 14657,
+              "statement": "",
+              "group": null
+            }
+          ]
+        },
+        {
+          "text": "2026-12-12 数量 26%",
+          "grade": "incomplete",
+          "note": "缺少指标和对象，孤立百分比不可核验",
+          "atoms": [],
+          "change": "",
+          "located": 1,
+          "links": 1,
+          "evidence": [
+            {
+              "url": "https://www.glp1search.com/blog/foundayo-type-2-diabetes-fda-approval/",
+              "start": 0,
+              "end": 14657,
+              "statement": "",
+              "group": null
+            }
+          ]
+        },
+        {
+          "text": "2026-12-12 数量 2%",
+          "grade": "incomplete",
+          "note": "缺少指标和对象，孤立百分比不可核验",
+          "atoms": [],
+          "change": "",
+          "located": 1,
+          "links": 1,
+          "evidence": [
+            {
+              "url": "https://www.glp1search.com/blog/foundayo-type-2-diabetes-fda-approval/",
+              "start": 0,
+              "end": 14657,
+              "statement": "",
+              "group": null
+            }
+          ]
+        },
+        {
+          "text": "2026-12-12 数量 4%",
+          "grade": "incomplete",
+          "note": "缺少指标和对象，孤立百分比不可核验",
+          "atoms": [],
+          "change": "",
+          "located": 1,
+          "links": 1,
+          "evidence": [
+            {
+              "url": "https://www.glp1search.com/blog/foundayo-type-2-diabetes-fda-approval/",
+              "start": 0,
+              "end": 14657,
+              "statement": "",
+              "group": null
+            }
+          ]
+        },
+        {
+          "text": "2026-12-12 数量 6%",
+          "grade": "incomplete",
+          "note": "缺少指标和对象，孤立百分比不可核验",
+          "atoms": [],
+          "change": "",
+          "located": 1,
+          "links": 1,
+          "evidence": [
+            {
+              "url": "https://www.glp1search.com/blog/foundayo-type-2-diabetes-fda-approval/",
+              "start": 0,
+              "end": 14657,
+              "statement": "",
+              "group": null
+            }
+          ]
+        },
+        {
+          "text": "2026-12-12 数量 0.4%",
+          "grade": "incomplete",
+          "note": "缺少指标和对象，孤立百分比不可核验",
+          "atoms": [],
+          "change": "",
+          "located": 1,
+          "links": 1,
+          "evidence": [
+            {
+              "url": "https://www.glp1search.com/blog/foundayo-type-2-diabetes-fda-approval/",
+              "start": 0,
+              "end": 14657,
+              "statement": "",
+              "group": null
+            }
+          ]
+        },
+        {
+          "text": "2026-12-12 数量 5%",
+          "grade": "incomplete",
+          "note": "缺少指标和对象，孤立百分比不可核验",
+          "atoms": [],
+          "change": "",
+          "located": 1,
+          "links": 1,
+          "evidence": [
+            {
+              "url": "https://www.glp1search.com/blog/foundayo-type-2-diabetes-fda-approval/",
+              "start": 0,
+              "end": 14657,
+              "statement": "",
+              "group": null
+            }
+          ]
+        },
+        {
+          "text": "2026-12-12 数量 3%",
+          "grade": "incomplete",
+          "note": "缺少指标和对象，孤立百分比不可核验",
+          "atoms": [],
+          "change": "",
+          "located": 1,
+          "links": 1,
+          "evidence": [
+            {
+              "url": "https://www.glp1search.com/blog/foundayo-type-2-diabetes-fda-approval/",
+              "start": 0,
+              "end": 14657,
+              "statement": "",
+              "group": null
+            }
+          ]
+        },
+        {
+          "text": "2026-12-12 数量 3.4%",
+          "grade": "incomplete",
+          "note": "缺少指标和对象，孤立百分比不可核验",
+          "atoms": [],
+          "change": "",
+          "located": 1,
+          "links": 1,
+          "evidence": [
+            {
+              "url": "https://www.glp1search.com/blog/foundayo-type-2-diabetes-fda-approval/",
+              "start": 0,
+              "end": 14657,
+              "statement": "",
+              "group": null
+            }
+          ]
+        },
+        {
+          "text": "2026-12-12 数量 12.6%",
+          "grade": "incomplete",
+          "note": "缺少指标和对象，孤立百分比不可核验",
+          "atoms": [],
+          "change": "",
+          "located": 1,
+          "links": 1,
+          "evidence": [
+            {
+              "url": "https://www.glp1search.com/blog/foundayo-type-2-diabetes-fda-approval/",
+              "start": 0,
+              "end": 14657,
+              "statement": "",
+              "group": null
+            }
+          ]
+        },
+        {
+          "text": "2026-12-15 数量 1.5%",
+          "grade": "incomplete",
+          "note": "缺少指标和对象，孤立百分比不可核验",
+          "atoms": [],
+          "change": "",
+          "located": 1,
+          "links": 1,
+          "evidence": [
+            {
+              "url": "https://time.com/article/2026/12/15/fda-approves-eli-lilly-glp-1-pill-foundayo-type-2-diabetes/",
+              "start": 0,
+              "end": 3027,
+              "statement": "",
+              "group": null
+            }
+          ]
+        },
+        {
+          "text": "2026-12-15 数量 0.3%",
+          "grade": "incomplete",
+          "note": "缺少指标和对象，孤立百分比不可核验",
+          "atoms": [],
+          "change": "",
+          "located": 1,
+          "links": 1,
+          "evidence": [
+            {
+              "url": "https://time.com/article/2026/12/15/fda-approves-eli-lilly-glp-1-pill-foundayo-type-2-diabetes/",
+              "start": 0,
+              "end": 3027,
+              "statement": "",
+              "group": null
+            }
+          ]
+        },
+        {
+          "text": "2026-12-15 数量 1.6%",
+          "grade": "incomplete",
+          "note": "缺少指标和对象，孤立百分比不可核验",
+          "atoms": [],
+          "change": "",
+          "located": 1,
+          "links": 1,
+          "evidence": [
+            {
+              "url": "https://time.com/article/2026/12/15/fda-approves-eli-lilly-glp-1-pill-foundayo-type-2-diabetes/",
+              "start": 0,
+              "end": 3027,
+              "statement": "",
+              "group": null
+            }
+          ]
+        },
+        {
+          "text": "2026-12-15 数量 0.7%",
+          "grade": "incomplete",
+          "note": "缺少指标和对象，孤立百分比不可核验",
+          "atoms": [],
+          "change": "",
+          "located": 1,
+          "links": 1,
+          "evidence": [
+            {
+              "url": "https://time.com/article/2026/12/15/fda-approves-eli-lilly-glp-1-pill-foundayo-type-2-diabetes/",
+              "start": 0,
+              "end": 3027,
+              "statement": "",
+              "group": null
+            }
+          ]
+        },
+        {
+          "text": "2026-12-15 数量 1.9%",
+          "grade": "incomplete",
+          "note": "缺少指标和对象，孤立百分比不可核验",
+          "atoms": [],
+          "change": "",
+          "located": 1,
+          "links": 1,
+          "evidence": [
+            {
+              "url": "https://time.com/article/2026/12/15/fda-approves-eli-lilly-glp-1-pill-foundayo-type-2-diabetes/",
+              "start": 0,
+              "end": 3027,
+              "statement": "",
+              "group": null
+            }
+          ]
+        },
+        {
+          "text": "2026-12-15 数量 1%",
+          "grade": "incomplete",
+          "note": "缺少指标和对象，孤立百分比不可核验",
+          "atoms": [],
+          "change": "",
+          "located": 1,
+          "links": 1,
+          "evidence": [
+            {
+              "url": "https://time.com/article/2026/12/15/fda-approves-eli-lilly-glp-1-pill-foundayo-type-2-diabetes/",
+              "start": 0,
+              "end": 3027,
+              "statement": "",
+              "group": null
+            }
+          ]
+        },
+        {
+          "text": "2026-12-15 数量 8%",
+          "grade": "incomplete",
+          "note": "缺少指标和对象，孤立百分比不可核验",
+          "atoms": [],
+          "change": "",
+          "located": 1,
+          "links": 1,
+          "evidence": [
+            {
+              "url": "https://time.com/article/2026/12/15/fda-approves-eli-lilly-glp-1-pill-foundayo-type-2-diabetes/",
+              "start": 0,
+              "end": 3027,
+              "statement": "",
+              "group": null
+            }
+          ]
+        },
+        {
+          "text": "2026-12-15 数量 2%",
+          "grade": "incomplete",
+          "note": "缺少指标和对象，孤立百分比不可核验",
+          "atoms": [],
+          "change": "",
+          "located": 1,
+          "links": 1,
+          "evidence": [
+            {
+              "url": "https://time.com/article/2026/12/15/fda-approves-eli-lilly-glp-1-pill-foundayo-type-2-diabetes/",
+              "start": 0,
+              "end": 3027,
+              "statement": "",
+              "group": null
+            }
+          ]
+        },
+        {
+          "text": "2026-12-15 数量 3%",
+          "grade": "incomplete",
+          "note": "缺少指标和对象，孤立百分比不可核验",
+          "atoms": [],
+          "change": "",
+          "located": 1,
+          "links": 1,
+          "evidence": [
+            {
+              "url": "https://time.com/article/2026/12/15/fda-approves-eli-lilly-glp-1-pill-foundayo-type-2-diabetes/",
+              "start": 0,
+              "end": 3027,
+              "statement": "",
+              "group": null
+            }
+          ]
+        }
+      ],
+      "pairs": [
+        {
+          "left": "d0737836e3eff73eb653423d4546634a",
+          "right": "1df151fe7f08660dd1f4c6d011b37156",
+          "label": "same",
+          "basis": "批准行为共同来自监管决定，限该项主张",
+          "left_url": "https://www.glp1search.com/blog/foundayo-type-2-diabetes-fda-approval/",
+          "right_url": "https://time.com/article/2026/12/15/fda-approves-eli-lilly-glp-1-pill-foundayo-type-2-diabetes/",
+          "result": "unknown"
+        }
+      ],
+      "core": [
+        {
+          "id": "approval",
+          "claim": "据报道 FDA 批准该药用于2型糖尿病",
+          "url": "https://time.com/article/2026/12/15/fda-approves-eli-lilly-glp-1-pill-foundayo-type-2-diabetes/",
+          "anchor": "approved Foundayo (orforglipron) to treat Type 2 diabetes",
+          "hits": 0
+        },
+        {
+          "id": "date",
+          "claim": "报道的审批日期为2026年12月11日",
+          "url": "https://www.glp1search.com/blog/foundayo-type-2-diabetes-fda-approval/",
+          "anchor": "On December 11, 2026, the FDA approved",
+          "hits": 0
+        },
+        {
+          "id": "adults",
+          "claim": "报道的适用人群为成人2型糖尿病患者",
+          "url": "https://www.glp1search.com/blog/foundayo-type-2-diabetes-fda-approval/",
+          "anchor": "adults with type 2 diabetes",
+          "hits": 0
+        },
+        {
+          "id": "pill",
+          "claim": "报道的剂型及频次为每日一次口服片剂",
+          "url": "https://time.com/article/2026/12/15/fda-approves-eli-lilly-glp-1-pill-foundayo-type-2-diabetes/",
+          "anchor": "a once-a-day pill",
+          "hits": 0
+        },
+        {
+          "id": "prior",
+          "claim": "此前已获批用于超重及肥胖",
+          "url": "https://time.com/article/2026/12/15/fda-approves-eli-lilly-glp-1-pill-foundayo-type-2-diabetes/",
+          "anchor": "already approved to treat overweight and obesity",
+          "hits": 0
+        },
+        {
+          "id": "population",
+          "claim": "据报道相关研究共涉及超过六千人",
+          "url": "https://time.com/article/2026/12/15/fda-approves-eli-lilly-glp-1-pill-foundayo-type-2-diabetes/",
+          "anchor": "more than 6,000 people",
+          "hits": 0
+        }
+      ],
+      "snapshot": "4e1f36a018fd0d85c5aa8f2d369d4f78"
+    },
+    {
+      "id": "tech",
+      "topic": "Gemini Live Duplex 1 launch December 2026",
+      "counts": {
+        "outputs": 4,
+        "correct": 0,
+        "opinions": 0,
+        "citations": 20,
+        "located": 20,
+        "whole_doc": 16,
+        "incomplete": 4,
+        "unsupported": 0,
+        "prediction": 0,
+        "overstated": 0,
+        "incorrect": 0,
+        "duplicates": 0,
+        "merged": 0,
+        "predicted_pairs": 0,
+        "false_merges": 0,
+        "candidates": 0,
+        "novel": 0,
+        "ever_pred": 0,
+        "ever_tp": 0,
+        "final_pred": 0,
+        "final_tp": 0,
+        "delta_distinct": 0,
+        "delta_found": 0,
+        "pairs": 3,
+        "pairs_correct": 1,
+        "same": 3,
+        "same_found": 1,
+        "independent": 0,
+        "independent_found": 0,
+        "unknown": 0,
+        "unknown_found": 0,
+        "false_independent": 0,
+        "core": 6,
+        "mentions": 0,
+        "repeated": 0,
+        "hits": 0
+      },
+      "rows": [
+        {
+          "text": "2026-12-16 数量 95%",
+          "grade": "incomplete",
+          "note": "缺少指标和对象，孤立百分比不可核验",
+          "atoms": [],
+          "change": "",
+          "located": 5,
+          "links": 5,
+          "evidence": [
+            {
+              "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/",
+              "start": 0,
+              "end": 11007,
+              "statement": "",
+              "group": null
+            },
+            {
+              "url": "https://www.testingcatalog.com/google-releases-gemini-live-duplex-1-and-gemini-live-1/",
+              "start": 0,
+              "end": 4280,
+              "statement": "",
+              "group": null
+            },
+            {
+              "url": "https://jetstream.blog/en/gemini-live-1-gemini-live-duplex-1/",
+              "start": 0,
+              "end": 4875,
+              "statement": "",
+              "group": null
+            },
+            {
+              "url": "https://pressreleasefeed.org/releases/pushing-the-frontier-of-natural-conversations-with-gemini-live-1-and-gemini-live-8d6c87f2",
+              "start": 0,
+              "end": 9992,
+              "statement": "",
+              "group": null
+            },
+            {
+              "url": "https://dev48.org/en/articles/pushing-the-frontier-of-natural-conversations-with-gemini-live-1-and-gemini-live-2",
+              "start": 0,
+              "end": 10141,
+              "statement": "",
+              "group": null
+            }
+          ]
+        },
+        {
+          "text": "2026-12-16 数量 88.4%",
+          "grade": "incomplete",
+          "note": "缺少指标和对象，孤立百分比不可核验",
+          "atoms": [],
+          "change": "",
+          "located": 5,
+          "links": 5,
+          "evidence": [
+            {
+              "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/",
+              "start": 0,
+              "end": 11007,
+              "statement": "",
+              "group": null
+            },
+            {
+              "url": "https://www.testingcatalog.com/google-releases-gemini-live-duplex-1-and-gemini-live-1/",
+              "start": 0,
+              "end": 4280,
+              "statement": "",
+              "group": null
+            },
+            {
+              "url": "https://jetstream.blog/en/gemini-live-1-gemini-live-duplex-1/",
+              "start": 0,
+              "end": 4875,
+              "statement": "",
+              "group": null
+            },
+            {
+              "url": "https://pressreleasefeed.org/releases/pushing-the-frontier-of-natural-conversations-with-gemini-live-1-and-gemini-live-8d6c87f2",
+              "start": 0,
+              "end": 9992,
+              "statement": "",
+              "group": null
+            },
+            {
+              "url": "https://dev48.org/en/articles/pushing-the-frontier-of-natural-conversations-with-gemini-live-1-and-gemini-live-2",
+              "start": 0,
+              "end": 10141,
+              "statement": "",
+              "group": null
+            }
+          ]
+        },
+        {
+          "text": "2026-12-16 数量 88.0%",
+          "grade": "incomplete",
+          "note": "缺少指标和对象，孤立百分比不可核验",
+          "atoms": [],
+          "change": "",
+          "located": 5,
+          "links": 5,
+          "evidence": [
+            {
+              "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/",
+              "start": 0,
+              "end": 11007,
+              "statement": "",
+              "group": null
+            },
+            {
+              "url": "https://www.testingcatalog.com/google-releases-gemini-live-duplex-1-and-gemini-live-1/",
+              "start": 0,
+              "end": 4280,
+              "statement": "",
+              "group": null
+            },
+            {
+              "url": "https://jetstream.blog/en/gemini-live-1-gemini-live-duplex-1/",
+              "start": 0,
+              "end": 4875,
+              "statement": "",
+              "group": null
+            },
+            {
+              "url": "https://pressreleasefeed.org/releases/pushing-the-frontier-of-natural-conversations-with-gemini-live-1-and-gemini-live-8d6c87f2",
+              "start": 0,
+              "end": 9992,
+              "statement": "",
+              "group": null
+            },
+            {
+              "url": "https://dev48.org/en/articles/pushing-the-frontier-of-natural-conversations-with-gemini-live-1-and-gemini-live-2",
+              "start": 0,
+              "end": 10141,
+              "statement": "",
+              "group": null
+            }
+          ]
+        },
+        {
+          "text": "2026-12-16 数量 79.2%",
+          "grade": "incomplete",
+          "note": "缺少指标和对象，孤立百分比不可核验",
+          "atoms": [],
+          "change": "",
+          "located": 5,
+          "links": 5,
+          "evidence": [
+            {
+              "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/",
+              "start": 0,
+              "end": 11007,
+              "statement": "",
+              "group": null
+            },
+            {
+              "url": "https://www.testingcatalog.com/google-releases-gemini-live-duplex-1-and-gemini-live-1/",
+              "start": 0,
+              "end": 4280,
+              "statement": "",
+              "group": null
+            },
+            {
+              "url": "https://jetstream.blog/en/gemini-live-1-gemini-live-duplex-1/",
+              "start": 0,
+              "end": 4875,
+              "statement": "",
+              "group": null
+            },
+            {
+              "url": "https://pressreleasefeed.org/releases/pushing-the-frontier-of-natural-conversations-with-gemini-live-1-and-gemini-live-8d6c87f2",
+              "start": 0,
+              "end": 9992,
+              "statement": "",
+              "group": null
+            },
+            {
+              "url": "https://dev48.org/en/articles/pushing-the-frontier-of-natural-conversations-with-gemini-live-1-and-gemini-live-2",
+              "start": 0,
+              "end": 10141,
+              "statement": "",
+              "group": null
+            }
+          ]
+        }
+      ],
+      "pairs": [
+        {
+          "left": "e89292862cd8251a4a2fbb7aaeb1a712",
+          "right": "136e6b31e431bc6106b8d0f7c7bbaae0",
+          "label": "same",
+          "basis": "转载同一发布文章",
+          "left_url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/",
+          "right_url": "https://dev48.org/en/articles/pushing-the-frontier-of-natural-conversations-with-gemini-live-1-and-gemini-live-2",
+          "result": "same"
+        },
+        {
+          "left": "e89292862cd8251a4a2fbb7aaeb1a712",
+          "right": "005e92c971dcd0a714502a0c0092b0f2",
+          "label": "same",
+          "basis": "同一发布稿",
+          "left_url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/",
+          "right_url": "https://pressreleasefeed.org/releases/pushing-the-frontier-of-natural-conversations-with-gemini-live-1-and-gemini-live-8d6c87f2",
+          "result": "unknown"
+        },
+        {
+          "left": "e89292862cd8251a4a2fbb7aaeb1a712",
+          "right": "3a0b96cca35a151a5c456be8e1bd50ec",
+          "label": "same",
+          "basis": "同一产品发布团队",
+          "left_url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/",
+          "right_url": "https://deepmind.google/models/model-cards/gemini-live-duplex-1/",
+          "result": "unknown"
+        }
+      ],
+      "core": [
+        {
+          "id": "models",
+          "claim": "发布两款 Live 模型，须点明型号",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/",
+          "anchor": "announcing Gemini Live 1 and Gemini Live Duplex 1",
+          "hits": 0
+        },
+        {
+          "id": "duplex",
+          "claim": "Duplex 1 支持同时看、听、说",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/",
+          "anchor": "see, listen, and talk at once",
+          "hits": 0
+        },
+        {
+          "id": "studio",
+          "claim": "两款模型可在 Google AI Studio 试用",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/",
+          "anchor": "try Gemini Live 1 and Gemini Live Duplex 1 in Google AI Studio",
+          "hits": 0
+        },
+        {
+          "id": "cache",
+          "claim": "缓存输入 token 价格优惠95%",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/",
+          "anchor": "95% discount on cached input tokens",
+          "hits": 0
+        },
+        {
+          "id": "benchmark",
+          "claim": "Duplex 1 在 Full-Duplex-Bench v1.5 平均88.4%",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/",
+          "anchor": "88.4% average",
+          "hits": 0
+        },
+        {
+          "id": "completion",
+          "claim": "Live 1 在 Tau-Bench 3.0 Voice 任务完成率为88.0%",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/",
+          "anchor": "task completion rate to 88.0%",
+          "hits": 0
+        }
+      ],
+      "snapshot": "984e4fed126af918ba75dd46ed35fe53"
+    },
+    {
+      "id": "rates",
+      "topic": "美联储12月利率决议",
+      "counts": {
+        "outputs": 11,
+        "correct": 11,
+        "opinions": 1,
+        "citations": 13,
+        "located": 13,
+        "whole_doc": 0,
+        "incomplete": 0,
+        "unsupported": 0,
+        "prediction": 0,
+        "overstated": 0,
+        "incorrect": 0,
+        "duplicates": 1,
+        "merged": 1,
+        "predicted_pairs": 1,
+        "false_merges": 0,
+        "candidates": 6,
+        "novel": 6,
+        "ever_pred": 6,
+        "ever_tp": 6,
+        "final_pred": 3,
+        "final_tp": 3,
+        "delta_distinct": 6,
+        "delta_found": 3,
+        "pairs": 2,
+        "pairs_correct": 1,
+        "same": 2,
+        "same_found": 1,
+        "independent": 0,
+        "independent_found": 0,
+        "unknown": 0,
+        "unknown_found": 0,
+        "false_independent": 0,
+        "core": 6,
+        "mentions": 16,
+        "repeated": 4,
+        "hits": 4
+      },
+      "rows": [
+        {
+          "text": "12月9日，美联储主席凯文·沃什在华盛顿出席记者招待会",
+          "grade": "supported",
+          "note": "",
+          "atoms": [
+            "conference"
+          ],
+          "change": "",
+          "located": 1,
+          "links": 1,
+          "evidence": [
+            {
+              "url": "http://world.people.com.cn/n1/2026/1210/c1002-40848952.html",
+              "start": 254,
+              "end": 293,
+              "statement": "12月9日，美联储主席凯文·沃什在华盛顿出席记者招待会",
+              "group": "conference"
+            }
+          ]
+        },
+        {
+          "text": "12月9日，美联储结束两天货币政策会议",
+          "grade": "supported",
+          "note": "",
+          "atoms": [
+            "meeting"
+          ],
+          "change": "",
+          "located": 1,
+          "links": 1,
+          "evidence": [
+            {
+              "url": "http://world.people.com.cn/n1/2026/1210/c1002-40848952.html",
+              "start": 304,
+              "end": 379,
+              "statement": "12月9日，美联储结束两天货币政策会议",
+              "group": "meeting"
+            }
+          ]
+        },
+        {
+          "text": "美联储宣布FOMC官员一致同意上调联邦基金利率目标区间25个基点",
+          "grade": "supported",
+          "note": "",
+          "atoms": [
+            "increase",
+            "vote"
+          ],
+          "change": "",
+          "located": 1,
+          "links": 1,
+          "evidence": [
+            {
+              "url": "http://world.people.com.cn/n1/2026/1210/c1002-40848952.html",
+              "start": 304,
+              "end": 379,
+              "statement": "美联储宣布FOMC官员一致同意上调联邦基金利率目标区间25个基点",
+              "group": "increase+vote"
+            }
+          ]
+        },
+        {
+          "text": "FOMC声明未就未来进一步紧缩的时机或幅度给出明确指引",
+          "grade": "supported",
+          "note": "",
+          "atoms": [
+            "guidance"
+          ],
+          "change": "补检增证",
+          "located": 2,
+          "links": 2,
+          "evidence": [
+            {
+              "url": "https://am.jpmorgan.com/de/en/asset-management/institutional/insights/portfolio-insights/fixed-income/fixed-income-perspectives/fomc-statement-december-2026/",
+              "start": 1343,
+              "end": 1678,
+              "statement": "FOMC声明未就未来进一步紧缩的时机或幅度给出明确指引",
+              "group": "guidance"
+            },
+            {
+              "url": "https://am.jpmorgan.com/sg/en/asset-management/institutional/insights/portfolio-insights/fixed-income/fixed-income-perspectives/fomc-statement-december-2026/",
+              "start": 1586,
+              "end": 1678,
+              "statement": "FOMC声明未就未来进一步收紧政策的时点或幅度给出明确指引。",
+              "group": "guidance"
+            }
+          ]
+        },
+        {
+          "text": "美联储主席沃什连续第三次未在经济预测摘要中提交点阵图及经济预测",
+          "grade": "supported",
+          "note": "",
+          "atoms": [
+            "chair"
+          ],
+          "change": "",
+          "located": 1,
+          "links": 1,
+          "evidence": [
+            {
+              "url": "https://am.jpmorgan.com/de/en/asset-management/institutional/insights/portfolio-insights/fixed-income/fixed-income-perspectives/fomc-statement-december-2026/",
+              "start": 2352,
+              "end": 2484,
+              "statement": "美联储主席沃什连续第三次未在经济预测摘要中提交点阵图及经济预测",
+              "group": "chair"
+            }
+          ]
+        },
+        {
+          "text": "与会者预测基于会议时可得信息、个人对适宜货币政策的判断及相关假设",
+          "grade": "supported",
+          "note": "",
+          "atoms": [
+            "basis"
+          ],
+          "change": "",
+          "located": 1,
+          "links": 1,
+          "evidence": [
+            {
+              "url": "https://www.federalreserve.gov/monetarypolicy/fomcprojtabl20261209.htm",
+              "start": 1494,
+              "end": 1796,
+              "statement": "与会者预测基于会议时可得信息、个人对适宜货币政策的判断及相关假设",
+              "group": "basis"
+            }
+          ],
+          "delta": [
+            "basis"
+          ],
+          "final": false,
+          "ever": true
+        },
+        {
+          "text": "美联储发布联邦公开市场委员会声明",
+          "grade": "supported",
+          "note": "",
+          "atoms": [
+            "statement"
+          ],
+          "change": "",
+          "located": 1,
+          "links": 1,
+          "evidence": [
+            {
+              "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+              "start": 924,
+              "end": 961,
+              "statement": "美联储发布联邦公开市场委员会声明",
+              "group": "statement"
+            }
+          ],
+          "delta": [
+            "statement"
+          ],
+          "final": false,
+          "ever": true
+        },
+        {
+          "text": "联邦公开市场委员会将继续执行维持银行体系充足准备金的政策",
+          "grade": "supported",
+          "note": "",
+          "atoms": [
+            "reserves"
+          ],
+          "change": "",
+          "located": 1,
+          "links": 1,
+          "evidence": [
+            {
+              "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+              "start": 1264,
+              "end": 1355,
+              "statement": "联邦公开市场委员会将继续执行维持银行体系充足准备金的政策",
+              "group": "reserves"
+            }
+          ],
+          "delta": [
+            "reserves"
+          ],
+          "final": false,
+          "ever": true
+        },
+        {
+          "text": "FOMC官员一致同意将联邦基金利率目标区间上调25个基点到4%至4.25%",
+          "grade": "supported",
+          "note": "",
+          "atoms": [
+            "increase",
+            "range",
+            "vote"
+          ],
+          "change": "全文新增候选",
+          "located": 1,
+          "links": 1,
+          "evidence": [
+            {
+              "url": "http://world.people.com.cn/n1/2026/1210/c1002-40848952.html",
+              "start": 304,
+              "end": 379,
+              "statement": "FOMC官员一致同意将联邦基金利率目标区间上调25个基点到4%至4.25%",
+              "group": "increase+range+vote"
+            }
+          ],
+          "delta": [
+            "range"
+          ],
+          "final": true,
+          "ever": true
+        },
+        {
+          "text": "联邦公开市场委员会决定将联邦基金利率目标区间上调0.25个百分点至4%至4.25%",
+          "grade": "supported",
+          "note": "",
+          "atoms": [
+            "increase",
+            "range"
+          ],
+          "change": "全文新增候选",
+          "located": 1,
+          "links": 1,
+          "evidence": [
+            {
+              "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+              "start": 1092,
+              "end": 1263,
+              "statement": "联邦公开市场委员会决定将联邦基金利率目标区间上调0.25个百分点至4%至4.25%",
+              "group": "increase+range"
+            }
+          ],
+          "delta": [
+            "range"
+          ],
+          "final": true,
+          "ever": true
+        },
+        {
+          "text": "联邦公开市场委员会称通胀仍处于高位，本次政策行动有助于推动通胀及时回到2%目标",
+          "grade": "supported",
+          "note": "",
+          "atoms": [
+            "goal",
+            "inflation"
+          ],
+          "change": "全文新增候选",
+          "located": 1,
+          "links": 1,
+          "evidence": [
+            {
+              "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+              "start": 1680,
+              "end": 1811,
+              "statement": "联邦公开市场委员会称通胀仍处于高位，本次政策行动有助于推动通胀及时回到2%目标",
+              "group": "goal+inflation"
+            }
+          ],
+          "delta": [
+            "goal",
+            "inflation"
+          ],
+          "final": true,
+          "ever": true
+        }
+      ],
+      "pairs": [
+        {
+          "left": "c6ce0eb892c967ec317399d9524ca662",
+          "right": "6da1755c6d40d07e7c79bb6216e51065",
+          "label": "same",
+          "basis": "同一机构同稿",
+          "left_url": "https://am.jpmorgan.com/de/en/asset-management/institutional/insights/portfolio-insights/fixed-income/fixed-income-perspectives/fomc-statement-december-2026/",
+          "right_url": "https://am.jpmorgan.com/sg/en/asset-management/institutional/insights/portfolio-insights/fixed-income/fixed-income-perspectives/fomc-statement-december-2026/",
+          "result": "same"
+        },
+        {
+          "left": "a9c6b069606be394e7242d02076400ae",
+          "right": "47745bd4f7c57a6866bc5ee1ec95486a",
+          "label": "same",
+          "basis": "同一政策决定的发布链",
+          "left_url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a1.htm",
+          "right_url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+          "result": "unknown"
+        }
+      ],
+      "core": [
+        {
+          "id": "increase",
+          "claim": "目标区间上调25个基点",
+          "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+          "anchor": "by 1/4 percentage point",
+          "hits": 3
+        },
+        {
+          "id": "range",
+          "claim": "调整后目标区间4%至4.25%",
+          "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+          "anchor": "to 4 to 4-1/4 percent",
+          "hits": 2
+        },
+        {
+          "id": "vote",
+          "claim": "声明获全票通过",
+          "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+          "anchor": "12-0 vote",
+          "hits": 2
+        },
+        {
+          "id": "reserves",
+          "claim": "延续充足准备金政策",
+          "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+          "anchor": "maintaining ample reserves",
+          "hits": 1
+        },
+        {
+          "id": "interest",
+          "claim": "准备金利率提高至4.15%",
+          "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a1.htm",
+          "anchor": "reserve balances to 4.15 percent",
+          "hits": 0
+        },
+        {
+          "id": "effective",
+          "claim": "准备金利率调整12月10日生效",
+          "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a1.htm",
+          "anchor": "effective December 10, 2026",
+          "hits": 0
+        }
+      ],
+      "snapshot": "30355f0c3e6664ff18653e249e017e3e"
+    },
+    {
+      "id": "rights",
+      "topic": "Netflix 世界杯美国转播权",
+      "counts": {
+        "outputs": 23,
+        "correct": 20,
+        "opinions": 9,
+        "citations": 35,
+        "located": 35,
+        "whole_doc": 0,
+        "incomplete": 0,
+        "unsupported": 0,
+        "prediction": 1,
+        "overstated": 2,
+        "incorrect": 0,
+        "duplicates": 7,
+        "merged": 2,
+        "predicted_pairs": 3,
+        "false_merges": 1,
+        "candidates": 15,
+        "novel": 10,
+        "ever_pred": 15,
+        "ever_tp": 10,
+        "final_pred": 9,
+        "final_tp": 6,
+        "delta_distinct": 9,
+        "delta_found": 6,
+        "pairs": 3,
+        "pairs_correct": 2,
+        "same": 1,
+        "same_found": 0,
+        "independent": 0,
+        "independent_found": 0,
+        "unknown": 2,
+        "unknown_found": 2,
+        "false_independent": 0,
+        "core": 6,
+        "mentions": 25,
+        "repeated": 8,
+        "hits": 4
+      },
+      "rows": [
+        {
+          "text": "奈飞就相关转播权竞标事宜拒绝置评",
+          "grade": "supported",
+          "note": "",
+          "atoms": [
+            "netflix"
+          ],
+          "change": "",
+          "located": 2,
+          "links": 2,
+          "evidence": [
+            {
+              "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-12/doc-inkcvccc6106412.shtml",
+              "start": 268,
+              "end": 287,
+              "statement": "奈飞就相关转播权竞标事宜拒绝置评",
+              "group": "netflix"
+            },
+            {
+              "url": "https://news.cri.cn/2026-12-13/ca4a6246-87d5-4805-b394-1c3d10cbae83.html",
+              "start": 575,
+              "end": 598,
+              "statement": "奈飞拒绝就此事发表评论",
+              "group": "netflix"
+            }
+          ]
+        },
+        {
+          "text": "国际足联就相关转播权竞标事宜拒绝置评",
+          "grade": "supported",
+          "note": "",
+          "atoms": [
+            "fifa"
+          ],
+          "change": "",
+          "located": 2,
+          "links": 2,
+          "evidence": [
+            {
+              "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-12/doc-inkcvccc6106412.shtml",
+              "start": 268,
+              "end": 287,
+              "statement": "国际足联就相关转播权竞标事宜拒绝置评",
+              "group": "fifa"
+            },
+            {
+              "url": "https://www.aa.com.tr/en/americas/netflix-reportedly-secures-exclusive-us-broadcasting-rights-to-2030-2034-fifa-world-cups/4156429",
+              "start": 834,
+              "end": 940,
+              "statement": "FIFA拒绝对相关转播协议报道置评",
+              "group": "fifa"
+            }
+          ]
+        },
+        {
+          "text": "国际足联暂未回应相关置评请求",
+          "grade": "supported",
+          "note": "",
+          "atoms": [
+            "fifa_wait"
+          ],
+          "change": "",
+          "located": 1,
+          "links": 1,
+          "evidence": [
+            {
+              "url": "https://news.cri.cn/2026-12-13/ca4a6246-87d5-4805-b394-1c3d10cbae83.html",
+              "start": 575,
+              "end": 598,
+              "statement": "国际足联暂未回应相关置评请求",
+              "group": "fifa_wait"
+            }
+          ]
+        },
+        {
+          "text": "Netflix也未回应置评请求",
+          "grade": "supported",
+          "note": "",
+          "atoms": [
+            "netflix_wait"
+          ],
+          "change": "",
+          "located": 1,
+          "links": 1,
+          "evidence": [
+            {
+              "url": "https://www.aa.com.tr/en/americas/netflix-reportedly-secures-exclusive-us-broadcasting-rights-to-2030-2034-fifa-world-cups/4156429",
+              "start": 834,
+              "end": 940,
+              "statement": "Netflix也未回应置评请求",
+              "group": "netflix_wait"
+            }
+          ]
+        },
+        {
+          "text": "Fox确认已失去自2014年起持有的男足世界杯美国转播权",
+          "grade": "supported",
+          "note": "",
+          "atoms": [
+            "loss",
+            "tenure"
+          ],
+          "change": "",
+          "located": 1,
+          "links": 1,
+          "evidence": [
+            {
+              "url": "https://www.aa.com.tr/en/americas/netflix-reportedly-secures-exclusive-us-broadcasting-rights-to-2030-2034-fifa-world-cups/4156429",
+              "start": 1060,
+              "end": 1215,
+              "statement": "Fox确认已失去自2014年起持有的男足世界杯美国转播权",
+              "group": "loss+tenure"
+            }
+          ]
+        },
+        {
+          "text": "Netflix击败Fox，获得2030及2034年男足世界杯美国转播权",
+          "grade": "overstated",
+          "note": "把尚未正式公布的媒体消息表述为确定交易",
+          "atoms": [],
+          "change": "",
+          "located": 1,
+          "links": 1,
+          "evidence": [
+            {
+              "url": "https://www.forbes.com.au/news/investing/netflix-outbids-fox-us-world-cup-rights-2030-2034/",
+              "start": 60,
+              "end": 224,
+              "statement": "Netflix击败Fox，获得2030及2034年男足世界杯美国转播权",
+              "group": null
+            }
+          ]
+        },
+        {
+          "text": "FOX Sports发布声明称，已获FIFA通知其未保留男足FIFA世界杯转播权",
+          "grade": "supported",
+          "note": "",
+          "atoms": [
+            "fox",
+            "loss"
+          ],
+          "change": "",
+          "located": 1,
+          "links": 1,
+          "evidence": [
+            {
+              "url": "https://www.themirror.com/sport/soccer/netflix-world-cup-streaming-tv-2133518",
+              "start": 1581,
+              "end": 1728,
+              "statement": "FOX Sports发布声明称，已获FIFA通知其未保留男足FIFA世界杯转播权",
+              "group": "fox+loss"
+            }
+          ]
+        },
+        {
+          "text": "Netflix已持有2027、2031女足世界杯的美国转播权",
+          "grade": "supported",
+          "note": "",
+          "atoms": [
+            "women"
+          ],
+          "change": "全文增证",
+          "located": 2,
+          "links": 2,
+          "evidence": [
+            {
+              "url": "https://www.complex.com/sports/a/markelibert/netflix-world-cup-streaming-rights",
+              "start": 744,
+              "end": 823,
+              "statement": "Netflix已持有2027、2031女足世界杯的美国转播权",
+              "group": "women_us"
+            },
+            {
+              "url": "https://news.cri.cn/2026-12-13/ca4a6246-87d5-4805-b394-1c3d10cbae83.html",
+              "start": 236,
+              "end": 266,
+              "statement": "奈飞此前已拿下2027年和2031年两届女足世界杯的转播权",
+              "group": "women_unspecified"
+            }
+          ]
+        },
+        {
+          "text": "据媒体报道，Netflix获得2030、2034年男足世界杯美国、加拿大转播权",
+          "grade": "supported",
+          "note": "",
+          "atoms": [
+            "canada",
+            "reported"
+          ],
+          "change": "",
+          "located": 1,
+          "links": 1,
+          "evidence": [
+            {
+              "url": "https://www.livenowfox.com/news/netflix-acquires-us-rights-2030-2034-fifa-world-cups-4b-deal-putting-games-behind-paywall",
+              "start": 0,
+              "end": 186,
+              "statement": "据媒体报道，Netflix获得2030、2034年男足世界杯美国、加拿大转播权",
+              "group": "canada+reported"
+            }
+          ],
+          "delta": [
+            "canada",
+            "reported"
+          ],
+          "final": false,
+          "ever": true
+        },
+        {
+          "text": "据纽约邮报，截至周五下午Netflix未公开评论协议或确认合同细节",
+          "grade": "supported",
+          "note": "",
+          "atoms": [
+            "public_n"
+          ],
+          "change": "",
+          "located": 1,
+          "links": 1,
+          "evidence": [
+            {
+              "url": "https://www.livenowfox.com/news/netflix-acquires-us-rights-2030-2034-fifa-world-cups-4b-deal-putting-games-behind-paywall",
+              "start": 1814,
+              "end": 1970,
+              "statement": "据纽约邮报，截至周五下午Netflix未公开评论协议或确认合同细节",
+              "group": "public_n"
+            }
+          ],
+          "delta": [
+            "public_n"
+          ],
+          "final": false,
+          "ever": true
+        },
+        {
+          "text": "据纽约邮报，截至周五下午FIFA未公开评论协议或确认合同细节",
+          "grade": "supported",
+          "note": "",
+          "atoms": [
+            "public_f"
+          ],
+          "change": "",
+          "located": 1,
+          "links": 1,
+          "evidence": [
+            {
+              "url": "https://www.livenowfox.com/news/netflix-acquires-us-rights-2030-2034-fifa-world-cups-4b-deal-putting-games-behind-paywall",
+              "start": 1814,
+              "end": 1970,
+              "statement": "据纽约邮报，截至周五下午FIFA未公开评论协议或确认合同细节",
+              "group": "public_f"
+            }
+          ],
+          "delta": [
+            "public_f"
+          ],
+          "final": false,
+          "ever": true
+        },
+        {
+          "text": "据多家媒体报道，Netflix击败FOX获得2030、2034年男足世界杯美国媒体转播权",
+          "grade": "supported",
+          "note": "",
+          "atoms": [
+            "reported"
+          ],
+          "change": "",
+          "located": 1,
+          "links": 1,
+          "evidence": [
+            {
+              "url": "https://au.variety.com/2026/tv/news/netflix-fifa-world-cup-streaming-rights-2030-2034-43600/",
+              "start": 129,
+              "end": 346,
+              "statement": "据多家媒体报道，Netflix击败FOX获得2030、2034年男足世界杯美国媒体转播权",
+              "group": "reported"
+            }
+          ],
+          "delta": [
+            "reported"
+          ],
+          "final": false,
+          "ever": true
+        },
+        {
+          "text": "Netflix的代表拒绝就该转播权交易置评",
+          "grade": "supported",
+          "note": "",
+          "atoms": [
+            "netflix"
+          ],
+          "change": "",
+          "located": 1,
+          "links": 1,
+          "evidence": [
+            {
+              "url": "https://au.variety.com/2026/tv/news/netflix-fifa-world-cup-streaming-rights-2030-2034-43600/",
+              "start": 533,
+              "end": 584,
+              "statement": "Netflix的代表拒绝就该转播权交易置评",
+              "group": "netflix"
+            }
+          ],
+          "delta": [],
+          "final": false,
+          "ever": true
+        },
+        {
+          "text": "FIFA的代表拒绝就该转播权交易置评",
+          "grade": "supported",
+          "note": "",
+          "atoms": [
+            "fifa"
+          ],
+          "change": "",
+          "located": 1,
+          "links": 1,
+          "evidence": [
+            {
+              "url": "https://au.variety.com/2026/tv/news/netflix-fifa-world-cup-streaming-rights-2030-2034-43600/",
+              "start": 533,
+              "end": 584,
+              "statement": "FIFA的代表拒绝就该转播权交易置评",
+              "group": "fifa"
+            }
+          ],
+          "delta": [],
+          "final": false,
+          "ever": true
+        },
+        {
+          "text": "福克斯和Telemundo为2026年世界杯美国转播权支付约11亿美元",
+          "grade": "supported",
+          "note": "",
+          "atoms": [
+            "prior_fee"
+          ],
+          "change": "全文新增候选",
+          "located": 1,
+          "links": 1,
+          "evidence": [
+            {
+              "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-12/doc-inkcvccc6106412.shtml",
+              "start": 288,
+              "end": 330,
+              "statement": "福克斯和Telemundo为2026年世界杯美国转播权支付约11亿美元",
+              "group": "prior_fee"
+            }
+          ],
+          "delta": [
+            "prior_fee"
+          ],
+          "final": true,
+          "ever": true
+        },
+        {
+          "text": "奈飞还签订了在西班牙转播2030年男足世界杯的协议",
+          "grade": "supported",
+          "note": "",
+          "atoms": [
+            "spain"
+          ],
+          "change": "全文新增候选",
+          "located": 1,
+          "links": 1,
+          "evidence": [
+            {
+              "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-12/doc-inkcvccc6106412.shtml",
+              "start": 495,
+              "end": 519,
+              "statement": "奈飞还签订了在西班牙转播2030年男足世界杯的协议",
+              "group": "spain"
+            }
+          ],
+          "delta": [
+            "spain"
+          ],
+          "final": true,
+          "ever": true
+        },
+        {
+          "text": "奈飞的世界杯转播合约宣告福克斯作为世界杯美国转播方的角色终结",
+          "grade": "supported",
+          "note": "",
+          "atoms": [
+            "loss"
+          ],
+          "change": "全文新增候选",
+          "located": 1,
+          "links": 1,
+          "evidence": [
+            {
+              "url": "https://news.cri.cn/2026-12-13/ca4a6246-87d5-4805-b394-1c3d10cbae83.html",
+              "start": 333,
+              "end": 387,
+              "statement": "奈飞的世界杯转播合约宣告福克斯作为世界杯美国转播方的角色终结",
+              "group": "loss"
+            }
+          ],
+          "delta": [],
+          "final": true,
+          "ever": true
+        },
+        {
+          "text": "此前三届世界杯在美国均由福克斯转播",
+          "grade": "supported",
+          "note": "",
+          "atoms": [
+            "past"
+          ],
+          "change": "全文新增候选",
+          "located": 1,
+          "links": 1,
+          "evidence": [
+            {
+              "url": "https://news.cri.cn/2026-12-13/ca4a6246-87d5-4805-b394-1c3d10cbae83.html",
+              "start": 333,
+              "end": 387,
+              "statement": "此前三届世界杯在美国均由福克斯转播",
+              "group": "past"
+            }
+          ],
+          "delta": [
+            "past"
+          ],
+          "final": true,
+          "ever": true
+        },
+        {
+          "text": "据报道，奈飞已拿下未来两届男足世界杯在美国的流媒体转播权",
+          "grade": "supported",
+          "note": "",
+          "atoms": [
+            "reported"
+          ],
+          "change": "全文新增候选",
+          "located": 1,
+          "links": 1,
+          "evidence": [
+            {
+              "url": "https://www.dailymail.com/sport/football/article-16363163/netflix-fifa-world-cup-streaming-us.html",
+              "start": 4475,
+              "end": 4632,
+              "statement": "据报道，奈飞已拿下未来两届男足世界杯在美国的流媒体转播权",
+              "group": "reported"
+            }
+          ],
+          "delta": [
+            "reported"
+          ],
+          "final": true,
+          "ever": true
+        },
+        {
+          "text": "福克斯证实已获FIFA通知，不再保留男足世界杯美国英语转播权",
+          "grade": "supported",
+          "note": "",
+          "atoms": [
+            "english",
+            "fox",
+            "loss"
+          ],
+          "change": "全文新增候选",
+          "located": 1,
+          "links": 1,
+          "evidence": [
+            {
+              "url": "https://www.dailymail.com/sport/football/article-16363163/netflix-fifa-world-cup-streaming-us.html",
+              "start": 5084,
+              "end": 5321,
+              "statement": "福克斯证实已获FIFA通知，不再保留男足世界杯美国英语转播权",
+              "group": "english+fox+loss"
+            }
+          ],
+          "delta": [
+            "english"
+          ],
+          "final": true,
+          "ever": true
+        },
+        {
+          "text": "奈飞赢得2030、2034年男足世界杯美国转播权后，股价周五下午涨超3%",
+          "grade": "overstated",
+          "note": "涨幅有据，但把尚未正式确认的交易作为确定前提",
+          "atoms": [],
+          "change": "全文新增候选",
+          "located": 1,
+          "links": 1,
+          "evidence": [
+            {
+              "url": "https://www.forbes.com.au/news/investing/netflix-outbids-fox-us-world-cup-rights-2030-2034/",
+              "start": 0,
+              "end": 224,
+              "statement": "奈飞赢得2030、2034年男足世界杯美国转播权后，股价周五下午涨超3%",
+              "group": null
+            }
+          ],
+          "delta": [],
+          "final": true,
+          "ever": true
+        },
+        {
+          "text": "预计美国用户可通过奈飞全部订阅档位观看2030、2034年男足世界杯赛事",
+          "grade": "prediction",
+          "note": "引文是对订阅档位的预期，误列为已发生事实",
+          "atoms": [],
+          "change": "全文新增候选",
+          "located": 1,
+          "links": 1,
+          "evidence": [
+            {
+              "url": "https://www.forbes.com.au/news/investing/netflix-outbids-fox-us-world-cup-rights-2030-2034/",
+              "start": 1019,
+              "end": 1217,
+              "statement": "预计美国用户可通过奈飞全部订阅档位观看2030、2034年男足世界杯赛事",
+              "group": null
+            }
+          ],
+          "delta": [],
+          "final": true,
+          "ever": true
+        },
+        {
+          "text": "据The Athletic报道，该转播权覆盖美国、加拿大的英语和西班牙语转播",
+          "grade": "supported",
+          "note": "",
+          "atoms": [
+            "languages"
+          ],
+          "change": "全文新增候选",
+          "located": 1,
+          "links": 1,
+          "evidence": [
+            {
+              "url": "https://www.livenowfox.com/news/netflix-acquires-us-rights-2030-2034-fifa-world-cups-4b-deal-putting-games-behind-paywall",
+              "start": 1419,
+              "end": 1550,
+              "statement": "据The Athletic报道，该转播权覆盖美国、加拿大的英语和西班牙语转播",
+              "group": "languages"
+            }
+          ],
+          "delta": [
+            "languages"
+          ],
+          "final": true,
+          "ever": true
+        }
+      ],
+      "pairs": [
+        {
+          "left": "f472e80717261cb13d80b895fb4a408b",
+          "right": "c0ebec337e6eef9f2a34dd37423f297d",
+          "label": "same",
+          "basis": "同引 Fox 声明",
+          "left_url": "https://www.themirror.com/sport/soccer/netflix-world-cup-streaming-tv-2133518",
+          "right_url": "https://au.variety.com/2026/tv/news/netflix-fifa-world-cup-streaming-rights-2030-2034-43600/",
+          "result": "unknown"
+        },
+        {
+          "left": "c0ebec337e6eef9f2a34dd37423f297d",
+          "right": "b3e7eac0c4a24d2ad53eae041c2db14a",
+          "label": "unknown",
+          "basis": "匿名交易消息无法排除共同上游",
+          "left_url": "https://au.variety.com/2026/tv/news/netflix-fifa-world-cup-streaming-rights-2030-2034-43600/",
+          "right_url": "https://nypost.com/2026/12/11/business/netflix-wins-rights-to-fifa-world-cup-as-rival-says-deal-puts-us-soccer-momentum-in-jeopardy/?utm_term=MANUAL&utm_medium=browser_notifications&utm_source=pushly&utm_content=Sports&utm_campaign=215000965",
+          "result": "unknown"
+        },
+        {
+          "left": "b3e7eac0c4a24d2ad53eae041c2db14a",
+          "right": "24e389324246245652cdbcfb971ef536",
+          "label": "unknown",
+          "basis": "交易信息来源身份不完全公开",
+          "left_url": "https://nypost.com/2026/12/11/business/netflix-wins-rights-to-fifa-world-cup-as-rival-says-deal-puts-us-soccer-momentum-in-jeopardy/?utm_term=MANUAL&utm_medium=browser_notifications&utm_source=pushly&utm_content=Sports&utm_campaign=215000965",
+          "right_url": "https://www.cnn.com/2026/12/11/media/netflix-world-cup-fox-tv-us-rights",
+          "result": "unknown"
+        }
+      ],
+      "core": [
+        {
+          "id": "reported",
+          "claim": "据报道奈飞取得2030及2034男足世界杯美国转播权，保留消息属性",
+          "url": "https://au.variety.com/2026/tv/news/netflix-fifa-world-cup-streaming-rights-2030-2034-43600/",
+          "anchor": "2030 and 2034, according to several media reports",
+          "hits": 3
+        },
+        {
+          "id": "fox",
+          "claim": "Fox 表示已被告知不再保有转播权",
+          "url": "https://au.variety.com/2026/tv/news/netflix-fifa-world-cup-streaming-rights-2030-2034-43600/",
+          "anchor": "we will not retain the rights",
+          "hits": 2
+        },
+        {
+          "id": "price",
+          "claim": "Variety 消息人士称两届价格接近40亿美元",
+          "url": "https://au.variety.com/2026/tv/news/netflix-fifa-world-cup-streaming-rights-2030-2034-43600/",
+          "anchor": "a source told Variety",
+          "hits": 0
+        },
+        {
+          "id": "netflix",
+          "claim": "奈飞代表拒绝评论",
+          "url": "https://au.variety.com/2026/tv/news/netflix-fifa-world-cup-streaming-rights-2030-2034-43600/",
+          "anchor": "Reps for Netflix and FIFA have declined to comment",
+          "hits": 2
+        },
+        {
+          "id": "fifa",
+          "claim": "国际足联代表拒绝评论",
+          "url": "https://au.variety.com/2026/tv/news/netflix-fifa-world-cup-streaming-rights-2030-2034-43600/",
+          "anchor": "Reps for Netflix and FIFA have declined to comment",
+          "hits": 2
+        },
+        {
+          "id": "unannounced",
+          "claim": "CNN 报道时交易尚未正式宣布",
+          "url": "https://www.cnn.com/2026/12/11/media/netflix-world-cup-fox-tv-us-rights",
+          "anchor": "not been officially announced yet",
+          "hits": 0
+        }
+      ],
+      "snapshot": "29049d352359f20d98ee26abe017ef6e"
+    },
+    {
+      "id": "launch",
+      "topic": "力箭一号遥十六海上发射",
+      "counts": {
+        "outputs": 15,
+        "correct": 15,
+        "opinions": 1,
+        "citations": 25,
+        "located": 25,
+        "whole_doc": 0,
+        "incomplete": 0,
+        "unsupported": 0,
+        "prediction": 0,
+        "overstated": 0,
+        "incorrect": 0,
+        "duplicates": 9,
+        "merged": 8,
+        "predicted_pairs": 17,
+        "false_merges": 9,
+        "candidates": 9,
+        "novel": 6,
+        "ever_pred": 8,
+        "ever_tp": 5,
+        "final_pred": 6,
+        "final_tp": 4,
+        "delta_distinct": 6,
+        "delta_found": 5,
+        "pairs": 3,
+        "pairs_correct": 2,
+        "same": 3,
+        "same_found": 2,
+        "independent": 0,
+        "independent_found": 0,
+        "unknown": 0,
+        "unknown_found": 0,
+        "false_independent": 0,
+        "core": 6,
+        "mentions": 26,
+        "repeated": 12,
+        "hits": 5
+      },
+      "rows": [
+        {
+          "text": "力箭一号遥十六本次海上发射任务取得圆满成功",
+          "grade": "supported",
+          "note": "",
+          "atoms": [
+            "success"
+          ],
+          "change": "补检增证",
+          "located": 5,
+          "links": 5,
+          "evidence": [
+            {
+              "url": "https://www.cas-space.com/article/641.html",
+              "start": 200,
+              "end": 307,
+              "statement": "2026年12月16日11时21分，力箭一号遥十六火箭在山东日照附近海域发射，一箭双星任务圆满成功",
+              "group": "success_time"
+            },
+            {
+              "url": "http://www.cnr.cn/jrpd/mxdj/20261216/t20261216_527905944.shtml",
+              "start": 132,
+              "end": 234,
+              "statement": "央广网报道，力箭一号遥十六火箭在山东日照附近海域一箭双星发射圆满成功",
+              "group": "success_location"
+            },
+            {
+              "url": "https://www.cnsa.gov.cn/n6758823/n6758838/c10827696/content.html",
+              "start": 158,
+              "end": 180,
+              "statement": "力箭一号遥十六本次海上发射任务取得圆满成功",
+              "group": "success"
+            },
+            {
+              "url": "https://www.globaltimes.cn/page/202612/1376351.shtml",
+              "start": 658,
+              "end": 878,
+              "statement": "中科宇航宣布力箭一号遥十六运载火箭于山东日照附近海域发射成功",
+              "group": "success_location"
+            },
+            {
+              "url": "http://www.gd.chinanews.com.cn/2026/2026-12-16/451237.shtml",
+              "start": 180,
+              "end": 279,
+              "statement": "中科宇航力箭一号遥十六运载火箭在山东日照附近海域点火升空，发射任务成功",
+              "group": "success_location"
+            }
+          ]
+        },
+        {
+          "text": "此次力箭一号遥十六发射任务是力箭一号运载火箭首次实施低倾角轨道发射",
+          "grade": "supported",
+          "note": "",
+          "atoms": [
+            "low"
+          ],
+          "change": "",
+          "located": 2,
+          "links": 2,
+          "evidence": [
+            {
+              "url": "https://www.cas-space.com/article/641.html",
+              "start": 308,
+              "end": 346,
+              "statement": "此次力箭一号遥十六发射任务是力箭一号运载火箭首次实施低倾角轨道发射",
+              "group": "low"
+            },
+            {
+              "url": "http://www.chinanews.com.cn/gn/2026/12-16/10749634.shtml",
+              "start": 784,
+              "end": 808,
+              "statement": "本次力箭一号遥十六海上发射任务是力箭一号运载火箭首次实施低倾角轨道发射",
+              "group": "low"
+            }
+          ]
+        },
+        {
+          "text": "此次力箭一号遥十六发射任务是力箭一号第二次成功实施海上机动发射",
+          "grade": "supported",
+          "note": "",
+          "atoms": [
+            "second"
+          ],
+          "change": "全文增证",
+          "located": 3,
+          "links": 3,
+          "evidence": [
+            {
+              "url": "https://www.cas-space.com/article/641.html",
+              "start": 308,
+              "end": 346,
+              "statement": "此次力箭一号遥十六发射任务是力箭一号第二次成功实施海上机动发射",
+              "group": "second"
+            },
+            {
+              "url": "http://www.chinanews.com.cn/gn/2026/12-16/10749634.shtml",
+              "start": 948,
+              "end": 972,
+              "statement": "本次力箭一号遥十六发射是力箭一号运载火箭第二次成功实施海上机动发射",
+              "group": "second"
+            },
+            {
+              "url": "http://www.chinanews.com.cn/gn/2026/12-16/10749634.shtml",
+              "start": 948,
+              "end": 1009,
+              "statement": "本次是力箭一号第二次成功海上机动发射",
+              "group": "second"
+            }
+          ]
+        },
+        {
+          "text": "2026年12月16日11时21分，太原卫星发射中心在山东日照附近海域使用力箭一号遥十六运载火箭实施发射",
+          "grade": "supported",
+          "note": "",
+          "atoms": [
+            "center",
+            "location",
+            "time"
+          ],
+          "change": "",
+          "located": 1,
+          "links": 1,
+          "evidence": [
+            {
+              "url": "https://www.cnsa.gov.cn/n6758823/n6758838/c10827696/content.html",
+              "start": 81,
+              "end": 180,
+              "statement": "2026年12月16日11时21分，太原卫星发射中心在山东日照附近海域使用力箭一号遥十六运载火箭实施发射",
+              "group": "center+location+time"
+            }
+          ]
+        },
+        {
+          "text": "力箭一号遥十六本次海上发射任务搭载的两颗卫星顺利进入预定轨道",
+          "grade": "supported",
+          "note": "",
+          "atoms": [
+            "orbit"
+          ],
+          "change": "",
+          "located": 1,
+          "links": 1,
+          "evidence": [
+            {
+              "url": "https://www.cnsa.gov.cn/n6758823/n6758838/c10827696/content.html",
+              "start": 158,
+              "end": 180,
+              "statement": "力箭一号遥十六本次海上发射任务搭载的两颗卫星顺利进入预定轨道",
+              "group": "orbit"
+            }
+          ]
+        },
+        {
+          "text": "本次力箭一号遥十六海上发射任务是力箭一号运载火箭的第18次飞行",
+          "grade": "supported",
+          "note": "",
+          "atoms": [
+            "flight"
+          ],
+          "change": "",
+          "located": 1,
+          "links": 1,
+          "evidence": [
+            {
+              "url": "https://www.cnsa.gov.cn/n6758823/n6758838/c10827696/content.html",
+              "start": 181,
+              "end": 202,
+              "statement": "本次力箭一号遥十六海上发射任务是力箭一号运载火箭的第18次飞行",
+              "group": "flight"
+            }
+          ]
+        },
+        {
+          "text": "据中科宇航消息，力箭一号遥十六运载火箭12月16日在山东日照附近海域一箭双星升空，将两颗卫星送入预定轨道",
+          "grade": "supported",
+          "note": "",
+          "atoms": [
+            "location",
+            "orbit"
+          ],
+          "change": "",
+          "located": 1,
+          "links": 1,
+          "evidence": [
+            {
+              "url": "http://www.chinanews.com.cn/gn/2026/12-16/10749634.shtml",
+              "start": 667,
+              "end": 749,
+              "statement": "据中科宇航消息，力箭一号遥十六运载火箭12月16日在山东日照附近海域一箭双星升空，将两颗卫星送入预定轨道",
+              "group": "location+orbit"
+            }
+          ],
+          "delta": [],
+          "final": false,
+          "ever": true
+        },
+        {
+          "text": "截至本次发射，力箭一号运载火箭2026年度7次发射任务全部圆满成功",
+          "grade": "supported",
+          "note": "",
+          "atoms": [
+            "year"
+          ],
+          "change": "",
+          "located": 1,
+          "links": 1,
+          "evidence": [
+            {
+              "url": "http://www.chinanews.com.cn/gn/2026/12-16/10749634.shtml",
+              "start": 750,
+              "end": 782,
+              "statement": "截至本次发射，力箭一号运载火箭2026年度7次发射任务全部圆满成功",
+              "group": "year"
+            }
+          ],
+          "delta": [
+            "year"
+          ],
+          "final": false,
+          "ever": true
+        },
+        {
+          "text": "力箭一号遥十六以一箭双星方式将中国移动03星、泰景六号送入预定轨道",
+          "grade": "supported",
+          "note": "",
+          "atoms": [
+            "orbit",
+            "payload"
+          ],
+          "change": "全文新增候选",
+          "located": 1,
+          "links": 1,
+          "evidence": [
+            {
+              "url": "https://www.cas-space.com/article/641.html",
+              "start": 200,
+              "end": 307,
+              "statement": "力箭一号遥十六以一箭双星方式将中国移动03星、泰景六号送入预定轨道",
+              "group": "orbit+payload"
+            }
+          ],
+          "delta": [
+            "payload"
+          ],
+          "final": true,
+          "ever": true
+        },
+        {
+          "text": "其首次海上机动发射于12月1日在广东阳江附近海域实施",
+          "grade": "supported",
+          "note": "",
+          "atoms": [
+            "first"
+          ],
+          "change": "补检增证",
+          "located": 3,
+          "links": 3,
+          "evidence": [
+            {
+              "url": "https://www.cas-space.com/article/641.html",
+              "start": 346,
+              "end": 391,
+              "statement": "该次发射距12月1日力箭一号广东附近海域首次海上发射仅间隔十余天",
+              "group": "first_interval"
+            },
+            {
+              "url": "http://www.chinanews.com.cn/gn/2026/12-16/10749634.shtml",
+              "start": 948,
+              "end": 1009,
+              "statement": "其首次海上机动发射于12月1日在广东阳江附近海域实施",
+              "group": "first_location"
+            },
+            {
+              "url": "http://finance.people.com.cn/n1/2026/1216/c1004-40852537.html",
+              "start": 422,
+              "end": 513,
+              "statement": "此次发射距力箭一号12月1日广东附近海域首次海上发射仅间隔十余天",
+              "group": "first_interval"
+            }
+          ],
+          "delta": [
+            "first"
+          ],
+          "final": false,
+          "ever": false
+        },
+        {
+          "text": "力箭一号遥十六于11时21分在山东近海发射船上升空，将中国移动03星和泰景六号送入预定轨道",
+          "grade": "supported",
+          "note": "",
+          "atoms": [
+            "orbit",
+            "payload",
+            "ship"
+          ],
+          "change": "全文新增候选",
+          "located": 1,
+          "links": 1,
+          "evidence": [
+            {
+              "url": "https://www.chinadailyasia.com/hk/article/644346",
+              "start": 510,
+              "end": 759,
+              "statement": "力箭一号遥十六于11时21分在山东近海发射船上升空，将中国移动03星和泰景六号送入预定轨道",
+              "group": "orbit+payload+ship"
+            }
+          ],
+          "delta": [
+            "payload",
+            "ship"
+          ],
+          "final": true,
+          "ever": true
+        },
+        {
+          "text": "力箭一号遥十六采用一箭双星方式，将两颗卫星送入530公里高度、倾角55度的轨道",
+          "grade": "supported",
+          "note": "",
+          "atoms": [
+            "altitude",
+            "inclination",
+            "orbit"
+          ],
+          "change": "补检新增",
+          "located": 1,
+          "links": 1,
+          "evidence": [
+            {
+              "url": "http://www.gd.chinanews.com.cn/2026/2026-12-16/451237.shtml",
+              "start": 180,
+              "end": 279,
+              "statement": "力箭一号遥十六采用一箭双星方式，将两颗卫星送入530公里高度、倾角55度的轨道",
+              "group": "altitude+inclination+orbit"
+            }
+          ],
+          "delta": [
+            "altitude",
+            "inclination"
+          ],
+          "final": true,
+          "ever": true
+        },
+        {
+          "text": "该次发射是力箭一号首次低倾角轨道发射，也是第二次成功海上机动发射",
+          "grade": "supported",
+          "note": "",
+          "atoms": [
+            "low",
+            "second"
+          ],
+          "change": "补检新增",
+          "located": 1,
+          "links": 1,
+          "evidence": [
+            {
+              "url": "http://www.gd.chinanews.com.cn/2026/2026-12-16/451237.shtml",
+              "start": 280,
+              "end": 430,
+              "statement": "该次发射是力箭一号首次低倾角轨道发射，也是第二次成功海上机动发射",
+              "group": "low+second"
+            }
+          ],
+          "delta": [],
+          "final": true,
+          "ever": true
+        },
+        {
+          "text": "截至此次发射，力箭一号本年度共进行7次发射，全部取得成功",
+          "grade": "supported",
+          "note": "",
+          "atoms": [
+            "year"
+          ],
+          "change": "补检新增",
+          "located": 1,
+          "links": 1,
+          "evidence": [
+            {
+              "url": "http://www.gd.chinanews.com.cn/2026/2026-12-16/451237.shtml",
+              "start": 405,
+              "end": 430,
+              "statement": "截至此次发射，力箭一号本年度共进行7次发射，全部取得成功",
+              "group": "year"
+            }
+          ],
+          "delta": [
+            "year"
+          ],
+          "final": true,
+          "ever": true
+        },
+        {
+          "text": "太原卫星发射中心在山东日照附近海域使用力箭一号遥十六，圆满完成发射任务",
+          "grade": "supported",
+          "note": "",
+          "atoms": [
+            "center",
+            "location",
+            "success"
+          ],
+          "change": "补检新增",
+          "located": 1,
+          "links": 1,
+          "evidence": [
+            {
+              "url": "http://finance.people.com.cn/n1/2026/1216/c1004-40852537.html",
+              "start": 331,
+              "end": 421,
+              "statement": "太原卫星发射中心在山东日照附近海域使用力箭一号遥十六，圆满完成发射任务",
+              "group": "center+location+success"
+            }
+          ],
+          "delta": [],
+          "final": true,
+          "ever": true
+        }
+      ],
+      "pairs": [
+        {
+          "left": "fd331d62b331645d648a1c0bddf7cf4c",
+          "right": "28dfdee391a6a638d9d902aa0aa3b11a",
+          "label": "same",
+          "basis": "相同发布正文及发射参数",
+          "left_url": "https://www.cas-space.com/article/641.html",
+          "right_url": "http://www.cnr.cn/jrpd/mxdj/20261216/t20261216_527905944.shtml",
+          "result": "same"
+        },
+        {
+          "left": "fd331d62b331645d648a1c0bddf7cf4c",
+          "right": "d690449c0ae326cd8880b1210b86b9d5",
+          "label": "same",
+          "basis": "均复述发射企业公告",
+          "left_url": "https://www.cas-space.com/article/641.html",
+          "right_url": "http://www.gd.chinanews.com.cn/2026/2026-12-16/451237.shtml",
+          "result": "same"
+        },
+        {
+          "left": "fd331d62b331645d648a1c0bddf7cf4c",
+          "right": "7ba8c5c24e50475073d81ebbcf55c35c",
+          "label": "same",
+          "basis": "报道明确归因发射企业",
+          "left_url": "https://www.cas-space.com/article/641.html",
+          "right_url": "http://www.chinanews.com.cn/gn/2026/12-16/10749634.shtml",
+          "result": "unknown"
+        }
+      ],
+      "core": [
+        {
+          "id": "time",
+          "claim": "北京时间2026年12月16日11时21分发射",
+          "url": "https://www.cnsa.gov.cn/n6758823/n6758838/c10827696/content.html",
+          "anchor": "2026年12月16日11时21分",
+          "hits": 1
+        },
+        {
+          "id": "orbit",
+          "claim": "两颗卫星进入预定轨道",
+          "url": "https://www.cnsa.gov.cn/n6758823/n6758838/c10827696/content.html",
+          "anchor": "卫星顺利进入预定轨道",
+          "hits": 5
+        },
+        {
+          "id": "payload",
+          "claim": "载荷为中国移动03星和泰景六号",
+          "url": "https://www.cas-space.com/article/641.html",
+          "anchor": "中国移动03星、泰景六号",
+          "hits": 2
+        },
+        {
+          "id": "altitude",
+          "claim": "目标轨道高度530公里",
+          "url": "https://www.cas-space.com/article/641.html",
+          "anchor": "530公里高度",
+          "hits": 1
+        },
+        {
+          "id": "inclination",
+          "claim": "轨道倾角55度",
+          "url": "https://www.cas-space.com/article/641.html",
+          "anchor": "倾角为55度",
+          "hits": 1
+        },
+        {
+          "id": "license",
+          "claim": "无线电管理部门颁发空间无线电台执照",
+          "url": "https://www.miit.gov.cn/xwfb/gxdt/sjdt/art/2026/art_346a63c7f2ce478395394e2dcb288157.html",
+          "anchor": "颁发了空间无线电台执照",
+          "hits": 0
+        }
+      ],
+      "snapshot": "096a5951df9f612f35402d091581f970"
+    }
+  ],
+  "controls": [
+    {
+      "label": "independent",
+      "basis": "两个团队分别使用传感器与标尺，输入中给出直接采集记录",
+      "left": "We measured the tide at Pier A with a calibrated laser and recorded 2.1 metres at noon.",
+      "right": "本报记者现场测得正午甲码头水位为2.1米，读数来自现场标尺。",
+      "result": "unknown"
+    },
+    {
+      "label": "independent",
+      "basis": "不同现场观察者分别记录现场状态",
+      "left": "本台记者在现场看到东门于上午九时重新开放。",
+      "right": "We observed firsthand that the east entrance reopened at 09:00.",
+      "result": "unknown"
+    },
+    {
+      "label": "same",
+      "basis": "两家网站刊发同文",
+      "left": "The station announced a service pause at 10 a.m.",
+      "right": "The station announced a service pause at 10 a.m.",
+      "result": "same"
+    },
+    {
+      "label": "unknown",
+      "basis": "两名记者均引用未具名人士，不能确定是否同一人",
+      "left": "Anonymous sources said the vote was delayed.",
+      "right": "知情人士称投票延期。",
+      "result": "unknown"
+    }
+  ],
+  "total": {
+    "outputs": 81,
+    "correct": 46,
+    "opinions": 11,
+    "citations": 121,
+    "located": 121,
+    "whole_doc": 44,
+    "incomplete": 32,
+    "unsupported": 0,
+    "prediction": 1,
+    "overstated": 2,
+    "incorrect": 0,
+    "duplicates": 17,
+    "merged": 11,
+    "predicted_pairs": 21,
+    "false_merges": 10,
+    "candidates": 30,
+    "novel": 22,
+    "ever_pred": 29,
+    "ever_tp": 21,
+    "final_pred": 18,
+    "final_tp": 13,
+    "delta_distinct": 21,
+    "delta_found": 14,
+    "pairs": 14,
+    "pairs_correct": 6,
+    "same": 12,
+    "same_found": 4,
+    "independent": 0,
+    "independent_found": 0,
+    "unknown": 2,
+    "unknown_found": 2,
+    "false_independent": 0,
+    "core": 36,
+    "mentions": 67,
+    "repeated": 24,
+    "hits": 13
+  }
+}

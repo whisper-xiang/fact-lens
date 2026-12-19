@@ -43,7 +43,7 @@ def split_one(c,parts,d):
     return out
 
 def run(records,call):
-    entries=[(d,c) for d in records for c in d.get('atoms',[]) if candidate(c)]
+    entries=[(d,c) for d in records for c in d.get('atoms',[]) if c.get('extraction')!='local' and candidate(c)]
     stats=dict(split_count=0,split_added=0,split_state='无需拆分')
     if not entries:return stats
     if not call:return dict(stats,split_state='预算不足，保留原句')

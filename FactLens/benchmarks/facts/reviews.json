@@ -1,0 +1,967 @@
+{
+  "climate": [],
+  "regulatory": [
+    {
+      "key": "0dd86e228d1ca45de9e0033ce1089d36b9c035a4e813b60ed14a94f575369887",
+      "text": "2026-12-12 数量 8.0%",
+      "grade": "incomplete",
+      "atoms": [],
+      "note": "缺少指标和对象，孤立百分比不可核验",
+      "groups": []
+    },
+    {
+      "key": "59fc642d9f274916c4a472495a6f3425d93a847be3173d7d99eed9c027e83508",
+      "text": "2026-12-12 数量 6.7%",
+      "grade": "incomplete",
+      "atoms": [],
+      "note": "缺少指标和对象，孤立百分比不可核验",
+      "groups": []
+    },
+    {
+      "key": "44e52030f01404572b20a036899f2d1c8d2716ad76c1dd87a6210b0d7a9c351d",
+      "text": "2026-12-12 数量 2.9%",
+      "grade": "incomplete",
+      "atoms": [],
+      "note": "缺少指标和对象，孤立百分比不可核验",
+      "groups": []
+    },
+    {
+      "key": "e706113fb9bdd1c77735ea2b6ec797eb623ebabc6f0fb10343020e491d92e5e5",
+      "text": "2026-12-12 数量 8.3%",
+      "grade": "incomplete",
+      "atoms": [],
+      "note": "缺少指标和对象，孤立百分比不可核验",
+      "groups": []
+    },
+    {
+      "key": "94ca2fa334e49eed0d1e6b9b996e2f01ba18d54136f5e03d5b7f9a91dfbb5af5",
+      "text": "2026-12-12 数量 8.2%",
+      "grade": "incomplete",
+      "atoms": [],
+      "note": "缺少指标和对象，孤立百分比不可核验",
+      "groups": []
+    },
+    {
+      "key": "6c0c997d33af9fd61af28571301bfb05deea66abeafe2ea5e6def4c6ffff0e01",
+      "text": "2026-12-12 数量 5.3%",
+      "grade": "incomplete",
+      "atoms": [],
+      "note": "缺少指标和对象，孤立百分比不可核验",
+      "groups": []
+    },
+    {
+      "key": "41d3fd28996c1c2dc2d647b4ef14562514dea62983b809bc1116aec97c00d47c",
+      "text": "2026-12-12 数量 8.5%",
+      "grade": "incomplete",
+      "atoms": [],
+      "note": "缺少指标和对象，孤立百分比不可核验",
+      "groups": []
+    },
+    {
+      "key": "fb6dd0e10f32b08ef6bdf28cb7ef970b74a8ea330a8141f31a22dc1547796d13",
+      "text": "2026-12-12 数量 43%",
+      "grade": "incomplete",
+      "atoms": [],
+      "note": "缺少指标和对象，孤立百分比不可核验",
+      "groups": []
+    },
+    {
+      "key": "7a544435e43348a518e05ad7f4f282606dda7bb51e2f8732c89fcd5ea79761c2",
+      "text": "2026-12-12 数量 58%",
+      "grade": "incomplete",
+      "atoms": [],
+      "note": "缺少指标和对象，孤立百分比不可核验",
+      "groups": []
+    },
+    {
+      "key": "ab1fd533980e9b752464b3e503e9c3cc2b9f7d76866ec9a223844dda8ff0c981",
+      "text": "2026-12-12 数量 59%",
+      "grade": "incomplete",
+      "atoms": [],
+      "note": "缺少指标和对象，孤立百分比不可核验",
+      "groups": []
+    },
+    {
+      "key": "12efc959bd6695e1144c0be2f9443ce146021a635dfd579b614cbc07db742ab6",
+      "text": "2026-12-12 数量 26%",
+      "grade": "incomplete",
+      "atoms": [],
+      "note": "缺少指标和对象，孤立百分比不可核验",
+      "groups": []
+    },
+    {
+      "key": "648eba7bc8c7c36deee724fa913d77938ae7c5a4cb96b68d622f5b57f7e7da89",
+      "text": "2026-12-12 数量 2%",
+      "grade": "incomplete",
+      "atoms": [],
+      "note": "缺少指标和对象，孤立百分比不可核验",
+      "groups": []
+    },
+    {
+      "key": "ccb5d1595bf45e964d2c3142daa971a26165bcc3fb49b032e7ed0b258d1a6ffe",
+      "text": "2026-12-12 数量 4%",
+      "grade": "incomplete",
+      "atoms": [],
+      "note": "缺少指标和对象，孤立百分比不可核验",
+      "groups": []
+    },
+    {
+      "key": "0a5dac37ef906f0970d5cc5bba7bd55c567b14d53d870f1994e1bba600eef6d9",
+      "text": "2026-12-12 数量 6%",
+      "grade": "incomplete",
+      "atoms": [],
+      "note": "缺少指标和对象，孤立百分比不可核验",
+      "groups": []
+    },
+    {
+      "key": "75651d1af4ac3fde276703e5ba7721c270a8b60ff726b8833f0116bfa578923b",
+      "text": "2026-12-12 数量 0.4%",
+      "grade": "incomplete",
+      "atoms": [],
+      "note": "缺少指标和对象，孤立百分比不可核验",
+      "groups": []
+    },
+    {
+      "key": "d0a6e9eba7b20f04b4652606a11e65f9b58f20ae8bc8b090718654d12ee6a7c2",
+      "text": "2026-12-12 数量 5%",
+      "grade": "incomplete",
+      "atoms": [],
+      "note": "缺少指标和对象，孤立百分比不可核验",
+      "groups": []
+    },
+    {
+      "key": "e2370f5f2adbe2b9040e6a05661e5c428217cfc15d169817d5463dc010bf6ddc",
+      "text": "2026-12-12 数量 3%",
+      "grade": "incomplete",
+      "atoms": [],
+      "note": "缺少指标和对象，孤立百分比不可核验",
+      "groups": []
+    },
+    {
+      "key": "ff63a83aa116cfc3cfdc3a151565d0ac3aa97ef474ca485a26ea1498463e3e22",
+      "text": "2026-12-12 数量 3.4%",
+      "grade": "incomplete",
+      "atoms": [],
+      "note": "缺少指标和对象，孤立百分比不可核验",
+      "groups": []
+    },
+    {
+      "key": "f3ef182b0745ca23444aae7caae815c97b35b83c3435ff6146db5bf20dbfba54",
+      "text": "2026-12-12 数量 12.6%",
+      "grade": "incomplete",
+      "atoms": [],
+      "note": "缺少指标和对象，孤立百分比不可核验",
+      "groups": []
+    },
+    {
+      "key": "47c2b73133cdf3d8f32592b0aea60397a819d42eff337c8285b2f2ae7d11c5c8",
+      "text": "2026-12-15 数量 1.5%",
+      "grade": "incomplete",
+      "atoms": [],
+      "note": "缺少指标和对象，孤立百分比不可核验",
+      "groups": []
+    },
+    {
+      "key": "e3fdc42be84e5dbb682d9cd2f56ddf17cae1d5bde5a5f52a3e736d20021811a1",
+      "text": "2026-12-15 数量 0.3%",
+      "grade": "incomplete",
+      "atoms": [],
+      "note": "缺少指标和对象，孤立百分比不可核验",
+      "groups": []
+    },
+    {
+      "key": "7c4d89e9f661e6e3fa7855f9ba9377666f7513138143c69cb804ce98cef9e17f",
+      "text": "2026-12-15 数量 1.6%",
+      "grade": "incomplete",
+      "atoms": [],
+      "note": "缺少指标和对象，孤立百分比不可核验",
+      "groups": []
+    },
+    {
+      "key": "f1938fb034e7b95ff779b3ad9996c8f6288a99b33fd2fcba0afa51e7f0bb088e",
+      "text": "2026-12-15 数量 0.7%",
+      "grade": "incomplete",
+      "atoms": [],
+      "note": "缺少指标和对象，孤立百分比不可核验",
+      "groups": []
+    },
+    {
+      "key": "c22f9d7f9e82c477090263c1426a55b363e905f65b402a04b22ec7929d18a2cb",
+      "text": "2026-12-15 数量 1.9%",
+      "grade": "incomplete",
+      "atoms": [],
+      "note": "缺少指标和对象，孤立百分比不可核验",
+      "groups": []
+    },
+    {
+      "key": "55df952bee6378f580996804f9b5e158b5387395cd8d489211fdb378cefeb523",
+      "text": "2026-12-15 数量 1%",
+      "grade": "incomplete",
+      "atoms": [],
+      "note": "缺少指标和对象，孤立百分比不可核验",
+      "groups": []
+    },
+    {
+      "key": "602a0357e6a0ddbec248d92677fb6b8c6550f4d67fb30ce12e0315314b1146b2",
+      "text": "2026-12-15 数量 8%",
+      "grade": "incomplete",
+      "atoms": [],
+      "note": "缺少指标和对象，孤立百分比不可核验",
+      "groups": []
+    },
+    {
+      "key": "173ef0eb57586e07311109a2e80434b162ff600f37e89b7012bf8a0812acb073",
+      "text": "2026-12-15 数量 2%",
+      "grade": "incomplete",
+      "atoms": [],
+      "note": "缺少指标和对象，孤立百分比不可核验",
+      "groups": []
+    },
+    {
+      "key": "1344e5f16eafe35ce992ea480ba1e3a66f50b4156e513ff438e24ed84b9c3bcf",
+      "text": "2026-12-15 数量 3%",
+      "grade": "incomplete",
+      "atoms": [],
+      "note": "缺少指标和对象，孤立百分比不可核验",
+      "groups": []
+    }
+  ],
+  "tech": [
+    {
+      "key": "5ffd91213dcd5013f8f35d11267f61fe2b1586537ac3e8dd3aa4f7c6702d7c36",
+      "text": "2026-12-16 数量 95%",
+      "grade": "incomplete",
+      "atoms": [],
+      "note": "缺少指标和对象，孤立百分比不可核验",
+      "groups": []
+    },
+    {
+      "key": "9f6183ab81d7b054fdeb638762b1285c4bd43f31d1859d7a6abaa9496a313fdc",
+      "text": "2026-12-16 数量 88.4%",
+      "grade": "incomplete",
+      "atoms": [],
+      "note": "缺少指标和对象，孤立百分比不可核验",
+      "groups": []
+    },
+    {
+      "key": "3184076e60476993cb95a9affe8c5883388bc38aec93e6c298b43b9e528cc1be",
+      "text": "2026-12-16 数量 88.0%",
+      "grade": "incomplete",
+      "atoms": [],
+      "note": "缺少指标和对象，孤立百分比不可核验",
+      "groups": []
+    },
+    {
+      "key": "c17b72d7cd571637bb031c74b67fdf53bf27d8b69efb32cec4a2095a7e658335",
+      "text": "2026-12-16 数量 79.2%",
+      "grade": "incomplete",
+      "atoms": [],
+      "note": "缺少指标和对象，孤立百分比不可核验",
+      "groups": []
+    }
+  ],
+  "rates": [
+    {
+      "key": "81c1f9e5baf6f5f33acee86054d7cee474307d9db5e10c1093bccb1419d93cb7",
+      "text": "12月9日，美联储主席凯文·沃什在华盛顿出席记者招待会",
+      "grade": "supported",
+      "atoms": [
+        "conference"
+      ],
+      "note": "",
+      "groups": [
+        "conference"
+      ]
+    },
+    {
+      "key": "37588e4949fd9a4627d983de4355c4414eafc459b9a4fed13c21a728a0dbbca5",
+      "text": "12月9日，美联储结束两天货币政策会议",
+      "grade": "supported",
+      "atoms": [
+        "meeting"
+      ],
+      "note": "",
+      "groups": [
+        "meeting"
+      ]
+    },
+    {
+      "key": "7d40a9564883cc1b55dc5202fdbfc323c7235612f9e14792c721ca669a2d4d15",
+      "text": "美联储宣布FOMC官员一致同意上调联邦基金利率目标区间25个基点",
+      "grade": "supported",
+      "atoms": [
+        "increase",
+        "vote"
+      ],
+      "note": "",
+      "groups": [
+        "increase+vote"
+      ]
+    },
+    {
+      "key": "9d08a0fcc6dbbab81e9cd20558e1b066adafdd3fb33db3a24db1653ea3ac9844",
+      "text": "FOMC声明未就未来进一步紧缩的时机或幅度给出明确指引",
+      "grade": "supported",
+      "atoms": [
+        "guidance"
+      ],
+      "note": "",
+      "groups": [
+        "guidance",
+        "guidance"
+      ]
+    },
+    {
+      "key": "9ad2ddc99671cb85778588bec2085a66f841c17f9a402997d4e1bf7cb929c0f3",
+      "text": "美联储主席沃什连续第三次未在经济预测摘要中提交点阵图及经济预测",
+      "grade": "supported",
+      "atoms": [
+        "chair"
+      ],
+      "note": "",
+      "groups": [
+        "chair"
+      ]
+    },
+    {
+      "key": "3f5748d166183cb7230d0771da41c873c79c106a33173cd6af62a1f5963b0b01",
+      "text": "与会者预测基于会议时可得信息、个人对适宜货币政策的判断及相关假设",
+      "grade": "supported",
+      "atoms": [
+        "basis"
+      ],
+      "note": "",
+      "groups": [
+        "basis"
+      ]
+    },
+    {
+      "key": "f548040d0b66d254df251a4e735d7c37533d20e4263677b5b4a0e0510964f32b",
+      "text": "美联储发布联邦公开市场委员会声明",
+      "grade": "supported",
+      "atoms": [
+        "statement"
+      ],
+      "note": "",
+      "groups": [
+        "statement"
+      ]
+    },
+    {
+      "key": "a0a89cefebfe08a48cb100a6ba6503be95d96a139ef02175ca3685521d09362a",
+      "text": "联邦公开市场委员会将继续执行维持银行体系充足准备金的政策",
+      "grade": "supported",
+      "atoms": [
+        "reserves"
+      ],
+      "note": "",
+      "groups": [
+        "reserves"
+      ]
+    },
+    {
+      "key": "5b41b7432926f1de7e5841ef4275b0e4dee941f6a9ed140f59cb23b848a4ee5f",
+      "text": "FOMC官员一致同意将联邦基金利率目标区间上调25个基点到4%至4.25%",
+      "grade": "supported",
+      "atoms": [
+        "increase",
+        "vote",
+        "range"
+      ],
+      "note": "",
+      "groups": [
+        "increase+range+vote"
+      ]
+    },
+    {
+      "key": "0bf511a096c90d2212a90c83b595c4cbbbca6d5a1a459caac0492d5ea8e23305",
+      "text": "联邦公开市场委员会决定将联邦基金利率目标区间上调0.25个百分点至4%至4.25%",
+      "grade": "supported",
+      "atoms": [
+        "increase",
+        "range"
+      ],
+      "note": "",
+      "groups": [
+        "increase+range"
+      ]
+    },
+    {
+      "key": "c2e65166ebc8556725596fa3b381ebe1d5900ab9c2aabe1e0c81c1b0e6f48832",
+      "text": "联邦公开市场委员会称通胀仍处于高位，本次政策行动有助于推动通胀及时回到2%目标",
+      "grade": "supported",
+      "atoms": [
+        "inflation",
+        "goal"
+      ],
+      "note": "",
+      "groups": [
+        "goal+inflation"
+      ]
+    },
+    {
+      "key": "bcfc4c31bcb67af9711afcaf7983ae77aa7cab0d264e38670bbf77bb450c065a",
+      "text": "没有FOMC参与者预测未来两年联邦基金利率会低于3.5%或高于5.0%。",
+      "grade": "opinion",
+      "atoms": [],
+      "note": "",
+      "groups": []
+    }
+  ],
+  "rights": [
+    {
+      "key": "07c47db4ce4bf70fa21701923b9049d4e6db5fe3150368319987d8fca161fae5",
+      "text": "知悉竞标情况的匿名人士称，奈飞击败福克斯等赢得2030、2034年男足世界杯美国媒体转播权",
+      "grade": "opinion",
+      "atoms": [],
+      "note": "",
+      "groups": []
+    },
+    {
+      "key": "a36334dd7c7b616a49a6c4d9da43164fe6512fed69a5b10ca36a0401893effde",
+      "text": "奈飞就相关转播权竞标事宜拒绝置评",
+      "grade": "supported",
+      "atoms": [
+        "netflix"
+      ],
+      "note": "",
+      "groups": [
+        "netflix",
+        "netflix"
+      ]
+    },
+    {
+      "key": "56b022b4744e8182c8b205b32395210062869e140fb47497a8cde7ae979cc96f",
+      "text": "国际足联就相关转播权竞标事宜拒绝置评",
+      "grade": "supported",
+      "atoms": [
+        "fifa"
+      ],
+      "note": "",
+      "groups": [
+        "fifa",
+        "fifa"
+      ]
+    },
+    {
+      "key": "00f006c867b524e732b96789290dabb3904351009220b28854405ece3987b3e3",
+      "text": "美国媒体报道称奈飞拿下未来两届男足世界杯在美国的独家转播权",
+      "grade": "opinion",
+      "atoms": [],
+      "note": "",
+      "groups": []
+    },
+    {
+      "key": "e98bc0f21ba2313f3f4a7df4ff1992a3bc2769ac57e89bb2494a8da7a247b8f2",
+      "text": "《纽约邮报》报道称奈飞该男足世界杯转播合约金额超过37.5亿美元",
+      "grade": "opinion",
+      "atoms": [],
+      "note": "",
+      "groups": []
+    },
+    {
+      "key": "c3d0e7846baaa5872d29afd686488401f765b68bb4206544031fc4ab636f1139",
+      "text": "国际足联暂未回应相关置评请求",
+      "grade": "supported",
+      "atoms": [
+        "fifa_wait"
+      ],
+      "note": "",
+      "groups": [
+        "fifa_wait"
+      ]
+    },
+    {
+      "key": "2db68098928972ee4d59364a05d2bdde19a445d5fc6efc6779cdc0c49a92f715",
+      "text": "Netflix也未回应置评请求",
+      "grade": "supported",
+      "atoms": [
+        "netflix_wait"
+      ],
+      "note": "",
+      "groups": [
+        "netflix_wait"
+      ]
+    },
+    {
+      "key": "7de88cc70e38210868941295111e1cf7b198660a1c16d310ad3091aa73ac9e46",
+      "text": "Fox确认已失去自2014年起持有的男足世界杯美国转播权",
+      "grade": "supported",
+      "atoms": [
+        "loss",
+        "tenure"
+      ],
+      "note": "",
+      "groups": [
+        "loss+tenure"
+      ]
+    },
+    {
+      "key": "dddad0992bdaacf593576bb1425ac9b461338a8df1de1ce45f944cf9efb5f276",
+      "text": "Fox警告失去男足世界杯美国转播权的决定可能威胁美国足球的持续发展",
+      "grade": "opinion",
+      "atoms": [],
+      "note": "",
+      "groups": []
+    },
+    {
+      "key": "a6dbd07bfac4d417df63cf28a58cbcf19c7cddd80de9403508cfd2167b24c545",
+      "text": "Netflix击败Fox，获得2030及2034年男足世界杯美国转播权",
+      "grade": "overstated",
+      "atoms": [],
+      "note": "把尚未正式公布的媒体消息表述为确定交易",
+      "groups": []
+    },
+    {
+      "key": "b91b24918d9eec5f77fd78611a2054bcf763d4af2fa0b8c14cdb023f63663396",
+      "text": "FOX Sports发布声明称，已获FIFA通知其未保留男足FIFA世界杯转播权",
+      "grade": "supported",
+      "atoms": [
+        "fox",
+        "loss"
+      ],
+      "note": "",
+      "groups": [
+        "fox+loss"
+      ]
+    },
+    {
+      "key": "e67b1315fad034f987bc128d211a082744932908f293cfd8d2e41ba5cacf4ce8",
+      "text": "Netflix已持有2027、2031女足世界杯的美国转播权",
+      "grade": "supported",
+      "atoms": [
+        "women"
+      ],
+      "note": "",
+      "groups": [
+        "women_us",
+        "women_unspecified"
+      ]
+    },
+    {
+      "key": "8aa0b89a9fb07a8bf75ecf90baddbf8b6c4641432164a1b144408a2532d03344",
+      "text": "福克斯体育批评相关决定，称其威胁足球在美国不断增长的人气",
+      "grade": "opinion",
+      "atoms": [],
+      "note": "",
+      "groups": []
+    },
+    {
+      "key": "f0ccc2a8fa6ddeebecf8c5b5949f72e297156ac9c18893ec64439690f0c0f951",
+      "text": "据媒体报道，Netflix获得2030、2034年男足世界杯美国、加拿大转播权",
+      "grade": "supported",
+      "atoms": [
+        "reported",
+        "canada"
+      ],
+      "note": "",
+      "groups": [
+        "canada+reported"
+      ]
+    },
+    {
+      "key": "6156ce429da2b10b612c2a648009091c57ffde0eb4a18a0daaf5885d6c0ab63c",
+      "text": "据纽约邮报，截至周五下午Netflix未公开评论协议或确认合同细节",
+      "grade": "supported",
+      "atoms": [
+        "public_n"
+      ],
+      "note": "",
+      "groups": [
+        "public_n"
+      ]
+    },
+    {
+      "key": "e87984afa8b04a7819297881d75c36c6605cdec9cff6b1a7583200b48933b438",
+      "text": "据纽约邮报，截至周五下午FIFA未公开评论协议或确认合同细节",
+      "grade": "supported",
+      "atoms": [
+        "public_f"
+      ],
+      "note": "",
+      "groups": [
+        "public_f"
+      ]
+    },
+    {
+      "key": "9b3c03ca3bb871a9898757e780929ce1f3974fdd409dd33b03db2fe85d8f5ce2",
+      "text": "据多家媒体报道，Netflix击败FOX获得2030、2034年男足世界杯美国媒体转播权",
+      "grade": "supported",
+      "atoms": [
+        "reported"
+      ],
+      "note": "",
+      "groups": [
+        "reported"
+      ]
+    },
+    {
+      "key": "d828cce9fa6f24c9d3fd210971debf044e4110180af299e36ecf17402669afb3",
+      "text": "Netflix的代表拒绝就该转播权交易置评",
+      "grade": "supported",
+      "atoms": [
+        "netflix"
+      ],
+      "note": "",
+      "groups": [
+        "netflix"
+      ]
+    },
+    {
+      "key": "bba4e5945cc29007d8b6c4ca89a257890e525915d548695cccd29ec86d2bbf55",
+      "text": "FIFA的代表拒绝就该转播权交易置评",
+      "grade": "supported",
+      "atoms": [
+        "fifa"
+      ],
+      "note": "",
+      "groups": [
+        "fifa"
+      ]
+    },
+    {
+      "key": "c9ee661b9c438f29c231a5d635f738372a0bf077e69538c0d333fa745121774e",
+      "text": "福克斯和Telemundo为2026年世界杯美国转播权支付约11亿美元",
+      "grade": "supported",
+      "atoms": [
+        "prior_fee"
+      ],
+      "note": "",
+      "groups": [
+        "prior_fee"
+      ]
+    },
+    {
+      "key": "05736e7761e2c38ebe818228c74ec165ea80cf82cb83a32951e47b33294667ce",
+      "text": "奈飞还签订了在西班牙转播2030年男足世界杯的协议",
+      "grade": "supported",
+      "atoms": [
+        "spain"
+      ],
+      "note": "",
+      "groups": [
+        "spain"
+      ]
+    },
+    {
+      "key": "cd1b64e6c57d766bd8a54fea2fe1cc7a687ef9f5803cc23216a0f78ed713e61a",
+      "text": "奈飞的世界杯转播合约宣告福克斯作为世界杯美国转播方的角色终结",
+      "grade": "supported",
+      "atoms": [
+        "loss"
+      ],
+      "note": "",
+      "groups": [
+        "loss"
+      ]
+    },
+    {
+      "key": "eae077f01faaf40209980a8070f8b045a0b58e54e2b140c72055075a0159488b",
+      "text": "此前三届世界杯在美国均由福克斯转播",
+      "grade": "supported",
+      "atoms": [
+        "past"
+      ],
+      "note": "",
+      "groups": [
+        "past"
+      ]
+    },
+    {
+      "key": "dbb377dcf201b004592b3810e9a7f977e737769c63b50b4071446332a0747ae6",
+      "text": "福克斯发声明批评流媒体转播世界杯会削弱可及性，让美国受众观赛更贵",
+      "grade": "opinion",
+      "atoms": [],
+      "note": "",
+      "groups": []
+    },
+    {
+      "key": "177a39f2b81d6721d1973cc5cbb5ef991b467d767b31684214e0c354222c87de",
+      "text": "据报道，奈飞已拿下未来两届男足世界杯在美国的流媒体转播权",
+      "grade": "supported",
+      "atoms": [
+        "reported"
+      ],
+      "note": "",
+      "groups": [
+        "reported"
+      ]
+    },
+    {
+      "key": "b7b78965d616d7eaed612358e6a787023044fd7526e1897a52e2432ec105db49",
+      "text": "福克斯证实已获FIFA通知，不再保留男足世界杯美国英语转播权",
+      "grade": "supported",
+      "atoms": [
+        "fox",
+        "loss",
+        "english"
+      ],
+      "note": "",
+      "groups": [
+        "english+fox+loss"
+      ]
+    },
+    {
+      "key": "b7956cd45cdbe39117cfb7f1f34bf121d48d920455d97a7de6393c801964aad3",
+      "text": "奈飞相关转播权交易引发担忧，美国球迷或首次需付费观看世界杯",
+      "grade": "opinion",
+      "atoms": [],
+      "note": "",
+      "groups": []
+    },
+    {
+      "key": "41df428bcedc00afd52fb9b064bfd83eed33028ddc19b968856705b24bae19ed",
+      "text": "奈飞赢得2030、2034年男足世界杯美国转播权后，股价周五下午涨超3%",
+      "grade": "overstated",
+      "atoms": [],
+      "note": "涨幅有据，但把尚未正式确认的交易作为确定前提",
+      "groups": []
+    },
+    {
+      "key": "2ad19255bf378d9849981902742b2395e4bd222820c186716df89071c096787e",
+      "text": "预计美国用户可通过奈飞全部订阅档位观看2030、2034年男足世界杯赛事",
+      "grade": "prediction",
+      "atoms": [],
+      "note": "引文是对订阅档位的预期，误列为已发生事实",
+      "groups": []
+    },
+    {
+      "key": "95c03373e62822475d97c34c268c12b57f034ff6fa3c4e5e2d91a73f578bb794",
+      "text": "福克斯体育等机构警告，付费流媒体独播将提高观赛成本并阻碍美国足球发展",
+      "grade": "opinion",
+      "atoms": [],
+      "note": "",
+      "groups": []
+    },
+    {
+      "key": "918da6d74ff9e7c3023ac05b9d733311eaf646da40a81f15216efb0b44a0ceee",
+      "text": "据The Athletic报道，该转播权覆盖美国、加拿大的英语和西班牙语转播",
+      "grade": "supported",
+      "atoms": [
+        "languages"
+      ],
+      "note": "",
+      "groups": [
+        "languages"
+      ]
+    },
+    {
+      "key": "9013ce5e72eb43f22cad8cc9361a7daaf1df60f5eda2fbd546455f984328bb1a",
+      "text": "NAB首席发言人Carrie Healey称FIFA的决定对美国体育迷是沉重打击",
+      "grade": "opinion",
+      "atoms": [],
+      "note": "",
+      "groups": []
+    }
+  ],
+  "launch": [
+    {
+      "key": "24293bed608c686dabcb1ccc423e7a4f67c2fc6c4d33cf3df2c7d7de50bbb986",
+      "text": "力箭一号遥十六本次海上发射任务取得圆满成功",
+      "grade": "supported",
+      "atoms": [
+        "success"
+      ],
+      "note": "",
+      "groups": [
+        "success_time",
+        "success_location",
+        "success",
+        "success_location",
+        "success_location"
+      ]
+    },
+    {
+      "key": "2ed322c4edf5e20b8d0b21da6fc66c4439f487ae52349d7aa6ea3660b0f7915b",
+      "text": "此次力箭一号遥十六发射任务是力箭一号运载火箭首次实施低倾角轨道发射",
+      "grade": "supported",
+      "atoms": [
+        "low"
+      ],
+      "note": "",
+      "groups": [
+        "low",
+        "low"
+      ]
+    },
+    {
+      "key": "402deb39239c025cfc3fca1cd4ee433e071d0593b37f89ca46fd477669ba7e47",
+      "text": "此次力箭一号遥十六发射任务是力箭一号第二次成功实施海上机动发射",
+      "grade": "supported",
+      "atoms": [
+        "second"
+      ],
+      "note": "",
+      "groups": [
+        "second",
+        "second",
+        "second"
+      ]
+    },
+    {
+      "key": "9494086865460b2e49bf470e1c01b07b78d58de6760c1b616be76cd39d9b49ff",
+      "text": "2026年12月16日11时21分，太原卫星发射中心在山东日照附近海域使用力箭一号遥十六运载火箭实施发射",
+      "grade": "supported",
+      "atoms": [
+        "time",
+        "location",
+        "center"
+      ],
+      "note": "",
+      "groups": [
+        "center+location+time"
+      ]
+    },
+    {
+      "key": "cb19fc9bfe6d82b773031490d8270618d1b651c595d4a14de8a0b392cb4b5f8f",
+      "text": "力箭一号遥十六本次海上发射任务搭载的两颗卫星顺利进入预定轨道",
+      "grade": "supported",
+      "atoms": [
+        "orbit"
+      ],
+      "note": "",
+      "groups": [
+        "orbit"
+      ]
+    },
+    {
+      "key": "8ad2e5d3127a284a95ca01c45ab05737fee51ab51341786a74b4de6f4455e632",
+      "text": "本次力箭一号遥十六海上发射任务是力箭一号运载火箭的第18次飞行",
+      "grade": "supported",
+      "atoms": [
+        "flight"
+      ],
+      "note": "",
+      "groups": [
+        "flight"
+      ]
+    },
+    {
+      "key": "904c2de557cad67b368a01bb5575639d4dc89b50f64065d499d12c9baf273156",
+      "text": "据中科宇航消息，力箭一号遥十六运载火箭12月16日在山东日照附近海域一箭双星升空，将两颗卫星送入预定轨道",
+      "grade": "supported",
+      "atoms": [
+        "location",
+        "orbit"
+      ],
+      "note": "",
+      "groups": [
+        "location+orbit"
+      ]
+    },
+    {
+      "key": "e1ab392f06240d07f7d21c33d319c1ac9f36907baac9ec543755c8f489044eea",
+      "text": "截至本次发射，力箭一号运载火箭2026年度7次发射任务全部圆满成功",
+      "grade": "supported",
+      "atoms": [
+        "year"
+      ],
+      "note": "",
+      "groups": [
+        "year"
+      ]
+    },
+    {
+      "key": "174bec599d633a027109fd48011d31c974f99706b522dc6a34620adcd3701901",
+      "text": "力箭一号遥十六以一箭双星方式将中国移动03星、泰景六号送入预定轨道",
+      "grade": "supported",
+      "atoms": [
+        "payload",
+        "orbit"
+      ],
+      "note": "",
+      "groups": [
+        "orbit+payload"
+      ]
+    },
+    {
+      "key": "b8311119dba86ae8515814b29c29a98c6162fb2b99a491640c896cef4a85c3be",
+      "text": "其首次海上机动发射于12月1日在广东阳江附近海域实施",
+      "grade": "supported",
+      "atoms": [
+        "first"
+      ],
+      "note": "",
+      "groups": [
+        "first_interval",
+        "first_location",
+        "first_interval"
+      ]
+    },
+    {
+      "key": "e16f79689313d6bd9481738891579daa23d77c5d34e5bb96672d0cce7ecee289",
+      "text": "力箭一号遥十六于11时21分在山东近海发射船上升空，将中国移动03星和泰景六号送入预定轨道",
+      "grade": "supported",
+      "atoms": [
+        "payload",
+        "orbit",
+        "ship"
+      ],
+      "note": "",
+      "groups": [
+        "orbit+payload+ship"
+      ]
+    },
+    {
+      "key": "f74f9d0d7ee40611084a5cfa295a98b852f313218f077545c5a0f7289ce68269",
+      "text": "力箭一号遥十六采用一箭双星方式，将两颗卫星送入530公里高度、倾角55度的轨道",
+      "grade": "supported",
+      "atoms": [
+        "orbit",
+        "altitude",
+        "inclination"
+      ],
+      "note": "",
+      "groups": [
+        "altitude+inclination+orbit"
+      ]
+    },
+    {
+      "key": "28cd1a8aca5e36cdbec675cd5877010733d7359f8ac2d0908597a63d86af7d72",
+      "text": "该次发射是力箭一号首次低倾角轨道发射，也是第二次成功海上机动发射",
+      "grade": "supported",
+      "atoms": [
+        "low",
+        "second"
+      ],
+      "note": "",
+      "groups": [
+        "low+second"
+      ]
+    },
+    {
+      "key": "deb504898d96a9d65ab3aac9284d61ee7d346b5b9a0d50d030bf9c997319c5f9",
+      "text": "截至此次发射，力箭一号本年度共进行7次发射，全部取得成功",
+      "grade": "supported",
+      "atoms": [
+        "year"
+      ],
+      "note": "",
+      "groups": [
+        "year"
+      ]
+    },
+    {
+      "key": "41bc045fe1d30b52a8af0c15398ed2458275528497c49cea1adee712e460f2f3",
+      "text": "太原卫星发射中心在山东日照附近海域使用力箭一号遥十六，圆满完成发射任务",
+      "grade": "supported",
+      "atoms": [
+        "location",
+        "center",
+        "success"
+      ],
+      "note": "",
+      "groups": [
+        "center+location+success"
+      ]
+    },
+    {
+      "key": "00a639915df335984205b37be920f7aa915bc1a39d9df7be04f31c6bf8649939",
+      "text": "力箭一号副总指挥孟祥福称，国内民商火箭已跨越试验验证期，建立常态化履约商业模式",
+      "grade": "opinion",
+      "atoms": [],
+      "note": "",
+      "groups": []
+    }
+  ]
+}

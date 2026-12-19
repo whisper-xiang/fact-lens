@@ -1,0 +1,93 @@
+..............................127.0.0.1 - - [18/Dec/2026 21:21:59] "POST /api/v2/runs/ffffffffffffffffffffffffffffffff/cancel HTTP/1.1" 202 -
+127.0.0.1 - - [18/Dec/2026 21:21:59] "POST /api/v2/runs/ffffffffffffffffffffffffffffffff/cancel HTTP/1.1" 202 -
+............................127.0.0.1 - - [18/Dec/2026 21:22:01] "GET /api/v2/searches/9ad0a529c66045d29b83880ccefd4639 HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 21:22:01] "GET /api/v2/snapshots/a2b7599f8b64453a9006b4468b0e62e0/facts HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 21:22:01] "POST /api/v2/research/from-snapshot HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 21:22:01] "POST /api/v2/research/from-snapshot HTTP/1.1" 202 -
+127.0.0.1 - - [18/Dec/2026 21:22:01] "POST /api/v2/research/from-snapshot HTTP/1.1" 202 -
+127.0.0.1 - - [18/Dec/2026 21:22:01] "POST /api/v2/research/from-snapshot HTTP/1.1" 409 -
+127.0.0.1 - - [18/Dec/2026 21:22:01] code 404, message Not Found
+127.0.0.1 - - [18/Dec/2026 21:22:01] "POST /api/v2/research/from-snapshot HTTP/1.1" 404 -
+127.0.0.1 - - [18/Dec/2026 21:22:01] "POST /api/v2/research/from-snapshot HTTP/1.1" 422 -
+127.0.0.1 - - [18/Dec/2026 21:22:01] code 404, message Not Found
+127.0.0.1 - - [18/Dec/2026 21:22:01] "POST /api/v2/searches HTTP/1.1" 404 -
+127.0.0.1 - - [18/Dec/2026 21:22:01] "GET /api/v2/searches/9ad0a529c66045d29b83880ccefd4639 HTTP/1.1" 200 -
+..................127.0.0.1 - - [18/Dec/2026 21:22:02] "GET /api/v2/library?q=141.2 HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 21:22:02] "GET /api/v2/passages/04d0b3c34893c601307025cd8d75d5af HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 21:22:02] code 403, message Forbidden
+127.0.0.1 - - [18/Dec/2026 21:22:02] "GET /api/v2/library?q=x HTTP/1.1" 403 -
+/opt/homebrew/Cellar/python@3.13/3.13.2/Frameworks/Python.framework/Versions/3.13/lib/python3.13/unittest/case.py:606: ResourceWarning: unclosed <socket.socket fd=3, family=2, type=1, proto=0, laddr=('127.0.0.1', 64902)>
+  if method() is not None:
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+............./opt/homebrew/Cellar/python@3.13/3.13.2/Frameworks/Python.framework/Versions/3.13/lib/python3.13/unittest/mock.py:2245: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x1055ce110>
+  def __init__(self, name, parent):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+..................127.0.0.1 - - [18/Dec/2026 21:22:03] "POST /api/v2/outlines HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 21:22:03] "POST /api/v2/outlines HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 21:22:03] code 400, message Bad Request
+127.0.0.1 - - [18/Dec/2026 21:22:03] "POST /api/v2/outlines HTTP/1.1" 400 -
+127.0.0.1 - - [18/Dec/2026 21:22:03] code 400, message Bad Request
+127.0.0.1 - - [18/Dec/2026 21:22:03] "POST /api/v2/outlines HTTP/1.1" 400 -
+.........................................................127.0.0.1 - - [18/Dec/2026 21:22:05] "POST /api/v2/runs/cccccccccccccccccccccccccccccccc/resume HTTP/1.1" 202 -
+127.0.0.1 - - [18/Dec/2026 21:22:05] "POST /api/v2/runs/cccccccccccccccccccccccccccccccc/resume HTTP/1.1" 202 -
+.....................127.0.0.1 - - [18/Dec/2026 21:22:06] "POST /api/v2/runs HTTP/1.1" 202 -
+127.0.0.1 - - [18/Dec/2026 21:22:06] "POST /api/v2/runs HTTP/1.1" 202 -
+127.0.0.1 - - [18/Dec/2026 21:22:06] "POST /api/v2/runs HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 21:22:06] code 400, message Bad Request
+127.0.0.1 - - [18/Dec/2026 21:22:06] "POST /api/v2/runs HTTP/1.1" 400 -
+127.0.0.1 - - [18/Dec/2026 21:22:06] code 400, message Bad Request
+127.0.0.1 - - [18/Dec/2026 21:22:06] "POST /api/v2/runs HTTP/1.1" 400 -
+.............127.0.0.1 - - [18/Dec/2026 21:22:07] "POST /api/v2/runs/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/revisions HTTP/1.1" 202 -
+127.0.0.1 - - [18/Dec/2026 21:22:07] "POST /api/v2/runs/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/revisions HTTP/1.1" 202 -
+..127.0.0.1 - - [18/Dec/2026 21:22:08] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 21:22:08] "GET /legacy HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 21:22:08] "GET /sample HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 21:22:08] "GET /app HTTP/1.1" 302 -
+127.0.0.1 - - [18/Dec/2026 21:22:08] "GET /app/ HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 21:22:08] "GET /app/assets/index-CIAEQ-rT.js HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 21:22:08] code 404, message Not Found
+127.0.0.1 - - [18/Dec/2026 21:22:08] "GET /app/../.env HTTP/1.1" 404 -
+127.0.0.1 - - [18/Dec/2026 21:22:08] code 404, message Not Found
+127.0.0.1 - - [18/Dec/2026 21:22:08] "GET /app/%2e%2e/%2e%2e/.env HTTP/1.1" 404 -
+./opt/homebrew/Cellar/python@3.13/3.13.2/Frameworks/Python.framework/Versions/3.13/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed <socket.socket fd=3, family=2, type=1, proto=0, laddr=('127.0.0.1', 64947)>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+127.0.0.1 - - [18/Dec/2026 21:22:08] "GET /api/v2/runs/dddddddddddddddddddddddddddddddd HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 21:22:08] "GET /api/v2/runs/dddddddddddddddddddddddddddddddd/events HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 21:22:08] code 403, message Forbidden
+127.0.0.1 - - [18/Dec/2026 21:22:08] "GET /api/v2/runs/dddddddddddddddddddddddddddddddd HTTP/1.1" 403 -
+./opt/homebrew/Cellar/python@3.13/3.13.2/Frameworks/Python.framework/Versions/3.13/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed <socket.socket fd=3, family=2, type=1, proto=0, laddr=('127.0.0.1', 64956)>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+127.0.0.1 - - [18/Dec/2026 21:22:09] "GET /api/v2/reports/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 21:22:09] code 403, message Forbidden
+127.0.0.1 - - [18/Dec/2026 21:22:09] "GET /api/v2/reports/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb HTTP/1.1" 403 -
+127.0.0.1 - - [18/Dec/2026 21:22:09] code 404, message Not Found
+127.0.0.1 - - [18/Dec/2026 21:22:09] "GET /api/v2/reports/not-an-id HTTP/1.1" 404 -
+127.0.0.1 - - [18/Dec/2026 21:22:09] "GET /api/v2/reports/cccccccccccccccccccccccccccccccc HTTP/1.1" 200 -
+./opt/homebrew/Cellar/python@3.13/3.13.2/Frameworks/Python.framework/Versions/3.13/lib/python3.13/unittest/suite.py:84: ResourceWarning: unclosed <socket.socket fd=3, family=2, type=1, proto=0, laddr=('127.0.0.1', 64964)>
+  return self.run(*args, **kwds)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+
+----------------------------------------------------------------------
+Ran 203 tests in 10.901s
+
+OK
+research 1
+run_sources 1
+documents 1
+document_versions 1
+passages 1
+passage_fts 1
+citations 1
+research 1
+run_sources 1
+documents 1
+document_versions 1
+passages 1
+passage_fts 1
+citations 1
+逐章检索 · 1 个未完成章节
+逐章检索 2/2 · 未检索章 · 命中 0 份
+分章撰写 · 根据原文和核对结果展开
+分章撰写 2/2 · 未检索章 · 1 段

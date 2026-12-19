@@ -1,0 +1,6 @@
+[
+  {"label":"independent","basis":"两个团队分别使用传感器与标尺，输入中给出直接采集记录","left":"We measured the tide at Pier A with a calibrated laser and recorded 2.1 metres at noon.","right":"本报记者现场测得正午甲码头水位为2.1米，读数来自现场标尺。"},
+  {"label":"independent","basis":"不同现场观察者分别记录现场状态","left":"本台记者在现场看到东门于上午九时重新开放。","right":"We observed firsthand that the east entrance reopened at 09:00."},
+  {"label":"same","basis":"两家网站刊发同文","left":"The station announced a service pause at 10 a.m.","right":"The station announced a service pause at 10 a.m."},
+  {"label":"unknown","basis":"两名记者均引用未具名人士，不能确定是否同一人","left":"Anonymous sources said the vote was delayed.","right":"知情人士称投票延期。"}
+]

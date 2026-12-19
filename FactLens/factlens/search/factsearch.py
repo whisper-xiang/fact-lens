@@ -3,6 +3,7 @@ import json,time,os
 import factlens.search.news as news
 import factlens.model.ark as ark
 import factlens.search.atoms as atoms
+import factlens.search.context as context
 import factlens.search.semantic as semantic
 import factlens.search.decomposition as decomposition
 import factlens.search.provenance as provenance
@@ -26,13 +27,19 @@ def execute(search_id):
         if 'bundle' not in checkpoint:
             def progress(stage):
                 _touch(search_id,stage,checkpoint)
+            unavailable=None
             def call(*args,**kwargs):
+                nonlocal unavailable
                 _alive(search_id)
+                if unavailable:raise ark.Failure(unavailable)
                 if not ark.configured() or os.getenv('FACTLENS_OFFLINE')=='1':raise ark.Failure('未启用在线模型')
                 if _spent(search_id)>=row['budget_limit']:raise ark.Failure('模型请求已达上限')
                 spend(search_id)
                 token=jobs._charge(search_id,'fact_search')
                 try:return ark.model(*args,**kwargs)
+                except ark.Failure as exc:
+                    if 'AccountOverdueError' in str(exc):unavailable='AccountOverdueError，模型不可用'
+                    raise
                 finally:jobs._uncharge(token)
             parent=scope.get('reread_snapshot') or scope.get('origin_snapshot')
             if scope.get('origin_snapshot'):
@@ -104,9 +111,14 @@ def execute(search_id):
                     for k in ('hits','misses'):meta['extraction'][k]+=supplement.get(k,0)
                 import factlens.search.sourcehunt as sourcehunt
                 bundle=sourcehunt.reviewed(bundle,bundle,planned)
+            progress('核对语义与前文依据')
+            context.refine(bundle)
             checkpoint=dict(plan=checkpoint.get('plan') or steps.plan(scope),bundle=bundle,channel=meta,started=started,cached=[])
             _touch(search_id,'提取',checkpoint)
         bundle=checkpoint['bundle']
+        from factlens.search import local_atoms
+        checks=local_atoms.structure(bundle)
+        bundle['stats'].update(structured=sum(not r['issues'] for r in checks),structure_total=len(checks))
         extraction=checkpoint.get('channel',{}).get('extraction')
         hits=extraction['hits'] if extraction else 0
         misses=extraction['misses'] if extraction else 0
@@ -114,6 +126,7 @@ def execute(search_id):
         for version in ([] if extraction else bundle.get('versions') or []):
             _alive(search_id)
             if version['version_id'] in checkpoint.get('cached',[]):continue
+            if any(c.get('extraction')=='local' for c in version.get('atoms',[])):continue
             if library.cache_extract(version,bundle.get('claims') or []):hits+=1
             else:misses+=1
             checkpoint.setdefault('cached',[]).append(version['version_id'])
